@@ -43,7 +43,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wnba_league_leaders("scoring"))
 #> ── Fox Sports WNBA league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 09:42:54 UTC
+#> ℹ Data updated: 2026-11-30 10:53:23 UTC
 #> # A tibble: 75 × 6
 #>    players v2          gp    entity_id min   mpg  
 #>    <chr>   <chr>       <chr> <chr>     <chr> <chr>
@@ -62,20 +62,20 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_league_leaders("scoring"))
 #> ── Fox Sports WCBK league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 09:42:54 UTC
+#> ℹ Data updated: 2026-11-30 10:53:23 UTC
 #> # A tibble: 100 × 8
 #>    players v2                  gp    entity_id gs    mpg   ppg   pts  
 #>    <chr>   <chr>               <chr> <chr>     <chr> <chr> <chr> <chr>
-#>  1 1       V. Blasigh          11    16317     NA    NA    NA    NA   
-#>  2 2       M. Chandler-Roberts 11    21710     NA    NA    NA    NA   
-#>  3 3       K. Roseby           11    22660     NA    NA    NA    NA   
-#>  4 4       C. Jones            11    26380     NA    NA    NA    NA   
-#>  5 5       Z. Thomas           10    14457     NA    NA    NA    NA   
-#>  6 6       S. Tyler            10    14460     NA    NA    NA    NA   
-#>  7 7       T. Daye             10    14749     NA    NA    NA    NA   
-#>  8 8       M. Heyer            10    14833     NA    NA    NA    NA   
-#>  9 9       C. Hake             10    14839     NA    NA    NA    NA   
-#> 10 10      A. Joyner           10    14985     NA    NA    NA    NA   
+#>  1 1       A. Joyner           11    14985     NA    NA    NA    NA   
+#>  2 2       K. Allen            11    15209     NA    NA    NA    NA   
+#>  3 3       C. Baker            11    16263     NA    NA    NA    NA   
+#>  4 4       V. Blasigh          11    16317     NA    NA    NA    NA   
+#>  5 5       A. Wright           11    16826     NA    NA    NA    NA   
+#>  6 6       K. White            11    16827     NA    NA    NA    NA   
+#>  7 7       I. Berry            11    21605     NA    NA    NA    NA   
+#>  8 8       R. Bender           11    21608     NA    NA    NA    NA   
+#>  9 9       Z. Jones            11    21630     NA    NA    NA    NA   
+#> 10 10      M. Chandler-Roberts 11    21710     NA    NA    NA    NA   
 #> # ℹ 90 more rows
 # }
 ```
