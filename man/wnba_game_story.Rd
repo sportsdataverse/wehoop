@@ -38,10 +38,12 @@ college basketball before 2015-16 (\code{season} 2016); a game without a
 }
 \value{
 A named list of six tibbles, each sorted by \code{game_id}. A game
-without exactly one home and one away team row is dropped; a game without plays has no \code{periods},
-\code{runs} or \code{moment} rows. Rows of any input without a \code{game_id} are dropped
-with a warning. Ids are R integers except the play id, which is character
-(college play ids pass 2^53).
+without exactly one home and one away team row is dropped; a game
+without plays has no \code{periods}, \code{runs} or \code{moment} rows. Rows of any input without a \code{game_id} are dropped
+with a warning. Ids are R integers except the play id, which is
+character: exact from an integer64 or character \code{id}; a double \code{id} past
+2^53 (as the \code{.rds} releases store college ids) is already rounded and
+warns.
 
 \code{summary}: one row per game.\tabular{lll}{
    col_name \tab type \tab description \cr

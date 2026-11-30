@@ -287,7 +287,7 @@
   n <- vapply(frames, function(f) if ("game_id" %in% names(f)) sum(is.na(f$game_id)) else 0L, integer(1))
   if (any(n > 0L)) {
     dropped <- paste(n[n > 0L], names(n)[n > 0L], collapse = ", ")
-    cli::cli_warn("game story: dropped rows without a {.field game_id} ({dropped}).")
+    cli::cli_warn("game_story: dropped rows without a {.field game_id} ({dropped})")
   }
   lapply(names(frames), function(k) {
     f <- frames[[k]]
@@ -316,7 +316,10 @@
   }
   if (is.double(x)) {
     if (any(abs(x) >= 2^53, na.rm = TRUE)) {
-      cli::cli_warn("{.field id} arrived as a double; ids from 2^53 up may already be rounded.")
+      cli::cli_warn(c(
+        "Play {.field id}s arrived as doubles past 2^53, so they are already rounded.",
+        "i" = "The {.file .rds} releases store them that way; an integer64 or character {.field id} stays exact."
+      ))
     }
     return(ifelse(is.na(x), NA_character_, sprintf("%.0f", x)))
   }

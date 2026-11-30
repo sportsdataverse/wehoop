@@ -157,3 +157,13 @@ test_that("regulation_periods overrides the league rule and is checked", {
   one <- wbb_game_story(pick$pbp, pick$team_box[1, ], pick$player_box)
   expect_identical(nrow(one$summary), 0L)
 })
+
+test_that("play ids keep their digits, doubles past 2^53 warn, and the halves rule holds", {
+  skip_if_not_installed("bit64")
+  expect_identical(wehoop:::.gs_id_chr(bit64::as.integer64("401724564101929902")), "401724564101929902")
+  expect_identical(wehoop:::.gs_id_chr("401724564101929902"), "401724564101929902")
+  expect_warning(wehoop:::.gs_id_chr(401724564101929902), "past 2^53", fixed = TRUE)
+  expect_identical(wehoop:::.gs_id_chr(c(4017361681, NA)), c("4017361681", NA))
+  expect_identical(wehoop:::.bb_regulation("wnba", c(2005L, 2006L, NA)), c(2L, 4L, 4L))
+  expect_identical(wehoop:::.bb_regulation("wbb", c(2015L, 2016L, NA)), c(2L, 4L, 4L))
+})
