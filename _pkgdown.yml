@@ -631,6 +631,21 @@ reference:
     contents:
       - '`wnba_game_story`'
       - '`wbb_game_story`'
+  - title: Second-Chance Stats
+    desc: >
+      The plays after an offensive rebound: play flags, team and player boxes
+      and season totals (no network calls).
+    contents:
+      - '`wnba_second_chance_plays`'
+      - '`wbb_second_chance_plays`'
+      - '`wnba_team_second_chance_box`'
+      - '`wbb_team_second_chance_box`'
+      - '`wnba_player_second_chance_box`'
+      - '`wbb_player_second_chance_box`'
+      - '`wnba_team_second_chance_season`'
+      - '`wbb_team_second_chance_season`'
+      - '`wnba_player_second_chance_season`'
+      - '`wbb_player_second_chance_season`'
   - title: NCAA Data
   - subtitle: NCAA Family Overview
     desc: NCAA women's basketball endpoint family overview

@@ -74,6 +74,31 @@
   warning that counts the dropped rows per input, as sportsdataverse-py does.
   A blank or non-numeric string id used to slip past the drop and its count.
 
+### **Second-chance stats**
+
+* `wnba_second_chance_plays()` and `wbb_second_chance_plays()` flag every play
+  with its possession, the possession's offense and its chance number, and
+  mark the second-chance window: the plays of a possession after its first
+  offensive rebound (team rebounds included; not the dead-ball one between
+  free throws, one after a technical free throw or one at 0.0). They work on a
+  game in progress.
+* `wnba_team_second_chance_box()` / `wbb_team_second_chance_box()` and
+  `wnba_player_second_chance_box()` / `wbb_player_second_chance_box()` count
+  the window's plays by the offense per team and game and per player and game:
+  field-goal attempts and makes, threes, free throws (by play type, as some
+  college feeds mark no free throw a shooting play; the offense's technical
+  free throws included), points and assists (to the passer). The team's
+  `sc_pts` reads the running score, as the game story does, with the gap to the
+  plays' own points in `sc_pts_unattributed`; the opponent's counts sit beside
+  them.
+* `wnba_team_second_chance_season()` / `wbb_team_second_chance_season()` and
+  `wnba_player_second_chance_season()` / `wbb_player_second_chance_season()`
+  sum the boxes per season and season type, rates recomputed from the sums.
+* Same columns and values as sportsdataverse-py's `nba_second_chance` module
+  (sportsdataverse/sportsdataverse-py#1412); a parity test replays its output
+  on 13 real games in 12 cases. A play without a `game_id` is left out with a
+  warning, where sportsdataverse-py counts such plays as one game of zeros.
+
 ### **International basketball**
 
 * New wrappers mirroring sportsdataverse-py's international basketball families (same
@@ -498,7 +523,7 @@ the `httr2` and `testthat` floors (see Dependencies). (#84)
   release tag each loader reads, 60 tags in all.
 * The README has a data status table for the release-data producers (#88), a companion-package
   section, and one line per function family. The README, vignettes and contributor guides give the
-  current counts (180 ESPN wrappers, 764 exports, 112 `load_*()` loaders).
+  current counts (180 ESPN wrappers, 776 exports, 112 `load_*()` loaders).
 * `load_ncaa_wbb_rapm_within_team()` documented `rapm_net` as `rapm_off + rapm_def`. The data
   has `rapm_net = rapm_off - rapm_def`, because `rapm_def` is on a points-allowed scale (lower
   is better). The docs now say so.
