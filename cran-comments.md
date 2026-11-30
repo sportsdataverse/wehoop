@@ -121,12 +121,13 @@ tests; the fourth and fifth checks are of tarballs built after it.
 * R-hub v2 run 46374920711 (2026-11-30) on 5e11e8e60: linux, macos and
   windows, all R-devel. Tests on each: 0 failures, 0 warnings, 717 skips,
   9,836 passes. Each gave 1 NOTE, an example line in `wnba_game_story.Rd`
-  wider than 100 characters; that example is wrapped onto several lines in
-  this submission, a change to that help page and its roxygen comment
-  only.
+  wider than 100 characters; that example is now wrapped onto several
+  lines (wehoop#139). Since this run, wehoop#138 changed the game-story code
+  (a NaN or blank `game_id` counts as missing) and its tests, and the
+  game-story tests now call `skip_on_cran()`.
 * win-builder: not used (unreachable since 2026-11-24).
-* Local `R CMD check --as-cran` (R 4.6.0) will be re-run on the final
-  commit at submission.
+* Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the
+  final commit at submission.
 
 ## R CMD check results
 
