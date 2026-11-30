@@ -107,31 +107,33 @@ tests; the fourth and fifth checks are of tarballs built after it.
   request per date; non-200 ESPN core-v2 answers reported) changed R code
   and tests after a8dc3bc4f. wehoop#134 and wehoop#135 after it changed
   only roxygen comments, help pages, articles, NEWS.md and this file.
-  Only the GitHub Actions run below has checked these commits.
-* GitHub Actions R-CMD-check, scheduled run 46070728615 on the current
-  head d884eb5ed (2026-11-27): R release on macOS, Windows and Ubuntu, and
-  R-devel on Ubuntu. All four jobs gave `Status: OK`. Tests on each: 0
-  failures, 0 warnings, 634 skips, 9,496 passes. (Push and pull-request
-  runs use only the Ubuntu and macOS release jobs; push run 45901747173 on
-  the same commit passed both.)
-* R-hub v2 (linux, macos, macos-arm64 and windows, all R-devel), latest
-  run 45465101833 on 2026-11-24, on a90d9eb37, the release-branch commit
-  whose tree is identical to d2b860d06 (wehoop#130 on main). linux, macos
-  and windows passed. macos-arm64 failed while building the suggested
-  package arrow from source, before the wehoop check started. This run
-  trails the current head by six commits: three change R code (wehoop#131,
-  wehoop#132, wehoop#133), one changes only the CI workflow and
-  CONTRIBUTING.md, and two change only docs.
+  wehoop#136 added `wnba_game_story()` and `wbb_game_story()` (R code,
+  tests, two exports, bit64 in Suggests); wehoop#137 changed only this
+  file and contributor docs. The GitHub Actions and R-hub runs below have
+  checked these commits.
+* GitHub Actions R-CMD-check, scheduled run 46070728615 on d884eb5ed
+  (2026-11-27), the head before wehoop#136: R release on macOS, Windows
+  and Ubuntu, and R-devel on Ubuntu. All four jobs gave `Status: OK`.
+  Tests on each: 0 failures, 0 warnings, 634 skips, 9,496 passes. Push run
+  46341696403 on 5e11e8e60 (2026-11-30), which includes wehoop#136 and
+  wehoop#137: R release on Ubuntu and macOS (the two jobs push runs use),
+  both passed.
+* R-hub v2 run 46374920711 (2026-11-30) on 5e11e8e60: linux, macos and
+  windows, all R-devel. Tests on each: 0 failures, 0 warnings, 717 skips,
+  9,836 passes. Each gave 1 NOTE, an example line in `wnba_game_story.Rd`
+  wider than 100 characters; that example is wrapped onto several lines in
+  this submission, a change to that help page and its roxygen comment
+  only.
 * win-builder: not used (unreachable since 2026-11-24).
-* Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the
-  final commit at submission.
+* Local `R CMD check --as-cran` (R 4.6.0) will be re-run on the final
+  commit at submission.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes (local R 4.6.0 check of 661c66fc6; see
 above for the R 4.6.1 `'NULL'` directory NOTE, the network-bound
-example-timing NOTE after wehoop#131, and the GitHub Actions run on the
-current head).
+example-timing NOTE after wehoop#131, the GitHub Actions runs, and the
+R-hub run on 5e11e8e60 with its Rd line-width NOTE, fixed since).
 
 * **Example timing.** In the R 4.6.0 check of 661c66fc6 no example took
   more than 5 s. The slowest were `nbl_rosetta_players` (2.01 s CPU, 3.52 s elapsed),
