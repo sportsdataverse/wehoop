@@ -182,7 +182,11 @@ gid <- 401736168
 pbp <- load_wnba_pbp(2025)
 tb <- load_wnba_team_box(2025)
 pb <- load_wnba_player_box(2025)
-story <- wnba_game_story(pbp[pbp$game_id == gid, ], tb[tb$game_id == gid, ], pb[pb$game_id == gid, ])
+story <- wnba_game_story(
+  pbp[pbp$game_id == gid, ],
+  tb[tb$game_id == gid, ],
+  pb[pb$game_id == gid, ]
+)
 story$summary
 head(story$edges, 4)
 story$moment[, c("text", "rule")]
