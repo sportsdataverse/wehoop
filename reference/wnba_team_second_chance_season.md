@@ -23,10 +23,10 @@ wbb_team_second_chance_season(team_box)
   or
   [`wbb_team_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_box.md)
   with `season` and `season_type` (ESPN's: 2 regular season, 3
-  postseason; any other kept as its own rows) joined on, and `points`
-  (the team's points, e.g. the team box's `team_score`) when
-  `sc_pts_share` is wanted. A count that is `NA` adds nothing to its
-  sum.
+  postseason; any other kept as its own rows; a fraction stops) joined
+  on, and `points` (the team's points, e.g. the team box's `team_score`)
+  when `sc_pts_share` is wanted. A count that is `NA` adds nothing to
+  its sum.
 
 ## Value
 

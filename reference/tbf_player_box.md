@@ -83,7 +83,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_player_box(match_id = 346279))
 #> ── TBF Player Box Score ──────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 14:49:37 UTC
+#> ℹ Data updated: 2026-11-30 20:47:26 UTC
 #> # A tibble: 24 × 33
 #>    match_id side  team_process_id player_id player_name jersey_number is_starter
 #>       <int> <chr>           <int>     <int> <chr>       <chr>         <lgl>     

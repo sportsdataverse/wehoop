@@ -162,16 +162,18 @@ or <code><a href="load_wbb_game_rosters.html">load_wbb_pbp()</a></code> (a <code
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>pbp</code> as a tibble, in its row order, with these columns added (any
 of them already in <code>pbp</code> is computed afresh). They are <code>NA</code> on a play before
-the game's first play that names an offense, on every play of a game
+its period's first play that names an offense, on every play of a game
 without one and on a play without a <code>game_id</code>; there <code>sc_play_pts</code> is 0.</p><table class="table table"><tr><td>col_name</td><td>type</td><td>description</td></tr><tr><td>possession_number</td><td>integer</td><td>The play's possession, 1-based within the game.</td></tr><tr><td>offense_team_id</td><td>integer</td><td>The possession's offense (ESPN team id).</td></tr><tr><td>chance_number</td><td>integer</td><td>1 + the possession's offensive rebounds before this play.</td></tr><tr><td>is_second_chance_possession</td><td>logical</td><td>The possession has an offensive rebound.</td></tr><tr><td>is_second_chance_play</td><td>logical</td><td>The play is after the possession's first offensive rebound (<code>chance_number &gt;= 2</code>).</td></tr><tr><td>sc_play_pts</td><td>integer</td><td>The offense's points on a counted second-chance make (2, 3 or 1), else 0.</td></tr></table></div>
     <div class="section level2">
     <h2 id="definitions">Definitions<a class="anchor" aria-label="anchor" href="#definitions"></a></h2>
 
 
-<ul><li><p><strong>Possession</strong>: a field-goal attempt, a free throw (not a technical), a
-turnover or a rebound names the offense, and a possession runs until such
-a play is the other team's or the period ends. Fouls, substitutions,
-timeouts and steals belong to the possession in progress.</p></li>
+<ul><li><p><strong>Possession</strong>: a field-goal attempt, a free throw (by its play type; not a
+technical), a turnover or a rebound names the offense, and a possession
+runs until such a play is the other team's or the period ends. Fouls,
+substitutions, timeouts and steals belong to the possession in progress;
+a play before its period's first play that names an offense belongs to
+none.</p></li>
 <li><p><strong>Offensive rebound</strong>: a rebound by the team on offense, team rebounds
 included, but not the dead-ball one between two free throws of a trip, one
 after a technical free throw or one with no time left. ESPN's college feed
@@ -197,8 +199,8 @@ the row that restores it add nothing. <code>sc_pts_unattributed</code> is the ga
 unless the feed's score and its plays disagree.</p></li>
 </ul><p>Each game's plays are read in <code>game_play_number</code> order (by its value, so a
 character play number sorts 2 before 10). A play without a <code>game_id</code>
-belongs to no game and is left out, with a warning (sportsdataverse-py
-counts such plays as one game whose counts all come out 0).</p>
+belongs to no game and is left out of the counts, with a warning
+(sportsdataverse-py drops such plays, with a warning).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

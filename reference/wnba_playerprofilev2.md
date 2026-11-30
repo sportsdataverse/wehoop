@@ -128,6 +128,10 @@ table.
 
 **SeasonHighs**
 
+For some players (e.g. one with no current-season games) the API sends
+an older layout of this set and of **CareerHighs** with no `GAME_ID`
+column.
+
 |                      |           |                           |
 |----------------------|-----------|---------------------------|
 | col_name             | types     | description               |

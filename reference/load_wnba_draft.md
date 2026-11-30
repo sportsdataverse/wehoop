@@ -421,21 +421,21 @@ Returns a `wehoop_data` tibble of athlete core records.
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wnba_pbp())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 144,409 × 68
-#>    game_play_number        id sequence_number type_id type_text text  away_score
-#>               <int>     <dbl>           <int>   <int> <chr>     <chr>      <int>
-#>  1                1   4.02e 9               4     615 Jumpball  Kiah…          0
-#>  2                2   4.02e 9               7     144 Driving … Jord…          0
-#>  3                3   4.02e 9               8     155 Defensiv… Kiah…          0
-#>  4                4   4.02e 9               9     132 Step Bac… Vero…          2
-#>  5                5   4.02e10              10      92 Jump Shot Alli…          2
-#>  6                6   4.02e10              12      45 Personal… Ange…          2
-#>  7                7   4.02e10              14     144 Driving … Rhyn…          2
-#>  8                8   4.02e10              16     155 Defensiv… Rhyn…          2
-#>  9                9   4.02e10              17      92 Jump Shot Naz …          2
-#> 10               10   4.02e10              19     144 Driving … Tiff…          4
+#> # A tibble: 144,409 × 74
+#>    game_play_number id        sequence_number type_id type_text text  away_score
+#>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
+#>  1                1 40191831…               4     615 Jumpball  Kiah…          0
+#>  2                2 40191831…               7     144 Driving … Jord…          0
+#>  3                3 40191831…               8     155 Defensiv… Kiah…          0
+#>  4                4 40191831…               9     132 Step Bac… Vero…          2
+#>  5                5 40191831…              10      92 Jump Shot Alli…          2
+#>  6                6 40191831…              12      45 Personal… Ange…          2
+#>  7                7 40191831…              14     144 Driving … Rhyn…          2
+#>  8                8 40191831…              16     155 Defensiv… Rhyn…          2
+#>  9                9 40191831…              17      92 Jump Shot Naz …          2
+#> 10               10 40191831…              19     144 Driving … Tiff…          4
 #> # ℹ 144,399 more rows
-#> # ℹ 61 more variables: home_score <int>, period_number <int>,
+#> # ℹ 67 more variables: home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, team_id <int>, athlete_id_1 <int>, athlete_id_2 <int>,
 #> #   athlete_id_3 <int>, wallclock <chr>, shooting_play <lgl>,
@@ -446,7 +446,7 @@ Returns a `wehoop_data` tibble of athlete core records.
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_team_box())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 708 × 59
+#> # A tibble: 708 × 88
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
 #>  1 401918310   2026           3 2026-10-29 2026-10-29 12:30:00  129689 s:40~l:5…
@@ -460,7 +460,7 @@ Returns a `wehoop_data` tibble of athlete core records.
 #>  9 401918306   2026           3 2026-10-19 2026-10-19 20:00:00      20 s:40~l:5…
 #> 10 401918306   2026           3 2026-10-19 2026-10-19 20:00:00  129689 s:40~l:5…
 #> # ℹ 698 more rows
-#> # ℹ 52 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
+#> # ℹ 81 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
 #> #   team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_color <chr>,
 #> #   team_alternate_color <chr>, team_logo <chr>, team_home_away <chr>,
@@ -471,7 +471,7 @@ Returns a `wehoop_data` tibble of athlete core records.
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_player_box())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 8,593 × 57
+#> # A tibble: 8,593 × 68
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
 #>  1 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    3142328
@@ -485,7 +485,7 @@ Returns a `wehoop_data` tibble of athlete core records.
 #>  9 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4899328
 #> 10 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4790264
 #> # ℹ 8,583 more rows
-#> # ℹ 51 more variables: athlete_display_name <chr>, team_id <int>,
+#> # ℹ 62 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
 #> #   three_point_field_goals_made <int>,
@@ -546,7 +546,7 @@ Returns a `wehoop_data` tibble of athlete core records.
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_player_stats(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 10,267 × 16
+#> # A tibble: 13,135 × 16
 #>    season athlete_id athlete_display_name athlete_first_name athlete_last_name
 #>     <int>      <int> <chr>                <chr>              <chr>            
 #>  1   2026       1054 Tiffany Hayes        Tiffany            Hayes            
@@ -559,7 +559,7 @@ Returns a `wehoop_data` tibble of athlete core records.
 #>  8   2026       1054 Tiffany Hayes        Tiffany            Hayes            
 #>  9   2026       1054 Tiffany Hayes        Tiffany            Hayes            
 #> 10   2026       1054 Tiffany Hayes        Tiffany            Hayes            
-#> # ℹ 10,257 more rows
+#> # ℹ 13,125 more rows
 #> # ℹ 11 more variables: athlete_position_abbreviation <chr>,
 #> #   athlete_jersey <chr>, team_id <int>, team_display_name <chr>,
 #> #   category <chr>, stat_label <chr>, stat_name <chr>, stat_display_name <chr>,

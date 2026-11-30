@@ -22,8 +22,8 @@ wbb_player_second_chance_season(player_box)
   [`wnba_player_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_box.md)
   or
   [`wbb_player_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_box.md)
-  with `season` and `season_type` joined on. A count that is `NA` adds
-  nothing to its sum.
+  with `season` and `season_type` joined on (whole numbers; a fraction
+  stops). A count that is `NA` adds nothing to its sum.
 
 ## Value
 

@@ -88,7 +88,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_schedule(competition = "bsl", season = 2027, week = 1))
 #> ── TBF Schedule ──────────────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 14:49:39 UTC
+#> ℹ Data updated: 2026-11-30 20:47:28 UTC
 #> # A tibble: 8 × 25
 #>   match_id match_code genius_id activity_id activity_name competition season_id
 #>      <int> <chr>          <int>       <int> <chr>         <chr>           <int>

@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 14:46:30 UTC
+#> ℹ Data updated: 2026-11-30 20:44:36 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Head… Fired G… MaChelle J… 2026-11-… FALSE   NA     https:/… 54       
-#> 2  5.05e7 Story Highlig… Relive all… 2026-11-… FALSE   Charl… https:/… 54       
-#> 3  5.06e7 Media Virgini… Virginia C… 2026-11-… FALSE   NA     https:/… 54       
-#> 4  5.06e7 Media Central… Central Ar… 2026-11-… FALSE   NA     https:/… 54       
-#> 5  5.06e7 Recap No. 10 … — Sienna B… 2026-11-… FALSE   NA     http://… 54       
+#> 1  5.06e7 Head… Texas u… Texas is u… 2026-11-… FALSE   NA     https:/… 54       
+#> 2  5.06e7 Story Breakin… How did th… 2026-11-… FALSE   ESPN   https:/… 54       
+#> 3  5.06e7 Head… LSU hir… LSU presid… 2026-11-… FALSE   Alex … https:/… 23       
+#> 4  5.06e7 Head… Fired G… MaChelle J… 2026-11-… FALSE   NA     https:/… 54       
+#> 5  5.05e7 Story Highlig… Relive all… 2026-11-… FALSE   Charl… https:/… 54       
 # }
 ```
