@@ -50,6 +50,15 @@ full list of changes is in NEWS.md. The main additions:
   package has no compiled code) are no longer imported, glmnet, Matrix and
   stringdist moved to Suggests, and usethis, cachem, crayon, ggrepel, gh,
   memoise, piggyback and tictoc (all unused) are no longer suggested.
+* Warnings and errors (behavior change). A warning while a wrapper parses
+  its data no longer cuts the result short: it is raised as an R warning
+  of class `wehoop_warning` that names the function, and the function
+  returns its data. Since these are warnings rather than messages,
+  `suppressMessages()` no longer hides them. An HTTP error answer is no
+  longer parsed as data: it raises a classed `wehoop_http_error`. Parts of
+  a result that fail to build are reported once instead of dropped
+  silently, and `espn_wbb_scoreboard()` sends one request per date instead
+  of four (it used to return every game four times).
 
 ## Test environments
 
@@ -57,7 +66,7 @@ The first three local checks below ran on 2026-11-24 on one tarball built
 (`R CMD build`, 1,876,893 bytes) from `git archive` of commit 661c66fc6.
 The commits after it changed only files in `.Rbuildignore` until the
 warning and error handling change (wehoop#131), which changes R code and
-tests; the fourth check is of a tarball built after it.
+tests; the fourth and fifth checks are of tarballs built after it.
 
 * Local Windows 10 x64, R 4.6.0 (ucrt), `R CMD check --as-cran
   --run-donttest --timings`, with `_R_CHECK_CRAN_INCOMING_REMOTE_=true`,
@@ -94,31 +103,38 @@ tests; the fourth check is of a tarball built after it.
   a8dc3bc4f, checked like the first bullet but under R 4.6.1: 0 errors, 0
   warnings and the 1 `'NULL'` directory NOTE described above. Tests: 0
   failures, 0 warnings, 709 skips, 8,815 passes.
-* GitHub Actions R-CMD-check: R release on macOS, Windows and Ubuntu, R
-  oldrel-1 and R-devel on Ubuntu. All five passed on this release branch
-  at 42a8175b0 (2026-11-24). The commits after it change only an internal
-  id-cast helper (a non-whole id now becomes NA with a warning instead of
-  being truncated), its tests and contributor docs; the
-  local checks above cover them. All five passed again on the
-  wehoop#131 pull request at 9292876f9. On the wehoop#132 pull request
-  (which runs R release on Ubuntu and macOS only) both passed at a8dc3bc4f.
-* R-hub v2 (linux, macos, macos-arm64 and windows, all R-devel), run on
-  42a8175b0 on 2026-11-24 (before the id-cast helper change above):
-  linux and windows passed. macos-arm64 stopped while
-  installing the suggested package arrow, whose source build failed in its
-  bundled Boost CMake step before the wehoop check started. A run on the
-  submitted commit was dispatched on 2026-11-24, results pending.
-* win-builder (devel and release): not yet run (win-builder unreachable
-  2026-11-24); to be run before submission.
+* No local check covers the current head. wehoop#133 (one ESPN scoreboard
+  request per date; non-200 ESPN core-v2 answers reported) changed R code
+  and tests after a8dc3bc4f. wehoop#134 and wehoop#135 after it changed
+  only roxygen comments, help pages, articles, NEWS.md and this file.
+  Only the GitHub Actions run below has checked these commits.
+* GitHub Actions R-CMD-check, scheduled run 46070728615 on the current
+  head d884eb5ed (2026-11-27): R release on macOS, Windows and Ubuntu, and
+  R-devel on Ubuntu. All four jobs gave `Status: OK`. Tests on each: 0
+  failures, 0 warnings, 634 skips, 9,496 passes. (Push and pull-request
+  runs use only the Ubuntu and macOS release jobs; push run 45901747173 on
+  the same commit passed both.)
+* R-hub v2 (linux, macos, macos-arm64 and windows, all R-devel), latest
+  run 45465101833 on 2026-11-24, on a90d9eb37, the release-branch commit
+  whose tree is identical to d2b860d06 (wehoop#130 on main). linux, macos
+  and windows passed. macos-arm64 failed while building the suggested
+  package arrow from source, before the wehoop check started. This run
+  trails the current head by six commits: three change R code (wehoop#131,
+  wehoop#132, wehoop#133), one changes only the CI workflow and
+  CONTRIBUTING.md, and two change only docs.
+* win-builder: not used (unreachable since 2026-11-24).
+* Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the
+  final commit at submission.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (R 4.6.0; see above for the R 4.6.1
-`'NULL'` directory NOTE and the network-bound example-timing NOTE after
-wehoop#131).
+0 errors | 0 warnings | 0 notes (local R 4.6.0 check of 661c66fc6; see
+above for the R 4.6.1 `'NULL'` directory NOTE, the network-bound
+example-timing NOTE after wehoop#131, and the GitHub Actions run on the
+current head).
 
-* **Example timing.** No example took more than 5 s. The slowest in the
-  R 4.6.0 check were `nbl_rosetta_players` (2.01 s CPU, 3.52 s elapsed),
+* **Example timing.** In the R 4.6.0 check of 661c66fc6 no example took
+  more than 5 s. The slowest were `nbl_rosetta_players` (2.01 s CPU, 3.52 s elapsed),
   `bart_wbb_game_schedule` (2.66 s / 3.41 s) and
   `load_ncaa_wbb_lineups` (0.34 s / 3.39 s). In the later check after
   wehoop#131 those two passed 5 s elapsed on network waits (see above).
@@ -138,8 +154,9 @@ wehoop#131).
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
   exports 764 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), and 398 of its 560 help pages carry a
-  table of the columns the function returns. The package has no compiled
+  international league families), documented on 559 help pages
+  (`man/*.Rd` files), 398 of which carry a table of the columns the
+  function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 
 The URL check (CRAN incoming feasibility) passed. The help pages name
@@ -151,8 +168,8 @@ The DESCRIPTION link to <https://stats.wnba.com/> is unchanged since 3.0.0.
 ## Reverse dependencies
 
 There are no reverse dependencies on CRAN
-(`tools::package_dependencies("wehoop", reverse = TRUE, db = available.packages(), which = "all")`
-is empty, 2026-11-24).
+(`tools::package_dependencies("wehoop", reverse = TRUE, which = "most", db = available.packages(repos = "https://cloud.r-project.org"))`
+is empty, 2026-11-29).
 
 ## Notes for the CRAN team
 
@@ -187,9 +204,9 @@ be removed in a future release, no earlier than 3.2.0:
     A quick call to a related function (`wjbl_game()`, `atrium_players()`,
     `espn_wbb_conferences()`) runs on those pages instead.
   * On the `espn_wbb_game_all` and `espn_wnba_game_all` pages: the team
-    and player box examples (`espn_wbb_game_all()` and `espn_wnba_game_all()` return those tables
-    too) and
-    the game roster example (one request per team).
+    and player box examples (`espn_wbb_game_all()` and
+    `espn_wnba_game_all()` return those tables too) and the game roster
+    example (one request per team).
   * `wnba_schedule_crosswalk()`, `wbb_schedule_crosswalk()` and
     `wbb_player_crosswalk()`: each builds a whole season's crosswalk from
     several sources, one request per game date or team.

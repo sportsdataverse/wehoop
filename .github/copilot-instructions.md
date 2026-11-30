@@ -50,7 +50,8 @@ Proxy value accepts a URL string `"http://host:port"` or a named list `list(url=
 Per-call override (`wnba_foo(proxy = ...)`) threads through the WNBA Stats wrappers (which forward `...` to `request_with_proxy`) and `ncaa_wbb_teams()` (which passes `proxy` from `...` to `.retry_request()`). ESPN / Fox / Torvik wrappers and `ncaa_wbb_NET_rankings()` call `.retry_request()` directly without `...`, so use `options(wehoop.proxy = ...)` once at session top (`ncaa_wbb_teams()` is the exception: it takes `proxy` through `...`) — that's the recommended pattern for any session that runs through a proxy.
 
 Shared internal helpers in `utils.R`:
-- `check_status()` for HTTP response validation
+- `.wehoop_stop_for_http_status(resp)` for HTTP response validation. `.retry_request()` turns off httr2's status errors, so any helper that parses a body calls it first (`request_with_proxy()`, the CDN wrappers, the Torvik and Basketball-Reference helpers do; ESPN and Fox go through `check_status()`, which delegates to it). A non-2xx answer raises `wehoop_http_error` (also `wehoop_fetch_error`) naming the status, endpoint and JSON `message`; never parse a body before that check.
+- `.wehoop_fallback(expr, what = "<call>", log = fallbacks, fallback = NULL)` for a part of a result that may fail while the function goes on (a sub-frame, a per-date or per-team lookup), with `fallbacks <- new.env()` and `.wehoop_report_fallbacks("<fn>", fallbacks)` once after the loop: one warning-level alert with the count and causes, never one per row.
 - `make_wehoop_data()` for standardizing data frame output
 - `pad_id()` for zero-padding game IDs
 
