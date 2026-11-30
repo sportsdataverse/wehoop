@@ -64,7 +64,7 @@ The first three local checks below ran on 2026-11-24 on one tarball built
 (`R CMD build`, 1,876,893 bytes) from `git archive` of commit 661c66fc6.
 The commits after it changed only files in `.Rbuildignore` until the
 warning and error handling change (wehoop#131), which changes R code and
-tests; the fourth check is of a tarball built after it.
+tests; the fourth and fifth checks are of tarballs built after it.
 
 * Local Windows 10 x64, R 4.6.0 (ucrt), `R CMD check --as-cran
   --run-donttest --timings`, with `_R_CHECK_CRAN_INCOMING_REMOTE_=true`,
@@ -104,7 +104,8 @@ tests; the fourth check is of a tarball built after it.
 * No local check covers the current head. wehoop#133 (one ESPN scoreboard
   request per date; non-200 ESPN core-v2 answers reported) changed R code
   and tests after a8dc3bc4f. wehoop#134 and wehoop#135 after it changed
-  only roxygen comments, help pages, articles and NEWS.md. Only the GitHub
+  only roxygen comments, help pages, articles, NEWS.md and this file.
+  Only the GitHub
   Actions run below has checked these commits.
 * GitHub Actions R-CMD-check, scheduled run 46070728615 on the current
   head d884eb5ed (2026-11-27): R release on macOS, Windows and Ubuntu, and
@@ -131,8 +132,8 @@ above for the R 4.6.1 `'NULL'` directory NOTE, the network-bound
 example-timing NOTE after wehoop#131, and the GitHub Actions run on the
 current head).
 
-* **Example timing.** No example took more than 5 s. The slowest in the
-  R 4.6.0 check were `nbl_rosetta_players` (2.01 s CPU, 3.52 s elapsed),
+* **Example timing.** In the R 4.6.0 check of 661c66fc6 no example took
+  more than 5 s. The slowest were `nbl_rosetta_players` (2.01 s CPU, 3.52 s elapsed),
   `bart_wbb_game_schedule` (2.66 s / 3.41 s) and
   `load_ncaa_wbb_lineups` (0.34 s / 3.39 s). In the later check after
   wehoop#131 those two passed 5 s elapsed on network waits (see above).
@@ -152,8 +153,9 @@ current head).
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
   exports 764 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), and 398 of its 559 help pages carry a
-  table of the columns the function returns. The package has no compiled
+  international league families), documented on 559 help pages
+  (`man/*.Rd` files), 398 of which carry a table of the columns the
+  function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 
 The URL check (CRAN incoming feasibility) passed. The help pages name
@@ -201,9 +203,9 @@ be removed in a future release, no earlier than 3.2.0:
     A quick call to a related function (`wjbl_game()`, `atrium_players()`,
     `espn_wbb_conferences()`) runs on those pages instead.
   * On the `espn_wbb_game_all` and `espn_wnba_game_all` pages: the team
-    and player box examples (`espn_wbb_game_all()` and `espn_wnba_game_all()` return those tables
-    too) and
-    the game roster example (one request per team).
+    and player box examples (`espn_wbb_game_all()` and
+    `espn_wnba_game_all()` return those tables too) and the game roster
+    example (one request per team).
   * `wnba_schedule_crosswalk()`, `wbb_schedule_crosswalk()` and
     `wbb_player_crosswalk()`: each builds a whole season's crosswalk from
     several sources, one request per game date or team.
