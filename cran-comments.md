@@ -105,8 +105,7 @@ tests; the fourth and fifth checks are of tarballs built after it.
   request per date; non-200 ESPN core-v2 answers reported) changed R code
   and tests after a8dc3bc4f. wehoop#134 and wehoop#135 after it changed
   only roxygen comments, help pages, articles, NEWS.md and this file.
-  Only the GitHub
-  Actions run below has checked these commits.
+  Only the GitHub Actions run below has checked these commits.
 * GitHub Actions R-CMD-check, scheduled run 46070728615 on the current
   head d884eb5ed (2026-11-27): R release on macOS, Windows and Ubuntu, and
   R-devel on Ubuntu. All four jobs gave `Status: OK`. Tests on each: 0
