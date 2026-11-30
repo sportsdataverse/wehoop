@@ -94,7 +94,10 @@ Columns as documented in the shared \link{wnba_playercareerstats_season_rankings
 
 Columns as documented in the shared \link{wnba_playercareerstats_season_rankings_schema} table.
 
-\strong{SeasonHighs}\tabular{lll}{
+\strong{SeasonHighs}
+
+For some players (e.g. one with no current-season games) the API sends an
+older layout of this set and of \strong{CareerHighs} with no \code{GAME_ID} column.\tabular{lll}{
    col_name \tab types \tab description \cr
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    GAME_ID \tab character \tab Unique game identifier. \cr

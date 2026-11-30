@@ -115,6 +115,17 @@
 
 ### **Behavior changes and bug fixes**
 
+* A stats.wnba.com result set with headers and no rows now keeps its columns: a
+  0-row tibble of character columns instead of a 0x0 tibble (for example the
+  `NextGame` set of `wnba_playerprofilev2()` for a player with no game
+  scheduled). `wnba_stats_map_result_sets()` also maps a `resultSet` object (one
+  set), so `wnba_leagueleaders()`, `wnba_playerestimatedmetrics()` and
+  `wnba_teamestimatedmetrics()` call it in place of their own copies. Ported
+  from hoopR.
+* The `SeasonHighs` and `CareerHighs` sets of `wnba_playerprofilev2()` and
+  `wnba_playercareerstats()` always name the value column `STAT_VALUE`. The API
+  sends `STATS_VALUE` (and no `GAME_ID`) in an older layout it still uses for some
+  players, such as `SeasonHighs` for a player with no current-season games.
 * Warnings no longer cut a result short. 245 `tryCatch()` blocks in the
   WNBA Stats, ESPN, NCAA, Fox, Basketball-Reference, Her Hoop Stats, Torvik
   and crosswalk wrappers had a `warning =` handler (244 printed the warning,

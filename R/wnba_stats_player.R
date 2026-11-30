@@ -1106,16 +1106,7 @@ wnba_playerestimatedmetrics <- function(
       resp <- request_with_proxy(url = full_url, params = params, ...)
       
       
-      df_list <- purrr::map(1:length(resp$resultSet$name), function(x){
-        data <- resp$resultSet$rowSet %>%
-          data.frame(stringsAsFactors = FALSE) %>%
-          dplyr::as_tibble()
-        
-        json_names <- resp$resultSet$headers
-        colnames(data) <- json_names
-        return(data)
-      })
-      names(df_list) <- resp$resultSet$name
+      df_list <- wnba_stats_map_result_sets(resp)
       
     }),
     error = function(e) .report_api_error(
@@ -1959,8 +1950,11 @@ NULL
 #'
 #'    **SeasonHighs**
 #'
+#'    For some players (e.g. one with no current-season games) the API sends an
+#'    older layout of this set and of **CareerHighs** with no `GAME_ID` column.
 #'
-#'    |col_name             |types     |description               |
+#'
+#'    |col_name            |types     |description               |
 #'    |:--------------------|:---------|:-------------------------|
 #'    |PLAYER_ID            |character |Unique player identifier. |
 #'    |GAME_ID              |character |Unique game identifier.   |

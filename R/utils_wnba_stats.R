@@ -281,32 +281,57 @@ wnba_endpoint <- function(endpoint){
 }
 
 
+#' Map stats.wnba.com result sets to a named list of tibbles
+#'
+#' Handles `resultSets` (an array of sets) and `resultSet` (one set object,
+#' whose `headers` is a vector and `rowSet` a matrix). `{}` gives `list()`.
+#' @param resp A response parsed by `jsonlite::fromJSON()`.
+#' @keywords internal
+#' @noRd
 wnba_stats_map_result_sets <- function(resp) {
-  if ("resultSets" %in% names(resp)) {
-    df_list <- purrr::map(1:length(resp$resultSets$name), function(x){
-      data <- resp$resultSets$rowSet[[x]] %>%
-        data.frame(stringsAsFactors = F) %>%
-        dplyr::as_tibble()
-      
-      json_names <- resp$resultSets$headers[[x]]
-      colnames(data) <- json_names
-      return(data)
-    })
-    names(df_list) <- resp$resultSets$name
-    return(df_list)
-  } else {
-    df_list <- purrr::map(1:length(resp$resultSet$name), function(x){
-      data <- resp$resultSet$rowSet[[x]] %>%
-        data.frame(stringsAsFactors = F) %>%
-        dplyr::as_tibble()
-      
-      json_names <- resp$resultSet$headers[[x]]
-      colnames(data) <- json_names
-      return(data)
-    })
-    names(df_list) <- resp$resultSet$name
-    return(df_list)
+  sets <- if ("resultSets" %in% names(resp)) resp$resultSets else resp$resultSet
+  if (!is.data.frame(sets) && length(sets$name) == 1L) {
+    sets <- list(name = sets$name, headers = list(sets$headers), rowSet = list(sets$rowSet))
   }
+  df_list <- purrr::map(seq_along(sets$name), function(x) {
+    .wnba_result_set_tibble(sets$rowSet[[x]], sets$headers[[x]])
+  })
+  names(df_list) <- sets$name
+  df_list
+}
+
+# Headers the API spells two ways for the same column, mapped to the spelling
+# the returns tables document. The `SeasonHighs` / `CareerHighs` sets of
+# `playerprofilev2` and `playercareerstats` carry `GAME_ID` + `STAT_VALUE` for a
+# player with games that season, and an older layout with no `GAME_ID` and
+# `STATS_VALUE` otherwise (e.g. `SeasonHighs` for a retired player).
+.wnba_header_aliases <- c(STATS_VALUE = "STAT_VALUE")
+
+#' One result set as a tibble
+#'
+#' A set with headers but no rows keeps its columns: a 0-row tibble of
+#' character columns (the type a filled set parses to) named by `headers`.
+#' Alternate header spellings in `.wnba_header_aliases` are renamed to the
+#' documented ones, unless the set already sends the documented spelling.
+#' @param rows The set's `rowSet`.
+#' @param headers The set's column names.
+#' @keywords internal
+#' @noRd
+.wnba_result_set_tibble <- function(rows, headers) {
+  headers <- as.character(unlist(headers))
+  alias <- headers %in% names(.wnba_header_aliases) &
+    !(.wnba_header_aliases[headers] %in% headers)
+  headers[alias] <- unname(.wnba_header_aliases[headers[alias]])
+  if (length(rows) == 0L) {
+    data <- rep(list(character()), length(headers))
+    names(data) <- headers
+    return(dplyr::as_tibble(data, .name_repair = "minimal"))
+  }
+  data <- rows %>%
+    data.frame(stringsAsFactors = FALSE) %>%
+    dplyr::as_tibble()
+  colnames(data) <- headers
+  data
 }
 
 
