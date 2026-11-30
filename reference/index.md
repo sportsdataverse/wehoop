@@ -1174,6 +1174,17 @@ season metadata)
 
   **Get ESPN WNBA Draft Rounds Summary**
 
+## Game Story
+
+How the winner won it: the edges in points, the deciding play, the score
+by period, runs and top performers (no network calls).
+
+- [`wnba_game_story()`](https://wehoop.sportsdataverse.org/reference/wnba_game_story.md)
+  [`wbb_game_story()`](https://wehoop.sportsdataverse.org/reference/wnba_game_story.md)
+  :
+
+  **How the winner won it: a basketball game story in points**
+
 ## NCAA Data
 
 ### NCAA Family Overview
@@ -1351,6 +1362,12 @@ Functions exported by wehoop to access WNBA Stats API Data
   :
 
   **Get WNBA Stats API Franchise Players**
+
+- [`wnba_game_story()`](https://wehoop.sportsdataverse.org/reference/wnba_game_story.md)
+  [`wbb_game_story()`](https://wehoop.sportsdataverse.org/reference/wnba_game_story.md)
+  :
+
+  **How the winner won it: a basketball game story in points**
 
 - [`wnba_gamerotation()`](https://wehoop.sportsdataverse.org/reference/wnba_gamerotation.md)
   :

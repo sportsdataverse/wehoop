@@ -65,7 +65,7 @@ espn_wbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
-#> 1 Overall Record <df [30 × 2]> 5-2     total
+#> 1 Overall Record <df [30 × 2]> 6-2     total
 #> 
 #> $NextEvent
 #> # A tibble: 1 × 4
@@ -193,16 +193,17 @@ espn_wbb_player_info(athlete_id = athlete_id)            # bio
 #> $Draft
 #> # A tibble: 0 × 0
 espn_wbb_player_gamelog(athlete_id = athlete_id, season = most_recent_wbb_season())
-#> # A tibble: 7 × 28
+#> # A tibble: 8 × 28
 #>   athlete_id season id     week  at_vs game_date score home_team_id away_team_id
 #>   <chr>       <int> <chr>  <chr> <chr> <chr>     <chr> <chr>        <chr>       
-#> 1 5239976      2027 40191… 4     vs    2026-11-… 110-… 2509         93          
-#> 2 5239976      2027 40191… 3     vs    2026-11-… 58-57 2641         2509        
-#> 3 5239976      2027 40191… 3     vs    2026-11-… 63-50 52           2509        
-#> 4 5239976      2027 40192… 2     vs    2026-11-… 70-61 2509         2535        
-#> 5 5239976      2027 40192… 2     vs    2026-11-… 73-50 2509         2546        
-#> 6 5239976      2027 40192… 1     vs    2026-11-… 83-73 2509         2199        
-#> 7 5239976      2027 40192… 1     vs    2026-11-… 81-73 2509         85          
+#> 1 5239976      2027 40192… 4     vs    2026-11-… 85-67 2509         2630        
+#> 2 5239976      2027 40191… 4     vs    2026-11-… 110-… 2509         93          
+#> 3 5239976      2027 40191… 3     vs    2026-11-… 58-57 2641         2509        
+#> 4 5239976      2027 40191… 3     vs    2026-11-… 63-50 52           2509        
+#> 5 5239976      2027 40192… 2     vs    2026-11-… 70-61 2509         2535        
+#> 6 5239976      2027 40192… 2     vs    2026-11-… 73-50 2509         2546        
+#> 7 5239976      2027 40192… 1     vs    2026-11-… 83-73 2509         2199        
+#> 8 5239976      2027 40192… 1     vs    2026-11-… 81-73 2509         85          
 #> # ℹ 19 more variables: home_team_score <chr>, away_team_score <chr>,
 #> #   game_result <chr>, league_name <chr>, league_abbreviation <chr>,
 #> #   league_short_name <chr>, team_id <chr>, team_uid <chr>,
@@ -473,16 +474,16 @@ espn_wbb_standings(year = season)
 #> # A tibble: 363 × 87
 #>    team_id team             conference avgpointsagainst avgpointsfor gamesbehind
 #>      <int> <chr>            <chr>                 <dbl>        <dbl>       <dbl>
-#>  1    2803 Bryant Bulldogs  America E…             49.4         61           0  
-#>  2    2885 NJIT Highlanders America E…             55.4         57.2         0.5
-#>  3     399 UAlbany Great D… America E…             67.9         64.2         0.5
-#>  4     261 Vermont Catamou… America E…             63.5         71.4         0.5
-#>  5    2066 Binghamton Bear… America E…             61.8         65.6         1  
-#>  6     311 Maine Black Bea… America E…             69           69.5         1.5
-#>  7     160 New Hampshire W… America E…             54.9         66.1         1.5
-#>  8    2378 UMBC Retrievers  America E…             58.6         75.9         2  
-#>  9    2349 UMass Lowell Ri… America E…             64.4         61.7         3  
-#> 10     235 Memphis Tigers   American …             57           70           0  
+#>  1    2803 Bryant Bulldogs  America E…             49.4         60.2         0  
+#>  2     399 UAlbany Great D… America E…             66.8         66.3         0.5
+#>  3    2885 NJIT Highlanders America E…             55.4         57.2         1  
+#>  4    2066 Binghamton Bear… America E…             60.7         64.4         1  
+#>  5     261 Vermont Catamou… America E…             64.4         70.8         1.5
+#>  6     160 New Hampshire W… America E…             56.7         65.8         2.5
+#>  7    2378 UMBC Retrievers  America E…             59.4         72.2         2.5
+#>  8     311 Maine Black Bea… America E…             69.8         63.4         3  
+#>  9    2349 UMass Lowell Ri… America E…             66.1         64.2         3  
+#> 10     242 Rice Owls        American …             52           69.6         0  
 #> # ℹ 353 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,
 #> #   pointdifferential <chr>, pointsagainst <dbl>, pointsfor <dbl>,
