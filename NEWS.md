@@ -96,8 +96,8 @@
   sum the boxes per season and season type, rates recomputed from the sums.
 * Same columns and values as sportsdataverse-py's `nba_second_chance` module
   (sportsdataverse/sportsdataverse-py#1412); a parity test replays its output
-  on 13 real games in 12 cases. A play without a `game_id` is left out with a
-  warning, where sportsdataverse-py counts such plays as one game of zeros.
+  on 15 real games in 12 cases. A play without a `game_id` is left out with a
+  warning, as sportsdataverse-py drops it.
 * Second-chance fixes from sportsdataverse-py #1430 and #1431, which settle
   wehoop#140's review: a possession ends with its period, so a play before a
   period's first play that names an offense (a technical free throw) belongs to
