@@ -49,6 +49,7 @@ Imports:
     withr
 Suggests:
     arrow (>= 6.0.0),
+    bit64,
     curl (>= 4.3.0),
     DBI,
     DT,
