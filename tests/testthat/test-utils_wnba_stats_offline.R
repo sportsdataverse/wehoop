@@ -31,6 +31,67 @@ test_that("wnba_stats_map_result_sets reads both resultSets and resultSet", {
   expect_equal(out2$B$z, "5")
 })
 
+test_that("wnba_stats_map_result_sets keeps a headers-only set's columns", {
+  skip_on_cran()
+  resp <- jsonlite::fromJSON('{"resultSet": {"name": "A", "headers": ["x", "y"], "rowSet": []}}')
+  out <- wnba_stats_map_result_sets(resp)
+  expect_named(out, "A")
+  expect_equal(colnames(out$A), c("x", "y"))
+  expect_equal(nrow(out$A), 0L)
+  expect_type(out$A$x, "character")
+  expect_equal(wnba_stats_map_result_sets(jsonlite::fromJSON("{}")), list())
+})
+
+test_that("wnba_stats_map_result_sets renames STATS_VALUE only when STAT_VALUE is absent", {
+  skip_on_cran()
+  resp <- jsonlite::fromJSON(paste0(
+    '{"resultSets": [',
+    '{"name": "A", "headers": ["STAT", "STAT_VALUE", "STATS_VALUE"], "rowSet": [["PTS", 30, 31]]},',
+    '{"name": "B", "headers": ["STATS_VALUE"], "rowSet": []}]}'
+  ))
+  out <- wnba_stats_map_result_sets(resp)
+  expect_equal(colnames(out$A), c("STAT", "STAT_VALUE", "STATS_VALUE"))
+  expect_equal(out$A$STATS_VALUE, "31")
+  expect_equal(colnames(out$B), "STAT_VALUE")
+})
+
+test_that("resultSet wrappers keep the columns of a headers-only set", {
+  skip_on_cran()
+  httr2::local_mocked_responses(function(req) {
+    httr2::response(status_code = 200L, headers = list(`Content-Type` = "application/json"),
+                    body = charToRaw('{"resultSet":{"name":"A","headers":["X","Y"],"rowSet":[]}}'))
+  })
+  want <- list(A = dplyr::tibble(X = character(), Y = character()))
+  expect_identical(wnba_leagueleaders(season = "2024"), want)
+  expect_identical(wnba_playerestimatedmetrics(season = "2024"), want)
+  expect_identical(wnba_teamestimatedmetrics(season = "2024"), want)
+})
+
+test_that("wnba_playerprofilev2 parses the retired-player layout (captured 2026-11-30)", {
+  skip_on_cran()
+  # SeasonHighs, CareerHighs (first 2 rows) and NextGame from
+  # playerprofilev2?LeagueID=10&PerMode=Totals&PlayerID=203400. SeasonHighs comes
+  # in the older layout (no GAME_ID, STATS_VALUE) and NextGame has no rows.
+  body <- readBin(testthat::test_path("fixtures", "wnba_stats", "playerprofilev2_203400.json"),
+                  "raw", n = 1e5)
+  httr2::local_mocked_responses(function(req) {
+    httr2::response(status_code = 200L, headers = list(`Content-Type` = "application/json"),
+                    body = body)
+  })
+  x <- wnba_playerprofilev2(player_id = "203400")
+  expect_named(x, c("SeasonHighs", "CareerHighs", "NextGame"))
+  expect_true("STAT_VALUE" %in% colnames(x$SeasonHighs))
+  expect_false("STATS_VALUE" %in% colnames(x$SeasonHighs))
+  expect_equal(colnames(x$CareerHighs)[9], "STAT_VALUE")
+  expect_equal(x$CareerHighs$STAT_VALUE, c("26", "7"))
+  expect_equal(nrow(x$NextGame), 0L)
+  expect_equal(colnames(x$NextGame), c(
+    "GAME_ID", "GAME_DATE", "GAME_TIME", "LOCATION", "PLAYER_TEAM_ID",
+    "PLAYER_TEAM_CITY", "PLAYER_TEAM_NICKNAME", "PLAYER_TEAM_ABBREVIATION",
+    "VS_TEAM_ID", "VS_TEAM_CITY", "VS_TEAM_NICKNAME", "VS_TEAM_ABBREVIATION"
+  ))
+})
+
 test_that("request_with_proxy and .wnba_headers send the stats headers and parse JSON", {
   skip_on_cran()
   seen <- NULL
