@@ -96,8 +96,20 @@
   sum the boxes per season and season type, rates recomputed from the sums.
 * Same columns and values as sportsdataverse-py's `nba_second_chance` module
   (sportsdataverse/sportsdataverse-py#1412); a parity test replays its output
-  on 13 real games in 12 cases. A play without a `game_id` is left out with a
-  warning, where sportsdataverse-py counts such plays as one game of zeros.
+  on 15 real games in 12 cases. A play without a `game_id` is left out with a
+  warning, as sportsdataverse-py drops it.
+* Second-chance fixes from sportsdataverse-py #1430 and #1431, which settle
+  wehoop#140's review: a possession ends with its period, so a play before a
+  period's first play that names an offense (a technical free throw) belongs to
+  none; a free throw names the offense by its play type, so the college feeds
+  that mark every free throw `shooting_play` false (322 women's 2024-25 games)
+  change the offense on a trip and open no window on the dead-ball rebound
+  between free throws; a team's `sc_pts` reads the score the offense keeps (a
+  stale dip it recovers from adds nothing, a rescinded score counts nowhere, a
+  stretch written with the sides' scores swapped is put back); a supplied
+  player box with no rows gives no rows; and a `season` / `season_type` that
+  is not a whole number (2.5, `NaN`, a word) stops. The parity test adds WNBA
+  401736153 (2025) and WBB 401824213 (2025-26).
 
 ### **International basketball**
 

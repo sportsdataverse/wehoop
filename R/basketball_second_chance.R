@@ -10,10 +10,12 @@
 #' (a parity test replays its output on real games).
 #'
 #' @section Definitions:
-#' * **Possession**: a field-goal attempt, a free throw (not a technical), a
-#'   turnover or a rebound names the offense, and a possession runs until such
-#'   a play is the other team's or the period ends. Fouls, substitutions,
-#'   timeouts and steals belong to the possession in progress.
+#' * **Possession**: a field-goal attempt, a free throw (by its play type; not a
+#'   technical), a turnover or a rebound names the offense, and a possession
+#'   runs until such a play is the other team's or the period ends. Fouls,
+#'   substitutions, timeouts and steals belong to the possession in progress;
+#'   a play before its period's first play that names an offense belongs to
+#'   none.
 #' * **Offensive rebound**: a rebound by the team on offense, team rebounds
 #'   included, but not the dead-ball one between two free throws of a trip, one
 #'   after a technical free throw or one with no time left. ESPN's college feed
@@ -40,8 +42,8 @@
 #'
 #' Each game's plays are read in `game_play_number` order (by its value, so a
 #' character play number sorts 2 before 10). A play without a `game_id`
-#' belongs to no game and is left out, with a warning (sportsdataverse-py
-#' counts such plays as one game whose counts all come out 0).
+#' belongs to no game and is left out of the counts, with a warning
+#' (sportsdataverse-py drops such plays, with a warning).
 #'
 #' @param pbp The plays of one or many games, as returned by [load_wnba_pbp()]
 #'   or [load_wbb_pbp()] (a `data.frame`, tibble or `data.table`). Needs
@@ -54,7 +56,7 @@
 #'
 #' @return `pbp` as a tibble, in its row order, with these columns added (any
 #'   of them already in `pbp` is computed afresh). They are `NA` on a play before
-#'   the game's first play that names an offense, on every play of a game
+#'   its period's first play that names an offense, on every play of a game
 #'   without one and on a play without a `game_id`; there `sc_play_pts` is 0.
 #'
 #'    |col_name                    |type    |description |
@@ -181,8 +183,8 @@ wbb_team_second_chance_box <- function(pbp) {
 #'   returned by [load_wnba_player_box()] or [load_wbb_player_box()] (needs
 #'   `game_id`, `team_id` and `athlete_id`). With rows, every boxed player of a
 #'   counted game gets a row (zeros without a second-chance play) and a play
-#'   crediting a player to the other team is left out; without (or with zero
-#'   rows), every player on a counted play gets a row.
+#'   crediting a player to the other team is left out (a box with zero rows
+#'   gives zero rows); without one, every player on a counted play gets a row.
 #'
 #' @return A tibble, one row per game, player and team, sorted by `game_id`,
 #'   `team_id` and `athlete_id`; zero rows with these columns when there is none.
@@ -236,8 +238,8 @@ wbb_player_second_chance_box <- function(pbp, player_box = NULL) {
 #'
 #' @param team_box The rows of [wnba_team_second_chance_box()] or
 #'   [wbb_team_second_chance_box()] with `season` and `season_type` (ESPN's: 2
-#'   regular season, 3 postseason; any other kept as its own rows) joined on,
-#'   and `points` (the team's points, e.g. the team box's `team_score`) when
+#'   regular season, 3 postseason; any other kept as its own rows; a fraction
+#'   stops) joined on, and `points` (the team's points, e.g. the team box's `team_score`) when
 #'   `sc_pts_share` is wanted. A count that is `NA` adds nothing to its sum.
 #'
 #' @return A tibble, one row per `season`, `season_type` and `team_id`, in that
@@ -313,8 +315,8 @@ wbb_team_second_chance_season <- function(team_box) {
 #' column.
 #'
 #' @param player_box The rows of [wnba_player_second_chance_box()] or
-#'   [wbb_player_second_chance_box()] with `season` and `season_type` joined on.
-#'   A count that is `NA` adds nothing to its sum.
+#'   [wbb_player_second_chance_box()] with `season` and `season_type` joined on
+#'   (whole numbers; a fraction stops). A count that is `NA` adds nothing to its sum.
 #'
 #' @return A tibble, one row per `season`, `season_type`, `athlete_id` and
 #'   `team_id`, in that order; zero rows with these columns when there is none.
@@ -433,6 +435,26 @@ wbb_player_second_chance_season <- function(player_box) {
   .gs_int(x)
 }
 
+#' A season key column as R integer, stopping on a fraction (sdv-py's `_season_keys` raises rather than
+#' truncating 2.5 into season type 2)
+#' @keywords internal
+#' @noRd
+.bb_sc_key_int <- function(x, name) {
+  if (is.factor(x)) x <- as.character(x)
+  num <- suppressWarnings(.bb_sc_dbl(x))
+  # missing, or a blank string: NA; a string that is no number, NaN, infinity or a fraction stops
+  given <- !is.na(x)
+  if (is.double(x)) given <- given | is.nan(x)
+  if (is.character(x)) given <- given & nzchar(trimws(x))
+  bad <- given & (is.na(num) | is.infinite(num) | num != trunc(num))
+  if (any(bad)) {
+    example <- as.character(x[bad][1])
+    cli::cli_abort("{.field {name}} must be a whole number; got {.val {example}}.")
+  }
+  num[!given] <- NA_real_
+  as.integer(num)
+}
+
 #' `game_play_number` as double, warning when a value is not a number (it
 #' sorts first in its game)
 #' @keywords internal
@@ -513,8 +535,8 @@ wbb_player_second_chance_season <- function(player_box) {
 .bb_sc_tag <- function(pbp) {
   if (!nrow(pbp)) return(NULL)
   gid <- suppressWarnings(.bb_sc_int(pbp$game_id))
-  # a play without a game_id belongs to no game (sdv-py groups them as one game whose joins on the null id
-  # find nothing, so its counts come out 0; wehoop leaves them out, as the game story does)
+  # a play without a game_id belongs to no game (sdv-py drops it with a warning; wehoop leaves it out of the
+  # counts, as the game story does)
   rows <- which(!is.na(gid))
   if (length(rows) < nrow(pbp)) {
     cli::cli_warn("second-chance count: left out {nrow(pbp) - length(rows)} play{?s} without a numeric {.field game_id}.")
@@ -550,7 +572,8 @@ wbb_player_second_chance_season <- function(player_box) {
   # event flags, as sportsdataverse-py's nba_game_splits._flags
   shoot <- .bb_sc_lgl(col("shooting_play"))
   ft_type <- .bb_sc_has_u(tt, "free ?throw")
-  is_ft <- shoot & ft_type
+  # a free throw by its play type: some college feeds leave shooting_play false on every free throw
+  is_ft <- ft_type
   fga <- shoot & !is_ft
   made <- .bb_sc_lgl(col("scoring_play"))
   # a whole word, Unicode word characters as polars reads \b: a shooter named Heaven takes real attempts
@@ -604,11 +627,27 @@ wbb_player_second_chance_season <- function(player_box) {
   oreb_ev <- reb[ev] & !new & !is.na(ck) & ck > 0 & (is.na(pv) | pv != "tech") & !dead_ball
   poss <- rep(NA_integer_, length(g))
   poss[ev] <- stats::ave(as.integer(new), eg, FUN = cumsum)
-  poss <- .gs_ffill(poss, g)
+  # a play belongs to the last possession of its own period: one before its period's first play that
+  # names an offense belongs to none
+  # (the last such play's period as it is, NA included, as sdv-py's join_asof)
+  last_ev <- rep(NA_integer_, length(g))
+  last_ev[ev] <- ev
+  last_ev <- .gs_ffill(last_ev, g)
+  poss <- poss[last_ev]
+  poss_per <- per[last_ev]
+  # (a play that names the offense is its own possession's, whatever its period)
+  poss[!off & (is.na(poss_per) | is.na(per) | poss_per != per)] <- NA_integer_
   is_new <- logical(length(g))
   is_new[ev] <- new
   oreb <- logical(length(g))
   oreb[ev] <- oreb_ev
+
+  # each side's running score with the stretches the feed wrote with the sides swapped put back
+  kept <- .bb_sc_unswapped(
+    hs, as_, made, team, .bb_sc_int(col("home_team_id")), .bb_sc_int(col("away_team_id")), g
+  )
+  hs <- kept$hs
+  as_ <- kept$as
 
   # only games with a play that names an offense
   keep <- g %in% eg
@@ -637,12 +676,8 @@ wbb_player_second_chance_season <- function(player_box) {
   chance[is.na(poss)] <- NA_integer_
   scp <- (rowsum(oi, run, reorder = FALSE)[, 1] > 0)[run]
   scp[is.na(poss)] <- NA
-  rise <- function(s) {
-    hi <- stats::ave(s, g, FUN = cummax)
-    lag <- .gs_lag(hi, g)
-    hi - ifelse(is.na(lag), 0, lag)
-  }
-  own_rise <- ifelse(!is.na(offense) & offense == home[g], rise(hs), rise(as_))
+  # the rise of the offense's kept score, as sdv-py's _dh / _da (nba_game_splits._unswapped, _score_rise)
+  own_rise <- ifelse(!is.na(offense) & offense == home[g], .bb_sc_score_rise(hs, g), .bb_sc_score_rise(as_, g))
   win <- chance >= 2L
   shot <- (fga & !heave_miss)[idx]
   made <- made[idx]
@@ -661,6 +696,72 @@ wbb_player_second_chance_season <- function(player_box) {
     ftc = ftc, assisted = assisted, own_rise = own_rise, pts = as.integer(pts),
     athlete_id_1 = a1, athlete_id_2 = a2
   )
+}
+
+#' Each side's running score with every stretch the feed wrote with the sides swapped put back, per game
+#' (sdv-py's `nba_game_splits._unswapped`): a row whose two scores are the previous row's exchanged, 4 or
+#' more apart, is a switch; the last stretch is right, and a stretch with an odd number of switches after it
+#' is swapped back only when more of its scoring plays raise the other team's column than the scorer's
+#' @keywords internal
+#' @noRd
+.bb_sc_unswapped <- function(hs, as_, made, team, home, away, g) {
+  if (!length(g)) return(list(hs = hs, as = as_))
+  ph <- .gs_lag(hs, g)
+  pa <- .gs_lag(as_, g)
+  sw <- as.integer(!is.na(ph) & hs == pa & as_ == ph & abs(hs - as_) >= 4)
+  # the switches after each row, within its game (constant on a stretch)
+  after <- rev(.bb_sc_group_cumsum(rev(sw), rev(g))) - sw
+  up_h <- !is.na(ph) & hs > ph
+  up_a <- !is.na(pa) & as_ > pa
+  same <- function(a, b) !is.na(a) & !is.na(b) & a == b
+  by_home <- made & same(team, home)
+  by_away <- made & same(team, away)
+  wrong <- (by_home & up_a & !up_h) | (by_away & up_h & !up_a)
+  right <- (by_home & up_h & !up_a) | (by_away & up_a & !up_h)
+  # a stretch is one block of rows (after never rises within a game)
+  n <- length(g)
+  k <- cumsum(c(TRUE, g[-1L] != g[-n] | after[-1L] != after[-n]))
+  flip <- after %% 2L == 1L &
+    rowsum(as.integer(wrong), k, reorder = FALSE)[k, 1L] > rowsum(as.integer(right), k, reorder = FALSE)[k, 1L]
+  list(hs = ifelse(flip, as_, hs), as = ifelse(flip, hs, as_))
+}
+
+#' A side's points on each play, per game (sdv-py's `nba_game_splits._score_rise`): the rise of the score
+#' it keeps (its highest so far, capped at the highest on a later row, then never falling), so a stale dip
+#' it recovers from adds nothing and a score it never gets back to is taken off where it was scored
+#' @keywords internal
+#' @noRd
+.bb_sc_score_rise <- function(s, g) {
+  if (!length(s)) return(s)
+  later <- .bb_sc_lead(rev(.bb_sc_group_cummax(rev(s), rev(g))), g)
+  later <- ifelse(is.na(later), s, later)
+  level <- pmin(.bb_sc_group_cummax(s, g), later)
+  level <- -rev(.bb_sc_group_cummax(rev(-level), rev(g)))
+  prev <- .gs_lag(level, g)
+  level - ifelse(is.na(prev), 0, prev)
+}
+
+#' A running sum within each game (`g`, contiguous)
+#' @keywords internal
+#' @noRd
+.bb_sc_group_cumsum <- function(x, g) {
+  n <- length(x)
+  if (!n) return(integer())
+  cs <- cumsum(x)
+  start <- c(TRUE, g[-1L] != g[-n])
+  cs - (cs - x)[start][cumsum(start)]
+}
+
+#' A running maximum within each game (`g`, contiguous): each game is lifted above
+#' every earlier one, one running max is taken and the lift taken off
+#' @keywords internal
+#' @noRd
+.bb_sc_group_cummax <- function(x, g) {
+  n <- length(x)
+  if (!n) return(x)
+  run <- cumsum(c(TRUE, g[-1L] != g[-n]))
+  lift <- (max(x) - min(x) + 1) * (run - 1)
+  cummax(x + lift) - lift
 }
 
 #' Select a frame's schema columns in order, cast, as a tibble
@@ -779,7 +880,8 @@ wbb_player_second_chance_season <- function(player_box) {
       athlete_id = c(t$athlete_id_1[sh], t$athlete_id_2[as_])
     ))
   }
-  if (!is.null(player_box) && nrow(player_box)) {
+  # a supplied box with no rows is an empty roster, not a missing box
+  if (!is.null(player_box)) {
     boxed <- unique(data.frame(
       game_id = .bb_sc_int(player_box$game_id),
       team_id = .bb_sc_int(player_box$team_id),
@@ -856,8 +958,8 @@ wbb_player_second_chance_season <- function(player_box) {
   df <- as.data.frame(team_box)
   counts <- c(.SC_TEAM_COUNTS, .SC_OPP_COUNTS)
   .bb_sc_season_require(df, "team_box", c("season", "season_type", "team_id", "game_id", counts))
-  df$season <- .bb_sc_int(df$season)
-  df$season_type <- .bb_sc_int(df$season_type)
+  df$season <- .bb_sc_key_int(df$season, "season")
+  df$season_type <- .bb_sc_key_int(df$season_type, "season_type")
   df$team_id <- .bb_sc_int(df$team_id)
   gr <- .bb_sc_groups(df, c("season", "season_type", "team_id"))
   out <- df[gr$first, c("season", "season_type", "team_id"), drop = FALSE]
@@ -887,7 +989,8 @@ wbb_player_second_chance_season <- function(player_box) {
   .bb_sc_season_require(
     df, "player_box", c("season", "season_type", "athlete_id", "team_id", "game_id", .SC_COUNTS)
   )
-  for (c in c("season", "season_type", "athlete_id", "team_id")) df[[c]] <- .bb_sc_int(df[[c]])
+  for (c in c("season", "season_type")) df[[c]] <- .bb_sc_key_int(df[[c]], c)
+  for (c in c("athlete_id", "team_id")) df[[c]] <- .bb_sc_int(df[[c]])
   gr <- .bb_sc_groups(df, c("season", "season_type", "athlete_id", "team_id"))
   out <- df[gr$first, c("season", "season_type", "athlete_id", "team_id"), drop = FALSE]
   out$games <- .bb_sc_n_unique(df$game_id, gr)

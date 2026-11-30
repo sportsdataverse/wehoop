@@ -11,8 +11,8 @@ wbb_player_second_chance_season(player_box)
 }
 \arguments{
 \item{player_box}{The rows of \code{\link[=wnba_player_second_chance_box]{wnba_player_second_chance_box()}} or
-\code{\link[=wbb_player_second_chance_box]{wbb_player_second_chance_box()}} with \code{season} and \code{season_type} joined on.
-A count that is \code{NA} adds nothing to its sum.}
+\code{\link[=wbb_player_second_chance_box]{wbb_player_second_chance_box()}} with \code{season} and \code{season_type} joined on
+(whole numbers; a fraction stops). A count that is \code{NA} adds nothing to its sum.}
 }
 \value{
 A tibble, one row per \code{season}, \code{season_type}, \code{athlete_id} and

@@ -17,8 +17,8 @@ and \code{athlete_id_2} (the passer); see \code{\link[=wnba_second_chance_plays]
 returned by \code{\link[=load_wnba_player_box]{load_wnba_player_box()}} or \code{\link[=load_wbb_player_box]{load_wbb_player_box()}} (needs
 \code{game_id}, \code{team_id} and \code{athlete_id}). With rows, every boxed player of a
 counted game gets a row (zeros without a second-chance play) and a play
-crediting a player to the other team is left out; without (or with zero
-rows), every player on a counted play gets a row.}
+crediting a player to the other team is left out (a box with zero rows
+gives zero rows); without one, every player on a counted play gets a row.}
 }
 \value{
 A tibble, one row per game, player and team, sorted by \code{game_id},
@@ -51,10 +51,12 @@ match sportsdataverse-py's \code{player_second_chance_box()} column for column.
 \section{Definitions}{
 
 \itemize{
-\item \strong{Possession}: a field-goal attempt, a free throw (not a technical), a
-turnover or a rebound names the offense, and a possession runs until such
-a play is the other team's or the period ends. Fouls, substitutions,
-timeouts and steals belong to the possession in progress.
+\item \strong{Possession}: a field-goal attempt, a free throw (by its play type; not a
+technical), a turnover or a rebound names the offense, and a possession
+runs until such a play is the other team's or the period ends. Fouls,
+substitutions, timeouts and steals belong to the possession in progress;
+a play before its period's first play that names an offense belongs to
+none.
 \item \strong{Offensive rebound}: a rebound by the team on offense, team rebounds
 included, but not the dead-ball one between two free throws of a trip, one
 after a technical free throw or one with no time left. ESPN's college feed
@@ -82,8 +84,8 @@ unless the feed's score and its plays disagree.
 
 Each game's plays are read in \code{game_play_number} order (by its value, so a
 character play number sorts 2 before 10). A play without a \code{game_id}
-belongs to no game and is left out, with a warning (sportsdataverse-py
-counts such plays as one game whose counts all come out 0).
+belongs to no game and is left out of the counts, with a warning
+(sportsdataverse-py drops such plays, with a warning).
 }
 
 \examples{
