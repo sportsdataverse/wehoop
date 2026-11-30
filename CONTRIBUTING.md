@@ -147,6 +147,23 @@ Every exported function needs:
   handler that drops it when the function’s first request fails. It does
   not select value fallbacks such as `error = function(e) NULL`, nor the
   functions in its skip list; give those a focused test.
+- A value fallback keeps its cause. Where a part of a result may fail
+  and the function should go on (a sub-frame, a per-date or per-team
+  lookup), write
+  `.wehoop_fallback(expr, what = "<call>", log = fallbacks, fallback = NULL)`
+  with `fallbacks <- new.env()`, then
+  `.wehoop_report_fallbacks("<fn>", fallbacks)` once after the loop: one
+  warning-level alert with the count and causes, never one per row. A
+  bare `error = function(e) NULL` is only for an optional per-item probe
+  whose failure is the answer.
+- [`.retry_request()`](https://wehoop.sportsdataverse.org/reference/dot-retry_request.md)
+  turns off httr2’s status errors, so any helper that parses a body
+  calls `.wehoop_stop_for_http_status(resp)` first (ESPN and Fox go
+  through
+  [`check_status()`](https://wehoop.sportsdataverse.org/reference/check_status.md),
+  which delegates to it). A non-2xx answer raises `wehoop_http_error`
+  (also `wehoop_fetch_error`) naming the status, endpoint and JSON
+  `message`; never parse a body before that check.
 
 ## Documentation Maintenance
 
