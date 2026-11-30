@@ -44,7 +44,7 @@ sc_oracle <- function(frame, case, grp) {
 }
 
 sc_fn <- function(grp, what) {
-  get(paste0(if (grp == "wnba") "wnba_" else "wbb_", what), envir = asNamespace("wehoop"))
+  get(paste0(if (startsWith(grp, "wnba")) "wnba_" else "wbb_", what), envir = asNamespace("wehoop"))
 }
 
 test_that("the second-chance plays and boxes match sdv-py on every case, row and column", {
@@ -112,7 +112,7 @@ test_that("the R boxes chain into the season sums as sdv-py's do", {
   skip_if_not_installed("bit64")
   team_in <- sc_read("season_team_released_input.parquet")
   games <- unique(team_in[, c("game_id", "team_id", "season", "season_type", "points")])
-  boxes <- do.call(rbind, lapply(c("wnba", "wbb", "wbb15"), function(grp) {
+  boxes <- do.call(rbind, lapply(c("wnba", "wbb", "wbb15", "wnba25", "wbb26"), function(grp) {
     as.data.frame(sc_fn(grp, "team_second_chance_box")(sc_read(paste0("pbp_released_", grp, ".parquet"))))
   }))
   joined <- merge(boxes, games, by = c("game_id", "team_id"), sort = FALSE)
@@ -121,7 +121,7 @@ test_that("the R boxes chain into the season sums as sdv-py's do", {
 
 test_that("the counts hold the spec's identities on every released game", {
   skip_if_not_installed("arrow")
-  for (grp in c("wnba", "wbb", "wbb15")) {
+  for (grp in c("wnba", "wbb", "wbb15", "wnba25", "wbb26")) {
     pbp <- sc_read(paste0("pbp_released_", grp, ".parquet"))
     team <- sc_fn(grp, "team_second_chance_box")(pbp)
     flags <- sc_fn(grp, "second_chance_plays")(pbp)
@@ -134,6 +134,59 @@ test_that("the counts hold the spec's identities on every released game", {
     # the opponent columns are the other row of the game
     expect_identical(team$opp_sc_pts, team$sc_pts[match(paste(team$game_id, team$opp_team_id), paste(team$game_id, team$team_id))])
   }
+})
+
+test_that("a free throw names the offense by its play type, and a possession ends with its period", {
+  skip_if_not_installed("arrow")
+  # WBB 401700527 marks every free throw shooting_play false: a trip changes the
+  # offense and the dead-ball rebound between two free throws opens no window
+  # (sdv-py #1430: 338 sc_poss 10 and sc_pts 15, 2348 10 and 10; 11 / 16 and
+  # 11 / 13 when those free throws named no offense)
+  pbp <- sc_read("pbp_released_wbb.parquet")
+  g <- pbp[pbp$game_id == 401700527, , drop = FALSE]
+  expect_false(any(g$shooting_play[grepl("free ?throw", g$type_text, ignore.case = TRUE)] %in% TRUE))
+  team <- as.data.frame(wbb_team_second_chance_box(g))
+  team <- team[order(team$team_id), c("team_id", "sc_poss", "sc_pts")]
+  expect_identical(team$sc_poss, c(10L, 10L))
+  expect_identical(team$sc_pts[team$team_id == 338L], 15L)
+  expect_identical(team$sc_pts[team$team_id == 2348L], 10L)
+  # no possession spans two periods (the plays before a period's first play that
+  # names an offense used to carry the last period's possession)
+  for (grp in c("wnba", "wbb", "wbb15", "wnba25", "wbb26")) {
+    p <- as.data.frame(sc_fn(grp, "second_chance_plays")(sc_read(paste0("pbp_released_", grp, ".parquet"))))
+    p <- p[!is.na(p$possession_number) & !is.na(p$period_number), , drop = FALSE]
+    periods <- tapply(p$period_number, paste(p$game_id, p$possession_number), function(x) length(unique(x)))
+    expect_true(all(periods == 1L), info = grp)
+  }
+})
+
+test_that("a supplied player box with no rows is an empty roster, and a fractional season key stops", {
+  skip_if_not_installed("arrow")
+  pbp <- sc_read("pbp_released_wnba.parquet")
+  box <- sc_read("player_box_wnba.parquet")
+  one <- pbp[pbp$game_id == pbp$game_id[1], , drop = FALSE]
+  expect_identical(nrow(wnba_player_second_chance_box(one, box[0, , drop = FALSE])), 0L)
+  expect_identical(nrow(wnba_player_second_chance_box(one, box[box$game_id != pbp$game_id[1], , drop = FALSE])), 0L)
+  expect_gt(nrow(wnba_player_second_chance_box(one)), 0L)
+  input <- sc_read("season_team_released_input.parquet")
+  whole <- input
+  whole$season_type <- as.double(whole$season_type)
+  expect_identical(wnba_team_second_chance_season(whole), wnba_team_second_chance_season(input))
+  frac <- whole
+  frac$season_type[1] <- 2.5
+  expect_error(wnba_team_second_chance_season(frac), "season_type.*whole number")
+  frac$season_type <- as.character(whole$season_type)
+  frac$season_type[1] <- "2.5"
+  expect_error(wnba_team_second_chance_season(frac), "season_type.*whole number")
+  frac$season_type <- NaN
+  expect_error(wnba_team_second_chance_season(frac), "season_type.*whole number")
+  frac$season_type <- "regular"
+  expect_error(wnba_team_second_chance_season(frac), "season_type.*whole number")
+  frac$season_type <- paste0(whole$season_type, ".0")
+  expect_identical(wnba_team_second_chance_season(frac), wnba_team_second_chance_season(input))
+  pin <- sc_read("season_player_released_input.parquet")
+  pin$season <- as.double(pin$season) + 0.5
+  expect_error(wnba_player_second_chance_season(pin), "season.*whole number")
 })
 
 test_that("zero plays give the documented zero-row frames", {

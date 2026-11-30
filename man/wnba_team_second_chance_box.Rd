@@ -64,10 +64,12 @@ column for column.
 \section{Definitions}{
 
 \itemize{
-\item \strong{Possession}: a field-goal attempt, a free throw (not a technical), a
-turnover or a rebound names the offense, and a possession runs until such
-a play is the other team's or the period ends. Fouls, substitutions,
-timeouts and steals belong to the possession in progress.
+\item \strong{Possession}: a field-goal attempt, a free throw (by its play type; not a
+technical), a turnover or a rebound names the offense, and a possession
+runs until such a play is the other team's or the period ends. Fouls,
+substitutions, timeouts and steals belong to the possession in progress;
+a play before its period's first play that names an offense belongs to
+none.
 \item \strong{Offensive rebound}: a rebound by the team on offense, team rebounds
 included, but not the dead-ball one between two free throws of a trip, one
 after a technical free throw or one with no time left. ESPN's college feed
@@ -95,8 +97,8 @@ unless the feed's score and its plays disagree.
 
 Each game's plays are read in \code{game_play_number} order (by its value, so a
 character play number sorts 2 before 10). A play without a \code{game_id}
-belongs to no game and is left out, with a warning (sportsdataverse-py
-counts such plays as one game whose counts all come out 0).
+belongs to no game and is left out of the counts, with a warning
+(sportsdataverse-py drops such plays, with a warning).
 }
 
 \examples{

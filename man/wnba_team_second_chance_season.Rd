@@ -12,8 +12,8 @@ wbb_team_second_chance_season(team_box)
 \arguments{
 \item{team_box}{The rows of \code{\link[=wnba_team_second_chance_box]{wnba_team_second_chance_box()}} or
 \code{\link[=wbb_team_second_chance_box]{wbb_team_second_chance_box()}} with \code{season} and \code{season_type} (ESPN's: 2
-regular season, 3 postseason; any other kept as its own rows) joined on,
-and \code{points} (the team's points, e.g. the team box's \code{team_score}) when
+regular season, 3 postseason; any other kept as its own rows; a fraction
+stops) joined on, and \code{points} (the team's points, e.g. the team box's \code{team_score}) when
 \code{sc_pts_share} is wanted. A count that is \code{NA} adds nothing to its sum.}
 }
 \value{

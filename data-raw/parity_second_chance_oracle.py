@@ -12,6 +12,9 @@ written next to the oracle so the R test replays them without sdv-py or a networ
   ``sc_pts_unattributed`` non-zero; 401714945, the first with a window shot whose shooter is null; 401700473, the
   first with a third chance.
 * ``wbb15`` (2015, two halves, ``points_attempted`` present): the season's first game.
+* ``wnba25`` (2025): 401736153, Kelsey Plum's technical free throw before the third quarter's first play that
+  names an offense, after a second quarter that ends on an offensive rebound (it belongs to no possession).
+* ``wbb26`` (2025-26): 401824213, a stretch the feed wrote with the sides' scores swapped (put back first).
 
 Cases (``pbp_<case>_<group>.parquet``): ``released`` (as above), ``no_points_attempted`` (the column dropped: the
 text rule reads a three), ``legacy_xy`` (``x_legacy`` / ``y_legacy`` from sdv-py's ``shot_coordinates``, no
@@ -41,8 +44,8 @@ import subprocess
 import sys
 
 SDV_PY = os.environ["SDV_PY_ROOT"]
-# the oracle is sdv-py's #1412 merge, unmodified: refuse another commit or a dirty checkout
-PINNED = "0de6c0de662883a86e1fe448d7886864807903e8"
+# the oracle is sdv-py's #1430 merge (with #1431), unmodified: refuse another commit or a dirty checkout
+PINNED = "b37de954ea1704eeff9eff2808b177f2a1e8925a"
 _head = subprocess.check_output(["git", "-C", SDV_PY, "rev-parse", "HEAD"], text=True).strip()
 _dirty = subprocess.check_output(["git", "-C", SDV_PY, "status", "--porcelain", "--", "sportsdataverse"], text=True)
 if _head != PINNED or _dirty.strip():
@@ -130,6 +133,10 @@ GROUPS = {
         ],
     ),
     "wbb15": ("wbb", 2015, []),
+    # sdv-py #1430 / #1431: a technical free throw before the third quarter's first play that names an offense,
+    # after a second quarter that ends on an offensive rebound; a stretch the feed wrote with the scores swapped
+    "wnba25": ("wnba", 2025, [401736153]),
+    "wbb26": ("wbb", 2026, [401824213]),
 }
 
 
@@ -262,6 +269,8 @@ def _cases() -> list[tuple[str, str, pl.DataFrame]]:
         ("released", "wnba", wnba),
         ("released", "wbb", wbb),
         ("released", "wbb15", wbb15),
+        ("released", "wnba25", raw["wnba25"][0]),
+        ("released", "wbb26", raw["wbb26"][0]),
         ("no_points_attempted", "wnba", wnba.drop("points_attempted")),
         ("no_points_attempted", "wbb15", wbb15.drop("points_attempted")),
         ("legacy_xy", "wnba", _legacy_xy(wnba)),
