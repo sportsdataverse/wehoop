@@ -1185,6 +1185,41 @@ by period, runs and top performers (no network calls).
 
   **How the winner won it: a basketball game story in points**
 
+## Second-Chance Stats
+
+The plays after an offensive rebound: play flags, team and player boxes
+and season totals (no network calls).
+
+- [`wnba_second_chance_plays()`](https://wehoop.sportsdataverse.org/reference/wnba_second_chance_plays.md)
+  [`wbb_second_chance_plays()`](https://wehoop.sportsdataverse.org/reference/wnba_second_chance_plays.md)
+  :
+
+  **Second-chance plays: the plays after an offensive rebound**
+
+- [`wnba_team_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_box.md)
+  [`wbb_team_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_box.md)
+  :
+
+  **Second-chance stats per team and game**
+
+- [`wnba_player_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_box.md)
+  [`wbb_player_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_box.md)
+  :
+
+  **Second-chance stats per player and game**
+
+- [`wnba_team_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_season.md)
+  [`wbb_team_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_season.md)
+  :
+
+  **Second-chance season totals per team**
+
+- [`wnba_player_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_season.md)
+  [`wbb_player_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_season.md)
+  :
+
+  **Second-chance season totals per player**
+
 ## NCAA Data
 
 ### NCAA Family Overview
@@ -1489,6 +1524,18 @@ Functions exported by wehoop to access WNBA Stats API Data
 
   **Get the WNBA cross-source player crosswalk**
 
+- [`wnba_player_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_box.md)
+  [`wbb_player_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_box.md)
+  :
+
+  **Second-chance stats per player and game**
+
+- [`wnba_player_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_season.md)
+  [`wbb_player_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_season.md)
+  :
+
+  **Second-chance season totals per player**
+
 - [`wnba_playerawards()`](https://wehoop.sportsdataverse.org/reference/wnba_playerawards.md)
   :
 
@@ -1611,6 +1658,12 @@ Functions exported by wehoop to access WNBA Stats API Data
 
   **Get WNBA Stats API Scoreboard V3**
 
+- [`wnba_second_chance_plays()`](https://wehoop.sportsdataverse.org/reference/wnba_second_chance_plays.md)
+  [`wbb_second_chance_plays()`](https://wehoop.sportsdataverse.org/reference/wnba_second_chance_plays.md)
+  :
+
+  **Second-chance plays: the plays after an offensive rebound**
+
 - [`wnba_shot_zones()`](https://wehoop.sportsdataverse.org/reference/wnba_shot_zones.md)
   :
 
@@ -1642,6 +1695,18 @@ Functions exported by wehoop to access WNBA Stats API Data
   :
 
   **Get the WNBA cross-source team crosswalk**
+
+- [`wnba_team_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_box.md)
+  [`wbb_team_second_chance_box()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_box.md)
+  :
+
+  **Second-chance stats per team and game**
+
+- [`wnba_team_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_season.md)
+  [`wbb_team_second_chance_season()`](https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_season.md)
+  :
+
+  **Second-chance season totals per team**
 
 - [`wnba_teamdashboardbyclutch()`](https://wehoop.sportsdataverse.org/reference/wnba_teamdashboardbyclutch.md)
   [`wnba_teamdashboardbygamesplits()`](https://wehoop.sportsdataverse.org/reference/wnba_teamdashboardbyclutch.md)

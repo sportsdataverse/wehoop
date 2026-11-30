@@ -524,6 +524,8 @@
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_playbyplayv3.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_player_crosswalk.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_player_dashboard_schema.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_box.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/wnba_player_second_chance_season.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_playerawards.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_playercareerbycollege.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_playercareerbycollegerollup.html</loc></url>
@@ -553,6 +555,7 @@
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_scoreboard_east_conf_standings_by_day_schema.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_scoreboardv2.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_scoreboardv3.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/wnba_second_chance_plays.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_shooting_splits_assisted_by_schema.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_shooting_splits_schema.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_shot_zones.html</loc></url>
@@ -563,6 +566,8 @@
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_stats.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_team_crosswalk.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_team_dashboard_schema.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_box.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/wnba_team_second_chance_season.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_team_summary_overall_schema.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_teamdashboardbyclutch.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/wnba_teamdashlineups.html</loc></url>

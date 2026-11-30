@@ -133,7 +133,7 @@ lists every function in this family.
 # \donttest{
   try(scb_player_statistics(season = 2026))
 #> ── BBL/DBBL Season Player Statistics from the SCB API ────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:54:54 UTC
+#> ℹ Data updated: 2026-11-30 14:49:24 UTC
 #> # A tibble: 138 × 72
 #>    league season display_type season_player_id real_player_id first_name     
 #>    <chr>   <int> <chr>        <chr>                     <int> <chr>          

@@ -21,7 +21,7 @@
 
 The goal of [**`wehoop`**](https://wehoop.sportsdataverse.org/) is to
 provide tools for working with women’s college and professional
-basketball data. It exports 764 functions: live wrappers for ESPN, the
+basketball data. It exports 776 functions: live wrappers for ESPN, the
 WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop
 Stats, Bart Torvik, official.nba.com and eight international data
 providers, plus 112 `load_*()` functions that read pre-built season
