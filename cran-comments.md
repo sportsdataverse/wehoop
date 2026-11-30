@@ -16,6 +16,8 @@ full list of changes is in NEWS.md. The main additions:
   Stats release loaders (game lineups, player and team box scores, metric
   curves, rolling windows and matchups) and Fox Sports,
   Basketball-Reference and crosswalk improvements.
+* `wnba_game_story()` and `wbb_game_story()`: how the winner won a game, as
+  six tibbles from the play-by-play and box scores (no network calls).
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
   `wnba_todays_scoreboard()` and the cdn.nba.com / cdn.wnba.com headers,
   `wbb_team_crosswalk()` and `bart_wbb_ratings()`.

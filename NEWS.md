@@ -56,6 +56,19 @@
   game rosters and the WNBA 2018-2025 drafts no longer need \pkg{arrow}. Before, a reader without arrow got empty
   columns from some 2004-2022 WBB and WNBA files (wehoop#120).
 
+### **Game story**
+
+* `wnba_game_story()` and `wbb_game_story()` turn the play-by-play and box
+  scores of one or many games into six tibbles that explain the result: the
+  winner's edges in points (the four factors, which add up to the margin
+  exactly, and the box's point splits), the play with the largest
+  win-probability swing (`wp_delta` where the plays carry it, else the
+  winner's score that put it ahead for good), the score by period (halves
+  before the WNBA's 2006 season and women's college basketball's 2015-16),
+  each side's longest unanswered run and each side's leading scorer. Same
+  columns as sportsdataverse-py's `nba_game_story()`; a parity test replays
+  its output on five real games in seven cases.
+
 ### **International basketball**
 
 * New wrappers mirroring sportsdataverse-py's international basketball families (same

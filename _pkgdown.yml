@@ -624,6 +624,13 @@ reference:
       - espn_wnba_draft_rounds
       - espn_wnba_draft_athletes
       - espn_wnba_draft_status
+  - title: Game Story
+    desc: >
+      How the winner won it: the edges in points, the deciding play, the
+      score by period, runs and top performers (no network calls).
+    contents:
+      - '`wnba_game_story`'
+      - '`wbb_game_story`'
   - title: NCAA Data
   - subtitle: NCAA Family Overview
     desc: NCAA women's basketball endpoint family overview
