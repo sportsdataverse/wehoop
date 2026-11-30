@@ -517,7 +517,7 @@ wbb_player_second_chance_season <- function(player_box) {
   # find nothing, so its counts come out 0; wehoop leaves them out, as the game story does)
   rows <- which(!is.na(gid))
   if (length(rows) < nrow(pbp)) {
-    cli::cli_warn("second-chance count: left out {nrow(pbp) - length(rows)} play{?s} without a {.field game_id}.")
+    cli::cli_warn("second-chance count: left out {nrow(pbp) - length(rows)} play{?s} without a numeric {.field game_id}.")
   }
   n <- length(rows)
   if (!n) return(NULL)

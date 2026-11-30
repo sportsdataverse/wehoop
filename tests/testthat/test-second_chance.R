@@ -152,6 +152,22 @@ test_that("zero plays give the documented zero-row frames", {
   expect_named(player_season, names(sc_oracle("player_season", "released", "all")))
 })
 
+test_that("the nulls case still changes the count against the released game", {
+  skip_if_not_installed("arrow")
+  released <- sc_read("pbp_released_wnba.parquet")
+  rows <- which(released$game_id == 401620226)
+  r <- sc_oracle("plays", "released", "wnba")[rows, ]
+  n <- sc_oracle("plays", "nulls", "wnba")
+  for (col in c("offense_team_id", "chance_number", "possession_number")) {
+    expect_false(identical(r[[col]], n[[col]]), info = col)
+  }
+  rt <- sc_oracle("team_box", "released", "wnba")
+  rt <- rt[rt$game_id == 401620226, ]
+  nt <- sc_oracle("team_box", "nulls", "wnba")
+  expect_false(identical(rt$sc_pts, nt$sc_pts))
+  expect_false(identical(rt$sc_poss, nt$sc_poss))
+})
+
 test_that("integer64, factor and data.table inputs count as the plain frame does", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
@@ -169,6 +185,9 @@ test_that("integer64, factor and data.table inputs count as the plain frame does
   fac <- pbp
   for (col in ids) fac[[col]] <- factor(fac[[col]])
   expect_identical(wbb_team_second_chance_box(fac), want_team)
+  fac_box <- box
+  for (col in c("game_id", "team_id", "athlete_id")) fac_box[[col]] <- factor(fac_box[[col]])
+  expect_identical(wbb_player_second_chance_box(fac, fac_box), want_player)
   expect_identical(wbb_team_second_chance_box(data.table::as.data.table(pbp)), want_team)
   expect_identical(
     wbb_player_second_chance_box(data.table::as.data.table(pbp), data.table::as.data.table(box)), want_player

@@ -44,7 +44,7 @@ SDV_PY = os.environ["SDV_PY_ROOT"]
 # the oracle is sdv-py's #1412 merge, unmodified: refuse another commit or a dirty checkout
 PINNED = "0de6c0de662883a86e1fe448d7886864807903e8"
 _head = subprocess.check_output(["git", "-C", SDV_PY, "rev-parse", "HEAD"], text=True).strip()
-_dirty = subprocess.check_output(["git", "-C", SDV_PY, "status", "--porcelain", "--untracked-files=no"], text=True)
+_dirty = subprocess.check_output(["git", "-C", SDV_PY, "status", "--porcelain", "--", "sportsdataverse"], text=True)
 if _head != PINNED or _dirty.strip():
     sys.exit(f"SDV_PY_ROOT must be a clean checkout of {PINNED} (HEAD {_head}, dirty: {bool(_dirty.strip())})")
 sys.path.insert(0, SDV_PY)
@@ -198,20 +198,44 @@ def _games(pbp: pl.DataFrame, *ids: int) -> pl.DataFrame:
 
 
 def _nulls(pbp: pl.DataFrame) -> pl.DataFrame:
-    """Nulls where the feed can leave them: a running score mid-game, the clock of a shot and of a rebound, a
-    period number and the team of a rebound (sdv-py reads each by its null rules)."""
+    """Nulls where they change the count (sdv-py reads each by its null rules), on one game's plays:
+
+    * the clock of the game's first offensive rebound (``clock > 0`` is null: it opens no window),
+    * ``home_score`` on the home side's first scoring play inside a window (the running high moves to the next
+      row), and on the play after it,
+    * ``period_number`` on the first play of the game's 20th possession (the next play by that offense starts
+      a new possession),
+    * the team of a later rebound (it names no offense) and the clock of a later shot.
+    """
     gpn = pl.col("game_play_number")
     tt = pl.col("type_text").fill_null("")
-    shot = pbp.filter((gpn > 40) & (pl.col("shooting_play") == True))["game_play_number"][0]
-    rebs = pbp.filter((gpn > 40) & tt.str.contains("(?i)rebound"))["game_play_number"]
+    flags = second_chance_plays(pbp, league="wnba")
+    home = int(pbp["home_team_id"][0])
+    nxt = pl.col("chance_number").shift(-1)
+    oreb = flags.filter(
+        tt.str.contains("(?i)rebound")
+        & (pl.col("possession_number").shift(-1) == pl.col("possession_number"))
+        & (nxt > pl.col("chance_number"))
+    )["game_play_number"][0]
+    score = flags.filter(
+        (pl.col("is_second_chance_play") == True)
+        & (pl.col("offense_team_id") == home)
+        & (pl.col("sc_play_pts") > 0)
+        & (pl.col("team_id") == home)
+    )["game_play_number"]
+    new20 = flags.filter(
+        (pl.col("possession_number") == 20) & (pl.col("team_id") == pl.col("offense_team_id"))
+    )["game_play_number"][0]
+    shot = pbp.filter((gpn > oreb + 40) & (pl.col("shooting_play") == True))["game_play_number"][0]
+    reb = pbp.filter((gpn > oreb + 40) & tt.str.contains("(?i)rebound"))["game_play_number"][3]
     return pbp.with_columns(
-        pl.when(gpn.is_in([30, 31])).then(None).otherwise(pl.col("home_score")).alias("home_score"),
-        pl.when(gpn.is_in([shot, rebs[0]]))
+        pl.when(gpn.is_in([score[0], score[0] + 1])).then(None).otherwise(pl.col("home_score")).alias("home_score"),
+        pl.when(gpn.is_in([oreb, shot]))
         .then(None)
         .otherwise(pl.col("start_quarter_seconds_remaining"))
         .alias("start_quarter_seconds_remaining"),
-        pl.when(gpn == 60).then(None).otherwise(pl.col("period_number")).alias("period_number"),
-        pl.when(gpn == rebs[3]).then(None).otherwise(pl.col("team_id")).alias("team_id"),
+        pl.when(gpn == new20).then(None).otherwise(pl.col("period_number")).alias("period_number"),
+        pl.when(gpn == reb).then(None).otherwise(pl.col("team_id")).alias("team_id"),
     )
 
 
@@ -351,5 +375,21 @@ for name, parts in oracle.items():
     out.write_parquet(OUT / f"sc_{name}_oracle.parquet")
     print(name, out.height)
 pl.DataFrame(manifest).write_parquet(OUT / "sc_cases.parquet")
+
+
+def _one(name: str, case: str) -> pl.DataFrame:
+    frame = pl.concat(oracle[name], how="vertical_relaxed").filter((pl.col("case") == case) & (pl.col("grp") == "wnba"))
+    return frame.filter(pl.col("game_id") == 401620226) if "game_id" in frame.columns else frame
+
+
+# the nulls case must keep testing something: its flags and team box differ from the released game's
+_released = pl.read_parquet(OUT / "pbp_released_wnba.parquet").with_row_index("row", offset=1)
+_rows = _released.filter(pl.col("game_id") == 401620226)["row"]
+_flag_r = _one("plays", "released").filter(pl.col("row").is_in(_rows.implode()))
+_flag_n = _one("plays", "nulls")
+for _col in ("offense_team_id", "chance_number", "possession_number"):
+    assert not _flag_r[_col].equals(_flag_n[_col], null_equal=True), _col
+for _col in ("sc_pts", "sc_poss"):
+    assert not _one("team_box", "released")[_col].equals(_one("team_box", "nulls")[_col]), _col
 # the README records the capture: the sdv-py commit and the date
 print("sdv-py", _head, "captured", datetime.date.today().isoformat())

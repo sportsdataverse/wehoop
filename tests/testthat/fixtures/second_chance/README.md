@@ -27,12 +27,14 @@ three), `no_passer` (no `athlete_id_2`: the text credits an assist, and the play
 `mid_game` (games cut at a play), `shuffled` (rows reversed, `game_play_number` as text), `reflagged` (the six flag
 columns already present with wrong values), `period_clock` (the clock as `start_period_seconds_remaining`), `heave`
 (a missed and a made window shot retyped "Heave Jump Shot": the miss is no attempt), `no_offense` (one game's plays
-cut to those that name no offense), `nulls` (in 401620226 a null running score, a null clock on a shot and on a
-rebound, a null period number and a null team on a rebound) and `empty`. An edit case keeps only the games it needs. `sc_cases.parquet`
+cut to those that name no offense), `nulls` (in 401620226 a null clock on the first offensive rebound, a null
+home score on a window make and the play after it, a null period on a possession's first play, a null team on a
+rebound and a null clock on a shot; the generator and the test assert the flags and the team box differ from the
+released game's) and `empty`. An edit case keeps only the games it needs. `sc_cases.parquet`
 lists every case and group. The season inputs are the released boxes with `season`, `season_type` and `points`
 (the team box's `team_score`) joined on, plus `one_game_no_points` (401724564's `points` NA), `no_points` (the
 column dropped) and `season_na` (401620350's `season` NA: its own group, sorted first). The generator refuses an
 sdv-py checkout other than the pinned commit, or one with uncommitted changes.
 
-Captured 2026-11-30 from sportsdataverse-py 0de6c0de662883a86e1fe448d7886864807903e8 (#1412; the generator prints the
+Captured 2026-11-30 from sportsdataverse-py 0de6c0de662883a86e1fe448d7886864807903e8 (sportsdataverse/sportsdataverse-py#1412; the generator prints the
 commit and the date).
