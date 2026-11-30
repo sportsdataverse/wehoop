@@ -218,7 +218,11 @@ gid <- 401736168
 pbp <- load_wnba_pbp(2025)
 tb <- load_wnba_team_box(2025)
 pb <- load_wnba_player_box(2025)
-story <- wnba_game_story(pbp[pbp$game_id == gid, ], tb[tb$game_id == gid, ], pb[pb$game_id == gid, ])
+story <- wnba_game_story(
+  pbp[pbp$game_id == gid, ],
+  tb[tb$game_id == gid, ],
+  pb[pb$game_id == gid, ]
+)
 story$summary
 #> # A tibble: 1 × 12
 #>     game_id home_team_id away_team_id home_score away_score winner_team_id

@@ -63,10 +63,10 @@ Other WBB Crosswalk Functions:
 # \donttest{
   # Reads every team roster from ESPN and Fox, so it runs interactively only.
   try(wbb_player_crosswalk(season = 2025))
-#> ✖ 2026-11-30 02:59:29.817919: No women's T-Rank ratings available for 2025!
+#> ✖ 2026-11-30 09:45:03.954458: No women's T-Rank ratings available for 2025!
 #> ✖ Args: year = 2025L
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/ncaaw/2025_team_results.csv
-#> ✖ 2026-11-30 02:59:29.834303: Could not build WBB player crosswalk for 2025!
+#> ✖ 2026-11-30 09:45:03.970094: Could not build WBB player crosswalk for 2025!
 #> ✖ Args: season = 2025, min_confidence = 0.92
 #> ✖ Error: Torvik 2025: no team rows (0 rows, columns ); a blocked or empty response must not ship as NA bart_* columns
 #> data frame with 0 columns and 0 rows
