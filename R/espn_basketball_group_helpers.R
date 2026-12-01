@@ -226,10 +226,19 @@
   )
   tryCatch(
     expr = .wehoop_with_warnings(".espn_basketball_season_group_teams", {
-      res <- .retry_request(url); check_status(res)
-      raw <- res %>% .resp_text() %>%
-        jsonlite::fromJSON(simplifyVector = FALSE)
+      raw <- .espn_core_get(url)
       items <- raw[["items"]] %||% list()
+      # A conference fits on one page; the entire Division I group does not.
+      pages <- as.integer(raw[["pageCount"]] %||% 1L)
+      if (pages > 1L) {
+        for (page in seq.int(2L, pages)) {
+          next_page <- .espn_core_get(paste0(url, "&page=", page))
+          items <- c(items, next_page[["items"]])
+        }
+      }
+      if (!is.null(raw[["count"]]) && length(items) != as.integer(raw[["count"]])) {
+        stop("Incomplete ESPN group teams index")
+      }
       refs <- if (length(items) == 0L) character(0) else
         vapply(items, function(x) x[["$ref"]] %||% NA_character_,
                character(1))
