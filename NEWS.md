@@ -27,6 +27,12 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+# Development version
+
+* `wbb_team_crosswalk()` uses the requested season's Division I membership
+  and includes reclassifying teams that appear under a Division I conference
+  in at least ten games that season (#105).
+
 # **wehoop 3.1.0**
 
 ### **Loader seasons after the 2026-11-13 backfill**
