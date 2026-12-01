@@ -218,9 +218,10 @@ NULL
 #'
 #' * `espn_conference` is the conference each team was in that season, under
 #'   that season's name, from the SDV conference reference
-#'   ([load_wbb_team_group_seasons()] and [load_wbb_group_seasons()]). The
-#'   ESPN team list itself is today's Division I list, so a team that was not
-#'   in a Division I conference that season has an NA `espn_conference`.
+#'   ([load_wbb_team_group_seasons()] and [load_wbb_group_seasons()]).
+#'   The team list includes ESPN's Division I members for the requested season
+#'   and teams listed under a Division I conference in at least ten distinct
+#'   games on that season's schedule.
 #' * `fox_section` comes from Fox's per-conference standings for that season
 #'   (`league/standings?groupId=&season=`), which start in 2018-19: earlier
 #'   seasons get NA `fox_*`. Fox lists teams under the conference they joined
