@@ -301,32 +301,58 @@
              stringsAsFactors = FALSE)
 }
 
-#' ESPN Division I team directory with each team's conference AS OF `season`
+#' ESPN Division I team directory for the requested season
 #'
-#' The team list is ESPN's current one (every season gets today's teams); the
-#' conference comes from [.bb_conference_map()], so a team that was not in a
-#' Division I conference that season gets an NA `conference_name`.
-#' @param sport ESPN slug, `"mens-college-basketball"` or
-#'   `"womens-college-basketball"`.
+#' ESPN's regular-season Division I group is supplemented with programs whose
+#' own schedule records at least ten distinct games under a Division I
+#' conference ID. The opponent's conference does not confer membership.
 #' @keywords internal
 #' @noRd
 .bb_espn_team_directory <- function(sport, league, season) {
-  res <- .retry_request(
-    paste0("http://site.api.espn.com/apis/site/v2/sports/basketball/", sport, "/teams"),
-    params = list(groups = 50, limit = 1000)
-  )
-  check_status(res)
-  teams <- jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)[["sports"]][[1]][["leagues"]][[1]][["teams"]]
-  pick <- function(k) vapply(teams, function(t) as.character(t[["team"]][[k]] %||% NA_character_), character(1))
-  out <- data.frame(
-    team_id = pick("id"), abbreviation = pick("abbreviation"),
-    display_name = pick("displayName"), short_name = pick("shortDisplayName"),
-    team = pick("location"), mascot = pick("name"),
-    stringsAsFactors = FALSE
-  )
+  core <- .espn_basketball_season_group_teams(sport, season, group_id = 50L)$team_id
+  conferences <- .espn_basketball_season_group_children(sport, season, group_id = 50L)$child_group_id
+  if (!length(core) || !length(conferences) ||
+      !all(grepl("^[0-9]+$", c(core, conferences)))) {
+    .bb_source_error(sprintf("ESPN %d: incomplete Division I team or conference index", season))
+  }
+
+  schedule <- as.data.frame(load_wbb_schedule(seasons = season))
+  if (!nrow(schedule)) .bb_source_error(sprintf("ESPN %d: empty WBB schedule", season))
+  # Select the two sides separately so each team carries its own conference.
+  team_fields <- c(team_id = "id", conference_id = "conference_id",
+                   abbreviation = "abbreviation", display_name = "display_name",
+                   short_name = "short_display_name", team = "location", mascot = "name")
+  side <- function(prefix) {
+    fields <- paste0(prefix, "_", unname(team_fields))
+    if (!all(c("game_id", fields) %in% names(schedule))) {
+      .bb_source_error(sprintf("ESPN %d: WBB schedule missing team or game columns", season))
+    }
+    out <- schedule[fields]
+    names(out) <- names(team_fields)
+    out$team_id <- as.character(out$team_id)
+    out$game_id <- schedule$game_id
+    out
+  }
+  teams <- rbind(side("home"), side("away"))
+  in_conference <- teams$conference_id %in% conferences & !is.na(teams$game_id)
+  games <- unique(teams[in_conference, c("team_id", "game_id")])
+  counts <- table(games$team_id)
+  ids <- union(core, names(counts)[counts >= 10L])
+
+  out <- teams[teams$team_id %in% ids & !duplicated(teams$team_id),
+               setdiff(names(team_fields), "conference_id"), drop = FALSE]
+  # For example, Utah State is listed by ESPN for 2002-03 but has no game
+  # in that season's published schedule. Fetch only such teams individually.
+  for (id in setdiff(core, out$team_id)) {
+    profile <- .espn_basketball_team_season_profile(sport, id, season)
+    if (!identical(as.character(profile$id), id)) {
+      .bb_source_error(sprintf("ESPN %d: missing season profile for team %s", season, id))
+    }
+    out <- rbind(out, data.frame(team_id = id, abbreviation = profile$abbreviation,
+      display_name = profile$display_name, short_name = profile$short_display_name,
+      team = profile$location, mascot = profile$name, stringsAsFactors = FALSE))
+  }
   conf <- .bb_conference_map(league, season)
-  # Join on character ids both sides -- never through a numeric cast.
-  stopifnot(is.character(out$team_id), is.character(conf$team_id))
   out$conference_name <- conf$conference_name[match(out$team_id, conf$team_id)]
   out
 }
