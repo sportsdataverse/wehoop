@@ -18,6 +18,9 @@ full list of changes is in NEWS.md. The main additions:
   Basketball-Reference and crosswalk improvements.
 * `wnba_game_story()` and `wbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
+* `wnba_shotqualityleaders()` and `wnba_gravityleaders()`: the WNBA.com
+  "Inside the Game" shot quality and gravity leaders from stats.wnba.com
+  (2025 onward).
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
   `wnba_todays_scoreboard()` and the cdn.nba.com / cdn.wnba.com headers,
   `wbb_team_crosswalk()` and `bart_wbb_ratings()`.
@@ -156,9 +159,9 @@ R-hub run on 5e11e8e60 with its Rd line-width NOTE, fixed since).
   link to the return table of the function they wrap instead of repeating
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
-  exports 776 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), documented on 565 help pages
-  (`man/*.Rd` files), 404 of which carry a table of the columns the
+  exports 778 functions (up from 452 in 3.0.0; 289 of them belong to the new
+  international league families), documented on 567 help pages
+  (`man/*.Rd` files), 406 of which carry a table of the columns the
   function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 

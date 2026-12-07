@@ -44,8 +44,10 @@ Returns a named list of data frames: AssistTracker
 Other WNBA Leaders Functions:
 \code{\link[=wnba_alltimeleadersgrids]{wnba_alltimeleadersgrids()}},
 \code{\link[=wnba_assistleaders]{wnba_assistleaders()}},
+\code{\link[=wnba_gravityleaders]{wnba_gravityleaders()}},
 \code{\link[=wnba_homepagewidget]{wnba_homepagewidget()}},
-\code{\link[=wnba_leagueleaders]{wnba_leagueleaders()}}
+\code{\link[=wnba_leagueleaders]{wnba_leagueleaders()}},
+\code{\link[=wnba_shotqualityleaders]{wnba_shotqualityleaders()}}
 }
 \author{
 Saiem Gilani

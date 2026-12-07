@@ -45,6 +45,8 @@
 #'
 #' [wnba_leagueleaders()], [wnba_leaguestandingsv3()],
 #' [wnba_homepageleaders()], [wnba_leaderstiles()].
+#' "Inside the Game" leaders (2025 onward): [wnba_shotqualityleaders()],
+#' [wnba_gravityleaders()].
 #'
 #' ## **Player + team season + game stats**
 #'
