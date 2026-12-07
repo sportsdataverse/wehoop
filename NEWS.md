@@ -117,14 +117,14 @@
   quality (`stats.wnba.com/stats/shotqualityleaders`): average shot quality
   of all, made and missed attempts, by two and three, field-goal percentage
   against the expected rate and the defender context of the shots, each with a
-  rank. `team_id` (default `'0'`, all teams) keeps one team's players.
+  rank.
 * `wnba_gravityleaders()` returns each qualified player's season gravity
   (`stats.wnba.com/stats/gravityleaders`), in total and on/off the ball on the
   perimeter and in the interior, with the tracking frames behind each score
-  and per-game minutes, points, rebounds and assists. `team_id` (default `''`,
-  all teams) keeps one team's players.
+  and per-game minutes, points, rebounds and assists.
 * Both start with the 2025 season (2024 and earlier return HTTP 500) and come
-  for the regular season and the playoffs. The API returns qualified players
+  for the regular season and the playoffs. `team_id` (default `'0'`, all
+  teams; `''` also means all) keeps one team's players. The API returns qualified players
   only and no parameter lifts the cut. The other "Inside the Game" endpoints
   (leverage, zone defense, handle score, dunk score) return HTTP 500 for every
   WNBA season, so wehoop does not wrap them.

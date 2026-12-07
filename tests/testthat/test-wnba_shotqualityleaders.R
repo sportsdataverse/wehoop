@@ -30,35 +30,46 @@ test_that("WNBA Shot Quality Leaders", {
   Sys.sleep(3)
 })
 
+mock_itg <- function(body, seen = NULL) {
+  function(req) {
+    if (!is.null(seen)) seen$urls <- c(seen$urls, req$url)
+    httr2::response(status_code = 200L, headers = list(`Content-Type` = "application/json"),
+                    body = charToRaw(body))
+  }
+}
+
 test_that("wnba_shotqualityleaders parses the shots array and sends TeamID", {
   skip_on_cran()
-  seen <- NULL
-  httr2::local_mocked_responses(function(req) {
-    seen <<- req$url
-    httr2::response(
-      status_code = 200L, headers = list(`Content-Type` = "application/json"),
-      body = charToRaw(paste0(
-        '{"params":{"leagueId":"10"},"shots":[',
-        '{"PLAYERID":1,"PLAYERNAME":"A","AVGSHOTQUALITY":0.44,"FG2M_RANK":12},',
-        '{"PLAYERID":2,"PLAYERNAME":"B","AVGSHOTQUALITY":0.43,"FG2M_RANK":2}]}'
-      )))
-  })
+  seen <- new.env()
+  httr2::local_mocked_responses(mock_itg(paste0(
+    '{"params":{"leagueId":"10"},"shots":[',
+    '{"PLAYERID":1,"PLAYERNAME":"A","AVGSHOTQUALITY":0.44,"FG2M_RANK":12},',
+    '{"PLAYERID":2,"PLAYERNAME":"B","AVGSHOTQUALITY":0.43,"FG2M_RANK":2}]}'
+  ), seen))
   x <- wnba_shotqualityleaders(season = 2025)
   expect_named(x, "ShotQualityLeaders")
+  expect_s3_class(x$ShotQualityLeaders, "wehoop_data")
   expect_equal(colnames(x$ShotQualityLeaders),
                c("playerid", "playername", "avgshotquality", "fg2m_rank"))
   expect_equal(x$ShotQualityLeaders$avgshotquality, c("0.44", "0.43"))
-  expect_match(seen, "shotqualityleaders?", fixed = TRUE)
-  expect_match(seen, "TeamID=0")
-  expect_match(seen, "Season=2025")
+  wnba_shotqualityleaders(season = 2025, team_id = "")
+  wnba_shotqualityleaders(season = 2025, team_id = "1611661321")
+  expect_match(seen$urls[[1]], "shotqualityleaders?", fixed = TRUE)
+  expect_match(seen$urls[[1]], "Season=2025")
+  expect_match(seen$urls[[1]], "TeamID=0")
+  expect_match(seen$urls[[2]], "TeamID=0")
+  expect_match(seen$urls[[3]], "TeamID=1611661321")
 })
 
-test_that("wnba_shotqualityleaders returns an empty tibble when there are no rows", {
+test_that("wnba_shotqualityleaders: empty array gives 0 rows, missing array an error report", {
   skip_on_cran()
-  httr2::local_mocked_responses(function(req) {
-    httr2::response(status_code = 200L, headers = list(`Content-Type` = "application/json"),
-                    body = charToRaw('{"params":{},"shots":[]}'))
-  })
-  expect_identical(wnba_shotqualityleaders(season = 2025),
-                   list(ShotQualityLeaders = dplyr::tibble()))
+  httr2::local_mocked_responses(mock_itg('{"params":{},"shots":[]}'))
+  x <- wnba_shotqualityleaders(season = 2025)
+  expect_named(x, "ShotQualityLeaders")
+  expect_s3_class(x$ShotQualityLeaders, "wehoop_data")
+  expect_equal(nrow(x$ShotQualityLeaders), 0L)
+
+  httr2::local_mocked_responses(mock_itg('{"params":{}}'))
+  expect_message(y <- wnba_shotqualityleaders(season = 2025), "no .*shots")
+  expect_identical(y, list())
 })

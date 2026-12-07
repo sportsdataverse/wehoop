@@ -30,34 +30,44 @@ test_that("WNBA Gravity Leaders", {
   Sys.sleep(3)
 })
 
-test_that("wnba_gravityleaders parses the leaders array; TeamID only when given", {
+mock_itg <- function(body, seen = NULL) {
+  function(req) {
+    if (!is.null(seen)) seen$urls <- c(seen$urls, req$url)
+    httr2::response(status_code = 200L, headers = list(`Content-Type` = "application/json"),
+                    body = charToRaw(body))
+  }
+}
+
+test_that("wnba_gravityleaders parses the leaders array and sends TeamID", {
   skip_on_cran()
-  seen <- character()
-  httr2::local_mocked_responses(function(req) {
-    seen <<- c(seen, req$url)
-    httr2::response(
-      status_code = 200L, headers = list(`Content-Type` = "application/json"),
-      body = charToRaw(paste0(
-        '{"params":{"leagueId":"10"},"leaders":[',
-        '{"PLAYERID":1,"TEAMID":1611661321,"GRAVITYSCORE":13.4,"GAMESPLAYED":36}]}'
-      )))
-  })
+  seen <- new.env()
+  httr2::local_mocked_responses(mock_itg(paste0(
+    '{"params":{"leagueId":"10"},"leaders":[',
+    '{"PLAYERID":1,"TEAMID":1611661321,"GRAVITYSCORE":13.4,"GAMESPLAYED":36}]}'
+  ), seen))
   x <- wnba_gravityleaders(season = 2025)
   expect_named(x, "GravityLeaders")
+  expect_s3_class(x$GravityLeaders, "wehoop_data")
   expect_equal(colnames(x$GravityLeaders),
                c("playerid", "teamid", "gravityscore", "gamesplayed"))
   expect_equal(x$GravityLeaders$teamid, "1611661321")
+  wnba_gravityleaders(season = 2025, team_id = "")
   wnba_gravityleaders(season = 2025, team_id = "1611661321")
-  expect_false(grepl("TeamID", seen[[1]]))
-  expect_match(seen[[2]], "TeamID=1611661321")
+  expect_match(seen$urls[[1]], "gravityleaders?", fixed = TRUE)
+  expect_match(seen$urls[[1]], "TeamID=0")
+  expect_match(seen$urls[[2]], "TeamID=0")
+  expect_match(seen$urls[[3]], "TeamID=1611661321")
 })
 
-test_that("wnba_gravityleaders returns an empty tibble when there are no rows", {
+test_that("wnba_gravityleaders: empty array gives 0 rows, missing array an error report", {
   skip_on_cran()
-  httr2::local_mocked_responses(function(req) {
-    httr2::response(status_code = 200L, headers = list(`Content-Type` = "application/json"),
-                    body = charToRaw('{"params":{},"leaders":[]}'))
-  })
-  expect_identical(wnba_gravityleaders(season = 2025),
-                   list(GravityLeaders = dplyr::tibble()))
+  httr2::local_mocked_responses(mock_itg('{"params":{},"leaders":[]}'))
+  x <- wnba_gravityleaders(season = 2025)
+  expect_named(x, "GravityLeaders")
+  expect_s3_class(x$GravityLeaders, "wehoop_data")
+  expect_equal(nrow(x$GravityLeaders), 0L)
+
+  httr2::local_mocked_responses(mock_itg('{"params":{}}'))
+  expect_message(y <- wnba_gravityleaders(season = 2025), "no .*leaders")
+  expect_identical(y, list())
 })

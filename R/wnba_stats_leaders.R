@@ -1623,9 +1623,10 @@ NULL
 #'
 #' The data starts with the 2025 season; 2024 and earlier return HTTP 500.
 #' @param league_id League - default: '10'.
-#' @param season Season - 4-digit year (e.g. 2025). 2025 is the first season with data.
+#' @param season Season - 4-digit year (e.g. 2025); default: [most_recent_wnba_season()].
+#'   2025 is the first season with data.
 #' @param season_type Season Type - Regular Season, Playoffs
-#' @param team_id Team ID - default: '0' (all teams). A WNBA team ID (e.g.
+#' @param team_id Team ID - default: '0' (all teams; '' also means all). A WNBA team ID (e.g.
 #'   '1611661321') keeps that team's players.
 #' @param ... Additional arguments passed to an underlying function like httr.
 #' @return Returns a named list of data frames: ShotQualityLeaders
@@ -1671,10 +1672,10 @@ NULL
 #'       fgpctaboveexpected \tab character \tab Field goal percentage minus the rate expected from shot quality. \cr
 #'       fg3pct \tab character \tab Three-point field goal percentage (0-1). \cr
 #'       fg3pctaboveexpected \tab character \tab Three-point percentage minus the rate expected from shot quality. \cr
-#'       avgdefensivehandheight \tab character \tab Average height of the closest defender's hand on the player's shots. \cr
-#'       avgdefenderballdistance \tab character \tab Average distance from the closest defender to the ball at the shot. \cr
-#'       avgshooterspeed \tab character \tab Average speed of the shooter at the shot. \cr
-#'       avgrotationdegrees \tab character \tab Average rotation of the shooter's body at the shot, in degrees. \cr
+#'       avgdefensivehandheight \tab character \tab Average defensive hand height on the player's shots, in the API's tracking units. \cr
+#'       avgdefenderballdistance \tab character \tab Average defender-to-ball distance on the player's shots, in the API's tracking units. \cr
+#'       avgshooterspeed \tab character \tab Average shooter speed on the player's shots, in the API's tracking units. \cr
+#'       avgrotationdegrees \tab character \tab Average rotation on the player's shots, in degrees, as the API publishes it. \cr
 #'       avgdefenderpressurescore \tab character \tab Average defender pressure score on the player's shots. \cr
 #'       avgshotquality_rank \tab character \tab Rank in avgshotquality. \cr
 #'       avgmadeshotquality_rank \tab character \tab Rank in avgmadeshotquality. \cr
@@ -1711,7 +1712,7 @@ NULL
 
 wnba_shotqualityleaders <- function(
     league_id = '10',
-    season = most_recent_wnba_season() - 1,
+    season = most_recent_wnba_season(),
     season_type = 'Regular Season',
     team_id = '0',
     ...){
@@ -1725,7 +1726,8 @@ wnba_shotqualityleaders <- function(
     LeagueID = league_id,
     Season = season,
     SeasonType = season_type,
-    TeamID = team_id
+    # '' means all teams, as in hoopR; the API answers an empty TeamID with HTTP 400
+    TeamID = if (nzchar(team_id)) team_id else '0'
   )
 
   df_list <- list()
@@ -1741,7 +1743,7 @@ wnba_shotqualityleaders <- function(
     }),
     error = function(e) .report_api_error(
       e,
-      hint = "Invalid arguments or no shot quality leaders data for {season} available (the data starts in 2025)!",
+      hint = "Invalid arguments, or no shot quality leaders data for {season} (the endpoint starts in 2025)!",
       args = .args
     ),
     finally = {
@@ -1766,9 +1768,10 @@ NULL
 #'
 #' The data starts with the 2025 season; 2024 and earlier return HTTP 500.
 #' @param league_id League - default: '10'.
-#' @param season Season - 4-digit year (e.g. 2025). 2025 is the first season with data.
+#' @param season Season - 4-digit year (e.g. 2025); default: [most_recent_wnba_season()].
+#'   2025 is the first season with data.
 #' @param season_type Season Type - Regular Season, Playoffs
-#' @param team_id Team ID - default: '' (all teams). A WNBA team ID (e.g.
+#' @param team_id Team ID - default: '0' (all teams; '' also means all). A WNBA team ID (e.g.
 #'   '1611661321') keeps that team's players.
 #' @param ... Additional arguments passed to an underlying function like httr.
 #' @return Returns a named list of data frames: GravityLeaders
@@ -1822,9 +1825,9 @@ NULL
 
 wnba_gravityleaders <- function(
     league_id = '10',
-    season = most_recent_wnba_season() - 1,
+    season = most_recent_wnba_season(),
     season_type = 'Regular Season',
-    team_id = '',
+    team_id = '0',
     ...){
   .args <- mget(setdiff(names(formals()), "..."))
 
@@ -1835,9 +1838,9 @@ wnba_gravityleaders <- function(
   params <- list(
     LeagueID = league_id,
     Season = season,
-    SeasonType = season_type
+    SeasonType = season_type,
+    TeamID = if (nzchar(team_id)) team_id else '0'
   )
-  if (nchar(team_id) > 0) params[["TeamID"]] <- team_id
 
   df_list <- list()
 
@@ -1852,7 +1855,7 @@ wnba_gravityleaders <- function(
     }),
     error = function(e) .report_api_error(
       e,
-      hint = "Invalid arguments or no gravity leaders data for {season} available (the data starts in 2025)!",
+      hint = "Invalid arguments, or no gravity leaders data for {season} (the endpoint starts in 2025)!",
       args = .args
     ),
     finally = {
@@ -1866,15 +1869,18 @@ wnba_gravityleaders <- function(
 #'
 #' These endpoints answer `{"params": {...}, "<key>": [ {...}, ... ]}` rather
 #' than `resultSets`. Every column is kept as character, names cleaned to
-#' snake case; no rows gives a 0-row tibble.
+#' snake case; an empty array gives a 0-row tibble, a missing one an error.
 #' @param resp A response parsed by `jsonlite::fromJSON()`.
 #' @param key The name of the rows array (`"shots"`, `"leaders"`).
 #' @param type Label passed to `make_wehoop_data()`.
 #' @keywords internal
 #' @noRd
 .wnba_itg_rows <- function(resp, key, type) {
+  if (!key %in% names(resp)) {
+    cli::cli_abort("The response has no {.field {key}} array.")
+  }
   rows <- resp[[key]]
-  if (length(rows) == 0L) return(dplyr::tibble())
+  if (length(rows) == 0L) rows <- dplyr::tibble()
   rows %>%
     dplyr::as_tibble() %>%
     dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>%

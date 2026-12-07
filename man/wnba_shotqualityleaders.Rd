@@ -6,7 +6,7 @@
 \usage{
 wnba_shotqualityleaders(
   league_id = "10",
-  season = most_recent_wnba_season() - 1,
+  season = most_recent_wnba_season(),
   season_type = "Regular Season",
   team_id = "0",
   ...
@@ -15,11 +15,12 @@ wnba_shotqualityleaders(
 \arguments{
 \item{league_id}{League - default: '10'.}
 
-\item{season}{Season - 4-digit year (e.g. 2025). 2025 is the first season with data.}
+\item{season}{Season - 4-digit year (e.g. 2025); default: \code{\link[=most_recent_wnba_season]{most_recent_wnba_season()}}.
+2025 is the first season with data.}
 
 \item{season_type}{Season Type - Regular Season, Playoffs}
 
-\item{team_id}{Team ID - default: '0' (all teams). A WNBA team ID (e.g.
+\item{team_id}{Team ID - default: '0' (all teams; '' also means all). A WNBA team ID (e.g.
 '1611661321') keeps that team's players.}
 
 \item{...}{Additional arguments passed to an underlying function like httr.}
@@ -67,10 +68,10 @@ Returns a named list of data frames: ShotQualityLeaders
       fgpctaboveexpected \tab character \tab Field goal percentage minus the rate expected from shot quality. \cr
       fg3pct \tab character \tab Three-point field goal percentage (0-1). \cr
       fg3pctaboveexpected \tab character \tab Three-point percentage minus the rate expected from shot quality. \cr
-      avgdefensivehandheight \tab character \tab Average height of the closest defender's hand on the player's shots. \cr
-      avgdefenderballdistance \tab character \tab Average distance from the closest defender to the ball at the shot. \cr
-      avgshooterspeed \tab character \tab Average speed of the shooter at the shot. \cr
-      avgrotationdegrees \tab character \tab Average rotation of the shooter's body at the shot, in degrees. \cr
+      avgdefensivehandheight \tab character \tab Average defensive hand height on the player's shots, in the API's tracking units. \cr
+      avgdefenderballdistance \tab character \tab Average defender-to-ball distance on the player's shots, in the API's tracking units. \cr
+      avgshooterspeed \tab character \tab Average shooter speed on the player's shots, in the API's tracking units. \cr
+      avgrotationdegrees \tab character \tab Average rotation on the player's shots, in degrees, as the API publishes it. \cr
       avgdefenderpressurescore \tab character \tab Average defender pressure score on the player's shots. \cr
       avgshotquality_rank \tab character \tab Rank in avgshotquality. \cr
       avgmadeshotquality_rank \tab character \tab Rank in avgmadeshotquality. \cr
