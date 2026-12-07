@@ -121,21 +121,21 @@ head(flags[flags$is_second_chance_play %in% TRUE, c("text", "sc_play_pts")])
 #> 6 Sabrina Ionescu misses 19-foot pullup jump shot           0
 pbp <- load_wbb_pbp(2025)
 wbb_second_chance_plays(pbp[pbp$game_id == 401724564, ])
-#> # A tibble: 319 × 76
-#>    game_play_number      id sequence_number type_id type_text   text  away_score
-#>               <int>   <dbl>           <int>   <int> <chr>       <chr>      <int>
-#>  1                1 4.02e17       101905601     558 JumpShot    Nata…          0
-#>  2                2 4.02e17       101906001     586 Offensive … Jasm…          0
-#>  3                3 4.02e17       101906301     598 Lost Ball … Hann…          0
-#>  4                4 4.02e17       101906303     607 Steal       Alys…          0
-#>  5                5 4.02e17       101906802     572 LayUpShot   Reni…          0
-#>  6                6 4.02e17       101907301     587 Defensive … Hann…          0
-#>  7                7 4.02e17       101907702     519 PersonalFo… Foul…          0
-#>  8                8 4.02e17       101908101     598 Lost Ball … Jasm…          0
-#>  9                9 4.02e17       101908103     607 Steal       Alys…          0
-#> 10               10 4.02e17       101909002     558 JumpShot    Lexi…          0
+#> # A tibble: 319 × 78
+#>    game_play_number id        sequence_number type_id type_text text  away_score
+#>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
+#>  1                1 40172456…       101905601     558 JumpShot  Nata…          0
+#>  2                2 40172456…       101906001     586 Offensiv… Jasm…          0
+#>  3                3 40172456…       101906301     598 Lost Bal… Hann…          0
+#>  4                4 40172456…       101906303     607 Steal     Alys…          0
+#>  5                5 40172456…       101906802     572 LayUpShot Reni…          0
+#>  6                6 40172456…       101907301     587 Defensiv… Hann…          0
+#>  7                7 40172456…       101907702     519 Personal… Foul…          0
+#>  8                8 40172456…       101908101     598 Lost Bal… Jasm…          0
+#>  9                9 40172456…       101908103     607 Steal     Alys…          0
+#> 10               10 40172456…       101909002     558 JumpShot  Lexi…          0
 #> # ℹ 309 more rows
-#> # ℹ 69 more variables: home_score <int>, period_number <int>,
+#> # ℹ 71 more variables: home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, team_id <int>, athlete_id_1 <int>, wallclock <chr>,
 #> #   shooting_play <lgl>, athlete_id_2 <int>, game_id <int>, season <int>,

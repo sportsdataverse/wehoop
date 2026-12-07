@@ -96,7 +96,7 @@ c(plays = nrow(plays), games = nrow(outcomes),
   home_win_rate = round(mean(outcomes$home_win), 3),
   mean_home_win_prob = round(mean(plays$home_win_prob), 3))
 #>              plays              games      home_win_rate mean_home_win_prob 
-#>        2824090.000           6011.000              0.625              0.626
+#>        2824090.000           6011.000              0.625              0.630
 ```
 
 The mean predicted probability sitting close to the realized home win
@@ -126,7 +126,7 @@ plays |>
 #> # A tibble: 1 × 4
 #>   brier_in_game brier_baseline brier_pregame_prior skill_vs_baseline
 #>           <dbl>          <dbl>               <dbl>             <dbl>
-#> 1         0.104          0.234               0.164             0.557
+#> 1         0.101          0.234               0.164             0.568
 ```
 
 As reported in the model card for the same season, the in-game Brier
@@ -150,7 +150,7 @@ calib <- plays |>
 
 # Mean absolute gap between predicted and observed across the 20 bins
 mean(abs(calib$predicted - calib$observed))
-#> [1] 0.01343012
+#> [1] 0.01017752
 ```
 
 ``` r
@@ -189,10 +189,10 @@ plays |>
 #> # A tibble: 4 × 3
 #>   period_number  plays  brier
 #>           <int>  <int>  <dbl>
-#> 1             1 657110 0.147 
-#> 2             2 695290 0.121 
-#> 3             3 711492 0.0943
-#> 4             4 740981 0.0554
+#> 1             1 657110 0.145 
+#> 2             2 695290 0.118 
+#> 3             3 711492 0.0913
+#> 4             4 740981 0.0537
 ```
 
 ### Does it work on an era it never saw?
@@ -231,9 +231,9 @@ comeback <- plays |>
 
 comeback
 #> # A tibble: 1 × 6
-#>     game_id winner_low last_play_gap home           away   final  
-#>       <int>      <dbl>         <dbl> <chr>          <chr>  <chr>  
-#> 1 401827301    0.00307        0.0262 Oklahoma State Baylor 68 - 77
+#>     game_id winner_low last_play_gap home      away     final   
+#>       <int>      <dbl>         <dbl> <chr>     <chr>    <chr>   
+#> 1 401825222   0.000992        0.0128 Minnesota Maryland 99 - 100
 ```
 
 ``` r

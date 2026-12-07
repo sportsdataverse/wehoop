@@ -50,7 +50,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_season_types(season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Season Types Index ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:44:43 UTC
+#> ℹ Data updated: 2026-12-07 15:21:25 UTC
 #> # A tibble: 4 × 4
 #>   league                    season season_type ref                              
 #>   <chr>                      <int>       <int> <chr>                            

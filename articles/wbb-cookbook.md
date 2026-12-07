@@ -65,7 +65,7 @@ espn_wbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
-#> 1 Overall Record <df [30 × 2]> 6-2     total
+#> 1 Overall Record <df [30 × 2]> 6-3     total
 #> 
 #> $NextEvent
 #> # A tibble: 1 × 4
@@ -77,7 +77,7 @@ espn_wbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
-#> 1 1st in Big Ten  
+#> 1 11th in Big Ten 
 #> 
 #> $Coaches
 #> data frame with 0 columns and 0 rows
@@ -193,24 +193,25 @@ espn_wbb_player_info(athlete_id = athlete_id)            # bio
 #> $Draft
 #> # A tibble: 0 × 0
 espn_wbb_player_gamelog(athlete_id = athlete_id, season = most_recent_wbb_season())
-#> # A tibble: 8 × 28
+#> # A tibble: 9 × 29
 #>   athlete_id season id     week  at_vs game_date score home_team_id away_team_id
 #>   <chr>       <int> <chr>  <chr> <chr> <chr>     <chr> <chr>        <chr>       
-#> 1 5239976      2027 40192… 4     vs    2026-11-… 85-67 2509         2630        
-#> 2 5239976      2027 40191… 4     vs    2026-11-… 110-… 2509         93          
-#> 3 5239976      2027 40191… 3     vs    2026-11-… 58-57 2641         2509        
-#> 4 5239976      2027 40191… 3     vs    2026-11-… 63-50 52           2509        
-#> 5 5239976      2027 40192… 2     vs    2026-11-… 70-61 2509         2535        
-#> 6 5239976      2027 40192… 2     vs    2026-11-… 73-50 2509         2546        
-#> 7 5239976      2027 40192… 1     vs    2026-11-… 83-73 2509         2199        
-#> 8 5239976      2027 40192… 1     vs    2026-11-… 81-73 2509         85          
-#> # ℹ 19 more variables: home_team_score <chr>, away_team_score <chr>,
+#> 1 5239976      2027 40192… 5     vs    2026-12-… 85-73 2509         135         
+#> 2 5239976      2027 40192… 4     vs    2026-11-… 85-67 2509         2630        
+#> 3 5239976      2027 40191… 4     vs    2026-11-… 110-… 2509         93          
+#> 4 5239976      2027 40191… 3     vs    2026-11-… 58-57 2641         2509        
+#> 5 5239976      2027 40191… 3     vs    2026-11-… 63-50 52           2509        
+#> 6 5239976      2027 40192… 2     vs    2026-11-… 70-61 2509         2535        
+#> 7 5239976      2027 40192… 2     vs    2026-11-… 73-50 2509         2546        
+#> 8 5239976      2027 40192… 1     vs    2026-11-… 83-73 2509         2199        
+#> 9 5239976      2027 40192… 1     vs    2026-11-… 81-73 2509         85          
+#> # ℹ 20 more variables: home_team_score <chr>, away_team_score <chr>,
 #> #   game_result <chr>, league_name <chr>, league_abbreviation <chr>,
 #> #   league_short_name <chr>, team_id <chr>, team_uid <chr>,
 #> #   team_abbreviation <chr>, team_logo <chr>, team_is_all_star <chr>,
 #> #   opponent_id <chr>, opponent_uid <chr>, opponent_display_name <chr>,
 #> #   opponent_abbreviation <chr>, opponent_logo <chr>, opponent_logo_dark <chr>,
-#> #   event_id <chr>, event_note <chr>
+#> #   opponent_rank <chr>, event_id <chr>, event_note <chr>
 espn_wbb_player_career_stats(athlete_id = athlete_id)    # career rollup, long format
 #> # A tibble: 87 × 17
 #>    league   athlete_id stat_type_id split_id split_name split_type category_name
@@ -262,7 +263,7 @@ net |>
   head(25)
 #> Error in `select()`:
 #> ! Can't select columns that don't exist.
-#> ✖ Column `team` doesn't exist.
+#> ✖ Column `rank` doesn't exist.
 ```
 
 The grammar lesson: a prefix is a compressed paragraph. The moment you
@@ -474,16 +475,16 @@ espn_wbb_standings(year = season)
 #> # A tibble: 363 × 87
 #>    team_id team             conference avgpointsagainst avgpointsfor gamesbehind
 #>      <int> <chr>            <chr>                 <dbl>        <dbl>       <dbl>
-#>  1    2803 Bryant Bulldogs  America E…             49.4         60.2         0  
-#>  2     399 UAlbany Great D… America E…             66.8         66.3         0.5
-#>  3    2885 NJIT Highlanders America E…             55.4         57.2         1  
-#>  4    2066 Binghamton Bear… America E…             60.7         64.4         1  
-#>  5     261 Vermont Catamou… America E…             64.4         70.8         1.5
-#>  6     160 New Hampshire W… America E…             56.7         65.8         2.5
-#>  7    2378 UMBC Retrievers  America E…             59.4         72.2         2.5
-#>  8     311 Maine Black Bea… America E…             69.8         63.4         3  
-#>  9    2349 UMass Lowell Ri… America E…             66.1         64.2         3  
-#> 10     242 Rice Owls        American …             52           69.6         0  
+#>  1    2803 Bryant Bulldogs  America E…             48           62.3         0  
+#>  2     399 UAlbany Great D… America E…             66.5         66.3         0.5
+#>  3    2885 NJIT Highlanders America E…             54.9         56.7         1.5
+#>  4    2066 Binghamton Bear… America E…             62.3         64.8         1.5
+#>  5     160 New Hampshire W… America E…             52.6         66           2  
+#>  6    2349 UMass Lowell Ri… America E…             62.4         63.9         2.5
+#>  7     261 Vermont Catamou… America E…             64.9         69.3         2.5
+#>  8     311 Maine Black Bea… America E…             69.4         63.4         3.5
+#>  9    2378 UMBC Retrievers  America E…             60.1         71.1         3.5
+#> 10     242 Rice Owls        American …             54           69.5         0  
 #> # ℹ 353 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,
 #> #   pointdifferential <chr>, pointsagainst <dbl>, pointsfor <dbl>,

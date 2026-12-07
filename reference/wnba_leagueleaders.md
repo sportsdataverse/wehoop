@@ -102,7 +102,9 @@ Other WNBA Leaders Functions:
 [`wnba_alltimeleadersgrids()`](https://wehoop.sportsdataverse.org/reference/wnba_alltimeleadersgrids.md),
 [`wnba_assistleaders()`](https://wehoop.sportsdataverse.org/reference/wnba_assistleaders.md),
 [`wnba_assisttracker()`](https://wehoop.sportsdataverse.org/reference/wnba_assisttracker.md),
-[`wnba_homepagewidget()`](https://wehoop.sportsdataverse.org/reference/wnba_homepagewidget.md)
+[`wnba_gravityleaders()`](https://wehoop.sportsdataverse.org/reference/wnba_gravityleaders.md),
+[`wnba_homepagewidget()`](https://wehoop.sportsdataverse.org/reference/wnba_homepagewidget.md),
+[`wnba_shotqualityleaders()`](https://wehoop.sportsdataverse.org/reference/wnba_shotqualityleaders.md)
 
 ## Author
 

@@ -43,8 +43,8 @@ Saiem Gilani
 # \donttest{
   espn_wbb_venues()
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Venues from ESPN.com ───────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:44:52 UTC
-#> # A tibble: 980 × 9
+#> ℹ Data updated: 2026-12-07 15:21:36 UTC
+#> # A tibble: 981 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl>  <lgl>
 #>  1 NA       NA    NA        NA           NA                  NA NA     NA   
@@ -57,7 +57,7 @@ Saiem Gilani
 #>  8 NA       NA    NA        NA           NA                  NA NA     NA   
 #>  9 NA       NA    NA        NA           NA                  NA NA     NA   
 #> 10 NA       NA    NA        NA           NA                  NA NA     NA   
-#> # ℹ 970 more rows
+#> # ℹ 971 more rows
 #> # ℹ 1 more variable: images_url <chr>
 # }
 ```

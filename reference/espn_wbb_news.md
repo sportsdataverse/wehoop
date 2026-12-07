@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:44:36 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Head… Texas u… Texas is u… 2026-11-… FALSE   NA     https:/… 54       
-#> 2  5.06e7 Story Breakin… How did th… 2026-11-… FALSE   ESPN   https:/… 54       
-#> 3  5.06e7 Head… LSU hir… LSU presid… 2026-11-… FALSE   Alex … https:/… 23       
-#> 4  5.06e7 Head… Fired G… MaChelle J… 2026-11-… FALSE   NA     https:/… 54       
-#> 5  5.05e7 Story Highlig… Relive all… 2026-11-… FALSE   Charl… https:/… 54       
+#> ℹ Data updated: 2026-12-07 15:21:15 UTC
+#> # A tibble: 5 × 8
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50710663 Media Wake Forest D… Wake Fores… 2026-12-… FALSE   https:/… 54       
+#> 2 50710352 Media Cali Smallwoo… Smallwood … 2026-12-… FALSE   https:/… 54       
+#> 3 50709790 Recap No. 10 UCLA o… — Sienna B… 2026-12-… FALSE   http://… 54       
+#> 4 50709584 Media Sam Houston B… Sam Housto… 2026-12-… FALSE   https:/… 54       
+#> 5 50709572 Media UCLA Bruins v… UCLA Bruin… 2026-12-… FALSE   https:/… 54       
 # }
 ```

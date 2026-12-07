@@ -21,7 +21,7 @@
 
 The goal of [**`wehoop`**](https://wehoop.sportsdataverse.org/) is to
 provide tools for working with women’s college and professional
-basketball data. It exports 776 functions: live wrappers for ESPN, the
+basketball data. It exports 778 functions: live wrappers for ESPN, the
 WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop
 Stats, Bart Torvik, official.nba.com and eight international data
 providers, plus 112 `load_*()` functions that read pre-built season
@@ -123,7 +123,8 @@ reference](https://wehoop.sportsdataverse.org/reference/index.html).
 - **WNBA Stats API**
   ([`wnba_*`](https://wehoop.sportsdataverse.org/reference/index.html#wnba-stats-data-functions)):
   stats.wnba.com box scores, play-by-play, league dashboards, player and
-  team splits, shot charts and lineups.
+  team splits, shot charts, lineups and the “Inside the Game” shot
+  quality and gravity leaders (2025 onward).
 - **WNBA officiating**
   ([`wnba_referee_assignments()`](https://wehoop.sportsdataverse.org/reference/index.html#wnba-officiating-functions)):
   official.nba.com’s daily referee assignments.

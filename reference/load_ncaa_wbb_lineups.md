@@ -896,7 +896,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_pbp(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 801,036 × 87
+#> # A tibble: 981,022 × 142
 #>    game_date  home         away   period clock game_time game_seconds home_score
 #>    <chr>      <chr>        <chr>   <int> <chr> <chr>            <int>      <int>
 #>  1 11/02/2026 Colorado St. Linde…      1 09:58 00:02                2          0
@@ -909,8 +909,8 @@ Saiem Gilani
 #>  8 11/02/2026 Colorado St. Linde…      1 08:51 01:09               69          2
 #>  9 11/02/2026 Colorado St. Linde…      1 08:35 01:25               85          4
 #> 10 11/02/2026 Colorado St. Linde…      1 08:06 01:54              114          4
-#> # ℹ 801,026 more rows
-#> # ℹ 79 more variables: away_score <int>, event_team <chr>,
+#> # ℹ 981,012 more rows
+#> # ℹ 134 more variables: away_score <int>, event_team <chr>,
 #> #   event_description <chr>, player_1 <chr>, player_2 <chr>, event_type <chr>,
 #> #   event_result <chr>, shot_value <int>, event_length <int>, poss_num <int>,
 #> #   poss_team <chr>, poss_length <int>, is_transition <lgl>, home_1 <chr>,
@@ -921,7 +921,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_shots(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 183,631 × 19
+#> # A tibble: 226,219 × 19
 #>    season team_id     shooter_id shot_x shot_y dist_ft shot_zone shot_type made 
 #>     <int> <chr>       <chr>       <dbl>  <dbl>   <dbl> <chr>     <chr>     <lgl>
 #>  1   2027 Colorado S… SoSene        3.5   0.64    3.56 rim       unknown   TRUE 
@@ -934,7 +934,7 @@ Saiem Gilani
 #>  8   2027 Lindenwood  CaDykstra     4.5   1.58    4.77 paint     unknown   FALSE
 #>  9   2027 Lindenwood  BrRucker      4    25.1    25.4  abovebre… unknown   TRUE 
 #> 10   2027 Colorado S… CaRunner     -3    10.0    10.5  paint     unknown   FALSE
-#> # ℹ 183,621 more rows
+#> # ℹ 226,209 more rows
 #> # ℹ 10 more variables: point_value <int>, period <int>, sec_left <dbl>,
 #> #   source <chr>, contest_id <int>, ncaa_team_id <int>, espn_team_id <int>,
 #> #   shooter_player_id <int>, shooter_clean_name <chr>, espn_game_id <int>
@@ -943,7 +943,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_lineups(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 76,907 × 77
+#> # A tibble: 94,310 × 77
 #>    lineup_key   date  location_type team  team_year opponent lineup_id start_min
 #>    <chr>        <chr> <chr>         <chr>     <int> <chr>    <chr>         <dbl>
 #>  1 7728faec663… 2026… Home          Colo…      2026 Lindenw… BrBowman…      0   
@@ -956,7 +956,7 @@ Saiem Gilani
 #>  8 79928848d36… 2026… Home          Colo…      2026 Lindenw… AlRoden_…     29.9 
 #>  9 fe63496880e… 2026… Home          Colo…      2026 Lindenw… CaKramer…     30   
 #> 10 b0eb5d91195… 2026… Home          Colo…      2026 Lindenw… AlRoden_…     32.4 
-#> # ℹ 76,897 more rows
+#> # ℹ 94,300 more rows
 #> # ℹ 69 more variables: end_min <dbl>, duration_mins <dbl>, player_1 <chr>,
 #> #   player_2 <chr>, player_3 <chr>, player_4 <chr>, player_5 <chr>,
 #> #   players_in <chr>, players_out <chr>, start_scored <int>,
@@ -968,7 +968,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_matchup_stints(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 64,311 × 33
+#> # A tibble: 78,670 × 33
 #>    contest_id season game_date  home   away  game_stint_num period start_seconds
 #>         <int>  <int> <chr>      <chr>  <chr>          <int>  <int>         <int>
 #>  1    6607281   2027 11/02/2026 Color… Lind…              1      1             2
@@ -981,7 +981,7 @@ Saiem Gilani
 #>  8    6607281   2027 11/02/2026 Color… Lind…              8      1           461
 #>  9    6607281   2027 11/02/2026 Color… Lind…              9      1           510
 #> 10    6607281   2027 11/02/2026 Color… Lind…             10      1           520
-#> # ℹ 64,301 more rows
+#> # ℹ 78,660 more rows
 #> # ℹ 25 more variables: end_seconds <int>, duration_seconds <int>,
 #> #   matchup_key <chr>, home_lineup_key <chr>, away_lineup_key <chr>,
 #> #   home_lineup <chr>, away_lineup <chr>, end_home_score <int>,
@@ -993,7 +993,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_possessions(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 225,983 × 56
+#> # A tibble: 277,882 × 56
 #>    game_date  home   away  period poss_num poss_team home_1 home_2 home_3 home_4
 #>    <chr>      <chr>  <chr>  <int>    <int> <chr>     <chr>  <chr>  <chr>  <chr> 
 #>  1 11/02/2026 Color… Lind…      1        1 Lindenwo… CAITL… CAMRY… KLOE.… MCKEN…
@@ -1006,7 +1006,7 @@ Saiem Gilani
 #>  8 11/02/2026 Color… Lind…      1        8 Colorado… CAITL… CAMRY… KLOE.… MCKEN…
 #>  9 11/02/2026 Color… Lind…      1        9 Lindenwo… CAITL… CAMRY… KLOE.… MCKEN…
 #> 10 11/02/2026 Color… Lind…      1       10 Colorado… CAITL… CAMRY… KLOE.… MCKEN…
-#> # ℹ 225,973 more rows
+#> # ℹ 277,872 more rows
 #> # ℹ 46 more variables: home_5 <chr>, away_1 <chr>, away_2 <chr>, away_3 <chr>,
 #> #   away_4 <chr>, away_5 <chr>, home_score <int>, away_score <int>, pts <int>,
 #> #   is_assisted <int>, is_transition <int>, is_garbage_time <int>,
@@ -1046,7 +1046,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_player_box(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 33,212 × 125
+#> # A tibble: 40,803 × 125
 #>    game_date home  away  team  player  mins o_poss   pts   orb   drb   ast   stl
 #>    <chr>     <chr> <chr> <chr> <chr>  <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
 #>  1 11/02/20… Colo… Lind… Colo… ALLIE…  6.38     11     0     0     0     0     0
@@ -1059,7 +1059,7 @@ Saiem Gilani
 #>  8 11/02/20… Colo… Lind… Colo… MCKEN… 32.5      52    12     0     2     0     2
 #>  9 11/02/20… Colo… Lind… Colo… OLIVI…  1.82      3     0     0     0     0     0
 #> 10 11/02/20… Colo… Lind… Colo… SOPHI… 16.1      26     4     5     1     0     2
-#> # ℹ 33,202 more rows
+#> # ℹ 40,793 more rows
 #> # ℹ 113 more variables: blk <dbl>, tov <dbl>, pf <dbl>, ts_pct <dbl>,
 #> #   efg_pct <dbl>, fgm <dbl>, fga <dbl>, fg_pct <dbl>, tpm <dbl>, tpa <dbl>,
 #> #   tp_pct <dbl>, ftm <dbl>, fta <dbl>, ft_pct <dbl>, rimm <dbl>, rima <dbl>,
@@ -1070,7 +1070,7 @@ Saiem Gilani
 # \donttest{
   try(load_ncaa_wbb_team_box(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 3,104 × 81
+#> # A tibble: 3,834 × 81
 #>    home   away  team   mins o_mins d_mins o_poss d_poss  ortg  drtg netrtg   pts
 #>    <chr>  <chr> <chr> <dbl>  <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl>  <dbl> <dbl>
 #>  1 Color… Lind… Colo…  39.8   17.8   21.9     65     68  96.9  67.6   29.3    63
@@ -1083,7 +1083,7 @@ Saiem Gilani
 #>  8 Louis… Lind… Loui…  39.7   16.4   23.3     70     70 101.   50     51.4    71
 #>  9 Linde… Step… Lind…  39.0   18.2   20.8     75     77 128    61.0   67.0    96
 #> 10 Linde… Step… Step…  39.0   20.8   18.2     77     75  61.0 128    -67.0    47
-#> # ℹ 3,094 more rows
+#> # ℹ 3,824 more rows
 #> # ℹ 69 more variables: d_pts <dbl>, fga <dbl>, d_fga <dbl>, fgm <dbl>,
 #> #   d_fgm <dbl>, tpa <dbl>, d_tpa <dbl>, tpm <dbl>, d_tpm <dbl>, fta <dbl>,
 #> #   d_fta <dbl>, ftm <dbl>, d_ftm <dbl>, rima <dbl>, d_rima <dbl>, rimm <dbl>,
@@ -1094,20 +1094,20 @@ Saiem Gilani
 # \donttest{
   try(load_ncaa_wbb_rosters(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 7,336 × 4
+#> # A tibble: 7,637 × 4
 #>    season team               player               games
 #>     <int> <chr>              <chr>                <int>
 #>  1   2027 A&M-Corpus Christi ANDJELA.MAROJEVIC        2
-#>  2   2027 A&M-Corpus Christi ANDREA.CHIQUEMBA         6
-#>  3   2027 A&M-Corpus Christi ASHA.WALKER              6
-#>  4   2027 A&M-Corpus Christi CAITLIN.LORD             6
-#>  5   2027 A&M-Corpus Christi CARMEN.SÁNCHEZRAMOS      5
-#>  6   2027 A&M-Corpus Christi CHELSY.SINGLETON         6
-#>  7   2027 A&M-Corpus Christi LAURA.FRANCES.WILLIS     6
-#>  8   2027 A&M-Corpus Christi LORI.ZLATOPER            6
-#>  9   2027 A&M-Corpus Christi LYNN.RIETH               4
-#> 10   2027 A&M-Corpus Christi NADIA.MERINO.RUIZ        1
-#> # ℹ 7,326 more rows
+#>  2   2027 A&M-Corpus Christi ANDREA.CHIQUEMBA         8
+#>  3   2027 A&M-Corpus Christi ASHA.WALKER              8
+#>  4   2027 A&M-Corpus Christi CAITLIN.LORD             8
+#>  5   2027 A&M-Corpus Christi CARMEN.SÁNCHEZRAMOS      7
+#>  6   2027 A&M-Corpus Christi CHELSY.SINGLETON         8
+#>  7   2027 A&M-Corpus Christi LAURA.FRANCES.WILLIS     8
+#>  8   2027 A&M-Corpus Christi LORI.ZLATOPER            8
+#>  9   2027 A&M-Corpus Christi LYNN.RIETH               6
+#> 10   2027 A&M-Corpus Christi NADIA.MERINO.RUIZ        2
+#> # ℹ 7,627 more rows
 # }
 # \donttest{
   try(load_ncaa_wbb_team_rosters(seasons = most_recent_wbb_season()))
@@ -1132,7 +1132,7 @@ Saiem Gilani
 # \donttest{
   try(load_ncaa_wbb_schedule(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 1,552 × 7
+#> # A tibble: 1,917 × 7
 #>    contest_id game_date  home          away         home_score away_score season
 #>         <int> <chr>      <chr>         <chr>             <int>      <int>  <int>
 #>  1    6607281 11/02/2026 Colorado St.  Lindenwood           63         46   2027
@@ -1145,7 +1145,7 @@ Saiem Gilani
 #>  8    6607300 11/21/2026 Evansville    Lindenwood           57         51   2027
 #>  9    6607309 11/24/2026 Lindenwood    Western Mic…         36         65   2027
 #> 10    6607314 11/25/2026 Cleveland St. Lindenwood           62         54   2027
-#> # ℹ 1,542 more rows
+#> # ℹ 1,907 more rows
 # }
 # \donttest{
   try(load_ncaa_wbb_team_ids(seasons = most_recent_wbb_season()))

@@ -140,7 +140,7 @@ lists every function in this family.
   # The first 10 matches: parsing the whole season takes about 3 s of CPU.
   try(nbl_rosetta_matches(season = 2026, season_type = "regular", limit = 10))
 #> ── NBL Rosetta matches from prod.rosetta.nbl.com.au ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:46:56 UTC
+#> ℹ Data updated: 2026-12-07 15:24:14 UTC
 #> # A tibble: 10 × 59
 #>    org   match_id  external_media_id date_updated start_time start_time_datetime
 #>    <chr> <chr>     <chr>             <chr>        <chr>      <chr>              
@@ -153,7 +153,7 @@ lists every function in this family.
 #>  7 wnbl  c1ea5935… 68804844          2026-10-15T… 2026-02-1… 2026-02-14T05:00:00
 #>  8 wnbl  ba4fba3e… 61388477          2026-10-15T… 2026-02-0… 2026-02-08T07:30:00
 #>  9 wnbl  ba4b6c4d… 61388481          2026-10-15T… 2026-02-0… 2026-02-08T01:30:00
-#> 10 wnbl  ba280ba5… 61388475          2026-10-15T… 2026-02-0… 2026-02-07T08:00:00
+#> 10 wnbl  ba280ba5… 61388475          2026-12-02T… 2026-02-0… 2026-02-07T08:00:00
 #> # ℹ 53 more variables: round <chr>, match_type <chr>, match_status <chr>,
 #> #   status <chr>, home_score <int>, away_score <int>, attendance <int>,
 #> #   match_slug <chr>, match_title <chr>, venue_id <chr>,

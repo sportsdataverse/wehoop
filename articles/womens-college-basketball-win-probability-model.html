@@ -270,7 +270,7 @@ excluded.</p>
 <span>  home_win_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">outcomes</span><span class="op">$</span><span class="va">home_win</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>,</span>
 <span>  mean_home_win_prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">plays</span><span class="op">$</span><span class="va">home_win_prob</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              plays              games      home_win_rate mean_home_win_prob </span></span>
-<span><span class="co">#&gt;        2824090.000           6011.000              0.625              0.626</span></span></code></pre></div>
+<span><span class="co">#&gt;        2824090.000           6011.000              0.625              0.630</span></span></code></pre></div>
 <p>The mean predicted probability sitting close to the realized home win
 rate is the first, coarsest calibration check. Home-court advantage in
 college basketball is large, and both numbers reflect it.</p>
@@ -298,7 +298,7 @@ baseline to beat.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">#&gt;   brier_in_game brier_baseline brier_pregame_prior skill_vs_baseline</span></span>
 <span><span class="co">#&gt;           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>         0.104          0.234               0.164             0.557</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>         0.101          0.234               0.164             0.568</span></span></code></pre></div>
 <p>As reported in the model card for the same season, the in-game Brier
 score is 0.1045 against a baseline of 0.2341, and the pregame prior
 alone scores 0.1638. The in-game model beating its own prior is the
@@ -319,7 +319,7 @@ calibrated model’s points fall on the diagonal.</p>
 <span></span>
 <span><span class="co"># Mean absolute gap between predicted and observed across the 20 bins</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">calib</span><span class="op">$</span><span class="va">predicted</span> <span class="op">-</span> <span class="va">calib</span><span class="op">$</span><span class="va">observed</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.01343012</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.01017752</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">calib</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">predicted</span>, <span class="va">observed</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_abline</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="st">"dashed"</span>, color <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -349,10 +349,10 @@ should fall period by period.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 3</span></span></span>
 <span><span class="co">#&gt;   period_number  plays  brier</span></span>
 <span><span class="co">#&gt;           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>             1 <span style="text-decoration: underline;">657</span>110 0.147 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>             2 <span style="text-decoration: underline;">695</span>290 0.121 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>             3 <span style="text-decoration: underline;">711</span>492 0.094<span style="text-decoration: underline;">3</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>             4 <span style="text-decoration: underline;">740</span>981 0.055<span style="text-decoration: underline;">4</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>             1 <span style="text-decoration: underline;">657</span>110 0.145 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>             2 <span style="text-decoration: underline;">695</span>290 0.118 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>             3 <span style="text-decoration: underline;">711</span>492 0.091<span style="text-decoration: underline;">3</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>             4 <span style="text-decoration: underline;">740</span>981 0.053<span style="text-decoration: underline;">7</span></span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="does-it-work-on-an-era-it-never-saw">Does it work on an era it never saw?<a class="anchor" aria-label="anchor" href="#does-it-work-on-an-era-it-never-saw"></a>
@@ -391,9 +391,9 @@ already agree with the result.</p>
 <span></span>
 <span><span class="va">comeback</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
-<span><span class="co">#&gt;     game_id winner_low last_play_gap home           away   final  </span></span>
-<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 401<span style="text-decoration: underline;">827</span>301    0.003<span style="text-decoration: underline;">07</span>        0.026<span style="text-decoration: underline;">2</span> Oklahoma State Baylor 68 - 77</span></span></code></pre></div>
+<span><span class="co">#&gt;     game_id winner_low last_play_gap home      away     final   </span></span>
+<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 401<span style="text-decoration: underline;">825</span>222   0.000<span style="text-decoration: underline;">992</span>        0.012<span style="text-decoration: underline;">8</span> Minnesota Maryland 99 - 100</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plays</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game_id</span> <span class="op">==</span> <span class="va">comeback</span><span class="op">$</span><span class="va">game_id</span><span class="op">)</span> <span class="op">|&gt;</span></span>

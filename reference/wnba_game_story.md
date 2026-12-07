@@ -250,9 +250,6 @@ frames <- lapply(
   function(x) x[x$game_id == gid, ]
 )
 wbb_game_story(frames[[1]], frames[[2]], frames[[3]])$moment
-#> Warning: Play ids arrived as doubles past 2^53, so they are already rounded.
-#> ℹ The .rds releases store them that way; an integer64 or character id stays
-#>   exact.
 #> # A tibble: 1 × 12
 #>     game_id play_id order period clock team_id text    wpa winner_wpa home_score
 #>       <int> <chr>   <int>  <int> <chr>   <int> <chr> <dbl>      <dbl>      <int>

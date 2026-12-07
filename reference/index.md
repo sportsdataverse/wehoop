@@ -1409,6 +1409,11 @@ Functions exported by wehoop to access WNBA Stats API Data
 
   **Get WNBA Stats API Game Rotation**
 
+- [`wnba_gravityleaders()`](https://wehoop.sportsdataverse.org/reference/wnba_gravityleaders.md)
+  :
+
+  **Get WNBA Stats API Gravity Leaders**
+
 - [`wnba_homepagewidget()`](https://wehoop.sportsdataverse.org/reference/wnba_homepagewidget.md)
   :
 
@@ -1684,6 +1689,11 @@ Functions exported by wehoop to access WNBA Stats API Data
   :
 
   **Get WNBA Stats API Shot Chart for Lineups**
+
+- [`wnba_shotqualityleaders()`](https://wehoop.sportsdataverse.org/reference/wnba_shotqualityleaders.md)
+  :
+
+  **Get WNBA Stats API Shot Quality Leaders**
 
 - [`wnba_stats`](https://wehoop.sportsdataverse.org/reference/wnba_stats.md)
   [`wehoop_wnba_stats`](https://wehoop.sportsdataverse.org/reference/wnba_stats.md)

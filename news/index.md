@@ -138,6 +138,27 @@
   The parity test adds WNBA 401736153 (2025) and WBB 401824213
   (2025-26).
 
+#### **WNBA “Inside the Game” leaders**
+
+- [`wnba_shotqualityleaders()`](https://wehoop.sportsdataverse.org/reference/wnba_shotqualityleaders.md)
+  returns each qualified player’s season shot quality
+  (`stats.wnba.com/stats/shotqualityleaders`): average shot quality of
+  all, made and missed attempts, by two and three, field-goal percentage
+  against the expected rate and the defender context of the shots, each
+  with a rank.
+- [`wnba_gravityleaders()`](https://wehoop.sportsdataverse.org/reference/wnba_gravityleaders.md)
+  returns each qualified player’s season gravity
+  (`stats.wnba.com/stats/gravityleaders`), in total and on/off the ball
+  on the perimeter and in the interior, with the tracking frames behind
+  each score and per-game minutes, points, rebounds and assists.
+- Both start with the 2025 season (2023 and 2024 return HTTP 500) and
+  come for the regular season and the playoffs. `team_id` (default
+  `'0'`, all teams; `''` or `NULL` also mean all) keeps one team’s
+  players. The API returns qualified players only and no parameter lifts
+  the cut. The other “Inside the Game” endpoints (leverage, zone
+  defense, handle score, dunk score) return HTTP 500 for every WNBA
+  season, so wehoop does not wrap them.
+
 #### **International basketball**
 
 - New wrappers mirroring sportsdataverse-py’s international basketball
@@ -833,7 +854,7 @@ raises the `httr2` and `testthat` floors (see Dependencies).
   ([\#88](https://github.com/sportsdataverse/wehoop/issues/88)), a
   companion-package section, and one line per function family. The
   README, vignettes and contributor guides give the current counts (180
-  ESPN wrappers, 776 exports, 112 `load_*()` loaders).
+  ESPN wrappers, 778 exports, 112 `load_*()` loaders).
 - [`load_ncaa_wbb_rapm_within_team()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_lineups.md)
   documented `rapm_net` as `rapm_off + rapm_def`. The data has
   `rapm_net = rapm_off - rapm_def`, because `rapm_def` is on a
