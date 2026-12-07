@@ -16,11 +16,12 @@ wnba_shotqualityleaders(
 \item{league_id}{League - default: '10'.}
 
 \item{season}{Season - 4-digit year (e.g. 2025); default: \code{\link[=most_recent_wnba_season]{most_recent_wnba_season()}}.
-2025 is the first season with data.}
+2025 is the first season with data. The default moves to the new year on
+May 1, before that season has any games.}
 
 \item{season_type}{Season Type - Regular Season, Playoffs}
 
-\item{team_id}{Team ID - default: '0' (all teams; '' also means all). A WNBA team ID (e.g.
+\item{team_id}{Team ID - default: '0' (all teams; '' or NULL also mean all). A WNBA team ID (e.g.
 '1611661321') keeps that team's players.}
 
 \item{...}{Additional arguments passed to an underlying function like httr.}
@@ -102,7 +103,8 @@ player's attempts, made and missed, by two and three, field-goal percentage
 against the expected rate, and the average defender context of the shots,
 each with the player's rank.
 
-The data starts with the 2025 season; 2024 and earlier return HTTP 500.
+The data starts with the 2025 season (2023 and 2024 return HTTP 500). A
+season with no rows gives a 0-row tibble with no columns.
 }
 \details{
 Only qualified players are returned: the API applies a minimum server-side,

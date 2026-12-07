@@ -53,10 +53,14 @@ test_that("wnba_gravityleaders parses the leaders array and sends TeamID", {
   expect_equal(x$GravityLeaders$teamid, "1611661321")
   wnba_gravityleaders(season = 2025, team_id = "")
   wnba_gravityleaders(season = 2025, team_id = "1611661321")
+  wnba_gravityleaders(season = 2025, team_id = NULL)
+  wnba_gravityleaders(season = 2025, team_id = 1611661321)
   expect_match(seen$urls[[1]], "gravityleaders?", fixed = TRUE)
   expect_match(seen$urls[[1]], "TeamID=0")
   expect_match(seen$urls[[2]], "TeamID=0")
   expect_match(seen$urls[[3]], "TeamID=1611661321")
+  expect_match(seen$urls[[4]], "TeamID=0")
+  expect_match(seen$urls[[5]], "TeamID=1611661321")
 })
 
 test_that("wnba_gravityleaders: empty array gives 0 rows, missing array an error report", {
@@ -68,6 +72,6 @@ test_that("wnba_gravityleaders: empty array gives 0 rows, missing array an error
   expect_equal(nrow(x$GravityLeaders), 0L)
 
   httr2::local_mocked_responses(mock_itg('{"params":{}}'))
-  expect_message(y <- wnba_gravityleaders(season = 2025), "no .*leaders")
+  expect_message(y <- wnba_gravityleaders(season = 2025), "has no leaders array")
   expect_identical(y, list())
 })

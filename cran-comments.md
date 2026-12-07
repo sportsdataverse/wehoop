@@ -18,6 +18,9 @@ full list of changes is in NEWS.md. The main additions:
   Basketball-Reference and crosswalk improvements.
 * `wnba_game_story()` and `wbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
+* `wnba_shotqualityleaders()` and `wnba_gravityleaders()`: the WNBA.com
+  "Inside the Game" shot quality and gravity leaders from stats.wnba.com
+  (2025 onward).
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
   `wnba_todays_scoreboard()` and the cdn.nba.com / cdn.wnba.com headers,
   `wbb_team_crosswalk()` and `bart_wbb_ratings()`.

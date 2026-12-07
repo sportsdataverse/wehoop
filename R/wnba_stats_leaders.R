@@ -1621,12 +1621,14 @@ NULL
 #' against the expected rate, and the average defender context of the shots,
 #' each with the player's rank.
 #'
-#' The data starts with the 2025 season; 2024 and earlier return HTTP 500.
+#' The data starts with the 2025 season (2023 and 2024 return HTTP 500). A
+#' season with no rows gives a 0-row tibble with no columns.
 #' @param league_id League - default: '10'.
 #' @param season Season - 4-digit year (e.g. 2025); default: [most_recent_wnba_season()].
-#'   2025 is the first season with data.
+#'   2025 is the first season with data. The default moves to the new year on
+#'   May 1, before that season has any games.
 #' @param season_type Season Type - Regular Season, Playoffs
-#' @param team_id Team ID - default: '0' (all teams; '' also means all). A WNBA team ID (e.g.
+#' @param team_id Team ID - default: '0' (all teams; '' or NULL also mean all). A WNBA team ID (e.g.
 #'   '1611661321') keeps that team's players.
 #' @param ... Additional arguments passed to an underlying function like httr.
 #' @return Returns a named list of data frames: ShotQualityLeaders
@@ -1726,8 +1728,8 @@ wnba_shotqualityleaders <- function(
     LeagueID = league_id,
     Season = season,
     SeasonType = season_type,
-    # '' means all teams, as in hoopR; the API answers an empty TeamID with HTTP 400
-    TeamID = if (nzchar(team_id)) team_id else '0'
+    # NULL or '' means all teams: shotqualityleaders answers an empty TeamID with HTTP 400
+    TeamID = if (!length(team_id) || !nzchar(team_id[[1]])) '0' else team_id
   )
 
   df_list <- list()
@@ -1766,12 +1768,14 @@ NULL
 #' defense, in total and split on/off the ball and perimeter/interior, with
 #' the tracking frames behind each score and the player's per-game box line.
 #'
-#' The data starts with the 2025 season; 2024 and earlier return HTTP 500.
+#' The data starts with the 2025 season (2023 and 2024 return HTTP 500). A
+#' season with no rows gives a 0-row tibble with no columns.
 #' @param league_id League - default: '10'.
 #' @param season Season - 4-digit year (e.g. 2025); default: [most_recent_wnba_season()].
-#'   2025 is the first season with data.
+#'   2025 is the first season with data. The default moves to the new year on
+#'   May 1, before that season has any games.
 #' @param season_type Season Type - Regular Season, Playoffs
-#' @param team_id Team ID - default: '0' (all teams; '' also means all). A WNBA team ID (e.g.
+#' @param team_id Team ID - default: '0' (all teams; '' or NULL also mean all). A WNBA team ID (e.g.
 #'   '1611661321') keeps that team's players.
 #' @param ... Additional arguments passed to an underlying function like httr.
 #' @return Returns a named list of data frames: GravityLeaders
@@ -1839,7 +1843,7 @@ wnba_gravityleaders <- function(
     LeagueID = league_id,
     Season = season,
     SeasonType = season_type,
-    TeamID = if (nzchar(team_id)) team_id else '0'
+    TeamID = if (!length(team_id) || !nzchar(team_id[[1]])) '0' else team_id
   )
 
   df_list <- list()

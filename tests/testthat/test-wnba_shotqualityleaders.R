@@ -54,11 +54,15 @@ test_that("wnba_shotqualityleaders parses the shots array and sends TeamID", {
   expect_equal(x$ShotQualityLeaders$avgshotquality, c("0.44", "0.43"))
   wnba_shotqualityleaders(season = 2025, team_id = "")
   wnba_shotqualityleaders(season = 2025, team_id = "1611661321")
+  wnba_shotqualityleaders(season = 2025, team_id = NULL)
+  wnba_shotqualityleaders(season = 2025, team_id = 1611661321)
   expect_match(seen$urls[[1]], "shotqualityleaders?", fixed = TRUE)
   expect_match(seen$urls[[1]], "Season=2025")
   expect_match(seen$urls[[1]], "TeamID=0")
   expect_match(seen$urls[[2]], "TeamID=0")
   expect_match(seen$urls[[3]], "TeamID=1611661321")
+  expect_match(seen$urls[[4]], "TeamID=0")
+  expect_match(seen$urls[[5]], "TeamID=1611661321")
 })
 
 test_that("wnba_shotqualityleaders: empty array gives 0 rows, missing array an error report", {
@@ -70,6 +74,6 @@ test_that("wnba_shotqualityleaders: empty array gives 0 rows, missing array an e
   expect_equal(nrow(x$ShotQualityLeaders), 0L)
 
   httr2::local_mocked_responses(mock_itg('{"params":{}}'))
-  expect_message(y <- wnba_shotqualityleaders(season = 2025), "no .*shots")
+  expect_message(y <- wnba_shotqualityleaders(season = 2025), "has no shots array")
   expect_identical(y, list())
 })
