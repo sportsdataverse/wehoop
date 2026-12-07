@@ -97,7 +97,7 @@ glue::glue("{nrow(wbb_pbp)} rows of women's college basketball play-by-play data
 Each family links to its section of the [function reference](https://wehoop.sportsdataverse.org/reference/index.html).
 
 * **ESPN** ([`espn_wnba_*`, `espn_wbb_*`](https://wehoop.sportsdataverse.org/reference/index.html#espn-data)): `r n_exports("espn_wbb_") + n_exports("espn_wnba_")` wrappers (`r n_exports("espn_wbb_")` women's college + `r n_exports("espn_wnba_")` WNBA) for play-by-play, box scores, schedules, standings, teams, athletes, odds, win probability, the draft and transactions. The [ESPN endpoints article](https://wehoop.sportsdataverse.org/articles/espn-endpoints.html) walks through them.
-* **WNBA Stats API** ([`wnba_*`](https://wehoop.sportsdataverse.org/reference/index.html#wnba-stats-data-functions)): stats.wnba.com box scores, play-by-play, league dashboards, player and team splits, shot charts and lineups.
+* **WNBA Stats API** ([`wnba_*`](https://wehoop.sportsdataverse.org/reference/index.html#wnba-stats-data-functions)): stats.wnba.com box scores, play-by-play, league dashboards, player and team splits, shot charts, lineups and the "Inside the Game" shot quality and gravity leaders (2025 onward).
 * **WNBA officiating** ([`wnba_referee_assignments()`](https://wehoop.sportsdataverse.org/reference/index.html#wnba-officiating-functions)): official.nba.com's daily referee assignments.
 * **NCAA** ([`ncaa_wbb_*`](https://wehoop.sportsdataverse.org/reference/index.html#ncaa-data)): NCAA team lists and NET rankings.
 * **Fox Sports** ([`fox_wnba_*`, `fox_wbb_*`](https://wehoop.sportsdataverse.org/reference/index.html#fox-sports-data-functions)): play-by-play, box scores, odds, rosters, standings and leaders.

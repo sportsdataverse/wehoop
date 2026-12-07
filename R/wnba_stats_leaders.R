@@ -1607,6 +1607,282 @@ wnba_leagueleaders <- function(
 }
 
 
+#' **Get WNBA Stats API Shot Quality Leaders**
+#' @name wnba_shotqualityleaders
+NULL
+#' @title
+#' **Get WNBA Stats API Shot Quality Leaders**
+#' @rdname wnba_shotqualityleaders
+#' @author Saiem Gilani
+#' @description
+#' Player-season shot quality from the "Inside the Game" pages on WNBA.com
+#' (`stats.wnba.com/stats/shotqualityleaders`): the average shot quality of a
+#' player's attempts, made and missed, by two and three, field-goal percentage
+#' against the expected rate, and the average defender context of the shots,
+#' each with the player's rank.
+#'
+#' The data starts with the 2025 season; 2024 and earlier return HTTP 500.
+#' @param league_id League - default: '10'.
+#' @param season Season - 4-digit year (e.g. 2025). 2025 is the first season with data.
+#' @param season_type Season Type - Regular Season, Playoffs
+#' @param team_id Team ID - default: '0' (all teams). A WNBA team ID (e.g.
+#'   '1611661321') keeps that team's players.
+#' @param ... Additional arguments passed to an underlying function like httr.
+#' @return Returns a named list of data frames: ShotQualityLeaders
+#'
+#'    **ShotQualityLeaders**
+#'
+#'
+#'    \if{html}{\tabular{lll}{
+#'       col_name \tab types \tab description \cr
+#'       playerid \tab character \tab Unique player identifier. \cr
+#'       firstname \tab character \tab Player first name. \cr
+#'       lastname \tab character \tab Player last name. \cr
+#'       playername \tab character \tab Player full name. \cr
+#'       jerseynum \tab character \tab Jersey number. \cr
+#'       position \tab character \tab Listed position (e.g. 'G', 'F-C'). \cr
+#'       teamid \tab character \tab Unique team identifier. \cr
+#'       teamcity \tab character \tab Team city. \cr
+#'       teamname \tab character \tab Team nickname. \cr
+#'       teamabbreviation \tab character \tab Short team abbreviation (e.g. 'LVA'). \cr
+#'       avgshotquality \tab character \tab Average shot quality of all the player's field-goal attempts (0-1). \cr
+#'       avgmadeshotquality \tab character \tab Average shot quality of made field goals. \cr
+#'       avgmissedshotquality \tab character \tab Average shot quality of missed field goals. \cr
+#'       minshotqualityonmake \tab character \tab Lowest shot quality of a made field goal. \cr
+#'       avgshotquality2pt \tab character \tab Average shot quality of two-point attempts. \cr
+#'       avgmadeshotquality2pt \tab character \tab Average shot quality of made two-pointers. \cr
+#'       avgmissedshotquality2pt \tab character \tab Average shot quality of missed two-pointers. \cr
+#'       avgshotquality3pt \tab character \tab Average shot quality of three-point attempts. \cr
+#'       avgmadeshotquality3pt \tab character \tab Average shot quality of made three-pointers. \cr
+#'       avgmissedshotquality3pt \tab character \tab Average shot quality of missed three-pointers. \cr
+#'       fg2m \tab character \tab Two-point field goals made. \cr
+#'       fg2m_rank \tab character \tab Rank in fg2m. \cr
+#'       fg2a \tab character \tab Two-point field goal attempts. \cr
+#'       fg2a_rank \tab character \tab Rank in fg2a. \cr
+#'       fg3m \tab character \tab Three-point field goals made. \cr
+#'       fg3m_rank \tab character \tab Rank in fg3m. \cr
+#'       fg3a \tab character \tab Three-point field goal attempts. \cr
+#'       fg3a_rank \tab character \tab Rank in fg3a. \cr
+#'       fgm \tab character \tab Field goals made. \cr
+#'       fgm_rank \tab character \tab Rank in fgm. \cr
+#'       fga \tab character \tab Field goal attempts. \cr
+#'       fga_rank \tab character \tab Rank in fga. \cr
+#'       fgpct \tab character \tab Field goal percentage (0-1). \cr
+#'       fgpctaboveexpected \tab character \tab Field goal percentage minus the rate expected from shot quality. \cr
+#'       fg3pct \tab character \tab Three-point field goal percentage (0-1). \cr
+#'       fg3pctaboveexpected \tab character \tab Three-point percentage minus the rate expected from shot quality. \cr
+#'       avgdefensivehandheight \tab character \tab Average height of the closest defender's hand on the player's shots. \cr
+#'       avgdefenderballdistance \tab character \tab Average distance from the closest defender to the ball at the shot. \cr
+#'       avgshooterspeed \tab character \tab Average speed of the shooter at the shot. \cr
+#'       avgrotationdegrees \tab character \tab Average rotation of the shooter's body at the shot, in degrees. \cr
+#'       avgdefenderpressurescore \tab character \tab Average defender pressure score on the player's shots. \cr
+#'       avgshotquality_rank \tab character \tab Rank in avgshotquality. \cr
+#'       avgmadeshotquality_rank \tab character \tab Rank in avgmadeshotquality. \cr
+#'       avgmissedshotquality_rank \tab character \tab Rank in avgmissedshotquality. \cr
+#'       minshotqualityonmake_rank \tab character \tab Rank in minshotqualityonmake. \cr
+#'       avgshotquality2pt_rank \tab character \tab Rank in avgshotquality2pt. \cr
+#'       avgmadeshotquality2pt_rank \tab character \tab Rank in avgmadeshotquality2pt. \cr
+#'       avgmissedshotquality2pt_rank \tab character \tab Rank in avgmissedshotquality2pt. \cr
+#'       avgshotquality3pt_rank \tab character \tab Rank in avgshotquality3pt. \cr
+#'       avgmadeshotquality3pt_rank \tab character \tab Rank in avgmadeshotquality3pt. \cr
+#'       avgmissedshotquality3pt_rank \tab character \tab Rank in avgmissedshotquality3pt. \cr
+#'       fgpct_rank \tab character \tab Rank in fgpct. \cr
+#'       fgpctaboveexpected_rank \tab character \tab Rank in fgpctaboveexpected. \cr
+#'       fg3pct_rank \tab character \tab Rank in fg3pct. \cr
+#'       fg3pctaboveexpected_rank \tab character \tab Rank in fg3pctaboveexpected. \cr
+#'       avgdefensivehandheight_rank \tab character \tab Rank in avgdefensivehandheight. \cr
+#'       avgdefenderballdistance_rank \tab character \tab Rank in avgdefenderballdistance. \cr
+#'       avgshooterspeed_rank \tab character \tab Rank in avgshooterspeed. \cr
+#'       avgrotationdegrees_rank \tab character \tab Rank in avgrotationdegrees. \cr
+#'       avgdefenderpressurescore_rank \tab character \tab Rank in avgdefenderpressurescore. \cr
+#'    }}
+#'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
+#'
+#' @export
+#' @family WNBA Leaders Functions
+#' @details
+#' Only qualified players are returned: the API applies a minimum server-side,
+#' no query parameter lifts it, and a `team_id` filter keeps the same cut.
+#'
+#' ```r
+#'  wnba_shotqualityleaders(season = 2025)
+#'  wnba_shotqualityleaders(season = 2025, season_type = "Playoffs")
+#' ```
+
+wnba_shotqualityleaders <- function(
+    league_id = '10',
+    season = most_recent_wnba_season() - 1,
+    season_type = 'Regular Season',
+    team_id = '0',
+    ...){
+  .args <- mget(setdiff(names(formals()), "..."))
+
+  version <- "shotqualityleaders"
+  endpoint <- wnba_endpoint(version)
+  full_url <- endpoint
+
+  params <- list(
+    LeagueID = league_id,
+    Season = season,
+    SeasonType = season_type,
+    TeamID = team_id
+  )
+
+  df_list <- list()
+
+  tryCatch(
+    expr = .wehoop_with_warnings("wnba_shotqualityleaders", {
+
+      resp <- request_with_proxy(url = full_url, params = params, ...)
+
+      df_list <- list(ShotQualityLeaders = .wnba_itg_rows(
+        resp, "shots", "Shot Quality Leaders from WNBA.com"))
+
+    }),
+    error = function(e) .report_api_error(
+      e,
+      hint = "Invalid arguments or no shot quality leaders data for {season} available (the data starts in 2025)!",
+      args = .args
+    ),
+    finally = {
+    }
+  )
+  return(df_list)
+}
+
+
+#' **Get WNBA Stats API Gravity Leaders**
+#' @name wnba_gravityleaders
+NULL
+#' @title
+#' **Get WNBA Stats API Gravity Leaders**
+#' @rdname wnba_gravityleaders
+#' @author Saiem Gilani
+#' @description
+#' Player-season gravity from the "Inside the Game" pages on WNBA.com
+#' (`stats.wnba.com/stats/gravityleaders`): how much a player draws the
+#' defense, in total and split on/off the ball and perimeter/interior, with
+#' the tracking frames behind each score and the player's per-game box line.
+#'
+#' The data starts with the 2025 season; 2024 and earlier return HTTP 500.
+#' @param league_id League - default: '10'.
+#' @param season Season - 4-digit year (e.g. 2025). 2025 is the first season with data.
+#' @param season_type Season Type - Regular Season, Playoffs
+#' @param team_id Team ID - default: '' (all teams). A WNBA team ID (e.g.
+#'   '1611661321') keeps that team's players.
+#' @param ... Additional arguments passed to an underlying function like httr.
+#' @return Returns a named list of data frames: GravityLeaders
+#'
+#'    **GravityLeaders**
+#'
+#'
+#'    \if{html}{\tabular{lll}{
+#'       col_name \tab types \tab description \cr
+#'       playerid \tab character \tab Unique player identifier. \cr
+#'       firstname \tab character \tab Player first name. \cr
+#'       lastname \tab character \tab Player last name. \cr
+#'       jerseynum \tab character \tab Jersey number. \cr
+#'       teamid \tab character \tab Unique team identifier. \cr
+#'       teamabbreviation \tab character \tab Short team abbreviation (e.g. 'LVA'). \cr
+#'       teamname \tab character \tab Team nickname. \cr
+#'       teamcity \tab character \tab Team city. \cr
+#'       frames \tab character \tab Tracking frames behind the gravity score. \cr
+#'       gravityscore \tab character \tab Gravity score. \cr
+#'       avggravityscore \tab character \tab Average gravity score. \cr
+#'       onballperimeterframes \tab character \tab Tracking frames with the player on the ball on the perimeter. \cr
+#'       onballperimetergravityscore \tab character \tab Gravity score on the ball on the perimeter. \cr
+#'       avgonballperimetergravityscore \tab character \tab Average gravity score on the ball on the perimeter. \cr
+#'       offballperimeterframes \tab character \tab Tracking frames with the player off the ball on the perimeter. \cr
+#'       offballperimetergravityscore \tab character \tab Gravity score off the ball on the perimeter. \cr
+#'       avgoffballperimetergravityscore \tab character \tab Average gravity score off the ball on the perimeter. \cr
+#'       onballinteriorframes \tab character \tab Tracking frames with the player on the ball in the interior. \cr
+#'       onballinteriorgravityscore \tab character \tab Gravity score on the ball in the interior. \cr
+#'       avgonballinteriorgravityscore \tab character \tab Average gravity score on the ball in the interior. \cr
+#'       offballinteriorframes \tab character \tab Tracking frames with the player off the ball in the interior. \cr
+#'       offballinteriorgravityscore \tab character \tab Gravity score off the ball in the interior. \cr
+#'       avgoffballinteriorgravityscore \tab character \tab Average gravity score off the ball in the interior. \cr
+#'       gamesplayed \tab character \tab Games played. \cr
+#'       minutes \tab character \tab Minutes per game. \cr
+#'       pts \tab character \tab Points per game. \cr
+#'       reb \tab character \tab Rebounds per game. \cr
+#'       ast \tab character \tab Assists per game. \cr
+#'    }}
+#'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
+#'
+#' @export
+#' @family WNBA Leaders Functions
+#' @details
+#' Only qualified players are returned: the API applies a minimum server-side,
+#' no query parameter lifts it, and a `team_id` filter keeps the same cut.
+#'
+#' ```r
+#'  wnba_gravityleaders(season = 2025)
+#'  wnba_gravityleaders(season = 2025, team_id = "1611661321")
+#' ```
+
+wnba_gravityleaders <- function(
+    league_id = '10',
+    season = most_recent_wnba_season() - 1,
+    season_type = 'Regular Season',
+    team_id = '',
+    ...){
+  .args <- mget(setdiff(names(formals()), "..."))
+
+  version <- "gravityleaders"
+  endpoint <- wnba_endpoint(version)
+  full_url <- endpoint
+
+  params <- list(
+    LeagueID = league_id,
+    Season = season,
+    SeasonType = season_type
+  )
+  if (nchar(team_id) > 0) params[["TeamID"]] <- team_id
+
+  df_list <- list()
+
+  tryCatch(
+    expr = .wehoop_with_warnings("wnba_gravityleaders", {
+
+      resp <- request_with_proxy(url = full_url, params = params, ...)
+
+      df_list <- list(GravityLeaders = .wnba_itg_rows(
+        resp, "leaders", "Gravity Leaders from WNBA.com"))
+
+    }),
+    error = function(e) .report_api_error(
+      e,
+      hint = "Invalid arguments or no gravity leaders data for {season} available (the data starts in 2025)!",
+      args = .args
+    ),
+    finally = {
+    }
+  )
+  return(df_list)
+}
+
+
+#' Rows of an "Inside the Game" leaders response as a tibble
+#'
+#' These endpoints answer `{"params": {...}, "<key>": [ {...}, ... ]}` rather
+#' than `resultSets`. Every column is kept as character, names cleaned to
+#' snake case; no rows gives a 0-row tibble.
+#' @param resp A response parsed by `jsonlite::fromJSON()`.
+#' @param key The name of the rows array (`"shots"`, `"leaders"`).
+#' @param type Label passed to `make_wehoop_data()`.
+#' @keywords internal
+#' @noRd
+.wnba_itg_rows <- function(resp, key, type) {
+  rows <- resp[[key]]
+  if (length(rows) == 0L) return(dplyr::tibble())
+  rows %>%
+    dplyr::as_tibble() %>%
+    dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>%
+    janitor::clean_names() %>%
+    make_wehoop_data(type, Sys.time())
+}
+
+
 # #' **Get WNBA Stats API Defense Hub**
 # #' @name wnba_defensehub
 # NULL

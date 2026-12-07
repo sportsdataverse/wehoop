@@ -50,6 +50,8 @@ Nested JSON parsed via \code{purrr::pluck()}. See
 
 \code{\link[=wnba_leagueleaders]{wnba_leagueleaders()}}, \code{\link[=wnba_leaguestandingsv3]{wnba_leaguestandingsv3()}},
 \code{\link[=wnba_homepageleaders]{wnba_homepageleaders()}}, \code{\link[=wnba_leaderstiles]{wnba_leaderstiles()}}.
+"Inside the Game" leaders (2025 onward): \code{\link[=wnba_shotqualityleaders]{wnba_shotqualityleaders()}},
+\code{\link[=wnba_gravityleaders]{wnba_gravityleaders()}}.
 }
 
 \subsection{\strong{Player + team season + game stats}}{
