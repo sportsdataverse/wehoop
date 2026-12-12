@@ -26,8 +26,11 @@ test_that("WBB Division I membership follows the season and counts distinct game
 
   schools <- c("88" = "Southern Indiana", "9009" = "Nine Game College",
                "2385" = "Mercyhurst", "2598" = "Saint Francis", "2697" = "West Florida")
+  # Integer ids, as load_wbb_schedule() returns them.
   side <- function(ids, conferences, prefix) {
-    locations <- unname(schools[ids])
+    ids <- as.integer(ids)
+    conferences <- as.integer(conferences)
+    locations <- unname(schools[as.character(ids)])
     columns <- data.frame(id = ids, conference_id = conferences, location = locations,
                           name = "Mascots", display_name = paste(locations, "Mascots"),
                           short_display_name = locations, abbreviation = paste0("T", ids))
@@ -39,7 +42,8 @@ test_that("WBB Division I membership follows the season and counts distinct game
   home <- side(c(rep(c("88", "9009"), 5), "2385", "2697"), c(rep("20", 9), "99", NA, NA), "home")
   away <- side(c(rep(c("9009", "88"), 5), "2598", "2385"), c(rep("20", 10), NA, NA), "away")
   schedule <- data.frame(game_id = seq_len(12L), home, away)
-  schedule <- rbind(schedule, schedule[1L, ])
+  # A row with no game id would give Nine Game College a tenth game if counted.
+  schedule <- rbind(schedule, schedule[1L, ], transform(schedule[1L, ], game_id = NA))
 
   local_mocked_bindings(
     .retry_request = group_response,
@@ -72,4 +76,8 @@ test_that("WBB Division I membership follows the season and counts distinct game
   historical <- wbb_team_crosswalk(2003L, fox = data.frame())
   expect_equal(sort(historical$espn_team_id), c(328L, 2598L))
   expect_equal(historical$espn_display_name[historical$espn_team_id == 328L], "Utah State Aggies")
+
+  # A season whose schedule is not published yet fails loudly.
+  local_mocked_bindings(load_wbb_schedule = function(seasons, ...) schedule[0L, ])
+  expect_error(wbb_team_crosswalk(2027L, fox = data.frame()), class = "crosswalk_source_error")
 })
