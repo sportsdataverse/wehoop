@@ -80,27 +80,27 @@ full list of changes is in NEWS.md. The main additions:
 
 ## Test environments
 
-The checks below ran on ecc93e34a (2026-12-07), the head of main; the
+The checks below ran on caafd24dc (2026-12-11), the head of main; the
 submitted commit differs from it only in this file.
 
 * Local Windows 10 x64 (build 19045), R 4.6.0 (ucrt),
   `R CMD check --as-cran --run-donttest --timings` with the PDF manual, on
-  the tarball built from `git archive` of ecc93e34a (2,003,027 bytes), with
+  the tarball built from `git archive` of caafd24dc (2,008,159 bytes), with
   `_R_CHECK_CRAN_INCOMING_REMOTE_=true`, NOT_CRAN unset and an empty user
-  `.Renviron` (no API keys, no live-test switches), 2026-12-11:
-  `Status: OK`. Tests: 0 failures, 0 warnings, 729 skips, 8,825 passes.
-  The PDF and HTML manuals build.
-* R-hub v2, R-devel, `--as-cran --no-manual`, on ecc93e34a, 2026-12-11 (US Eastern)
-  (https://github.com/sportsdataverse/wehoop/actions/runs/48911710708):
+  `.Renviron` (no API keys, no live-test switches), 2026-12-11 (US Eastern):
+  `Status: 1 NOTE` (example timing, below). Tests: 0 failures, 0 warnings,
+  729 skips, 8,840 passes. The PDF and HTML manuals build.
+* R-hub v2, R-devel, `--as-cran --no-manual`, on caafd24dc, 2026-12-11
+  (US Eastern) (https://github.com/sportsdataverse/wehoop/actions/runs/48931619060):
   `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 729
-  skips, 8,825 passes on each; installed size 7.1 Mb (linux) and 7.0 Mb
-  (windows), reported as INFO. Its macOS job hung in R setup for over an
-  hour before the check started and was canceled, and a macOS-only re-run
-  (48922607537) was canceled after an hour in the same step. macOS is covered by GitHub Actions
-  R-CMD-check on ecc93e34a
-  (https://github.com/sportsdataverse/wehoop/actions/runs/47852201114):
+  skips, 8,840 passes on each; installed size 7.1 Mb (linux) and 7.0 Mb
+  (windows), reported as INFO. Its macOS job was left out: on every R-hub
+  run this week (wehoop, hoopR, fastRhockey, cfbfastR, cfb4th) it hung in R
+  setup for over an hour before the check started.
+* GitHub Actions R-CMD-check on caafd24dc
+  (https://github.com/sportsdataverse/wehoop/actions/runs/48931024475):
   macos-latest and ubuntu-latest (R 4.6.2, `--as-cran --no-manual`) both
-  `Status: OK`, tests 0 failures, 0 warnings, 637 skips, 10,720 passes
+  `Status: OK`, tests 0 failures, 0 warnings, 637 skips, 10,735 passes
   (`NOT_CRAN=true`, so the tests that skip on CRAN run there; the live-API
   tests skip on CI).
 * Earlier in this cycle, the tarball of 661c66fc6 checked offline under
@@ -115,14 +115,20 @@ submitted commit differs from it only in this file.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (local R 4.6.0 check of ecc93e34a)
+0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel). The
+local R 4.6.0 check gave 1 NOTE, on example timing:
 
-* **Example timing.** No example took more than 5 s. The slowest were
-  `nbl_rosetta_players` (2.45 s CPU, 3.93 s elapsed),
-  `load_ncaa_wbb_lineups` (0.41 s / 3.69 s) and `bart_wbb_game_schedule`
-  (3.26 s / 3.62 s). The examples are networked, so their elapsed times
-  vary from run to run; earlier in this cycle `bart_wbb_game_schedule` and
-  `load_ncaa_wbb_lineups` passed 5 s elapsed on network waits.
+* **Example timing.** Locally, seven networked examples went over 5 s
+  elapsed, none over 5 s CPU: `load_ncaa_wbb_lineups` (0.72 s CPU, 12.41 s
+  elapsed), `load_wbb_player_crosswalk` (0.40 / 10.97),
+  `bart_wbb_game_schedule` (4.35 / 6.55), `wbb_team_crosswalk`
+  (0.20 / 6.34), `load_wbb_player_value` (0.23 / 5.72), `espn_wbb_team`
+  (1.74 / 5.57) and `load_wbb_ncaa_espn_team_crosswalk` (0.15 / 5.33). The
+  time is network wait: four are single-file downloads from GitHub release
+  assets, and in the local check of the previous head the day before
+  (ecc93e34a, `Status: OK`) every example took under 4 s elapsed, the
+  slowest `nbl_rosetta_players` at 2.45 s CPU / 3.93 s elapsed. R-hub's checks of
+  caafd24dc raised no timing NOTE.
 
 * **Installed package size (INFO).** Locally (R 4.6.0):
 
