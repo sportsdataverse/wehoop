@@ -329,7 +329,8 @@
     }
     out <- schedule[fields]
     names(out) <- names(team_fields)
-    out$team_id <- as.character(out$team_id)
+    # Through integer, never straight from a double: as.character(1e5) is "1e+05".
+    out$team_id <- as.character(as.integer(out$team_id))
     out$game_id <- schedule$game_id
     out
   }
@@ -353,6 +354,8 @@
       team = profile$location, mascot = profile$name, stringsAsFactors = FALSE))
   }
   conf <- .bb_conference_map(league, season)
+  # Join on character ids both sides -- never through a numeric cast.
+  stopifnot(is.character(out$team_id), is.character(conf$team_id))
   out$conference_name <- conf$conference_name[match(out$team_id, conf$team_id)]
   out
 }
