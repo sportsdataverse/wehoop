@@ -58,7 +58,10 @@ that season's name, from the SDV conference reference
 (\code{\link[=load_wbb_team_group_seasons]{load_wbb_team_group_seasons()}} and \code{\link[=load_wbb_group_seasons]{load_wbb_group_seasons()}}).
 The team list includes ESPN's Division I members for the requested season
 and teams listed under a Division I conference in at least ten distinct
-games on that season's schedule.
+games on that season's schedule (\code{\link[=load_wbb_schedule]{load_wbb_schedule()}}, scheduled games
+included). The \verb{espn_*} name columns are that season's names. A new
+season's schedule file is published in October; until then the season
+raises an error.
 \item \code{fox_section} comes from Fox's per-conference standings for that season
 (\verb{league/standings?groupId=&season=}), which start in 2018-19: earlier
 seasons get NA \verb{fox_*}. Fox lists teams under the conference they joined
@@ -72,7 +75,9 @@ on; earlier seasons get NA \verb{bart_*}).
 A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
+the season, a missing conference reference, an incomplete ESPN Division I
+team or conference index, an empty or malformed season schedule, and a
+missing ESPN season profile for a listed team raise an error of class
 \code{crosswalk_source_error}.
 }
 \examples{

@@ -221,7 +221,10 @@ NULL
 #'   ([load_wbb_team_group_seasons()] and [load_wbb_group_seasons()]).
 #'   The team list includes ESPN's Division I members for the requested season
 #'   and teams listed under a Division I conference in at least ten distinct
-#'   games on that season's schedule.
+#'   games on that season's schedule ([load_wbb_schedule()], scheduled games
+#'   included). The `espn_*` name columns are that season's names. A new
+#'   season's schedule file is published in October; until then the season
+#'   raises an error.
 #' * `fox_section` comes from Fox's per-conference standings for that season
 #'   (`league/standings?groupId=&season=`), which start in 2018-19: earlier
 #'   seasons get NA `fox_*`. Fox lists teams under the conference they joined
@@ -234,7 +237,9 @@ NULL
 #' A source that fails raises an error instead of returning a crosswalk
 #' whose columns are silently all NA. Torvik answering with no teams
 #' (blocked or empty) for a season it covers, Fox returning no standings for
-#' the season, and a missing conference reference raise an error of class
+#' the season, a missing conference reference, an incomplete ESPN Division I
+#' team or conference index, an empty or malformed season schedule, and a
+#' missing ESPN season profile for a listed team raise an error of class
 #' `crosswalk_source_error`.
 #'
 #' @param season Season year (4-digit, ending year, e.g. `2025` = 2024-25).

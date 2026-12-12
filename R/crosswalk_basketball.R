@@ -306,6 +306,10 @@
 #' ESPN's regular-season Division I group is supplemented with programs whose
 #' own schedule records at least ten distinct games under a Division I
 #' conference ID. The opponent's conference does not confer membership.
+#' Names are that season's, from the schedule (or the team's season profile).
+#' @param sport ESPN slug; only `"womens-college-basketball"` is wired, since
+#'   the game counts come from [load_wbb_schedule()].
+#' @param league SDV conference-reference prefix, `"wbb"`.
 #' @keywords internal
 #' @noRd
 .bb_espn_team_directory <- function(sport, league, season) {
@@ -317,7 +321,10 @@
   }
 
   schedule <- as.data.frame(load_wbb_schedule(seasons = season))
-  if (!nrow(schedule)) .bb_source_error(sprintf("ESPN %d: empty WBB schedule", season))
+  if (!nrow(schedule)) {
+    .bb_source_error(sprintf(
+      "ESPN %d: empty WBB schedule (load_wbb_schedule(); a new season's file is published in October)", season))
+  }
   # Select the two sides separately so each team carries its own conference.
   team_fields <- c(team_id = "id", conference_id = "conference_id",
                    abbreviation = "abbreviation", display_name = "display_name",
