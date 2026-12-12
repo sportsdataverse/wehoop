@@ -350,7 +350,8 @@
     they also count reclassifying programs the NCAA list leaves out. Four
     teams still miss their Torvik match, as on main (New Orleans, St. Thomas
     and both Saint Francis programs). Names stay ESPN's current ones; a
-    program ESPN no longer lists keeps that season's. A season whose schedule file is not published yet
+    program ESPN no longer lists keeps that season's, and so does any name
+    field ESPN's current list leaves blank. A season whose schedule file is not published yet
     (early October) raises an error. The live builder now differs from the
     sportsdataverse-py builder the published `load_wbb_team_crosswalk()`
     files come from. (#105, #143)

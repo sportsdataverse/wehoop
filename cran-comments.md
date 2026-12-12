@@ -21,6 +21,10 @@ full list of changes is in NEWS.md. The main additions:
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
   `wnba_todays_scoreboard()` and the cdn.nba.com / cdn.wnba.com headers,
   `wbb_team_crosswalk()` and `bart_wbb_ratings()`.
+* `wbb_team_crosswalk()` lists the teams that were Division I in the
+  requested season instead of today's teams, and
+  `espn_wbb_season_group_teams()` / `espn_wnba_season_group_teams()` read
+  every page instead of stopping at 200 teams.
 * Three stats.ncaa.org to ESPN crosswalk loaders
   (`load_wbb_ncaa_espn_team_crosswalk()`, `load_wbb_ncaa_espn_schools()`,
   `load_wbb_ncaa_espn_school_seasons()`), and the `load_ncaa_wbb_*()`
