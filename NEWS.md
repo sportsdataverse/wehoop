@@ -27,12 +27,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Development version
-
-* `wbb_team_crosswalk()` uses the requested season's Division I membership
-  and includes reclassifying teams that appear under a Division I conference
-  in at least ten games that season (#105).
-
 # **wehoop 3.1.0**
 
 ### **Loader seasons after the 2026-11-13 backfill**
@@ -343,6 +337,23 @@
     Seasons before 2021 skip Torvik, whose women's data starts there.
   * Any failed source (ESPN, Fox, Torvik, or the conference reference) now
     raises instead of being reported and returned as an empty tibble.
+  * The team list is that season's Division I membership, not today's: ESPN's
+    Division I group for the season and the `wbb_groups` conference
+    reference, plus any team listed under a Division I conference in at least
+    ten distinct games on that season's schedule (`load_wbb_schedule()`).
+    This adds the reclassifying programs ESPN's women's group leaves out
+    (Southern Indiana, Stonehill, Le Moyne, Queens, Lindenwood and East
+    Texas A&M in 2024-2027), the conferences missing from ESPN's early groups
+    (the Ohio Valley and Southland in 2003), and drops programs that had left
+    or not yet joined. The 2023-2026 team counts match Torvik's (361, 360,
+    362, 363). Names stay ESPN's current ones; a program ESPN no longer lists
+    keeps that season's. A season whose schedule file is not published yet
+    (early October) raises an error. The live builder now differs from the
+    sportsdataverse-py builder the published `load_wbb_team_crosswalk()`
+    files come from. (#105, #143)
+* `espn_wbb_season_group_teams()` and `espn_wnba_season_group_teams()` read
+  every page instead of stopping at the first 200 teams (ESPN's women's
+  Division I group has more than 350). (#143)
 * `bart_wbb_ratings()` returned an empty tibble for 2021 and 2022: those
   files quote one header, `fread()` warns while fixing it, and the warning
   discarded the season. That warning is no longer fatal. (#86)
