@@ -60,6 +60,10 @@ full list of changes is in NEWS.md. The main additions:
   package has no compiled code) are no longer imported, glmnet, Matrix and
   stringdist moved to Suggests, and usethis, cachem, crayon, ggrepel, gh,
   memoise, piggyback and tictoc (all unused) are no longer suggested.
+  magrittr and lubridate are no longer imported, xml2 is no longer
+  suggested, bit64 joined Suggests (the game-story and second-chance
+  functions use it, via `rlang::check_installed()`, to read 64-bit integer
+  columns), and testthat now requires (>= 3.1.9).
 * Warnings and errors (behavior change). A warning while a wrapper parses
   its data no longer cuts the result short: it is raised as an R warning
   of class `wehoop_warning` that names the function, and the function
@@ -87,11 +91,13 @@ submitted commit differs from it only in this file.
   `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 729
   skips, 8,825 passes on each; installed size 7.1 Mb (linux) and 7.0 Mb
   (windows), reported as INFO. Its macOS job hung in R setup for over an
-  hour before the check started and was cancelled, and a macOS-only re-run
-  (48922607537) hung at the same step. macOS is covered by GitHub Actions
+  hour before the check started and was canceled, and a macOS-only re-run
+  (48922607537) was canceled after an hour in the same step. macOS is covered by GitHub Actions
   R-CMD-check on ecc93e34a
   (https://github.com/sportsdataverse/wehoop/actions/runs/47852201114):
-  macos-latest and ubuntu-latest (R release) both passed.
+  macos-latest and ubuntu-latest (R 4.6.2, `--as-cran --no-manual`) both
+  `Status: OK`, tests 0 failures, 0 warnings, 637 skips, 10,720 passes
+  (live-API tests included).
 * Earlier in this cycle, the tarball of 661c66fc6 checked offline under
   R 4.6.0 (`R CMD check --run-donttest --no-tests --no-manual` with every
   proxy variable pointed at a closed local port) gave `Status: OK`: with no
