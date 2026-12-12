@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:34:48 UTC
+#> ℹ Data updated: 2026-12-12 06:10:43 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50757427 Media San Diego Sta… San Diego … 2026-12-… FALSE   https:/… 54       
-#> 2 50756467 Recap Another blowo… — Te'Yala … 2026-12-… FALSE   http://… 54       
-#> 3 50756429 Media Shippensburg … Shippensbu… 2026-12-… FALSE   https:/… 54       
-#> 4 50756400 Media Mercyhurst La… Mercyhurst… 2026-12-… FALSE   https:/… 54       
-#> 5 50756072 Media Howard Bison … Howard Bis… 2026-12-… FALSE   https:/… 54       
+#> 1 50757896 Media Cal State Bak… Cal State … 2026-12-… FALSE   https:/… 54       
+#> 2 50757427 Media San Diego Sta… San Diego … 2026-12-… FALSE   https:/… 54       
+#> 3 50756467 Recap Another blowo… — Te'Yala … 2026-12-… FALSE   http://… 54       
+#> 4 50756429 Media Shippensburg … Shippensbu… 2026-12-… FALSE   https:/… 54       
+#> 5 50756400 Media Mercyhurst La… Mercyhurst… 2026-12-… FALSE   https:/… 54       
 # }
 ```

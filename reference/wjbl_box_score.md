@@ -70,7 +70,7 @@ lists every function in this family.
 # \donttest{
   try(wjbl_box_score(play_schedule_id = 7987))
 #> ── W League Box Score from api.wjbl.01core.app ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:39:11 UTC
+#> ℹ Data updated: 2026-12-12 06:15:04 UTC
 #> # A tibble: 27 × 24
 #>    play_schedule_id team_side team_id player_id player_name  player_number    gs
 #>               <int> <chr>       <int>     <int> <chr>        <chr>         <int>

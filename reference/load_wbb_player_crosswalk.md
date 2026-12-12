@@ -237,16 +237,16 @@ Other WBB Crosswalk Functions:
 #> # A tibble: 363 × 18
 #>    season espn_team_id espn_abbreviation espn_display_name       espn_short_name
 #>     <int>        <int> <chr>             <chr>                   <chr>          
-#>  1   2027         2000 ACU               Abilene Christian Wild… Abilene Chrstn 
-#>  2   2027         2005 AF                Air Force Falcons       Air Force      
-#>  3   2027         2006 AKR               Akron Zips              Akron          
-#>  4   2027         2010 AAMU              Alabama A&M Bulldogs    Alabama A&M    
-#>  5   2027          333 ALA               Alabama Crimson Tide    Alabama        
-#>  6   2027         2011 ALST              Alabama State Lady Hor… Alabama St     
-#>  7   2027         2016 ALCN              Alcorn State Lady Brav… Alcorn St      
-#>  8   2027           44 AMER              American University Ea… American       
-#>  9   2027         2026 APP               App State Mountaineers  App State      
-#> 10   2027            9 ASU               Arizona State Sun Devi… Arizona St     
+#>  1   2027         2250 GONZ              Gonzaga Bulldogs        Gonzaga        
+#>  2   2027           28 UCSD              UC San Diego Tritons    UC San Diego   
+#>  3   2027          300 UCI               UC Irvine Anteaters     UC Irvine      
+#>  4   2027           21 SDSU              San Diego State Aztecs  San Diego St   
+#>  5   2027           68 BOIS              Boise State Broncos     Boise St       
+#>  6   2027         3084 UVU               Utah Valley Wolverines  Utah Valley    
+#>  7   2027         2856 CBU               California Baptist Lan… CA Baptist     
+#>  8   2027           27 UCR               UC Riverside Highlande… UC Riverside   
+#>  9   2027           16 SAC               Sacramento State Horne… Sacramento St  
+#> 10   2027           36 CSU               Colorado State Rams     Colorado St    
 #> # ℹ 353 more rows
 #> # ℹ 13 more variables: espn_location <chr>, espn_mascot <chr>,
 #> #   espn_conference <chr>, fox_team_id <chr>, fox_team_name <chr>,
