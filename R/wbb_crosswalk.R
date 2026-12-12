@@ -222,8 +222,9 @@ NULL
 #'   The team list includes ESPN's Division I members for the requested season
 #'   and teams listed under a Division I conference in at least ten distinct
 #'   games on that season's schedule ([load_wbb_schedule()], scheduled games
-#'   included). The `espn_*` name columns are that season's names. A new
-#'   season's schedule file is published in October; until then the season
+#'   included), plus every team in that season's SDV conference reference.
+#'   The `espn_*` name columns are that season's names. A new season's
+#'   schedule file is published in October; until then the season
 #'   raises an error.
 #' * `fox_section` comes from Fox's per-conference standings for that season
 #'   (`league/standings?groupId=&season=`), which start in 2018-19: earlier

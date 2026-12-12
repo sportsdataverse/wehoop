@@ -303,9 +303,11 @@
 
 #' ESPN Division I team directory for the requested season
 #'
-#' ESPN's regular-season Division I group is supplemented with programs whose
-#' own schedule records at least ten distinct games under a Division I
-#' conference ID. The opponent's conference does not confer membership.
+#' ESPN's regular-season Division I group, plus the teams in the SDV
+#' conference reference for the season ([.bb_conference_map()]), is
+#' supplemented with programs whose own schedule records at least ten
+#' distinct games under a Division I conference ID. The opponent's conference
+#' does not confer membership.
 #' Names are that season's, from the schedule (or the team's season profile).
 #' @param sport ESPN slug; only `"womens-college-basketball"` is wired, since
 #'   the game counts come from [load_wbb_schedule()].
@@ -345,13 +347,20 @@
   in_conference <- teams$conference_id %in% conferences & !is.na(teams$game_id)
   games <- unique(teams[in_conference, c("team_id", "game_id")])
   counts <- table(games$team_id)
-  ids <- union(core, names(counts)[counts >= 10L])
+  conf <- .bb_conference_map(league, season)
+  # Join on character ids both sides -- never through a numeric cast.
+  stopifnot(is.character(conf$team_id))
+  # The SDV conference reference also lists members that neither ESPN's group
+  # nor the schedule labels carry (Dayton 2024 and Texas A&M-Corpus Christi
+  # 2010 have only NA conference ids on the schedule).
+  listed <- union(core, conf$team_id)
+  ids <- union(listed, names(counts)[counts >= 10L])
 
   out <- teams[teams$team_id %in% ids & !duplicated(teams$team_id),
                setdiff(names(team_fields), "conference_id"), drop = FALSE]
   # For example, Utah State is listed by ESPN for 2002-03 but has no game
   # in that season's published schedule. Fetch only such teams individually.
-  for (id in setdiff(core, out$team_id)) {
+  for (id in setdiff(listed, out$team_id)) {
     profile <- .espn_basketball_team_season_profile(sport, id, season)
     if (!identical(as.character(profile$id), id)) {
       .bb_source_error(sprintf("ESPN %d: missing season profile for team %s", season, id))
@@ -360,9 +369,7 @@
       display_name = profile$display_name, short_name = profile$short_display_name,
       team = profile$location, mascot = profile$name, stringsAsFactors = FALSE))
   }
-  conf <- .bb_conference_map(league, season)
-  # Join on character ids both sides -- never through a numeric cast.
-  stopifnot(is.character(out$team_id), is.character(conf$team_id))
+  stopifnot(is.character(out$team_id))
   out$conference_name <- conf$conference_name[match(out$team_id, conf$team_id)]
   out
 }

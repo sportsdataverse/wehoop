@@ -57,14 +57,17 @@ test_that("WBB Division I membership follows the season and counts distinct game
       data.frame(id = "328", abbreviation = "USU", display_name = "Utah State Aggies",
                  short_display_name = "Utah State", location = "Utah State", name = "Aggies")
     },
+    # The reference alone lists Nine Game College in 2026, as it lists Dayton
+    # in 2024, whose schedule rows carry no conference id.
     .bb_conference_map = function(league, season) {
-      data.frame(team_id = "88", conference_name = "Ohio Valley Conference")
+      ids <- switch(as.character(season), "2003" = character(), "2026" = c("88", "9009"), "88")
+      data.frame(team_id = ids, conference_name = rep("Ohio Valley Conference", length(ids)))
     },
     .bb_torvik_teams = function(...) data.frame(team = character(), conf = character())
   )
   before <- wbb_team_crosswalk(2026L, fox = data.frame())
   after <- wbb_team_crosswalk(2027L, fox = data.frame())
-  expect_equal(sort(before$espn_team_id), c(88L, 2385L, 2598L))
+  expect_equal(sort(before$espn_team_id), c(88L, 2385L, 2598L, 9009L))
   expect_equal(sort(after$espn_team_id), c(88L, 2385L, 2697L))
   expect_equal(unique(before$season), 2026L)
   expect_equal(unique(after$season), 2027L)

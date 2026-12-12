@@ -59,8 +59,9 @@ that season's name, from the SDV conference reference
 The team list includes ESPN's Division I members for the requested season
 and teams listed under a Division I conference in at least ten distinct
 games on that season's schedule (\code{\link[=load_wbb_schedule]{load_wbb_schedule()}}, scheduled games
-included). The \verb{espn_*} name columns are that season's names. A new
-season's schedule file is published in October; until then the season
+included), plus every team in that season's SDV conference reference.
+The \verb{espn_*} name columns are that season's names. A new season's
+schedule file is published in October; until then the season
 raises an error.
 \item \code{fox_section} comes from Fox's per-conference standings for that season
 (\verb{league/standings?groupId=&season=}), which start in 2018-19: earlier
