@@ -379,7 +379,7 @@
   i <- match(out$team_id, now$team_id, incomparables = NA)
   for (col in setdiff(names(now), "team_id")) {
     today <- now[[col]][i]
-    out[[col]] <- ifelse(is.na(today), out[[col]], today)
+    out[[col]] <- ifelse(is.na(today) | today == "", out[[col]], today)
   }
   out$conference_name <- conf$conference_name[match(out$team_id, conf$team_id)]
   out
