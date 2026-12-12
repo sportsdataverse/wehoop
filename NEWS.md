@@ -345,9 +345,12 @@
     (Southern Indiana, Stonehill, Le Moyne, Queens, Lindenwood and East
     Texas A&M in 2024-2027), the conferences missing from ESPN's early groups
     (the Ohio Valley and Southland in 2003), and drops programs that had left
-    or not yet joined. The 2023-2026 team counts match Torvik's (361, 360,
-    362, 363). Names stay ESPN's current ones; a program ESPN no longer lists
-    keeps that season's. A season whose schedule file is not published yet
+    or not yet joined. The team counts match the NCAA's Division I list for
+    2016, 2020 and 2023-2027 and Torvik's for 2021-2026; in 2003 and 2010
+    they also count reclassifying programs the NCAA list leaves out. Four
+    teams still miss their Torvik match, as on main (New Orleans, St. Thomas
+    and both Saint Francis programs). Names stay ESPN's current ones; a
+    program ESPN no longer lists keeps that season's. A season whose schedule file is not published yet
     (early October) raises an error. The live builder now differs from the
     sportsdataverse-py builder the published `load_wbb_team_crosswalk()`
     files come from. (#105, #143)

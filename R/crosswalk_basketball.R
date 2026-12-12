@@ -326,7 +326,8 @@
   schedule <- as.data.frame(load_wbb_schedule(seasons = season))
   if (!nrow(schedule)) {
     .bb_source_error(sprintf(
-      "ESPN %d: empty WBB schedule (load_wbb_schedule(); a new season's file is published in October)", season))
+      "ESPN %d: empty WBB schedule (load_wbb_schedule(): not published yet -- a new season's file appears in October -- or the download failed)",
+      season))
   }
   # Select the two sides separately so each team carries its own conference.
   team_fields <- c(team_id = "id", conference_id = "conference_id",
