@@ -64,10 +64,11 @@ test_that("WBB Division I membership follows the season and counts distinct game
       data.frame(team_id = ids, conference_name = rep("Ohio Valley Conference", length(ids)))
     },
     .bb_torvik_teams = function(...) data.frame(team = character(), conf = character()),
-    # Today's ESPN list renames Southern Indiana; Saint Francis is no longer on it.
+    # Today's ESPN list renames Southern Indiana (with no mascot, so the
+    # season's stays); Saint Francis is no longer on it.
     .bb_espn_current_teams = function(sport) {
       data.frame(team_id = "88", abbreviation = "USI", display_name = "Southern Indiana Screaming Eagles",
-                 short_name = "So Indiana", team = "Southern Indiana", mascot = "Screaming Eagles")
+                 short_name = "So Indiana", team = "Southern Indiana", mascot = NA_character_)
     }
   )
   before <- wbb_team_crosswalk(2026L, fox = data.frame())
@@ -79,6 +80,7 @@ test_that("WBB Division I membership follows the season and counts distinct game
   indiana <- before[before$espn_team_id == 88L, ]
   expect_equal(indiana$espn_location, "Southern Indiana")
   expect_equal(indiana$espn_display_name, "Southern Indiana Screaming Eagles")
+  expect_equal(indiana$espn_mascot, "Mascots")
   expect_equal(before$espn_display_name[before$espn_team_id == 2598L], "Saint Francis Mascots")
   expect_equal(indiana$espn_conference, "Ohio Valley Conference")
 
