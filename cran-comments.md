@@ -18,6 +18,13 @@ full list of changes is in NEWS.md. The main additions:
   Basketball-Reference and crosswalk improvements.
 * `wnba_game_story()` and `wbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
+* Second-chance stats (`wnba_second_chance_plays()`,
+  `wnba_team_second_chance_box()`, `wnba_player_second_chance_box()`, their
+  season sums and the `wbb_` twins): the plays after an offensive rebound
+  and their field goals, free throws, points and assists, from the
+  play-by-play (no network calls).
+* A stats.wnba.com result set with headers and no rows keeps its columns,
+  and the `SeasonHighs`/`CareerHighs` value column is always `STAT_VALUE`.
 * `wnba_shotqualityleaders()` and `wnba_gravityleaders()`: the WNBA.com
   "Inside the Game" shot quality and gravity leaders from stats.wnba.com
   (2025 onward).
@@ -57,6 +64,10 @@ full list of changes is in NEWS.md. The main additions:
   package has no compiled code) are no longer imported, glmnet, Matrix and
   stringdist moved to Suggests, and usethis, cachem, crayon, ggrepel, gh,
   memoise, piggyback and tictoc (all unused) are no longer suggested.
+  magrittr and lubridate are no longer imported, xml2 is no longer
+  suggested, bit64 joined Suggests (the game-story and second-chance
+  functions use it, via `rlang::check_installed()`, to read 64-bit integer
+  columns), and testthat now requires (>= 3.1.9).
 * Warnings and errors (behavior change). A warning while a wrapper parses
   its data no longer cuts the result short: it is raised as an R warning
   of class `wehoop_warning` that names the function, and the function
@@ -69,90 +80,60 @@ full list of changes is in NEWS.md. The main additions:
 
 ## Test environments
 
-The first three local checks below ran on 2026-11-24 on one tarball built
-(`R CMD build`, 1,876,893 bytes) from `git archive` of commit 661c66fc6.
-The commits after it changed only files in `.Rbuildignore` until the
-warning and error handling change (wehoop#131), which changes R code and
-tests; the fourth and fifth checks are of tarballs built after it.
+The checks below ran on caafd24dc (2026-12-11), the head of main; the
+submitted commit differs from it only in this file.
 
-* Local Windows 10 x64, R 4.6.0 (ucrt), `R CMD check --as-cran
-  --run-donttest --timings`, with `_R_CHECK_CRAN_INCOMING_REMOTE_=true`,
-  NOT_CRAN unset and an empty user `.Renviron` (no API keys, no live-test
-  switches): `Status: OK`. Tests: 0 failures, 0 warnings, 697 skips,
-  8,781 passes. The PDF and HTML manuals build.
-* The same check under R 4.6.1 (ucrt) on the same machine: 0 errors, 0
-  warnings and 1 NOTE, "Found the following files/directories: ''NULL''"
-  (non-standard things in the check directory). That NOTE comes from R
-  4.6.1 on this machine, not from the package: started with
-  `R_LIBS_USER='NULL'` (the value R CMD check gives it, quotes included on
-  Windows), R 4.6.1 creates a directory with that name in its working
-  directory, before any package loads. A one-function dummy package checked
-  the same way gets the same `'NULL'` directory, and R 4.6.0 creates none.
-  Tests and examples were otherwise identical (0 failures, 0 warnings, 697
-  skips, 8,781 passes).
-* The same tarball checked offline under R 4.6.0 (`R CMD check
-  --run-donttest --no-tests --no-manual` with every proxy variable pointed
-  at a closed local port): `Status: OK`. With no network, every
-  `\donttest{}` example runs to the end: the failed requests show up as
-  warnings or as errors caught by the examples' `try()`, and none stops
-  the run.
-* After wehoop#131: a tarball (1,879,782 bytes) from `git archive` of
-  9292876f9, checked like the first bullet under R 4.6.0: 0 errors, 0
-  warnings and 1 NOTE from the example timing check.
-  `bart_wbb_game_schedule` (3.83 s CPU, 5.93 s elapsed) and
-  `load_ncaa_wbb_lineups` (0.53 s / 5.23 s) passed 5 s elapsed while
-  waiting on the network: `bart_wbb_game_schedule(year = 2024)` took
-  4.24 s / 6.90 s on the commit before wehoop#131 and 4.06 s / 6.77 s
-  after it, minutes apart. Tests: 0 failures, 0 warnings, 698 skips,
-  8,793 passes.
-* After wehoop#132 (value fallbacks report their cause; HTTP status checked
-  before parsing): a tarball (1,885,143 bytes) from `git archive` of
-  a8dc3bc4f, checked like the first bullet but under R 4.6.1: 0 errors, 0
-  warnings and the 1 `'NULL'` directory NOTE described above. Tests: 0
-  failures, 0 warnings, 709 skips, 8,815 passes.
-* No local check covers the current head. wehoop#133 (one ESPN scoreboard
-  request per date; non-200 ESPN core-v2 answers reported) changed R code
-  and tests after a8dc3bc4f. wehoop#134 and wehoop#135 after it changed
-  only roxygen comments, help pages, articles, NEWS.md and this file.
-  wehoop#136 added `wnba_game_story()` and `wbb_game_story()` (R code,
-  tests, two exports, bit64 in Suggests); wehoop#137 changed only this
-  file and contributor docs. The GitHub Actions and R-hub runs below have
-  checked these commits.
-* GitHub Actions R-CMD-check, scheduled run 46070728615 on d884eb5ed
-  (2026-11-27), the head before wehoop#136: R release on macOS, Windows
-  and Ubuntu, and R-devel on Ubuntu. All four jobs gave `Status: OK`.
-  Tests on each: 0 failures, 0 warnings, 634 skips, 9,496 passes. Push run
-  46341696403 on 5e11e8e60 (2026-11-30), which includes wehoop#136 and
-  wehoop#137: R release on Ubuntu and macOS (the two jobs push runs use),
-  both passed.
-* R-hub v2 run 46374920711 (2026-11-30) on 5e11e8e60: linux, macos and
-  windows, all R-devel. Tests on each: 0 failures, 0 warnings, 717 skips,
-  9,836 passes. Each gave 1 NOTE, an example line in `wnba_game_story.Rd`
-  wider than 100 characters; that example is now wrapped onto several
-  lines (wehoop#139). Since this run, wehoop#138 changed the game-story code
-  (a NaN or blank `game_id` counts as missing) and its tests, and the
-  game-story tests now call `skip_on_cran()`.
-* win-builder: not used (unreachable since 2026-11-24).
-* Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the
-  final commit at submission.
+* Local Windows 10 x64 (build 19045), R 4.6.0 (ucrt),
+  `R CMD check --as-cran --run-donttest --timings` with the PDF manual, on
+  the tarball built from `git archive` of caafd24dc (2,008,159 bytes), with
+  `_R_CHECK_CRAN_INCOMING_REMOTE_=true`, NOT_CRAN unset and an empty user
+  `.Renviron` (no API keys, no live-test switches), 2026-12-11 (US Eastern):
+  `Status: 1 NOTE` (example timing, below). Tests: 0 failures, 0 warnings,
+  729 skips, 8,840 passes. The PDF and HTML manuals build.
+* R-hub v2, R-devel, `--as-cran --no-manual`, on caafd24dc, 2026-12-11
+  (US Eastern) (https://github.com/sportsdataverse/wehoop/actions/runs/48931619060):
+  `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 729
+  skips, 8,840 passes on each; installed size 7.1 Mb (linux) and 7.0 Mb
+  (windows), reported as INFO. Its macOS job was left out: on every R-hub
+  run this week (wehoop, hoopR, fastRhockey, cfbfastR, cfb4th) it hung in R
+  setup for over an hour before the check started.
+* GitHub Actions R-CMD-check on caafd24dc
+  (https://github.com/sportsdataverse/wehoop/actions/runs/48931024475):
+  macos-latest and ubuntu-latest (R 4.6.2, `--as-cran --no-manual`) both
+  `Status: OK`, tests 0 failures, 0 warnings, 637 skips, 10,735 passes
+  (`NOT_CRAN=true`, so the tests that skip on CRAN run there; the live-API
+  tests skip on CI).
+* Earlier in this cycle, the tarball of 661c66fc6 checked offline under
+  R 4.6.0 (`R CMD check --run-donttest --no-tests --no-manual` with every
+  proxy variable pointed at a closed local port) gave `Status: OK`: with no
+  network, every `\donttest{}` example runs to the end, the failed
+  requests showing up as warnings or as errors caught by the examples'
+  `try()`. Not re-run since; the game-story and second-chance examples
+  added since run only in interactive sessions, and the Inside the Game
+  functions have no examples.
+* win-builder: not used (unreachable from this machine since 2026-11-24).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (local R 4.6.0 check of 661c66fc6; see
-above for the R 4.6.1 `'NULL'` directory NOTE, the network-bound
-example-timing NOTE after wehoop#131, the GitHub Actions runs, and the
-R-hub run on 5e11e8e60 with its Rd line-width NOTE, fixed since).
+0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel;
+R-hub does not run `\donttest{}` examples). The local R 4.6.0 check gave
+1 NOTE, on example timing:
 
-* **Example timing.** In the R 4.6.0 check of 661c66fc6 no example took
-  more than 5 s. The slowest were `nbl_rosetta_players` (2.01 s CPU, 3.52 s elapsed),
-  `bart_wbb_game_schedule` (2.66 s / 3.41 s) and
-  `load_ncaa_wbb_lineups` (0.34 s / 3.39 s). In the later check after
-  wehoop#131 those two passed 5 s elapsed on network waits (see above).
+* **Example timing.** Locally, seven networked examples went over 5 s
+  elapsed, none over 5 s CPU: `load_ncaa_wbb_lineups` (0.72 s CPU, 12.41 s
+  elapsed), `load_wbb_player_crosswalk` (0.40 / 10.97),
+  `bart_wbb_game_schedule` (4.35 / 6.55), `wbb_team_crosswalk`
+  (0.20 / 6.34), `load_wbb_player_value` (0.23 / 5.72), `espn_wbb_team`
+  (1.74 / 5.57) and `load_wbb_ncaa_espn_team_crosswalk` (0.15 / 5.33). The
+  time is mostly network wait: four are single-file downloads from GitHub
+  release assets, and in the local check of the previous head earlier the same day
+  (ecc93e34a, `Status: OK`) every example took under 4 s elapsed, the
+  slowest `nbl_rosetta_players` at 2.45 s CPU / 3.93 s elapsed.
 
 * **Installed package size (INFO).** Locally (R 4.6.0):
 
       checking installed package size ... INFO
-        installed size is  5.5Mb
+        installed size is  5.6Mb
         sub-directories of 1Mb or more:
           R      2.1Mb
           help   3.0Mb
@@ -165,21 +146,21 @@ R-hub run on 5e11e8e60 with its Rd line-width NOTE, fixed since).
   What remains is mostly the documented return-column tables: wehoop
   exports 778 functions (up from 452 in 3.0.0; 289 of them belong to the new
   international league families), documented on 567 help pages
-  (`man/*.Rd` files), 406 of which carry a table of the columns the
+  (`man/*.Rd` files), 410 of which carry a table of the columns the
   function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 
 The URL check (CRAN incoming feasibility) passed. The help pages name
 Basketball-Reference without linking to it: the site answers automated
 requests with HTTP 503. They give stats.wnba.com deep pages as plain text
-for the same reason: that host stalls requests from data-centre machines.
+for the same reason: that host stalls requests from data-center machines.
 The DESCRIPTION link to <https://stats.wnba.com/> is unchanged since 3.0.0.
 
 ## Reverse dependencies
 
 There are no reverse dependencies on CRAN
-(`tools::package_dependencies("wehoop", reverse = TRUE, which = "most", db = available.packages(repos = "https://cloud.r-project.org"))`
-is empty, 2026-11-29).
+(`tools::package_dependencies("wehoop", reverse = TRUE, which = "all", db = available.packages(repos = "https://cloud.r-project.org"))`
+is empty, 2026-12-11).
 
 ## Notes for the CRAN team
 
@@ -226,7 +207,16 @@ be removed in a future release, no earlier than 3.2.0:
     `load_wnba_stats_pbp()` and `load_wnba_stats_game_lineups()`.
   * `wnba_player_crosswalk()`, `wnba_shot_zones()` and the three
     `bref_wnba_*()` functions: stats.wnba.com and basketball-reference.com
-    stall or refuse requests from data-centre machines.
+    stall or refuse requests from data-center machines.
+  * The game-story and second-chance functions (`wnba_game_story()`,
+    `wbb_game_story()` and the ten `*_second_chance_*()` functions): they
+    make no network calls themselves, but their examples first load a
+    season of play-by-play and box scores with the release loaders
+    (`load_wnba_pbp()`, `load_wnba_team_box()`, `load_wnba_player_box()` and
+    their `wbb` twins). Their
+    tests run on committed fixtures.
+  * `wnba_shotqualityleaders()` and `wnba_gravityleaders()` (stats.wnba.com,
+    as above) show their usage in `@details`.
 * The Her Hoop Stats examples are in `\dontrun{}`: the functions need a
   paid subscription.
 * The other networked examples are in `\donttest{}` and read public data.
