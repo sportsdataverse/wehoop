@@ -477,6 +477,17 @@ Internal `.bb_*` helpers shared by both WNBA and WBB:
   than being silently dropped.
 - ET date conversion (`game_date`) is applied to ESPN game datetimes before
   the date-plus-sorted-team-pair-key join with Torvik.
+- The WBB ESPN team list (`.bb_espn_team_directory()`) is that season's
+  Division I membership: ESPN's core `groups/50` teams for the season and the
+  `wbb_groups` conference reference, plus teams listed under one of that
+  season's `groups/50` child conferences in at least ten distinct games of
+  `load_wbb_schedule(season)`. ESPN's women's group leaves out reclassifying
+  programs (2024 on) and whole conferences in early seasons, and some
+  schedule rows carry an NA conference id (Dayton 2024), so no one source is
+  enough. Names are ESPN's current ones (the Torvik alias table and Fox
+  follow them); a departed program keeps the season's schedule or profile
+  names. Known gap: ESPN's 2003 `groups/50/children` omits the Summit (47),
+  so UMKC, Oral Roberts and Western Illinois are missing for 2003.
 
 ## WNBA-Specific Details
 
@@ -578,7 +589,7 @@ Split unrelated work into separate commits for reviewability.
 - **`espn_wbb_standings()` is conference-grouped** (`level=3`, one row-bind per conference group), not the flat `level=1` list -- the flat list silently omitted newer D-I teams (e.g. 2022-23 additions Queens, Le Moyne, Stonehill). The result carries a `conference` column obtained for free from the grouping.
 - All `dbConnection`/`tablename` DB-capable loaders forward `...` into `DBI::dbWriteTable(...)` and actually issue the write -- as of 3.0.0 every documented DB-write loader does this consistently (three loaders previously computed the `in_db` gate but never called `dbWriteTable()`).
 - `wnba_videoevents()` and the four `wnba_draftcombine*()` wrappers are soft-deprecated (`lifecycle::deprecate_warn()`) in 3.0.0 -- their upstream endpoints are dead but the functions still return whatever the endpoint gives back rather than erroring. Several other `wnba_*` wrappers (`wnba_scoreboard`, `wnba_playercareerbycollege`, `wnba_teamhistoricalleaders`, `wnba_teamgamestreakfinder`, `wnba_boxscoreplayertrackv2`) are already hard-deprecated (`lifecycle::deprecate_stop()`) from an earlier pass.
-- ESPN pbp participant columns are unnested with dynamically-named columns (not a hardcoded 2- or 4-participant assumption), so plays with either count parse correctly. `espn_wnba_season_group_children()` / `espn_wbb_season_group_children()` page through all group-children pages instead of truncating at `limit=200`.
+- ESPN pbp participant columns are unnested with dynamically-named columns (not a hardcoded 2- or 4-participant assumption), so plays with either count parse correctly. `espn_wnba_season_group_children()` / `espn_wbb_season_group_children()` and `espn_wnba_season_group_teams()` / `espn_wbb_season_group_teams()` page through every page instead of truncating at `limit=200`. Don't check the item total against ESPN's `count`: the offline fixtures trim `items` to five but keep `count`.
 
 ## Cheat sheet
 
