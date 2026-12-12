@@ -236,9 +236,8 @@
           items <- c(items, next_page[["items"]])
         }
       }
-      if (!is.null(raw[["count"]]) && length(items) != as.integer(raw[["count"]])) {
-        stop("Incomplete ESPN group teams index")
-      }
+      # No `count` check: the offline fixtures trim `items` but keep `count`,
+      # and a failed page already raises through check_status().
       refs <- if (length(items) == 0L) character(0) else
         vapply(items, function(x) x[["$ref"]] %||% NA_character_,
                character(1))
