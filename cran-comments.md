@@ -115,8 +115,9 @@ submitted commit differs from it only in this file.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel). The
-local R 4.6.0 check gave 1 NOTE, on example timing:
+0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel;
+R-hub does not run `\donttest{}` examples). The local R 4.6.0 check gave
+1 NOTE, on example timing:
 
 * **Example timing.** Locally, seven networked examples went over 5 s
   elapsed, none over 5 s CPU: `load_ncaa_wbb_lineups` (0.72 s CPU, 12.41 s
@@ -124,11 +125,10 @@ local R 4.6.0 check gave 1 NOTE, on example timing:
   `bart_wbb_game_schedule` (4.35 / 6.55), `wbb_team_crosswalk`
   (0.20 / 6.34), `load_wbb_player_value` (0.23 / 5.72), `espn_wbb_team`
   (1.74 / 5.57) and `load_wbb_ncaa_espn_team_crosswalk` (0.15 / 5.33). The
-  time is network wait: four are single-file downloads from GitHub release
-  assets, and in the local check of the previous head the day before
+  time is mostly network wait: four are single-file downloads from GitHub
+  release assets, and in the local check of the previous head earlier the same day
   (ecc93e34a, `Status: OK`) every example took under 4 s elapsed, the
-  slowest `nbl_rosetta_players` at 2.45 s CPU / 3.93 s elapsed. R-hub's checks of
-  caafd24dc raised no timing NOTE.
+  slowest `nbl_rosetta_players` at 2.45 s CPU / 3.93 s elapsed.
 
 * **Installed package size (INFO).** Locally (R 4.6.0):
 
