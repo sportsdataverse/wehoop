@@ -63,7 +63,12 @@ test_that("WBB Division I membership follows the season and counts distinct game
       ids <- switch(as.character(season), "2003" = character(), "2026" = c("88", "9009"), "88")
       data.frame(team_id = ids, conference_name = rep("Ohio Valley Conference", length(ids)))
     },
-    .bb_torvik_teams = function(...) data.frame(team = character(), conf = character())
+    .bb_torvik_teams = function(...) data.frame(team = character(), conf = character()),
+    # Today's ESPN list renames Southern Indiana; Saint Francis is no longer on it.
+    .bb_espn_current_teams = function(sport) {
+      data.frame(team_id = "88", abbreviation = "USI", display_name = "Southern Indiana Screaming Eagles",
+                 short_name = "So Indiana", team = "Southern Indiana", mascot = "Screaming Eagles")
+    }
   )
   before <- wbb_team_crosswalk(2026L, fox = data.frame())
   after <- wbb_team_crosswalk(2027L, fox = data.frame())
@@ -73,6 +78,8 @@ test_that("WBB Division I membership follows the season and counts distinct game
   expect_equal(unique(after$season), 2027L)
   indiana <- before[before$espn_team_id == 88L, ]
   expect_equal(indiana$espn_location, "Southern Indiana")
+  expect_equal(indiana$espn_display_name, "Southern Indiana Screaming Eagles")
+  expect_equal(before$espn_display_name[before$espn_team_id == 2598L], "Saint Francis Mascots")
   expect_equal(indiana$espn_conference, "Ohio Valley Conference")
 
   # Utah State is in ESPN's 2003 group but absent from the 2003 schedule.

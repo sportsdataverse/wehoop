@@ -60,9 +60,10 @@ The team list includes ESPN's Division I members for the requested season
 and teams listed under a Division I conference in at least ten distinct
 games on that season's schedule (\code{\link[=load_wbb_schedule]{load_wbb_schedule()}}, scheduled games
 included), plus every team in that season's SDV conference reference.
-The \verb{espn_*} name columns are that season's names. A new season's
-schedule file is published in October; until then the season
-raises an error.
+The \verb{espn_*} name columns are ESPN's current names (the names the Fox
+and Torvik joins match on); a program ESPN no longer lists keeps that
+season's names. A new season's schedule file is published in October;
+until then the season raises an error.
 \item \code{fox_section} comes from Fox's per-conference standings for that season
 (\verb{league/standings?groupId=&season=}), which start in 2018-19: earlier
 seasons get NA \verb{fox_*}. Fox lists teams under the conference they joined

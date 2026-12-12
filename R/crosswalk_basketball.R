@@ -308,7 +308,8 @@
 #' supplemented with programs whose own schedule records at least ten
 #' distinct games under a Division I conference ID. The opponent's conference
 #' does not confer membership.
-#' Names are that season's, from the schedule (or the team's season profile).
+#' Names are ESPN's current ones for a team ESPN still lists, else that
+#' season's (from the schedule, or the team's season profile).
 #' @param sport ESPN slug; only `"womens-college-basketball"` is wired, since
 #'   the game counts come from [load_wbb_schedule()].
 #' @param league SDV conference-reference prefix, `"wbb"`.
@@ -369,9 +370,34 @@
       display_name = profile$display_name, short_name = profile$short_display_name,
       team = profile$location, mascot = profile$name, stringsAsFactors = FALSE))
   }
-  stopifnot(is.character(out$team_id))
+  # Torvik's alias table and Fox's names follow ESPN's CURRENT names (IU Indy,
+  # East Texas A&M), so a team ESPN still lists takes today's names; a
+  # departed program keeps the season's.
+  now <- .bb_espn_current_teams(sport)
+  stopifnot(is.character(out$team_id), is.character(now$team_id))
+  i <- match(out$team_id, now$team_id)
+  out[!is.na(i), names(now)] <- now[i[!is.na(i)], , drop = FALSE]
   out$conference_name <- conf$conference_name[match(out$team_id, conf$team_id)]
   out
+}
+
+#' ESPN's current Division I team list with today's names
+#' @keywords internal
+#' @noRd
+.bb_espn_current_teams <- function(sport) {
+  res <- .retry_request(
+    paste0("http://site.api.espn.com/apis/site/v2/sports/basketball/", sport, "/teams"),
+    params = list(groups = 50, limit = 1000)
+  )
+  check_status(res)
+  teams <- jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)[["sports"]][[1]][["leagues"]][[1]][["teams"]]
+  pick <- function(k) vapply(teams, function(t) as.character(t[["team"]][[k]] %||% NA_character_), character(1))
+  data.frame(
+    team_id = pick("id"), abbreviation = pick("abbreviation"),
+    display_name = pick("displayName"), short_name = pick("shortDisplayName"),
+    team = pick("location"), mascot = pick("name"),
+    stringsAsFactors = FALSE
+  )
 }
 
 #' Null `fox_section` where Fox files a team under a conference it was not in
