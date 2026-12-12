@@ -54,8 +54,8 @@ Saiem Gilani
 # \donttest{
   espn_wnba_coaches(season = 2025)
 #> ── ESPN WNBA Coaches from ESPN.com ───────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:21:38 UTC
-#> # A tibble: 12 × 6
+#> ℹ Data updated: 2026-12-12 04:35:11 UTC
+#> # A tibble: 13 × 6
 #>    coach_id first_name last_name full_name experience team_id
 #>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
 #>  1 NA       NA         NA        NA                NA NA     
@@ -70,5 +70,6 @@ Saiem Gilani
 #> 10 NA       NA         NA        NA                NA NA     
 #> 11 NA       NA         NA        NA                NA NA     
 #> 12 NA       NA         NA        NA                NA NA     
+#> 13 NA       NA         NA        NA                NA NA     
 # }
 ```

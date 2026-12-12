@@ -11,9 +11,16 @@ for common divergences (e.g. &quot;UConn&quot; / &quot;Connecticut&quot;, &quot;
 Every source is read as of season:
 espn_conference is the conference each team was in that season, under
 that season's name, from the SDV conference reference
-(load_wbb_team_group_seasons() and load_wbb_group_seasons()). The
-ESPN team list itself is today's Division I list, so a team that was not
-in a Division I conference that season has an NA espn_conference.
+(load_wbb_team_group_seasons() and load_wbb_group_seasons()).
+The team list includes ESPN's Division I members for the requested season
+and teams listed under a Division I conference in at least ten distinct
+games on that season's schedule (load_wbb_schedule(), scheduled games
+included), plus every team in that season's SDV conference reference.
+espn_abbreviation, espn_display_name, espn_short_name,
+espn_location and espn_mascot are ESPN's current names (the names
+the Fox and Torvik joins match on); a program ESPN no longer lists keeps
+that season's names. A new season's schedule file is published in October;
+until then the season raises an error.
 fox_section comes from Fox's per-conference standings for that season
 (league/standings?groupId=&amp;amp;season=), which start in 2018-19: earlier
 seasons get NA fox_*. Fox lists teams under the conference they joined
@@ -27,7 +34,9 @@ on; earlier seasons get NA bart_*).
 A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
+the season, a missing conference reference, an incomplete ESPN Division I
+team or conference index, an empty or malformed season schedule, and a
+missing ESPN season profile for a listed team raise an error of class
 crosswalk_source_error."><meta property="og:description" content="Build a wide, one-row-per-team-per-season crosswalk linking ESPN,
 Fox Sports (Bifrost), and Bart Torvik (barttorvik.com/ncaaw) women's
 college basketball team identities, keyed on espn_team_id. Yahoo
@@ -40,9 +49,16 @@ for common divergences (e.g. &quot;UConn&quot; / &quot;Connecticut&quot;, &quot;
 Every source is read as of season:
 espn_conference is the conference each team was in that season, under
 that season's name, from the SDV conference reference
-(load_wbb_team_group_seasons() and load_wbb_group_seasons()). The
-ESPN team list itself is today's Division I list, so a team that was not
-in a Division I conference that season has an NA espn_conference.
+(load_wbb_team_group_seasons() and load_wbb_group_seasons()).
+The team list includes ESPN's Division I members for the requested season
+and teams listed under a Division I conference in at least ten distinct
+games on that season's schedule (load_wbb_schedule(), scheduled games
+included), plus every team in that season's SDV conference reference.
+espn_abbreviation, espn_display_name, espn_short_name,
+espn_location and espn_mascot are ESPN's current names (the names
+the Fox and Torvik joins match on); a program ESPN no longer lists keeps
+that season's names. A new season's schedule file is published in October;
+until then the season raises an error.
 fox_section comes from Fox's per-conference standings for that season
 (league/standings?groupId=&amp;amp;season=), which start in 2018-19: earlier
 seasons get NA fox_*. Fox lists teams under the conference they joined
@@ -56,7 +72,9 @@ on; earlier seasons get NA bart_*).
 A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
+the season, a missing conference reference, an incomplete ESPN Division I
+team or conference index, an empty or malformed season schedule, and a
+missing ESPN season profile for a listed team raise an error of class
 crosswalk_source_error."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/wehoop-data/main/themes/wehoop_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-WSdGcGupN6agTk6mJqQL4.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
@@ -184,9 +202,16 @@ for common divergences (e.g. "UConn" / "Connecticut", "Ole Miss" /
 "Mississippi").</p>
 <p>Every source is read <strong>as of <code>season</code></strong>:</p><ul><li><p><code>espn_conference</code> is the conference each team was in that season, under
 that season's name, from the SDV conference reference
-(<code><a href="load_wbb_team_group_seasons.html">load_wbb_team_group_seasons()</a></code> and <code><a href="load_wbb_group_seasons.html">load_wbb_group_seasons()</a></code>). The
-ESPN team list itself is today's Division I list, so a team that was not
-in a Division I conference that season has an NA <code>espn_conference</code>.</p></li>
+(<code><a href="load_wbb_team_group_seasons.html">load_wbb_team_group_seasons()</a></code> and <code><a href="load_wbb_group_seasons.html">load_wbb_group_seasons()</a></code>).
+The team list includes ESPN's Division I members for the requested season
+and teams listed under a Division I conference in at least ten distinct
+games on that season's schedule (<code><a href="load_wbb_game_rosters.html">load_wbb_schedule()</a></code>, scheduled games
+included), plus every team in that season's SDV conference reference.
+<code>espn_abbreviation</code>, <code>espn_display_name</code>, <code>espn_short_name</code>,
+<code>espn_location</code> and <code>espn_mascot</code> are ESPN's current names (the names
+the Fox and Torvik joins match on); a program ESPN no longer lists keeps
+that season's names. A new season's schedule file is published in October;
+until then the season raises an error.</p></li>
 <li><p><code>fox_section</code> comes from Fox's per-conference standings for that season
 (<code>league/standings?groupId=&amp;season=</code>), which start in 2018-19: earlier
 seasons get NA <code>fox_*</code>. Fox lists teams under the conference they joined
@@ -198,7 +223,9 @@ on; earlier seasons get NA <code>bart_*</code>).</p></li>
 </ul><p>A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
+the season, a missing conference reference, an incomplete ESPN Division I
+team or conference index, an empty or malformed season schedule, and a
+missing ESPN season profile for a listed team raise an error of class
 <code>crosswalk_source_error</code>.</p>
     </div>
 
@@ -240,7 +267,7 @@ standings live. Pass an empty <code><a href="https://rdrr.io/r/base/data.frame.h
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="co"># fox = data.frame() skips the per-conference Fox calls; drop it to fill the Fox columns.</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">wbb_team_crosswalk</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, fox <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-07 15:25:02.522704: No women's T-Rank ratings available for 2025!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-12 04:39:09.547628: No women's T-Rank ratings available for 2025!</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: year = 2025L</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: HTTP 403 Forbidden from https://barttorvik.com/ncaaw/2025_team_results.csv</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Error in .bb_source_error(sprintf("Torvik %d: no team rows (%d rows, columns %s); a blocked or empty response must not ship as NA bart_* columns",  : </span>

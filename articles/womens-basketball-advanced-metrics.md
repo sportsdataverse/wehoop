@@ -151,7 +151,7 @@ poss_check
 #>   source                    possessions_per_team_game
 #>   <chr>                                         <dbl>
 #> 1 Box score estimate                             80.9
-#> 2 Counted from play-by-play                      77.8
+#> 2 Counted from play-by-play                      77.9
 ```
 
 For 2025 the box score estimate runs about 3.9% above the play-by-play

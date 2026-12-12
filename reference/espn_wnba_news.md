@@ -45,14 +45,14 @@ Saiem Gilani
 # \donttest{
   espn_wnba_news(limit = 5)
 #> ── ESPN WNBA News from ESPN.com ──────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:21:51 UTC
+#> ℹ Data updated: 2026-12-12 04:35:23 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.07e7 Head… Sources… Fever coac… 2026-12-… FALSE   NA     https:/… 59       
-#> 2  5.06e7 Story The fou… When free … 2026-12-… FALSE   Karee… https:/… 59       
-#> 3  5.06e7 Story Friday … A Seton Ha… 2026-11-… FALSE   Brian… https:/… 28       
-#> 4  5.06e7 Head… Search … The search… 2026-11-… FALSE   Ramon… https:/… 59       
-#> 5  5.06e7 Story Sparks … The couple… 2026-11-… FALSE   ESPN … https:/… 59       
+#> 1  5.08e7 Head… Adam Si… A new WNBA… 2026-12-… FALSE   Alexa… https:/… 59       
+#> 2  5.07e7 Story Why Jam… What are t… 2026-12-… FALSE   Micha… https:/… 59       
+#> 3  5.07e7 Head… New Yor… The New Yo… 2026-12-… FALSE   Alexa… https:/… 59       
+#> 4  5.07e7 Story What ar… NBA execut… 2026-12-… FALSE   Micha… https:/… 59       
+#> 5  5.07e7 Head… Fever h… The Fever … 2026-12-… FALSE   Alexa… https:/… 59       
 # }
 ```

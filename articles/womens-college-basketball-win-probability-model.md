@@ -150,7 +150,7 @@ calib <- plays |>
 
 # Mean absolute gap between predicted and observed across the 20 bins
 mean(abs(calib$predicted - calib$observed))
-#> [1] 0.01017752
+#> [1] 0.01017797
 ```
 
 ``` r

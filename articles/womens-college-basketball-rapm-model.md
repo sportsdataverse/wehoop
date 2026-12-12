@@ -335,7 +335,7 @@ poss <- load_wnba_stats_possessions(seasons = 2025) |>
   filter(substr(game_id, 1, 3) == "102", count_as_possession == TRUE)
 
 nrow(poss)
-#> [1] 44528
+#> [1] 44532
 
 my_rapm <- wnba_rapm(poss)
 
@@ -370,7 +370,7 @@ compare |>
 #> # A tibble: 1 × 6
 #>   players r_offense r_defense r_total sd_wnba_rapm sd_published
 #>     <int>     <dbl>     <dbl>   <dbl>        <dbl>        <dbl>
-#> 1     102     0.998     0.998   0.998         2.06         2.31
+#> 1     102     0.997     0.998   0.998         2.08         2.31
 ```
 
 ``` r

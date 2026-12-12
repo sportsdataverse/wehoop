@@ -163,8 +163,9 @@ empty valid answer raises <code>wehoop_no_data</code>; the columns are always th
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">scb_game_actions</span><span class="op">(</span>game_id <span class="op">=</span> <span class="st">"2006920"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Error in scb_game_actions(game_id = "2006920") : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   api-1.dbbl.scb.world/games/2006920/stats answered HTTP 204: no content</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> for this id.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   api-1.dbbl.scb.world/games/2006920/stats refused the derived</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> x-api-secret (HTTP 403) after a re-derive: the page key may have rotated, or</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> the host blocks this address.</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

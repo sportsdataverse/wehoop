@@ -173,12 +173,12 @@ head(wbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
 #>   headline                                                             published
 #>   <chr>                                                                <chr>    
-#> 1 Wake Forest Demon Deacons vs. Auburn Tigers: Game Highlights         2026-12-…
-#> 2 Cali Smallwood recaps hot-shooting night in Mississippi State's win  2026-12-…
-#> 3 No. 10 UCLA opens Big Ten play with a 81-70 win over Oregon          2026-12-…
-#> 4 Sam Houston Bearkats vs. Mississippi State Bulldogs: Game Highlights 2026-12-…
-#> 5 UCLA Bruins vs. Oregon Ducks: Game Highlights                        2026-12-…
-#> 6 Gardner-Webb Runnin' Bulldogs vs. Clemson Tigers: Game Highlights    2026-12-…
+#> 1 San Diego State Aztecs vs. Pacific Tigers: Game Highlights           2026-12-…
+#> 2 Another blowout for No. 2 Michigan women: 93-51 over No. 16 Marylan… 2026-12-…
+#> 3 Shippensburg Raiders vs. Robert Morris Colonials: Game Highlights    2026-12-…
+#> 4 Mercyhurst Lakers vs. Cleveland State Vikings: Game Highlights       2026-12-…
+#> 5 Howard Bison vs. St. Bonaventure Bonnies: Game Highlights            2026-12-…
+#> 6 Jackson State Lady Tigers vs. Northwestern State Lady Demons: Game … 2026-12-…
 
 # 2025 WBB season calendar
 wbb_cal <- espn_wbb_calendar(season = 2025)
@@ -311,11 +311,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "South Bend"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-07 15:26:55"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-12 04:41:31"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : wehop_dt [1 × 1] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/167?l"| __truncated__
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-07 15:26:55"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-12 04:41:31"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: wehop_dt [1 × 5] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -323,22 +323,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-07 15:26:55"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-12 04:41:31"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : wehop_dt [1 × 4] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "1"
 #>   ..$ name        : chr "Active"
 #>   ..$ type        : chr "active"
 #>   ..$ abbreviation: chr "Active"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-07 15:26:55"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-12 04:41:31"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-07 15:26:55"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-12 04:41:31"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-07 15:26:55"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-12 04:41:31"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -811,7 +811,7 @@ espn_wbb_season_group(group_id = 50, season = 2024, season_type = 2)
 #> # ℹ 7 more variables: midsize_name <chr>, is_conference <lgl>, slug <chr>,
 #> #   parent_ref <chr>, children_ref <chr>, teams_ref <chr>, standings_ref <chr>
 espn_wbb_season_group_teams(group_id = 50, season = 2024, season_type = 2)
-#> # A tibble: 200 × 6
+#> # A tibble: 353 × 6
 #>    league                    season season_type group_id team_id ref            
 #>    <chr>                      <int>       <int> <chr>    <chr>   <chr>          
 #>  1 womens-college-basketball   2024           2 50       2       http://sports.…
@@ -824,7 +824,7 @@ espn_wbb_season_group_teams(group_id = 50, season = 2024, season_type = 2)
 #>  8 womens-college-basketball   2024           2 50       16      http://sports.…
 #>  9 womens-college-basketball   2024           2 50       21      http://sports.…
 #> 10 womens-college-basketball   2024           2 50       23      http://sports.…
-#> # ℹ 190 more rows
+#> # ℹ 343 more rows
 ```
 
 #### Team season profile, roster, and stats
@@ -914,11 +914,11 @@ espn_wbb_coach_record(coach_id = 2167842, record_type = 2)
 #> # A tibble: 5 × 12
 #>   league          coach_id record_type_id record_name record_type record_summary
 #>   <chr>           <chr>             <int> <chr>       <chr>       <chr>         
-#> 1 womens-college… 2167842               2 Regular Se… Regular Se… 15-17-0       
-#> 2 womens-college… 2167842               2 Regular Se… Regular Se… 15-17-0       
-#> 3 womens-college… 2167842               2 Regular Se… Regular Se… 15-17-0       
-#> 4 womens-college… 2167842               2 Regular Se… Regular Se… 15-17-0       
-#> 5 womens-college… 2167842               2 Regular Se… Regular Se… 15-17-0       
+#> 1 womens-college… 2167842               2 Regular Se… Regular Se… 0-0-0         
+#> 2 womens-college… 2167842               2 Regular Se… Regular Se… 0-0-0         
+#> 3 womens-college… 2167842               2 Regular Se… Regular Se… 0-0-0         
+#> 4 womens-college… 2167842               2 Regular Se… Regular Se… 0-0-0         
+#> 5 womens-college… 2167842               2 Regular Se… Regular Se… 0-0-0         
 #> # ℹ 6 more variables: record_display <chr>, stat_name <chr>, stat_abbrev <chr>,
 #> #   stat_display <chr>, value <dbl>, stat_display_value <chr>
 ```

@@ -421,7 +421,7 @@ Returns a `wehoop_data` tibble of athlete core records.
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wnba_pbp())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 144,409 × 149
+#> # A tibble: 144,409 × 170
 #>    game_play_number id        sequence_number type_id type_text text  away_score
 #>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
 #>  1                1 40191831…               4     615 Jumpball  Kiah…          0
@@ -435,7 +435,7 @@ Returns a `wehoop_data` tibble of athlete core records.
 #>  9                9 40191831…              17      92 Jump Shot Naz …          2
 #> 10               10 40191831…              19     144 Driving … Tiff…          4
 #> # ℹ 144,399 more rows
-#> # ℹ 142 more variables: home_score <int>, period_number <int>,
+#> # ℹ 163 more variables: home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, team_id <int>, athlete_id_1 <int>, athlete_id_2 <int>,
 #> #   athlete_id_3 <int>, wallclock <chr>, shooting_play <lgl>,

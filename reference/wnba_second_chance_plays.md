@@ -121,7 +121,7 @@ head(flags[flags$is_second_chance_play %in% TRUE, c("text", "sc_play_pts")])
 #> 6 Sabrina Ionescu misses 19-foot pullup jump shot           0
 pbp <- load_wbb_pbp(2025)
 wbb_second_chance_plays(pbp[pbp$game_id == 401724564, ])
-#> # A tibble: 319 × 78
+#> # A tibble: 319 × 173
 #>    game_play_number id        sequence_number type_id type_text text  away_score
 #>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
 #>  1                1 40172456…       101905601     558 JumpShot  Nata…          0
@@ -135,7 +135,7 @@ wbb_second_chance_plays(pbp[pbp$game_id == 401724564, ])
 #>  9                9 40172456…       101908103     607 Steal     Alys…          0
 #> 10               10 40172456…       101909002     558 JumpShot  Lexi…          0
 #> # ℹ 309 more rows
-#> # ℹ 71 more variables: home_score <int>, period_number <int>,
+#> # ℹ 166 more variables: home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, team_id <int>, athlete_id_1 <int>, wallclock <chr>,
 #> #   shooting_play <lgl>, athlete_id_2 <int>, game_id <int>, season <int>,

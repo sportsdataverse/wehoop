@@ -62,7 +62,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_weeks(competition = "bsl", season = 2027))
 #> ── TBF Weeks ─────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:24:53 UTC
+#> ℹ Data updated: 2026-12-12 04:38:54 UTC
 #> # A tibble: 30 × 8
 #>    activity_id season competition week  phase phase_name label    is_current
 #>          <int>  <int> <chr>       <chr> <int> <chr>      <chr>    <lgl>     
@@ -75,7 +75,7 @@ lists every function in this family.
 #>  7       22214   2027 bsl         7         1 NA         Hafta 7  FALSE     
 #>  8       22214   2027 bsl         8         1 NA         Hafta 8  FALSE     
 #>  9       22214   2027 bsl         9         1 NA         Hafta 9  FALSE     
-#> 10       22214   2027 bsl         10        1 NA         Hafta 10 TRUE      
+#> 10       22214   2027 bsl         10        1 NA         Hafta 10 FALSE     
 #> # ℹ 20 more rows
 # }
 ```

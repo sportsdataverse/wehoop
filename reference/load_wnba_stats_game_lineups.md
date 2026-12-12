@@ -84,22 +84,22 @@ Other WNBA Stats loader functions:
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wnba_stats_game_lineups(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 149,921 × 14
-#>    game_id    action_number period home_player_1 home_player_2 home_player_3
-#>    <chr>              <int>  <int>         <int>         <int>         <int>
-#>  1 1022600001             2      1        204335       1627668       1627673
-#>  2 1022600001             4      1        204335       1627668       1627673
-#>  3 1022600001             7      1        204335       1627668       1627673
-#>  4 1022600001             8      1        204335       1627668       1627673
-#>  5 1022600001             9      1        204335       1627668       1627673
-#>  6 1022600001            11      1        204335       1627668       1627673
-#>  7 1022600001            13      1        204335       1627668       1627673
-#>  8 1022600001            15      1        204335       1627668       1627673
-#>  9 1022600001            16      1        204335       1627668       1627673
-#> 10 1022600001            17      1        204335       1627668       1627673
+#> # A tibble: 149,921 × 15
+#>    game_id    action_number order_index period home_player_1 home_player_2
+#>    <chr>              <int>       <int>  <int>         <int>         <int>
+#>  1 1022600001             2           0      1        204335       1627668
+#>  2 1022600001             4           1      1        204335       1627668
+#>  3 1022600001             7           2      1        204335       1627668
+#>  4 1022600001             8           3      1        204335       1627668
+#>  5 1022600001             9           4      1        204335       1627668
+#>  6 1022600001            11           5      1        204335       1627668
+#>  7 1022600001            13           6      1        204335       1627668
+#>  8 1022600001            15           7      1        204335       1627668
+#>  9 1022600001            16           8      1        204335       1627668
+#> 10 1022600001            17           9      1        204335       1627668
 #> # ℹ 149,911 more rows
-#> # ℹ 8 more variables: home_player_4 <int>, home_player_5 <int>,
-#> #   away_player_1 <int>, away_player_2 <int>, away_player_3 <int>,
-#> #   away_player_4 <int>, away_player_5 <int>, season <int>
+#> # ℹ 9 more variables: home_player_3 <int>, home_player_4 <int>,
+#> #   home_player_5 <int>, away_player_1 <int>, away_player_2 <int>,
+#> #   away_player_3 <int>, away_player_4 <int>, away_player_5 <int>, season <int>
 # }
 ```

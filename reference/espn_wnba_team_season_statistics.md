@@ -56,7 +56,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_team_season_statistics(team_id = 17, season = 2024)
 #> ── ESPN WNBA Team Season Statistics ──────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:22:05 UTC
+#> ℹ Data updated: 2026-12-12 04:35:36 UTC
 #> # A tibble: 98 × 13
 #>    league season season_type team_id category_name category_display stat_name   
 #>    <chr>   <int>       <int> <chr>   <chr>         <chr>            <chr>       

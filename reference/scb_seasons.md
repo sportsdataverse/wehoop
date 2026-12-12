@@ -86,13 +86,9 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(scb_seasons())
-#> ── BBL/DBBL Seasons from the SCB API ─────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:24:35 UTC
-#> # A tibble: 3 × 4
-#>   league season season_id is_active
-#>   <chr>   <int>     <int> <lgl>    
-#> 1 dbbl     2027      2026 TRUE     
-#> 2 dbbl     2026      2025 FALSE    
-#> 3 dbbl     2025      2024 FALSE    
+#> Error in scb_seasons() : 
+#>   api-1.dbbl.scb.world/seasons refused the derived x-api-secret (HTTP 403)
+#> after a re-derive: the page key may have rotated, or the host blocks this
+#> address.
 # }
 ```

@@ -137,8 +137,8 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_schedule(comp = 208182))
 #> ── FIBA gdap_schedule from fiba.basketball ───────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:22:32 UTC
-#> # A tibble: 92 × 86
+#> ℹ Data updated: 2026-12-12 04:36:04 UTC
+#> # A tibble: 92 × 88
 #>    game_id game_name game_number status_code team_a_team_id
 #>      <int> <chr>     <chr>       <chr>                <int>
 #>  1  100803 25284-M-1 1           VALID               279947
@@ -152,7 +152,7 @@ lists every function in this family.
 #>  9  100782 25284-O-1 1           VALID               279561
 #> 10  100779 25284-O-2 2           VALID               279948
 #> # ℹ 82 more rows
-#> # ℹ 81 more variables: team_a_organisation_id <int>, team_a_code <chr>,
+#> # ℹ 83 more variables: team_a_organisation_id <int>, team_a_code <chr>,
 #> #   team_a_official_name <chr>, team_a_short_name <chr>, team_b_team_id <int>,
 #> #   team_b_organisation_id <int>, team_b_code <chr>,
 #> #   team_b_official_name <chr>, team_b_short_name <chr>, team_a_score <int>,

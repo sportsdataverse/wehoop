@@ -145,7 +145,8 @@ lists every function in this family.
 # \donttest{
   try(scb_game(game_id = "2006920"))
 #> Error in scb_game(game_id = "2006920") : 
-#>   api-1.dbbl.scb.world/games/2006920 answered HTTP 204: no content for
-#> this id.
+#>   api-1.dbbl.scb.world/games/2006920 refused the derived x-api-secret
+#> (HTTP 403) after a re-derive: the page key may have rotated, or the host blocks
+#> this address.
 # }
 ```

@@ -43,7 +43,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wnba_league_leaders("scoring"))
 #> ── Fox Sports WNBA league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:22:37 UTC
+#> ℹ Data updated: 2026-12-12 04:36:10 UTC
 #> # A tibble: 75 × 6
 #>    players v2          gp    entity_id min   mpg  
 #>    <chr>   <chr>       <chr> <chr>     <chr> <chr>
@@ -62,20 +62,20 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_league_leaders("scoring"))
 #> ── Fox Sports WCBK league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:22:37 UTC
+#> ℹ Data updated: 2026-12-12 04:36:10 UTC
 #> # A tibble: 100 × 8
-#>    players v2         gp    entity_id gs    mpg   ppg   pts  
-#>    <chr>   <chr>      <chr> <chr>     <chr> <chr> <chr> <chr>
-#>  1 1       C. Baker   13    16263     NA    NA    NA    NA   
-#>  2 2       A. Wright  13    16826     NA    NA    NA    NA   
-#>  3 3       K. White   13    16827     NA    NA    NA    NA   
-#>  4 4       I. Berry   13    21605     NA    NA    NA    NA   
-#>  5 5       Z. Jones   13    21630     NA    NA    NA    NA   
-#>  6 6       A. Ceaser  13    22214     NA    NA    NA    NA   
-#>  7 7       L. Chatira 13    22216     NA    NA    NA    NA   
-#>  8 8       A. Rocco   13    22217     NA    NA    NA    NA   
-#>  9 9       V. Morris  13    22897     NA    NA    NA    NA   
-#> 10 10      A. Shaw    13    26648     NA    NA    NA    NA   
+#>    players v2        gp    entity_id gs    mpg   ppg   pts  
+#>    <chr>   <chr>     <chr> <chr>     <chr> <chr> <chr> <chr>
+#>  1 1       K. Allen  14    15209     NA    NA    NA    NA   
+#>  2 2       C. Baker  14    16263     NA    NA    NA    NA   
+#>  3 3       I. Berry  14    21605     NA    NA    NA    NA   
+#>  4 4       Z. Jones  14    21630     NA    NA    NA    NA   
+#>  5 5       V. Morris 14    22897     NA    NA    NA    NA   
+#>  6 6       A. Grant  14    26746     NA    NA    NA    NA   
+#>  7 7       D. Ward   14    27057     NA    NA    NA    NA   
+#>  8 8       M. Ayers  14    27194     NA    NA    NA    NA   
+#>  9 9       E. Clay   14    29296     NA    NA    NA    NA   
+#> 10 10      S. Amer   14    30741     NA    NA    NA    NA   
 #> # ℹ 90 more rows
 # }
 ```

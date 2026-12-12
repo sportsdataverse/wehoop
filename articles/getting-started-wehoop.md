@@ -146,7 +146,7 @@ returns one row per team per game.
 team_box <- load_wnba_team_box(seasons = wnba_season)
 
 dim(team_box)
-#> [1] 624  57
+#> [1] 624  86
 
 team_box |>
   select(game_date, team_abbreviation, team_score,

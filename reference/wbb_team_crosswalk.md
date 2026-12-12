@@ -16,9 +16,17 @@ Every source is read **as of `season`**:
   ([`load_wbb_team_group_seasons()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_group_seasons.md)
   and
   [`load_wbb_group_seasons()`](https://wehoop.sportsdataverse.org/reference/load_wbb_group_seasons.md)).
-  The ESPN team list itself is today's Division I list, so a team that
-  was not in a Division I conference that season has an NA
-  `espn_conference`.
+  The team list includes ESPN's Division I members for the requested
+  season and teams listed under a Division I conference in at least ten
+  distinct games on that season's schedule
+  ([`load_wbb_schedule()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_rosters.md),
+  scheduled games included), plus every team in that season's SDV
+  conference reference. `espn_abbreviation`, `espn_display_name`,
+  `espn_short_name`, `espn_location` and `espn_mascot` are ESPN's
+  current names (the names the Fox and Torvik joins match on); a program
+  ESPN no longer lists keeps that season's names. A new season's
+  schedule file is published in October; until then the season raises an
+  error.
 
 - `fox_section` comes from Fox's per-conference standings for that
   season (`league/standings?groupId=&season=`), which start in 2018-19:
@@ -34,8 +42,10 @@ Every source is read **as of `season`**:
 A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings
-for the season, and a missing conference reference raise an error of
-class `crosswalk_source_error`.
+for the season, a missing conference reference, an incomplete ESPN
+Division I team or conference index, an empty or malformed season
+schedule, and a missing ESPN season profile for a listed team raise an
+error of class `crosswalk_source_error`.
 
 ## Usage
 
@@ -97,7 +107,7 @@ Other WBB Crosswalk Functions:
 # \donttest{
   # fox = data.frame() skips the per-conference Fox calls; drop it to fill the Fox columns.
   try(wbb_team_crosswalk(season = 2025, fox = data.frame()))
-#> ✖ 2026-12-07 15:25:02.522704: No women's T-Rank ratings available for 2025!
+#> ✖ 2026-12-12 04:39:09.547628: No women's T-Rank ratings available for 2025!
 #> ✖ Args: year = 2025L
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/ncaaw/2025_team_results.csv
 #> Error in .bb_source_error(sprintf("Torvik %d: no team rows (%d rows, columns %s); a blocked or empty response must not ship as NA bart_* columns",  : 

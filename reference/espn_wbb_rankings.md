@@ -68,21 +68,21 @@ Saiem Gilani
 # \donttest{
   try(espn_wbb_rankings())
 #> ── ESPN WBB Rankings Information from ESPN.com ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:21:20 UTC
-#> # A tibble: 70 × 37
+#> ℹ Data updated: 2026-12-12 04:34:53 UTC
+#> # A tibble: 64 × 37
 #>       id name   short_name type  headline short_headline current previous points
 #>    <int> <chr>  <chr>      <chr> <chr>    <chr>            <int>    <int>  <dbl>
-#>  1     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        1        1    825
-#>  2     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        2        2    789
-#>  3     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        3        3    748
-#>  4     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        4        4    729
-#>  5     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        5        6    677
-#>  6     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        6        7    628
-#>  7     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        7        9    588
-#>  8     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        8        8    584
-#>  9     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5        9        5    559
-#> 10     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 5       10       10    518
-#> # ℹ 60 more rows
+#>  1     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        1        1    825
+#>  2     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        2        2    789
+#>  3     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        3        5    747
+#>  4     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        4        4    729
+#>  5     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        5        3    687
+#>  6     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        6        6    638
+#>  7     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        7        7    623
+#>  8     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        8        8    579
+#>  9     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6        9       12    558
+#> 10     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 6       10       10    549
+#> # ℹ 54 more rows
 #> # ℹ 28 more variables: first_place_votes <int>, trend <chr>, date <chr>,
 #> #   last_updated <chr>, record_summary <chr>, team_id <int>, team_uid <chr>,
 #> #   team_location <chr>, team_name <chr>, team_nickname <chr>,

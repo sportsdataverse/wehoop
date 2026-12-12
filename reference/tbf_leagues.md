@@ -58,7 +58,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_leagues(season = 2027))
 #> ── TBF Leagues ───────────────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:24:40 UTC
+#> ℹ Data updated: 2026-12-12 04:38:41 UTC
 #> # A tibble: 8 × 9
 #>   activity_id name        display_name competition gender season_id season_label
 #>         <int> <chr>       <chr>        <chr>       <chr>      <int> <chr>       

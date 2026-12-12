@@ -40,24 +40,24 @@ Other Fox Sports Functions:
 # \donttest{
   # max_calls = 5 probes five seed team ids (up to five conferences).
   try(fox_wbb_teams_all(max_calls = 5))
-#> ✖ 2026-12-07 15:22:38.567581: Invalid arguments or no Fox wcbk teams data available!
+#> ✖ 2026-12-12 04:36:12.77653: Invalid arguments or no Fox wcbk teams data available!
 #> ✖ Args: sport = "wcbk", resource = "teams", game_id = NULL, team_id = "3", category = "scoring", who = "player", page = 0
 #> ✖ Error: HTTP 404 Not Found from https://api.foxsports.com/bifrost/v1/wcbk/team/3/standings
 #> ── Fox Sports WBB full team directory ────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-07 15:22:38 UTC
+#> ℹ Data updated: 2026-12-12 04:36:13 UTC
 #> # A tibble: 49 × 3
 #>    fox_team_id fox_team_name                    fox_section                 
 #>    <chr>       <chr>                            <chr>                       
 #>  1 223         Bryant Bulldogs                  America East                
 #>  2 1           University At Albany Great Danes America East                
 #>  3 55          Njit Highlanders                 America East                
-#>  4 2           Binghamton Bearcats              America East                
-#>  5 6           New Hampshire Wildcats           America East                
-#>  6 5           Umass Lowell River Hawks         America East                
-#>  7 9           Vermont Catamounts               America East                
-#>  8 4           Maine Black Bears                America East                
-#>  9 8           Umbc Retrievers                  America East                
-#> 10 124         Charleston Cougars               Coastal Athletic Association
+#>  4 6           New Hampshire Wildcats           America East                
+#>  5 5           Umass Lowell River Hawks         America East                
+#>  6 9           Vermont Catamounts               America East                
+#>  7 2           Binghamton Bearcats              America East                
+#>  8 8           Umbc Retrievers                  America East                
+#>  9 4           Maine Black Bears                America East                
+#> 10 7           Stony Brook Seawolves            Coastal Athletic Association
 #> # ℹ 39 more rows
 # }
 ```
