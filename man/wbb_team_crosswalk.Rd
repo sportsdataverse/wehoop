@@ -55,9 +55,16 @@ Every source is read \strong{as of \code{season}}:
 \itemize{
 \item \code{espn_conference} is the conference each team was in that season, under
 that season's name, from the SDV conference reference
-(\code{\link[=load_wbb_team_group_seasons]{load_wbb_team_group_seasons()}} and \code{\link[=load_wbb_group_seasons]{load_wbb_group_seasons()}}). The
-ESPN team list itself is today's Division I list, so a team that was not
-in a Division I conference that season has an NA \code{espn_conference}.
+(\code{\link[=load_wbb_team_group_seasons]{load_wbb_team_group_seasons()}} and \code{\link[=load_wbb_group_seasons]{load_wbb_group_seasons()}}).
+The team list includes ESPN's Division I members for the requested season
+and teams listed under a Division I conference in at least ten distinct
+games on that season's schedule (\code{\link[=load_wbb_schedule]{load_wbb_schedule()}}, scheduled games
+included), plus every team in that season's SDV conference reference.
+\code{espn_abbreviation}, \code{espn_display_name}, \code{espn_short_name},
+\code{espn_location} and \code{espn_mascot} are ESPN's current names (the names
+the Fox and Torvik joins match on); a program ESPN no longer lists keeps
+that season's names. A new season's schedule file is published in October;
+until then the season raises an error.
 \item \code{fox_section} comes from Fox's per-conference standings for that season
 (\verb{league/standings?groupId=&season=}), which start in 2018-19: earlier
 seasons get NA \verb{fox_*}. Fox lists teams under the conference they joined
@@ -71,7 +78,9 @@ on; earlier seasons get NA \verb{bart_*}).
 A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
+the season, a missing conference reference, an incomplete ESPN Division I
+team or conference index, an empty or malformed season schedule, and a
+missing ESPN season profile for a listed team raise an error of class
 \code{crosswalk_source_error}.
 }
 \examples{
