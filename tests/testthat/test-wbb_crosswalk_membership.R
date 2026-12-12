@@ -58,9 +58,10 @@ test_that("WBB Division I membership follows the season and counts distinct game
                  short_display_name = "Utah State", location = "Utah State", name = "Aggies")
     },
     # The reference alone lists Nine Game College in 2026, as it lists Dayton
-    # in 2024, whose schedule rows carry no conference id.
+    # in 2024, whose schedule rows carry no conference id. It leaves Southern
+    # Indiana out of 2027, so only its ten games can admit it that season.
     .bb_conference_map = function(league, season) {
-      ids <- switch(as.character(season), "2003" = character(), "2026" = c("88", "9009"), "88")
+      ids <- switch(as.character(season), "2003" = character(), "2026" = c("88", "9009"), "2027" = "2385")
       data.frame(team_id = ids, conference_name = rep("Ohio Valley Conference", length(ids)))
     },
     .bb_torvik_teams = function(...) data.frame(team = character(), conf = character()),
@@ -91,5 +92,6 @@ test_that("WBB Division I membership follows the season and counts distinct game
 
   # A season whose schedule is not published yet fails loudly.
   local_mocked_bindings(load_wbb_schedule = function(seasons, ...) schedule[0L, ])
-  expect_error(wbb_team_crosswalk(2027L, fox = data.frame()), class = "crosswalk_source_error")
+  expect_error(wbb_team_crosswalk(2027L, fox = data.frame()),
+               regexp = "empty WBB schedule", class = "crosswalk_source_error")
 })
