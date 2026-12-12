@@ -97,7 +97,8 @@ submitted commit differs from it only in this file.
   (https://github.com/sportsdataverse/wehoop/actions/runs/47852201114):
   macos-latest and ubuntu-latest (R 4.6.2, `--as-cran --no-manual`) both
   `Status: OK`, tests 0 failures, 0 warnings, 637 skips, 10,720 passes
-  (live-API tests included).
+  (`NOT_CRAN=true`, so the tests that skip on CRAN run there; the live-API
+  tests skip on CI).
 * Earlier in this cycle, the tarball of 661c66fc6 checked offline under
   R 4.6.0 (`R CMD check --run-donttest --no-tests --no-manual` with every
   proxy variable pointed at a closed local port) gave `Status: OK`: with no
