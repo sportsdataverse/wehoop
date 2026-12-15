@@ -36,7 +36,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_positions()
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Positions Index ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:48:20 UTC
+#> ℹ Data updated: 2026-12-15 12:01:37 UTC
 #> # A tibble: 14 × 3
 #>    position_id ref                                                        league
 #>    <chr>       <chr>                                                      <chr> 

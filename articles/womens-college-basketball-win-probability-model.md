@@ -14,7 +14,7 @@ This article explains what the model estimates, how it is built, and how
 well its probabilities match what actually happened over a full season.
 It condenses the official model card in the [wehoop-wbb-data
 repository](https://github.com/sportsdataverse/wehoop-wbb-data/blob/main/docs/models/wp_enrich.md);
-numbers quoted from that card are labelled as such, and the main
+numbers quoted from that card are labeled as such, and the main
 calibration results are recomputed below from the published data.
 
 ## What the model estimates

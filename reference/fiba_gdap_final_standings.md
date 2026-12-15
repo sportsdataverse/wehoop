@@ -41,7 +41,7 @@ with the following columns:
 | team_profile | character | Team profile; null in this route. |
 | team_status_code | character | Team entry status; always null in the samples, values unverified. |
 | team_status_name | character | Team entry status label; always null in the samples, values unverified. |
-| team_organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| team_organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 
 ## Details
 
@@ -60,7 +60,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_final_standings(comp = 208182))
 #> ── FIBA gdap_final_standings from fiba.basketball ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:49:24 UTC
+#> ℹ Data updated: 2026-12-15 12:02:39 UTC
 #> # A tibble: 32 × 9
 #>    competition_id final_rank team_team_id team_team_code team_short_name
 #>             <int>      <int>        <int> <chr>          <chr>          

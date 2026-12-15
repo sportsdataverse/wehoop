@@ -14,7 +14,7 @@ This article explains what the model estimates, how it is fitted, how it
 holds up, and how to use it responsibly. It condenses the official model
 card in the [wehoop-wbb-data
 repository](https://github.com/sportsdataverse/wehoop-wbb-data/blob/main/docs/models/player_value.md);
-numbers quoted from that card are labelled as such.
+numbers quoted from that card are labeled as such.
 
 ## What the model estimates
 

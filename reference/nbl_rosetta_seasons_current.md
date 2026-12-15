@@ -15,7 +15,7 @@ nbl_rosetta_seasons_current(org = "wnbl")
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -26,7 +26,7 @@ A `wehoop_data` tibble (one row: the season in progress):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | season_id | character | DataCore season id (UUID v1); accepted as `{season_id}`. |
 | rosetta_season_id | character | Rosetta season id (UUID v4; v5 on NBL1); the `{season_id}` route key. |
 | name | character | Season name as Rosetta spells it (NBL26, WNBL 2024/25); names drift, key on season_year. |
@@ -59,7 +59,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_seasons_current(org = "nbl"))
 #> ── NBL Rosetta seasons_current from prod.rosetta.nbl.com.au ──── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:51:27 UTC
+#> ℹ Data updated: 2026-12-15 12:08:49 UTC
 #> # A tibble: 1 × 12
 #>   org   season_id     rosetta_season_id name  season_year season_type start_date
 #>   <chr> <chr>         <chr>             <chr>       <int> <chr>       <chr>     

@@ -41,12 +41,12 @@ these, in this order (sportsdataverse-py `wjbl_player`):
 | player_home_town | character | Home prefecture, Japanese (Hokkaido). |
 | player_height | character | Height with unit, a string ('179cm'). |
 | player_weight | character | Weight with unit, a string ('77kg'). |
-| player_height_cm | integer | Height in whole centimetres, parsed from player_height ('179cm'). |
+| player_height_cm | integer | Height in whole centimeters, parsed from player_height ('179cm'). |
 | player_weight_kg | integer | Weight in whole kilograms, parsed from player_weight ('77kg'). |
 | player_affiliation_history | character | Career path, Japanese, (Japanese text)-separated (mini-basketball club (Japanese) junior high (Japanese) high school (Japanese) university (Japanese) team). |
-| player_independent_flg | integer | Retired flag (the site greys the team and hides the number): 1 = retired / no longer registered, 0 = active. |
+| player_independent_flg | integer | Retired flag (the site grays the team and hides the number): 1 = retired / no longer registered, 0 = active. |
 | player_national_team | character | National-team history, Japanese free text (Universiade). |
-| player_awards | character | Awards and honours, Japanese free text. |
+| player_awards | character | Awards and honors, Japanese free text. |
 | player_coach_history | character | Coaching history (for players who became coaches); empty string in the sample. |
 | player_coach_record | character | Coaching record; empty string in the sample. |
 | player_picture | character | Photo path relative to https://www.wjbl.org. |
@@ -54,7 +54,7 @@ these, in this order (sportsdataverse-py `wjbl_player`):
 | player_rookie | integer | Rookie ((Japanese) icon): 1 = yes, 0 = no. |
 | player_early_entry | integer | Early-entry player ((Japanese), a student who joined before graduating): 1 = yes, 0 = no. |
 | player_foreign_national_flg | integer | Foreign national ((Japanese) icon): 1 = yes, 0 = no. |
-| player_naturalized_flg | integer | Naturalised player ((Japanese) icon): 1 = yes, 0 = no. |
+| player_naturalized_flg | integer | Naturalized player ((Japanese) icon): 1 = yes, 0 = no. |
 | player_appeal | character | Self-introduction text; empty string in the sample. |
 | player_championships | character | Championships text; empty string in the sample. |
 | player_url | character | Personal website URL; empty string in the sample. |

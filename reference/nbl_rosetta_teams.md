@@ -1,6 +1,6 @@
 # **NBL Rosetta Teams**
 
-Every team record of an organisation: current, defunct, exhibition and
+Every team record of an organization: current, defunct, exhibition and
 development sides.
 
 Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/teams`
@@ -15,7 +15,7 @@ nbl_rosetta_teams(org = "wnbl", limit = NULL)
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -32,7 +32,7 @@ A `wehoop_data` tibble (one row per team record):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | team_id | character | DataCore team id (UUID v1); stable across seasons. |
 | rosetta_team_id | character | Rosetta team id (UUID v4; v5 on NBL1); stable across seasons; accepted as `{team_id}`. |
 | name | character | Team name as Rosetta spells it, e.g. Perth Wildcats. |
@@ -75,7 +75,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_teams(org = "nbl"))
 #> ── NBL Rosetta teams from prod.rosetta.nbl.com.au ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:51:29 UTC
+#> ℹ Data updated: 2026-12-15 12:08:51 UTC
 #> # A tibble: 86 × 24
 #>    org   team_id          rosetta_team_id name  team_code established head_coach
 #>    <chr> <chr>            <chr>           <chr> <chr>     <chr>       <chr>     

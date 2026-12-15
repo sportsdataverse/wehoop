@@ -48,11 +48,11 @@ with the following columns:
 | team_id | integer | Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. |
 | team_name | character | Player's team name. |
 | team_code | character | Player's team code. |
-| team_organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| team_organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 | versus_team_id | integer | Opponent's competition team id (see teamId). |
 | versus_team_name | character | Opponent's name. |
 | versus_team_code | character | Opponent's code. |
-| versus_team_organisation_id | integer | Opponent's organisation id (see organisationId). |
+| versus_team_organisation_id | integer | Opponent's organization id (see organisationId). |
 | play_duration_in_seconds | integer | Playing time in seconds in the game. |
 | points | integer | Points in the game. |
 | field_goals_made | integer | Field goals made in the game. |
@@ -95,7 +95,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_player_game_stats(player_id = 211501, comp = 208182))
 #> ── FIBA gdap_player_game_stats from fiba.basketball ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:49:28 UTC
+#> ℹ Data updated: 2026-12-15 12:02:42 UTC
 #> # A tibble: 8 × 39
 #>   player_id competition_id game_id game_day round_id round_code round_name    
 #>       <int>          <int>   <int>    <int>    <int> <chr>      <chr>         

@@ -24,7 +24,7 @@ nbl_rosetta_outcomes(season, org = "wnbl", season_type = "regular")
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -42,7 +42,7 @@ A `wehoop_data` tibble (one row per team name):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | team_name | character | Name of the team, the key of Rosetta's outcomes map (the body carries no team id). |
 | wins | integer | Wins of the team in the season type asked for. |
 | losses | integer | Losses of the team in the season type asked for. |

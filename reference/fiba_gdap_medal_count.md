@@ -34,7 +34,7 @@ with the following columns:
 |----|----|----|
 | col_name | type | description |
 | team_name | character | Team name (country or club). |
-| organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 | fiba_code | character | FIBA three-letter country code (GER, USA; historic URS, YUG). |
 | team_zone_code | character | Zone code of the team (E Europe, NAM Americas north...). |
 | rank | integer | Rank (1 = first). |

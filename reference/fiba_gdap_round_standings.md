@@ -40,7 +40,7 @@ with the following columns:
 | group_status_code | character | Group status code (COMPL when the group is complete). |
 | rank | integer | Rank in the group. |
 | team_team_id | integer | Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. |
-| team_organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| team_organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 | team_code | character | Team code (FIBA country code or club abbreviation). |
 | team_official_name | character | Official team name (the country for a national team, the club for a club team). |
 | team_short_name | character | Short team name: the country code for a national team, the club's short name for a club. |
@@ -74,7 +74,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_round_standings(comp = 208182))
 #> ── FIBA gdap_round_standings from fiba.basketball ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:49:31 UTC
+#> ℹ Data updated: 2026-12-15 12:02:45 UTC
 #> # A tibble: 88 × 23
 #>    round_id round_name  round_code group_name group_status_code  rank
 #>       <int> <chr>       <chr>      <chr>      <chr>             <int>

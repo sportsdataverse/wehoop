@@ -498,11 +498,11 @@ load_wnba_shots(seasons = 2024)        # shot locations, ready to chart
 
 To chart those shots, draw the court with
 [sportyR](https://sportyR.sportsdataverse.org/) and plot the transformed
-`coordinate_x` / `coordinate_y` pair on it: both are in feet from centre
+`coordinate_x` / `coordinate_y` pair on it: both are in feet from center
 court, the frame `geom_basketball()` uses. (Not run here: sportyR is not
 a wehoop dependency.
 [sdvplotR](https://sdvplotR.sportsdataverse.org/articles/cookbook-surfaces-shot-charts.html)
-wraps the same idea with team colours and logos.)
+wraps the same idea with team colors and logos.)
 
 ``` r
 

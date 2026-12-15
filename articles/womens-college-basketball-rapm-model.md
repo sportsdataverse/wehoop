@@ -15,7 +15,7 @@ This article explains both, how they are built, how they are checked,
 and their limits. It condenses the official model card in the
 [ncaa-wbb-hoops-data
 repository](https://github.com/sportsdataverse/ncaa-wbb-hoops-data/blob/main/docs/models/rapm.md);
-numbers quoted from that card are labelled as such. The last section
+numbers quoted from that card are labeled as such. The last section
 shows how to fit RAPM yourself on WNBA possessions with
 [`wnba_rapm()`](https://wehoop.sportsdataverse.org/reference/wnba_rapm.md).
 

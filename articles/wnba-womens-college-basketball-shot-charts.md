@@ -149,7 +149,7 @@ geom_basketball("wnba", display_range = "defense") +
 
 ![Half-court shot chart of one WNBA player's 2025 field goal attempts,
 makes in purple and misses in
-grey.](wnba-womens-college-basketball-shot-charts_files/figure-html/make-miss-1.png)
+gray.](wnba-womens-college-basketball-shot-charts_files/figure-html/make-miss-1.png)
 
 ESPN records locations on a one-foot grid, so many shots share a point.
 The small jitter keeps them from hiding each other.
@@ -299,7 +299,7 @@ geom_basketball("wnba", display_range = "defense") +
 ```
 
 ![Half-court chart with one WNBA player's shots colored by zone and
-labelled with her field goal percentage in each
+labeled with her field goal percentage in each
 zone.](wnba-womens-college-basketball-shot-charts_files/figure-html/player-zone-chart-1.png)
 
 The corner-three label covers both corners.

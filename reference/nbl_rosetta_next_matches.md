@@ -23,7 +23,7 @@ nbl_rosetta_next_matches(season, org = "wnbl")
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -34,7 +34,7 @@ A `wehoop_data` tibble (one row per team and upcoming match):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | rosetta_team_id | character | Rosetta's own id (UUID v4; v5 on NBL1) of the team; routes that take this entity accept it as well as the DataCore id. |
 | team_name | character | Name of the team as Rosetta spells it, e.g. Perth Wildcats. |
 | team_code | character | Team code, e.g. PER (the `{team_code}` path value) |

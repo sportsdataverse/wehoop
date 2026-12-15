@@ -81,7 +81,7 @@ feed. The feed encodes the season as `<type digit><START year>` (e.g.
 WNBA season sits inside one calendar year, so no end-year conversion is
 applied. `season_type` decodes the leading digit.
 
-Failures are signalled as classed conditions, both inheriting
+Failures are signaled as classed conditions, both inheriting
 `wehoop_error`:
 
 - `wehoop_no_data` – HTTP 404, or HTTP 403 with an S3
@@ -115,7 +115,7 @@ Saiem Gilani
   try(wnba_referee_assignments(date = "2026-06-13"))
 #> $officials
 #> ── WNBA referee assignments from official.nba.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:53:55 UTC
+#> ℹ Data updated: 2026-12-15 12:14:21 UTC
 #> # A tibble: 12 × 14
 #>    league game_id    game_date  season season_type game_code       home_team_id
 #>    <chr>  <chr>      <date>      <int> <chr>       <chr>                  <int>
@@ -137,7 +137,7 @@ Saiem Gilani
 #> 
 #> $replay_center
 #> ── WNBA replay-center officials from official.nba.com ────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:53:55 UTC
+#> ℹ Data updated: 2026-12-15 12:14:21 UTC
 #> # A tibble: 1 × 4
 #>   league game_date  official_id official_name
 #>   <chr>  <date>           <int> <chr>        

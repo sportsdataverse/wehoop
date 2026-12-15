@@ -41,12 +41,12 @@ with the following columns:
 | team_a_from | character | How team A qualified for this slot; null in group play. |
 | team_b_from | character | How team B qualified for this slot; null in group play. |
 | team_a_team_id | integer | Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. |
-| team_a_organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| team_a_organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 | team_a_code | character | Team code (national: FIBA country code; club: a club abbreviation such as OOST). |
 | team_a_official_name | character | Official name of team A: the country for a national team, the club for a club team. |
 | team_a_short_name | character | Short name of team A: the country code for a national team, the club's short name for a club. |
 | team_b_team_id | integer | Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. |
-| team_b_organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| team_b_organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 | team_b_code | character | Team code (national: FIBA country code; club: a club abbreviation such as NANT). |
 | team_b_official_name | character | Official name of team B: the country for a national team, the club for a club team. |
 | team_b_short_name | character | Short name of team B: the country code for a national team, the club's short name for a club. |
@@ -128,7 +128,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_team_games(team_id = 279569))
 #> ── FIBA gdap_team_games from fiba.basketball ─────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:49:34 UTC
+#> ℹ Data updated: 2026-12-15 12:02:48 UTC
 #> # A tibble: 8 × 78
 #>   game_id round_name     game_number status    status_code game_day team_a_from 
 #>     <int> <chr>          <chr>       <chr>     <chr>          <int> <chr>       

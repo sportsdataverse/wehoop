@@ -53,7 +53,7 @@ them and their types); an answer with nothing in it raises
 | first_name | character | Given name as registered with TBF, mixed case ('Yigitcan'). |
 | last_name | character | Family name as registered with TBF, mixed case ('Saybir'). |
 | nationality | character | Nationality as a TURKISH country name (country); there is no code on this route. |
-| height_cm | integer | Height in centimetres; null when TBF has none. |
+| height_cm | integer | Height in centimeters; null when TBF has none. |
 | jersey_number | character | Shirt number as a string, so '0' and '00' stay distinct. |
 | games | integer | Games played (macSayisi = game count). |
 | seconds_played | integer | Season time on court in seconds (sure 'hh:mm:ss'). |

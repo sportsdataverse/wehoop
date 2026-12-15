@@ -20,7 +20,7 @@ nbl_rosetta_player_stats(player_id, org = "wnbl")
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -31,7 +31,7 @@ A `wehoop_data` tibble (one row per season and period):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | assists_average | double | Assists per game. |
 | blocks_average | double | Blocks per game. |
 | field_goals_attempted | integer | Field goals attempted, season total. |
@@ -118,7 +118,7 @@ A `wehoop_data` tibble (one row per season and period):
 | player_active | logical | Player record is active. |
 | player_date_of_birth | character | Date of birth, ISO date. |
 | player_nationality | character | Unobserved in samples (null in every capture); type and meaning unverified. |
-| player_height | double | Height in centimetres. |
+| player_height | double | Height in centimeters. |
 | player_weight | double | Unobserved in samples (null in every capture); type and meaning unverified. |
 | team_gender | character | Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) |
 | synthetic_from_roster | logical | Row built from the roster because the player has no season statistics (all stats 0) |
@@ -143,7 +143,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_player_stats(org = "nbl", player_id = "7619d3ea-410d-11f0-9235-2902fc2f936f"))
 #> ── NBL Rosetta player_stats from prod.rosetta.nbl.com.au ─────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:51:24 UTC
+#> ℹ Data updated: 2026-12-15 12:08:45 UTC
 #> # A tibble: 3 × 91
 #>   org   assists_average blocks_average field_goals_attempted field_goals_made
 #>   <chr>           <dbl>          <dbl>                 <int>            <int>

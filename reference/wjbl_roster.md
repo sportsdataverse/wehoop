@@ -51,7 +51,7 @@ these, in this order (sportsdataverse-py `wjbl_roster`):
 | early_entry | integer | Early-entry player ((Japanese), a student who joined before graduating): 1 = yes, 0 = no. |
 | picture | character | Player photo path relative to https://www.wjbl.org. |
 | foreign_national_flg | integer | Foreign national ((Japanese) icon): 1 = yes, 0 = no. |
-| naturalized_flg | integer | Naturalised player ((Japanese) icon): 1 = yes, 0 = no. |
+| naturalized_flg | integer | Naturalized player ((Japanese) icon): 1 = yes, 0 = no. |
 
 ## Details
 

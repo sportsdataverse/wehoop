@@ -277,7 +277,7 @@ Releases**](https://wehoop.sportsdataverse.org/news/index.html)
 ## **Companion packages**
 
 - [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) (0.3.0,
-  `pak::pak("sportsdataverse/sdvplotR")`) adds team logos and colours to
+  `pak::pak("sportsdataverse/sdvplotR")`) adds team logos and colors to
   `ggplot2` charts and draws shot charts from the `wehoop` shot loaders;
   see its
   [WNBA](https://sdvplotR.sportsdataverse.org/articles/wnba-viz.html),

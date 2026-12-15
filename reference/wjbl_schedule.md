@@ -62,7 +62,7 @@ these, in this order (sportsdataverse-py `wjbl_schedule`):
 | game_status | character | Game state: 'fixed' = final (confirmed result), 'scheduled' = not played yet (seen on 26-27 games); the site's JS also handles 'live', 'canceled' and 'delayed'. The capture banks only 'fixed' games. |
 | box_flg | integer | Box-score flag (integer). 1 on every sampled game, scheduled ones included, so it does NOT prove a box score exists. |
 | pbp_flg | integer | Play-by-play flag: 1 = /pbp/\* routes have data (2018-19 onward), 0 = not (they answer \[\]). |
-| cancel_flg | integer | Cancelled flag: 1 = cancelled, 0 = not. |
+| cancel_flg | integer | Canceled flag: 1 = canceled, 0 = not. |
 | delay_flg | integer | Postponed flag: 1 = postponed, 0 = not. |
 | ot_flg | integer | Overtime flag: 1 = the game went to overtime, 0 = not. |
 | home_team_id | integer | Home team: Franchise id team_id (key space: W League franchises, STABLE across seasons and sponsor renames: 13 = Toyota Antelopes, 12 = Denso Iris, 8 = ENEOS Sunflowers; all-star sides have their own ids, e.g. 591). The team_id of /team/roster and of the site's /team/roster/?team_id=. Not season_team_id. |
@@ -97,7 +97,7 @@ lists every function in this family.
 # \donttest{
   try(wjbl_schedule(game_month = "2026-04", season = 2026))
 #> ── W League Schedule from api.wjbl.01core.app ────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:52:38 UTC
+#> ℹ Data updated: 2026-12-15 12:12:58 UTC
 #> # A tibble: 4 × 40
 #>   league_id league_title  season season_id season_title         season_full_name
 #>       <int> <chr>          <int>     <int> <chr>                <chr>           

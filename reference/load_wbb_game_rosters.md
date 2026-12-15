@@ -348,7 +348,7 @@ A dataframe of play-by-play events with the columns documented below:
 | end_half_seconds_remaining | Game half seconds remaining at the end of the play (”') |
 | end_game_seconds_remaining | Game seconds remaining at the end of the play (”') |
 | period | Period of the game |
-| coordinate_x | The entire scale is a rectangle of size 25x47, intended as a half-court representation of the basketball court (i.e. on the side of the offense), with each coordinate unit representing a foot. It appears that the basket is roughly represented as the (25, 0) point. This is a nonsensical definition when considering that the basket overhangs the court, with the backboard aligned 48 inches from the baseline, then the center of the hoop being roughly 11 inches from there. This is an idiosyncrasy of either sensor placement or software and data entry. Use your best judgement in making your charts, I think you will find that making some translations will be helpful. |
+| coordinate_x | The entire scale is a rectangle of size 25x47, intended as a half-court representation of the basketball court (i.e. on the side of the offense), with each coordinate unit representing a foot. It appears that the basket is roughly represented as the (25, 0) point. This is a nonsensical definition when considering that the basket overhangs the court, with the backboard aligned 48 inches from the baseline, then the center of the hoop being roughly 11 inches from there. This is an idiosyncrasy of either sensor placement or software and data entry. Use your best judgment in making your charts, I think you will find that making some translations will be helpful. |
 | coordinate_y |  |
 | week | Apparently there are weeks |
 | media_id | Where did you come from |

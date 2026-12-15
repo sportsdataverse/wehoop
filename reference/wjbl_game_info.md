@@ -55,7 +55,7 @@ these, in this order (sportsdataverse-py `wjbl_game_info`):
 | cs_url | character | Cable/satellite (CS) broadcast URL; empty string in every sample. |
 | ground_url | character | Terrestrial-TV broadcast URL; empty string in every sample. |
 | other_url | character | Other broadcast URL; empty string in every sample. |
-| cancel_flg | integer | Cancelled flag: 1 = cancelled, 0 = not. |
+| cancel_flg | integer | Canceled flag: 1 = canceled, 0 = not. |
 | delay_flg | integer | Postponed flag: 1 = postponed, 0 = not. |
 | game_status | character | Game state: 'fixed' = final (confirmed result), 'scheduled' = not played yet (seen on 26-27 games); the site's JS also handles 'live', 'canceled' and 'delayed'. The capture banks only 'fixed' games. |
 | box_flg | integer | Box-score flag (integer). 1 on every sampled game, scheduled ones included, so it does NOT prove a box score exists. |
@@ -93,7 +93,7 @@ lists every function in this family.
 # \donttest{
   try(wjbl_game_info(play_schedule_id = 7987))
 #> ── W League Game Info from api.wjbl.01core.app ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:52:29 UTC
+#> ℹ Data updated: 2026-12-15 12:12:51 UTC
 #> # A tibble: 1 × 47
 #>   play_schedule_id league_id league_title  season season_id season_title        
 #>              <int>     <int> <chr>          <int>     <int> <chr>               

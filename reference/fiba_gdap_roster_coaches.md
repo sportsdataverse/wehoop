@@ -57,7 +57,7 @@ with the following columns:
 | coach_display_order | integer | Display order; null when unset. |
 | is_on_final_roster | logical | True when on the final (12-player) roster. |
 | nationalities | character | Nationalities (FIBA codes on player info; country objects on rosters and officials). Stored as a JSON string. |
-| coach_license_organisation_name | character | Federation that issued the coaching licence. |
+| coach_license_organisation_name | character | Federation that issued the coaching license. |
 | coach_license_country_code | character | FIBA code of the licensing federation's country. |
 | final_roster_member_status_code | character | Roster entry status: VALID, PARTIAL (incomplete registration). |
 

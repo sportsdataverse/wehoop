@@ -75,7 +75,7 @@ A `wehoop_data` tibble, one row for the team:
 | website_id | integer | Site config id the body came from (12 LNB, 14 LNBP, 3 NBL1, 13 El Salvador, 22 Panama, 236 Austria, 326 Montenegro), read from the body's links.self. |
 | entity_id | character | Team UUID, decoded from the page's tab links (the body does not echo it elsewhere). |
 | name | character | Team name from the page banner. |
-| color | character | Team colour from the banner, hex string with its \#. |
+| color | character | Team color from the banner, hex string with its \#. |
 | logo_url | character | URL of the banner's team logo. |
 | previous_fixture_id | character | Game UUID of the last played game shown on the team page. |
 | previous_round | character | Round of the last played game as the site words it (e.g. 30). |

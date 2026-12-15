@@ -38,7 +38,7 @@ with the following columns:
 | team_code | character | Team abbreviation (FIBA country code or club abbreviation). |
 | short_name | character | Short team name: the country code for a national team, the club's short name for a club. |
 | profile_team_id | integer | Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. |
-| profile_organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| profile_organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 | profile_name | character | Team name as registered for the competition. |
 | profile_code | character | Team code (FIBA country code or club abbreviation). |
 | profile_country_name | character | Country of the team, in English. |
@@ -62,7 +62,7 @@ with the following columns:
 | profile_competition_id | integer | FIBA competition id (GDAP key space): one per edition (2023 World Cup = 208182, BCL 2024-25 = 208850); gdapCompetitionId. |
 | status_code | character | Team entry status: APPR approved. |
 | status_name | character | Team entry status label (Approved). |
-| organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
 
 ## Details
 
@@ -81,7 +81,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_teams(comp = 208182))
 #> ── FIBA gdap_teams from fiba.basketball ──────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:49:36 UTC
+#> ℹ Data updated: 2026-12-15 12:02:50 UTC
 #> # A tibble: 32 × 29
 #>    team_id team_code short_name    profile_team_id profile_organisation_id
 #>      <int> <chr>     <chr>                   <int>                   <int>

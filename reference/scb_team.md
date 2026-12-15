@@ -1,7 +1,7 @@
 # **Get BBL / DBBL Team Profile**
 
 Club profile: names, code, home page, ticket shop, year joined and
-honours.
+honors.
 
 Endpoint: `GET https://api.basketball-bundesliga.de/teams/{team_id}`
 (DBBL: the same route on `https://api-1.dbbl.scb.world`).
@@ -29,7 +29,7 @@ scb_team(team_id, league = "dbbl")
 ## Value
 
 A `wehoop_data` tibble: Club profile: names, code, home page, ticket
-shop, year joined and honours. An empty valid answer raises
+shop, year joined and honors. An empty valid answer raises
 `wehoop_no_data`; the columns are always these, in this order
 (sportsdataverse-py `scb_team`):
 
@@ -46,7 +46,7 @@ shop, year joined and honours. An empty valid answer raises
 | ticket_url | character | Ticket shop URL. |
 | year_joined_bbl | integer | Year the club joined the league. |
 | order_id | integer | Display order of the club on the site; null on some clubs. |
-| best_achievements | character | Honours, German free text (Deutscher Meister = German champion, Pokalsieger = cup winner, Vizepokalsieger = cup runner-up). |
+| best_achievements | character | Honors, German free text (Deutscher Meister = German champion, Pokalsieger = cup winner, Vizepokalsieger = cup runner-up). |
 
 ## Details
 

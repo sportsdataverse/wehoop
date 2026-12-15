@@ -118,7 +118,7 @@ or a dataset that is not pre-built. Live wrappers are slower, and the
 sources behind them can throttle you if you loop over hundreds of
 requests.
 
-A season is labelled by the calendar year for the WNBA (`2025` is the
+A season is labeled by the calendar year for the WNBA (`2025` is the
 2025 season) and by the **ending** year for college (`2026` is the
 2025-26 season).
 [`most_recent_wnba_season()`](https://wehoop.sportsdataverse.org/reference/most_recent_wnba_season.md)
@@ -439,7 +439,7 @@ publishes them for college.
 [`load_wnba_stats_lineups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
 and
 [`load_ncaa_wbb_lineups()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_lineups.md)
-summarise lineup performance.
+summarize lineup performance.
 
 **RAPM (regularized adjusted plus-minus).** A regression that estimates
 each player’s effect on points per 100 possessions while holding the

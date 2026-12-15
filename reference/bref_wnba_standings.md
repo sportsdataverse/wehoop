@@ -2,7 +2,7 @@
 
 **Get WNBA standings (both conferences) from Basketball-Reference.**
 
-One row per team with record and win percentage, labelled by a
+One row per team with record and win percentage, labeled by a
 `conference` column (`Eastern` / `Western`). No account or API key is
 required.
 

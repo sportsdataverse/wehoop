@@ -5,7 +5,7 @@ play-by-play: one row per game and `action_number`, with the five home
 and five away player ids on the floor at that event. Join it to
 [`load_wnba_stats_pbp()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
 on `game_id` + `action_number`. Backed by the `wnba_stats_game_lineups`
-release tag (assets `wnba_lineups_{season}`, labelled by the calendar
+release tag (assets `wnba_lineups_{season}`, labeled by the calendar
 year the season was played).
 
 ## Usage

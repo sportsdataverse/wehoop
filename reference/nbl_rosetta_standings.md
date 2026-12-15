@@ -24,7 +24,7 @@ nbl_rosetta_standings(season, org = "wnbl", limit = NULL)
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -41,7 +41,7 @@ A `wehoop_data` tibble (one row per ladder entry):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | rosetta_standing_id | character | Rosetta's id of this ladder row (UUID v4); not an entity id. |
 | position | integer | Ladder position (1 = top) |
 | won | integer | Wins in the season. |
@@ -86,7 +86,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_standings(org = "nbl", season = 2026))
 #> ── NBL Rosetta standings from prod.rosetta.nbl.com.au ────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:51:28 UTC
+#> ℹ Data updated: 2026-12-15 12:08:49 UTC
 #> # A tibble: 10 × 24
 #>    org   rosetta_standing_id       position   won  lost played points_percentage
 #>    <chr> <chr>                        <int> <int> <int>  <int>             <dbl>

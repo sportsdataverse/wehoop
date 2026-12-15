@@ -59,8 +59,8 @@ with the following columns:
 | current_points | double | Ranking points (one decimal). |
 | world_rank_variation | integer | Change in world rank since the previous release (positive = up). |
 | comments | character | Ranking note; null in every sample. |
-| organisation_id | integer | Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
-| organisation_status_code | character | Organisation status: ACT active. |
+| organisation_id | integer | Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T\_`<id>`. |
+| organisation_status_code | character | Organization status: ACT active. |
 
 ## Details
 

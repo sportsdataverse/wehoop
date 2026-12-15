@@ -50,12 +50,12 @@ with the following columns:
 | uniform_number | character | Jersey number (a string). |
 | uniform_name | character | Name printed on the jersey. |
 | position | character | Playing position (roster: Point Guard...; game page: PG, SG, SF, PF, C). |
-| height_in_cm | integer | Player height in centimetres. |
+| height_in_cm | integer | Player height in centimeters. |
 | height_in_feet_inches | character | Height, feet and inches string (6'7"). |
 | nationality | character | FIBA code of the main nationality. |
 | is_on_final_roster | logical | True when on the final (12-player) roster. |
 | games_played | integer | Games played in the competition. |
-| club_id | integer | Organisation id of the player's club (organisationId key space). |
+| club_id | integer | Organization id of the player's club (organisationId key space). |
 | club_name | character | Club at the time of the competition. |
 | country_fiba_code | character | FIBA code of the country the person represents. |
 | club_country_fiba_code | character | FIBA code of the club's country. |
@@ -80,7 +80,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_roster(team_id = 279569))
 #> ── FIBA gdap_roster from fiba.basketball ─────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:49:30 UTC
+#> ℹ Data updated: 2026-12-15 12:02:44 UTC
 #> # A tibble: 12 × 26
 #>    team_id team_code team_name organisation_id competition_id person_id
 #>      <int> <chr>     <chr>               <int>          <int>     <int>

@@ -24,7 +24,7 @@ nbl_rosetta_team_stats(season, org = "wnbl", limit = NULL)
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -41,7 +41,7 @@ A `wehoop_data` tibble (one row per team and period):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | assists | integer | Assists, team season total (in that period on period rows) |
 | assists_average | double | Assists per game. |
 | blocks | integer | Blocks, team season total (in that period on period rows) |

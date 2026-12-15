@@ -14,7 +14,7 @@ This article explains what the ratings measure, how they are computed,
 how they are checked, and their known issues. It condenses the official
 model card in the [wehoop-wbb-data
 repository](https://github.com/sportsdataverse/wehoop-wbb-data/blob/main/docs/models/ratings.md);
-numbers quoted from that card are labelled as such.
+numbers quoted from that card are labeled as such.
 
 ## What the model estimates
 
@@ -316,7 +316,7 @@ fixed the 2015 files):
   ratings: a 3-game prior toward last season (none in 2009, the first
   season).
 - **Home court and travel.** Altitude and travel distance are not
-  modelled.
+  modeled.
 
 ## Where to go next
 

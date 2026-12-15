@@ -24,7 +24,7 @@ nbl_rosetta_players(season, org = "wnbl", limit = NULL, offset = NULL)
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -46,7 +46,7 @@ A `wehoop_data` tibble (one row per roster entry):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | jersey_number | character | Jersey number, a STRING. |
 | playing_position | character | Playing position code (G, F, C, PG, SF, FC, ...); null when not recorded. |
 | player_id | character | DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. |
@@ -55,7 +55,7 @@ A `wehoop_data` tibble (one row per roster entry):
 | player_first_name | character | The player's given name, e.g. Elijah. |
 | player_last_name | character | The player's family name, e.g. Pepper. |
 | player_date_of_birth | character | Date of birth, ISO date. |
-| player_height | double | Height in centimetres. |
+| player_height | double | Height in centimeters. |
 | player_weight | double | Weight in kilograms. |
 | player_dominant_hand | character | Unobserved in samples (null in every capture); type and meaning unverified. |
 | player_gender | character | Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) |
@@ -100,7 +100,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_players(org = "nbl", season = 2026))
 #> ── NBL Rosetta players from prod.rosetta.nbl.com.au ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:51:25 UTC
+#> ℹ Data updated: 2026-12-15 12:08:47 UTC
 #> # A tibble: 195 × 33
 #>    org   jersey_number playing_position player_id              rosetta_player_id
 #>    <chr> <chr>         <chr>            <chr>                  <chr>            

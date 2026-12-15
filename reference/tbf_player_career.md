@@ -33,7 +33,7 @@ nothing in it raises `wehoop_no_data`, as in sportsdataverse-py.
 | person_id | integer | TBF person id of the player asked for (the player_id argument). |
 | player_name | character | Player's full name from the profile (the same on every row). |
 | nationality | character | Nationality as a TURKISH country name from the profile (country). |
-| height_cm | integer | Height in centimetres from the profile; null when TBF has none. |
+| height_cm | integer | Height in centimeters from the profile; null when TBF has none. |
 | season_label | character | Career season as TBF writes it (seasonCode), e.g. 2025-2026. |
 | season | integer | Career season END year, read from the season label. |
 | team_name | character | Team the player represented that season, uppercase with Turkish letters (teamName). |

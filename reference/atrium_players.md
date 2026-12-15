@@ -6,7 +6,7 @@ and height.**
 Endpoint:
 `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/persons`
 
-`height` is an integer where the site gives one (centimetres; unit
+`height` is an integer where the site gives one (centimeters; unit
 unverified). `position_code` / `position_name` follow the site locale
 (the name is translated, the code is not). `person_id` is stable across
 seasons and sites.
@@ -86,7 +86,7 @@ A `wehoop_data` tibble, one row per `(season_id, person_id)`:
 | nationality | character | Player's nationality in the site's language (e.g. Belgique). |
 | date_of_birth | Date | Player's date of birth. |
 | age | integer | Player's age in years when the body was generated. |
-| height | integer | Height as an integer, centimetres presumed (unit unverified); null when the site gives none. |
+| height | integer | Height as an integer, centimeters presumed (unit unverified); null when the site gives none. |
 | status | character | Player status in the site's language (Actif, Blesse). |
 | image_url | character | URL of the Sportradar-hosted image (400 px). |
 
@@ -135,7 +135,7 @@ Other Atrium Functions:
     website_id = 12, season = 2026, competition_id = "3f4064bb-51ad-11f0-aaaf-2923c944b404"
   ))
 #> ── Atrium players from embed-api.eui.connect.sportradar.com ──── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 07:47:44 UTC
+#> ℹ Data updated: 2026-12-15 12:01:07 UTC
 #> # A tibble: 294 × 15
 #>    website_id season_id  person_id name  bib   entity_id team_name position_code
 #>         <int> <chr>      <chr>     <chr> <chr> <chr>     <chr>     <chr>        

@@ -28,7 +28,7 @@ nbl_rosetta_team_players(team_id, season, org = "wnbl")
 
 - org:
 
-  (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl
+  (*character* default `"wnbl"`, the women's WNBL): Organization: nbl
   (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and
   women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -39,7 +39,7 @@ A `wehoop_data` tibble (one row per roster entry):
 |  |  |  |
 |----|----|----|
 | col_name | type | description |
-| org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+| org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 | jersey_number | character | Jersey number, a STRING. |
 | playing_position | character | Playing position code (G, F, C, PG, SF, FC, ...); null when not recorded. |
 | team_id | character | DataCore id (UUID v1, Sportradar) of the team; stable across seasons and the id to join on across routes. |
@@ -57,7 +57,7 @@ A `wehoop_data` tibble (one row per roster entry):
 | player_active | logical | Player record is active. |
 | player_date_of_birth | character | Date of birth, ISO date. |
 | player_nationality | character | Unobserved in samples (null in every capture); type and meaning unverified. |
-| player_height | double | Height in centimetres. |
+| player_height | double | Height in centimeters. |
 | player_weight | double | Weight in kilograms. |
 | player_dominant_hand | character | Unobserved in samples (null in every capture); type and meaning unverified. |
 | player_gender | character | Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) |
