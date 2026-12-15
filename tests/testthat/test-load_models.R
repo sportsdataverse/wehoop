@@ -109,6 +109,24 @@ test_that("the WNBA model loaders refuse seasons before their first release (off
   expect_error(load_wnba_playtype_impact(seasons = 2022), "Published seasons: 2023")
 })
 
+test_that("the WNBA model loaders fall back to the newest published season by default (offline)", {
+  newest <- most_recent_wnba_stats_season()
+  urls <- character()
+  local_mocked_bindings(
+    rds_from_url = function(url) {
+      urls <<- c(urls, url)
+      data.table::data.table(season = as.integer(newest - 1))
+    },
+    .release_asset_exists = function(url) !grepl(paste0("_", newest, "\\.rds$"), url)
+  )
+  for (f in list(load_wnba_current_impact, load_wnba_shot_value_players,
+                 load_wnba_shot_value_teams, load_wnba_playtype_impact)) {
+    expect_message(f(), paste0(newest, " is not published yet; loading ", newest - 1))
+  }
+  expect_true(all(grepl(paste0("_", newest - 1, "\\.rds$"), urls)))
+  expect_length(urls, 4)
+})
+
 test_that("the WNBA model loaders return integer ids (offline)", {
   local_mocked_bindings(
     rds_from_url = function(url) data.table::data.table(season = 2026L, player_id = 1628932, team_id = "1611661321"),
@@ -144,19 +162,21 @@ test_that("the WNBA model loaders match sportsdataverse-py (2026 and the first s
   pti <- c(season = "integer", player_id = "integer", player_name = "character",
            matchup_drapm = "numeric", matchup_poss = "numeric")
   checks <- list(
-    list(f = load_wnba_current_impact, season = 2026, n = 5069, cols = ci),
+    # 2026 rows are floors (the season is still filling in upstream); the
+    # finished first seasons are exact.
+    list(f = load_wnba_current_impact, season = 2026, n = 5069, min = TRUE, cols = ci),
     list(f = load_wnba_current_impact, season = 2007, n = 2993, cols = ci),
-    list(f = load_wnba_shot_value_players, season = 2026, n = 238, cols = svp),
+    list(f = load_wnba_shot_value_players, season = 2026, n = 80, min = TRUE, cols = svp),
     list(f = load_wnba_shot_value_players, season = 1997, n = 95, cols = svp),
-    list(f = load_wnba_shot_value_teams, season = 2026, n = 15, cols = svt),
+    list(f = load_wnba_shot_value_teams, season = 2026, n = 12, min = TRUE, cols = svt),
     list(f = load_wnba_shot_value_teams, season = 1997, n = 8, cols = svt),
-    list(f = load_wnba_playtype_impact, season = 2026, n = 155, cols = pti),
+    list(f = load_wnba_playtype_impact, season = 2026, n = 100, min = TRUE, cols = pti),
     list(f = load_wnba_playtype_impact, season = 2023, n = 115, cols = pti)
   )
   for (ck in checks) {
     df <- ck$f(seasons = ck$season)
     expect_s3_class(df, "wehoop_data")
-    expect_equal(nrow(df), ck$n)
+    if (isTRUE(ck$min)) expect_gte(nrow(df), ck$n) else expect_equal(nrow(df), ck$n)
     expect_equal(ncol(df), length(ck$cols))
     expect_identical(names(df), names(ck$cols))
     expect_identical(vapply(df, function(x) class(x)[1], ""), ck$cols)

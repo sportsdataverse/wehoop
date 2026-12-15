@@ -53,6 +53,13 @@ model's expectation. The player table of the same release is
 \code{\link[=load_wnba_shot_value_players]{load_wnba_shot_value_players()}}. Produced by the sportsdataverse-py WNBA
 shot-value model.
 }
+\details{
+The expectation is a zone model only, so the league's expected
+field-goal rate equals its observed rate by construction. Through 2010
+about a fifth of shots have no location (0, 0) and form one "Unlocated"
+zone, which flattens that era's \code{xev_per_shot}.
+Every value is a point estimate, with no standard error.
+}
 \examples{
 \donttest{
   try(load_wnba_shot_value_teams(seasons = most_recent_wnba_stats_season()))
