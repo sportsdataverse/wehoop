@@ -162,21 +162,26 @@ test_that("the WNBA model loaders match sportsdataverse-py (2026 and the first s
   pti <- c(season = "integer", player_id = "integer", player_name = "character",
            matchup_drapm = "numeric", matchup_poss = "numeric")
   checks <- list(
-    # 2026 rows are floors (the season is still filling in upstream); the
-    # finished first seasons are exact.
-    list(f = load_wnba_current_impact, season = 2026, n = 5069, min = TRUE, cols = ci),
+    # 2026 (published 2026-12-14) may be republished, so allow 10%; the first
+    # seasons are exact.
+    list(f = load_wnba_current_impact, season = 2026, n = 5069, tol = TRUE, cols = ci),
     list(f = load_wnba_current_impact, season = 2007, n = 2993, cols = ci),
-    list(f = load_wnba_shot_value_players, season = 2026, n = 80, min = TRUE, cols = svp),
+    list(f = load_wnba_shot_value_players, season = 2026, n = 238, tol = TRUE, cols = svp),
     list(f = load_wnba_shot_value_players, season = 1997, n = 95, cols = svp),
-    list(f = load_wnba_shot_value_teams, season = 2026, n = 12, min = TRUE, cols = svt),
+    list(f = load_wnba_shot_value_teams, season = 2026, n = 15, tol = TRUE, cols = svt),
     list(f = load_wnba_shot_value_teams, season = 1997, n = 8, cols = svt),
-    list(f = load_wnba_playtype_impact, season = 2026, n = 100, min = TRUE, cols = pti),
+    list(f = load_wnba_playtype_impact, season = 2026, n = 155, tol = TRUE, cols = pti),
     list(f = load_wnba_playtype_impact, season = 2023, n = 115, cols = pti)
   )
   for (ck in checks) {
     df <- ck$f(seasons = ck$season)
     expect_s3_class(df, "wehoop_data")
-    if (isTRUE(ck$min)) expect_gte(nrow(df), ck$n) else expect_equal(nrow(df), ck$n)
+    if (isTRUE(ck$tol)) {
+      expect_gte(nrow(df), floor(0.9 * ck$n))
+      expect_lte(nrow(df), ceiling(1.1 * ck$n))
+    } else {
+      expect_equal(nrow(df), ck$n)
+    }
     expect_equal(ncol(df), length(ck$cols))
     expect_identical(names(df), names(ck$cols))
     expect_identical(vapply(df, function(x) class(x)[1], ""), ck$cols)

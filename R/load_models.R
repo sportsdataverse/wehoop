@@ -399,7 +399,7 @@ load_wnba_current_impact <- function(seasons = most_recent_wnba_stats_season(),
 #'   shot-value model.
 #' @details The expectation is a zone model only, so the league's expected
 #'   field-goal rate equals its observed rate by construction. Through 2010
-#'   about a fifth of shots have no location (0, 0) and form one "Unlocated"
+#'   a fifth to a third of shots have no location (0, 0) and form one "Unlocated"
 #'   zone, which flattens that era's `xev_per_shot` and `selection_quality`.
 #'   Every value is a point estimate, with no standard error.
 #' @param seasons A vector of 4-digit years associated with given WNBA seasons,
@@ -457,7 +457,7 @@ load_wnba_shot_value_players <- function(seasons = most_recent_wnba_stats_season
 #'   shot-value model.
 #' @details The expectation is a zone model only, so the league's expected
 #'   field-goal rate equals its observed rate by construction. Through 2010
-#'   about a fifth of shots have no location (0, 0) and form one "Unlocated"
+#'   a fifth to a third of shots have no location (0, 0) and form one "Unlocated"
 #'   zone, which flattens that era's `xev_per_shot`.
 #'   Every value is a point estimate, with no standard error.
 #' @param seasons A vector of 4-digit years associated with given WNBA seasons,

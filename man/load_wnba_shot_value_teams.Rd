@@ -56,7 +56,7 @@ shot-value model.
 \details{
 The expectation is a zone model only, so the league's expected
 field-goal rate equals its observed rate by construction. Through 2010
-about a fifth of shots have no location (0, 0) and form one "Unlocated"
+a fifth to a third of shots have no location (0, 0) and form one "Unlocated"
 zone, which flattens that era's \code{xev_per_shot}.
 Every value is a point estimate, with no standard error.
 }
