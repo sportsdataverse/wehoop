@@ -32,12 +32,12 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    uniform_number \tab character \tab Jersey number (a string). \cr
    uniform_name \tab character \tab Name printed on the jersey. \cr
    position \tab character \tab Playing position (roster: Point Guard...; game page: PG, SG, SF, PF, C). \cr
-   height_in_cm \tab integer \tab Player height in centimetres. \cr
+   height_in_cm \tab integer \tab Player height in centimeters. \cr
    height_in_feet_inches \tab character \tab Height, feet and inches string (6'7"). \cr
    nationality \tab character \tab FIBA code of the main nationality. \cr
    is_on_final_roster \tab logical \tab True when on the final (12-player) roster. \cr
    games_played \tab integer \tab Games played in the competition. \cr
-   club_id \tab integer \tab Organisation id of the player's club (organisationId key space). \cr
+   club_id \tab integer \tab Organization id of the player's club (organisationId key space). \cr
    club_name \tab character \tab Club at the time of the competition. \cr
    country_fiba_code \tab character \tab FIBA code of the country the person represents. \cr
    club_country_fiba_code \tab character \tab FIBA code of the club's country. \cr

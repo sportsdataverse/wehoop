@@ -151,7 +151,7 @@ The [Getting started](https://wehoop.sportsdataverse.org/articles/getting-starte
 
 ## **Companion packages**
 
-- [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) (0.3.0, `pak::pak("sportsdataverse/sdvplotR")`) adds team logos and colours to `ggplot2` charts and draws shot charts from the `wehoop` shot loaders; see its [WNBA](https://sdvplotR.sportsdataverse.org/articles/wnba-viz.html), [women's college](https://sdvplotR.sportsdataverse.org/articles/wbb-viz.html) and [shot chart](https://sdvplotR.sportsdataverse.org/articles/cookbook-surfaces-shot-charts.html) articles.
+- [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) (0.3.0, `pak::pak("sportsdataverse/sdvplotR")`) adds team logos and colors to `ggplot2` charts and draws shot charts from the `wehoop` shot loaders; see its [WNBA](https://sdvplotR.sportsdataverse.org/articles/wnba-viz.html), [women's college](https://sdvplotR.sportsdataverse.org/articles/wbb-viz.html) and [shot chart](https://sdvplotR.sportsdataverse.org/articles/cookbook-surfaces-shot-charts.html) articles.
 - [**`sportyR`**](https://sportyR.sportsdataverse.org/) (2.4.5, `install.packages("sportyR")`) draws WNBA, NCAA and FIBA courts to plot shot locations on.
 - [**`hoopR`**](https://hoopR.sportsdataverse.org/) is the men's basketball companion (NBA and men's college basketball).
 - [**`sportsdataverse-py`**](https://py.sportsdataverse.org/) is the Python package; most `wehoop` functions have a Python twin of the same name.

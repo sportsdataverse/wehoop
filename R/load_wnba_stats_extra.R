@@ -43,7 +43,7 @@ NULL
 #'   home and five away player ids on the floor at that event. Join it to
 #'   [load_wnba_stats_pbp()] on `game_id` + `action_number`. Backed by the
 #'   `wnba_stats_game_lineups` release tag (assets `wnba_lineups_{season}`,
-#'   labelled by the calendar year the season was played).
+#'   labeled by the calendar year the season was played).
 #' @param seasons A vector of 4-digit years associated with given WNBA seasons.
 #'   Published coverage runs 1997 through the most recent season, with no
 #'   gaps. Pass `seasons = TRUE` for every published season. (Min: 1997)

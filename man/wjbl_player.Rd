@@ -30,12 +30,12 @@ A \code{wehoop_data} tibble, one row per record; the columns are always these, i
    player_home_town \tab character \tab Home prefecture, Japanese (Hokkaido). \cr
    player_height \tab character \tab Height with unit, a string ('179cm'). \cr
    player_weight \tab character \tab Weight with unit, a string ('77kg'). \cr
-   player_height_cm \tab integer \tab Height in whole centimetres, parsed from player_height ('179cm'). \cr
+   player_height_cm \tab integer \tab Height in whole centimeters, parsed from player_height ('179cm'). \cr
    player_weight_kg \tab integer \tab Weight in whole kilograms, parsed from player_weight ('77kg'). \cr
    player_affiliation_history \tab character \tab Career path, Japanese, (Japanese text)-separated (mini-basketball club (Japanese) junior high (Japanese) high school (Japanese) university (Japanese) team). \cr
-   player_independent_flg \tab integer \tab Retired flag (the site greys the team and hides the number): 1 = retired / no longer registered, 0 = active. \cr
+   player_independent_flg \tab integer \tab Retired flag (the site grays the team and hides the number): 1 = retired / no longer registered, 0 = active. \cr
    player_national_team \tab character \tab National-team history, Japanese free text (Universiade). \cr
-   player_awards \tab character \tab Awards and honours, Japanese free text. \cr
+   player_awards \tab character \tab Awards and honors, Japanese free text. \cr
    player_coach_history \tab character \tab Coaching history (for players who became coaches); empty string in the sample. \cr
    player_coach_record \tab character \tab Coaching record; empty string in the sample. \cr
    player_picture \tab character \tab Photo path relative to https://www.wjbl.org. \cr
@@ -43,7 +43,7 @@ A \code{wehoop_data} tibble, one row per record; the columns are always these, i
    player_rookie \tab integer \tab Rookie ((Japanese) icon): 1 = yes, 0 = no. \cr
    player_early_entry \tab integer \tab Early-entry player ((Japanese), a student who joined before graduating): 1 = yes, 0 = no. \cr
    player_foreign_national_flg \tab integer \tab Foreign national ((Japanese) icon): 1 = yes, 0 = no. \cr
-   player_naturalized_flg \tab integer \tab Naturalised player ((Japanese) icon): 1 = yes, 0 = no. \cr
+   player_naturalized_flg \tab integer \tab Naturalized player ((Japanese) icon): 1 = yes, 0 = no. \cr
    player_appeal \tab character \tab Self-introduction text; empty string in the sample. \cr
    player_championships \tab character \tab Championships text; empty string in the sample. \cr
    player_url \tab character \tab Personal website URL; empty string in the sample. \cr

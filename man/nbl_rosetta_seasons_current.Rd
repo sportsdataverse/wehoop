@@ -7,12 +7,12 @@
 nbl_rosetta_seasons_current(org = "wnbl")
 }
 \arguments{
-\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 }
 \value{
 A \code{wehoop_data} tibble (one row: the season in progress):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    season_id \tab character \tab DataCore season id (UUID v1); accepted as \code{{season_id}}. \cr
    rosetta_season_id \tab character \tab Rosetta season id (UUID v4; v5 on NBL1); the \code{{season_id}} route key. \cr
    name \tab character \tab Season name as Rosetta spells it (NBL26, WNBL 2024/25); names drift, key on season_year. \cr

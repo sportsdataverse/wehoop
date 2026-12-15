@@ -9,12 +9,12 @@ nbl_rosetta_player_stats(player_id, org = "wnbl")
 \arguments{
 \item{player_id}{(\emph{character} required): Player id: the DataCore person id (player_id of nbl_rosetta_players) or Rosetta's own id; either is accepted.}
 
-\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 }
 \value{
 A \code{wehoop_data} tibble (one row per season and period):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    assists_average \tab double \tab Assists per game. \cr
    blocks_average \tab double \tab Blocks per game. \cr
    field_goals_attempted \tab integer \tab Field goals attempted, season total. \cr
@@ -101,7 +101,7 @@ A \code{wehoop_data} tibble (one row per season and period):\tabular{lll}{
    player_active \tab logical \tab Player record is active. \cr
    player_date_of_birth \tab character \tab Date of birth, ISO date. \cr
    player_nationality \tab character \tab Unobserved in samples (null in every capture); type and meaning unverified. \cr
-   player_height \tab double \tab Height in centimetres. \cr
+   player_height \tab double \tab Height in centimeters. \cr
    player_weight \tab double \tab Unobserved in samples (null in every capture); type and meaning unverified. \cr
    team_gender \tab character \tab Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) \cr
    synthetic_from_roster \tab logical \tab Row built from the roster because the player has no season statistics (all stats 0) \cr

@@ -719,7 +719,7 @@ atrium_teams <- function(website_id, season = NULL, season_id = NULL, competitio
 #' | website_id | integer | Site config id the body came from (12 LNB, 14 LNBP, 3 NBL1, 13 El Salvador, 22 Panama, 236 Austria, 326 Montenegro), read from the body's links.self. |
 #' | entity_id | character | Team UUID, decoded from the page's tab links (the body does not echo it elsewhere). |
 #' | name | character | Team name from the page banner. |
-#' | color | character | Team colour from the banner, hex string with its #. |
+#' | color | character | Team color from the banner, hex string with its #. |
 #' | logo_url | character | URL of the banner's team logo. |
 #' | previous_fixture_id | character | Game UUID of the last played game shown on the team page. |
 #' | previous_round | character | Round of the last played game as the site words it (e.g. 30). |
@@ -766,7 +766,7 @@ atrium_team <- function(website_id, entity_id, season = NULL, season_id = NULL, 
 #'
 #' Endpoint: `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/persons`
 #'
-#' `height` is an integer where the site gives one (centimetres; unit unverified).
+#' `height` is an integer where the site gives one (centimeters; unit unverified).
 #' `position_code` / `position_name` follow the site locale (the name is translated,
 #' the code is not). `person_id` is stable across seasons and sites.
 #' @inheritParams atrium_fixtures
@@ -786,7 +786,7 @@ atrium_team <- function(website_id, entity_id, season = NULL, season_id = NULL, 
 #' | nationality | character | Player's nationality in the site's language (e.g. Belgique). |
 #' | date_of_birth | Date | Player's date of birth. |
 #' | age | integer | Player's age in years when the body was generated. |
-#' | height | integer | Height as an integer, centimetres presumed (unit unverified); null when the site gives none. |
+#' | height | integer | Height as an integer, centimeters presumed (unit unverified); null when the site gives none. |
 #' | status | character | Player status in the site's language (Actif, Blesse). |
 #' | image_url | character | URL of the Sportradar-hosted image (400 px). |
 #' @eval .intl_details(.atrium_fixtures_details)

@@ -24,7 +24,7 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    team_profile \tab character \tab Team profile; null in this route. \cr
    team_status_code \tab character \tab Team entry status; always null in the samples, values unverified. \cr
    team_status_name \tab character \tab Team entry status label; always null in the samples, values unverified. \cr
-   team_organisation_id \tab integer \tab Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
+   team_organisation_id \tab integer \tab Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
 }
 }
 \description{

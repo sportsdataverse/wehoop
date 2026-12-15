@@ -51,7 +51,7 @@ API play-by-play: one row per game and \code{action_number}, with the five
 home and five away player ids on the floor at that event. Join it to
 \code{\link[=load_wnba_stats_pbp]{load_wnba_stats_pbp()}} on \code{game_id} + \code{action_number}. Backed by the
 \code{wnba_stats_game_lineups} release tag (assets \verb{wnba_lineups_\{season\}},
-labelled by the calendar year the season was played).
+labeled by the calendar year the season was played).
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

@@ -89,7 +89,6 @@ COMPL
 CONF
 COPA
 CamelCase
-Cancelled
 CareerHighs
 CareerLeadersByTeam
 CareerTotalsAllStarSeason
@@ -256,7 +255,6 @@ HomePageLeaders
 HomePageStat
 HomeTeam
 HomepageV
-Honours
 Hpa
 Hpb
 HustleStatsAvailable
@@ -358,7 +356,6 @@ Matchups
 Mavroskoufeia
 Mdur
 Meister
-Metres
 MinPlusMinus
 MissedShot
 MonthPlayerDashboard
@@ -378,7 +375,6 @@ NUMSEASONS
 NYL
 NZN
 NZNBL
-Naturalised
 NextEvent
 NextGame
 NextNGames
@@ -409,7 +405,6 @@ OppScore
 OppTotalPoints
 OpponentPlayerDashboard
 OpponentTeamDashboard
-Organisation
 Oro
 OtherStats
 OverallCompare
@@ -783,11 +778,8 @@ byathlete
 calma
 camelCase
 campo
-cancelled
 cb
 cdn
-centimetres
-centre
 cfbfastR
 cfid
 cfparams
@@ -796,7 +788,6 @@ chrono
 cli
 clubId
 colour
-colours
 com's
 cometidas
 compId
@@ -939,7 +930,6 @@ glmnet
 glmnet's
 gp
 gpd
-greys
 grup
 grupo
 guid
@@ -958,7 +948,6 @@ homeTeamScore
 homeTeamStats
 homeTopFive
 homepagev
-honours
 hoopR
 hoopR's
 hoshitori
@@ -998,7 +987,6 @@ jornada
 journee
 jpn
 json
-judgement
 jumpBall
 jumpShot
 jumpball
@@ -1057,7 +1045,6 @@ matchups
 mbb
 md
 mdur
-metres
 mida
 midcourt
 midm
@@ -1065,7 +1052,6 @@ midrange
 miniappapi
 mins
 mmm
-modelled
 mth
 mtp
 mtt
@@ -1082,7 +1068,6 @@ nd
 ndchance
 netrtg
 nikayazilim
-normalised
 num
 nz
 oId
@@ -1099,9 +1084,7 @@ org's
 organisation
 organisation's
 organisationId
-organisations
 organiser's
-organisers
 orgs
 ortg
 ospm
@@ -1114,7 +1097,6 @@ oyuncuNo
 pId
 pabellon
 param
-parameterised
 parameterless
 params
 participations
@@ -1244,7 +1226,6 @@ shotchartdetail
 shotchartleaguewide
 shotchartlineupdetail
 shotclock
-signalled
 sira
 skorA
 skorB

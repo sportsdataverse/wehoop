@@ -32,7 +32,7 @@ This article explains what each engine estimates, how the suite is built, how
 well it holds up out of sample, and where it is weakest. It condenses the
 official model card in the
 [wehoop-wnba-stats-data repository](https://github.com/sportsdataverse/wehoop-wnba-stats-data/blob/main/docs/models/player_impact.md);
-numbers quoted from that card are labelled as such. The card gives the adj-RAPM
+numbers quoted from that card are labeled as such. The card gives the adj-RAPM
 prior as the previous season's SPM only; it omits the playoff case, where playoff
 rows use the same season's regular-season SPM.
 
@@ -255,7 +255,7 @@ so the suite has no external accuracy gate.
   for a low-minute player is mostly prior; filter on `min` or `off_poss` before
   ranking anyone.
 - **Playoffs.** Playoff rows exist, but a playoff sample is a handful of games.
-  SPM is never fitted on playoffs, and play-in games are not modelled.
+  SPM is never fitted on playoffs, and play-in games are not modeled.
 - **No external oracle.** Agreement between engines is not accuracy. Without a
   public WNBA impact metric to compare with, the forward test above is the main
   out-of-sample evidence.

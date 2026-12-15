@@ -52,7 +52,7 @@ A \code{wehoop_data} tibble, one row per \verb{(season_id, person_id)}:\tabular{
    nationality \tab character \tab Player's nationality in the site's language (e.g. Belgique). \cr
    date_of_birth \tab Date \tab Player's date of birth. \cr
    age \tab integer \tab Player's age in years when the body was generated. \cr
-   height \tab integer \tab Height as an integer, centimetres presumed (unit unverified); null when the site gives none. \cr
+   height \tab integer \tab Height as an integer, centimeters presumed (unit unverified); null when the site gives none. \cr
    status \tab character \tab Player status in the site's language (Actif, Blesse). \cr
    image_url \tab character \tab URL of the Sportradar-hosted image (400 px). \cr
 }
@@ -62,7 +62,7 @@ A \code{wehoop_data} tibble, one row per \verb{(season_id, person_id)}:\tabular{
 
 Endpoint: \verb{GET https://embed-api.eui.connect.sportradar.com/v1/embed/\{website_id\}/persons}
 
-\code{height} is an integer where the site gives one (centimetres; unit unverified).
+\code{height} is an integer where the site gives one (centimeters; unit unverified).
 \code{position_code} / \code{position_name} follow the site locale (the name is translated,
 the code is not). \code{person_id} is stable across seasons and sites.
 }

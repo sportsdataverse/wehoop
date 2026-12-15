@@ -44,7 +44,7 @@ the game is final and that the answer is the game and the teams asked for.
 answers an error envelope (wehoop_asset_fetch). Coverage: schedules from 1999-2000, box scores from 2013-14,
 play-by-play and the period stats from 2018-19 (earlier games answer [] on the /pbp routes: wehoop_no_data).
 No route carries shot coordinates.
-\item Personal data: the organiser's contact details (phones, e-mail) and the player's blood type are never output,
+\item Personal data: the organizer's contact details (phones, e-mail) and the player's blood type are never output,
 and phone numbers and e-mail addresses inside free text are replaced by [redacted-phone] /
 [redacted-email]. Do not add them back. Player bio fields and referee names are public and stay.
 \item Errors are classed conditions, all inheriting \code{wehoop_error}: \code{wehoop_no_data} (HTTP 404 or the API has

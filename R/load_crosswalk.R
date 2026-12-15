@@ -2,7 +2,7 @@
 # Reuse the rds_from_url + progressively + rbindlist plumbing used by the
 # other load_wnba_* / load_wbb_* functions. No join logic lives here.
 
-# Generic helper parameterised on release tag + file prefix + the seasons the
+# Generic helper parameterized on release tag + file prefix + the seasons the
 # tag publishes (see .loader_seasons() in R/utils.R).
 .load_wehoop_crosswalk <- function(seasons, tag, prefix, first, last, gaps = NULL, default = FALSE) {
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))

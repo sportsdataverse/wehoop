@@ -27,7 +27,7 @@ an empty valid page), or the raw list when \code{return_parsed = FALSE}:\tabular
    action_type \tab character \tab Shot value: 2pt or 3pt \cr
    sub_type \tab character \tab Shot type (layup, drivinglayup, jumpshot, pullupjumpshot, dunk, ...) \cr
    result \tab integer \tab Shot result: 1 = made, 0 = missed. \cr
-   x \tab double \tab Court x, PERCENT of the full court length (0-100, float), along the long axis. Not normalised to one basket: a team attacks one end in periods 1-2 and the other end in periods 3-4 (ESAKE 2902690: team 1 mean x 90 and 86 in P1-P2, 11 and 19 in P3-P4). Which end x = 0 is, and which end team 1 starts at, are unverified \cr
+   x \tab double \tab Court x, PERCENT of the full court length (0-100, float), along the long axis. Not normalized to one basket: a team attacks one end in periods 1-2 and the other end in periods 3-4 (ESAKE 2902690: team 1 mean x 90 and 86 in P1-P2, 11 and 19 in P3-P4). Which end x = 0 is, and which end team 1 starts at, are unverified \cr
    y \tab double \tab Court y, PERCENT of the full court width (0-100, float), across the court (observed 1.7-97.2). Origin side unverified \cr
    player \tab character \tab Shooter's display name as the org enters it, in the local script when it uses one. \cr
    shirt_number \tab character \tab Shooter's shirt number (string) \cr
@@ -38,7 +38,7 @@ Shot chart of a finished game: court x/y (percent of the full court), result and
 
 Endpoint: \verb{GET https://fibalivestats.dcd.shared.geniussports.com/data/\{match_id\}/data.json}
 
-\code{x} and \code{y} are percentages (0-100) of the full court length and width, NOT normalised to one basket (a team attacks one end in periods 1-2 and the other in 3-4); the origin corner is unverified. \code{result} is 1 for a made shot, 0 for a miss; \code{action_number} joins the play-by-play row.
+\code{x} and \code{y} are percentages (0-100) of the full court length and width, NOT normalized to one basket (a team attacks one end in periods 1-2 and the other in 3-4); the origin corner is unverified. \code{result} is 1 for a made shot, 0 for a miss; \code{action_number} joins the play-by-play row.
 }
 \details{
 \strong{Access.} The Genius hosts publish no robots.txt and no terms. CloudFront refuses

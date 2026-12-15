@@ -640,8 +640,8 @@ tbf_pbp <- function(match_id) {
 #'   | shot_player_id | integer | Shooter id in the SHOT-CHART key space, which is NOT the TBF person id of the box score (Quentin Peterson = 2814324 here, 501076 as a TBF person): join shots to box rows on player_name + jersey_number + side. |
 #'   | player_name | character | Player name as TBF prints it for that route (title case, Turkish letters kept). |
 #'   | jersey_number | character | Shirt number as a string, so '0' and '00' stay distinct. |
-#'   | x | integer | Court x position: integer percent (0-100) of the LENGTH of a horizontal full court from the LEFT baseline (baskets near 5 and 95); teams change ends at half-time. Metres (x / 100 x 28) are an inference. |
-#'   | y | integer | Court y position: integer percent (0-100) of the court WIDTH from the BOTTOM sideline (baskets near 50), verified from the app's drawing code (top = 100 - y). Metres (y / 100 x 15) are an inference. |
+#'   | x | integer | Court x position: integer percent (0-100) of the LENGTH of a horizontal full court from the LEFT baseline (baskets near 5 and 95); teams change ends at half-time. Meters (x / 100 x 28) are an inference. |
+#'   | y | integer | Court y position: integer percent (0-100) of the court WIDTH from the BOTTOM sideline (baskets near 50), verified from the app's drawing code (top = 100 - y). Meters (y / 100 x 15) are an inference. |
 #'   | made | logical | True when the attempt was made (isSucceed). |
 #'
 #' @details
@@ -831,7 +831,7 @@ tbf_players <- function(season, competition = "kbsl") {
 #'   | person_id | integer | TBF person id of the player asked for (the player_id argument). |
 #'   | player_name | character | Player's full name from the profile (the same on every row). |
 #'   | nationality | character | Nationality as a TURKISH country name from the profile (country). |
-#'   | height_cm | integer | Height in centimetres from the profile; null when TBF has none. |
+#'   | height_cm | integer | Height in centimeters from the profile; null when TBF has none. |
 #'   | season_label | character | Career season as TBF writes it (seasonCode), e.g. 2025-2026. |
 #'   | season | integer | Career season END year, read from the season label. |
 #'   | team_name | character | Team the player represented that season, uppercase with Turkish letters (teamName). |
@@ -1079,7 +1079,7 @@ tbf_team_games <- function(season, team_process_id, competition = "kbsl") {
 #'   | first_name | character | Given name as registered with TBF, mixed case ('Yigitcan'). |
 #'   | last_name | character | Family name as registered with TBF, mixed case ('Saybir'). |
 #'   | nationality | character | Nationality as a TURKISH country name (country); there is no code on this route. |
-#'   | height_cm | integer | Height in centimetres; null when TBF has none. |
+#'   | height_cm | integer | Height in centimeters; null when TBF has none. |
 #'   | jersey_number | character | Shirt number as a string, so '0' and '00' stay distinct. |
 #'   | games | integer | Games played (macSayisi = game count). |
 #'   | seconds_played | integer | Season time on court in seconds (sure 'hh:mm:ss'). |

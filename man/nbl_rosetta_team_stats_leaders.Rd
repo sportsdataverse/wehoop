@@ -18,7 +18,7 @@ nbl_rosetta_team_stats_leaders(
 
 \item{team_code}{(\emph{character} required): Team code (team_code of nbl_rosetta_teams), e.g. PER for the Perth Wildcats.}
 
-\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 
 \item{limit}{(\emph{integer} default \code{NULL}): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).}
 
@@ -29,7 +29,7 @@ nbl_rosetta_team_stats_leaders(
 \value{
 A \code{wehoop_data} tibble (one row per player and period):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    assists_average \tab double \tab Assists per game. \cr
    blocks_average \tab double \tab Blocks per game. \cr
    field_goals_attempted \tab integer \tab Field goals attempted, season total. \cr

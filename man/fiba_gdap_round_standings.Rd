@@ -23,7 +23,7 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    group_status_code \tab character \tab Group status code (COMPL when the group is complete). \cr
    rank \tab integer \tab Rank in the group. \cr
    team_team_id \tab integer \tab Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. \cr
-   team_organisation_id \tab integer \tab Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
+   team_organisation_id \tab integer \tab Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
    team_code \tab character \tab Team code (FIBA country code or club abbreviation). \cr
    team_official_name \tab character \tab Official team name (the country for a national team, the club for a club team). \cr
    team_short_name \tab character \tab Short team name: the country code for a national team, the club's short name for a club. \cr

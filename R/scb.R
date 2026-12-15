@@ -1236,7 +1236,7 @@ scb_standings <- function(league = "dbbl", season = NULL, competition = NULL) {
 #' | birth_date | character | Date of birth, YYYY-MM-DD. |
 #' | position | character | Position: POINT_GUARD, SHOOTING_GUARD, SMALL_FORWARD, POWER_FORWARD, CENTER. |
 #' | shirt_number | character | Jersey number. A number or a numeric string across rows. |
-#' | height | double | Height in metres (float32 noise: 1.77 arrives as 1.7699999809265137). |
+#' | height | double | Height in meters (float32 noise: 1.77 arrives as 1.7699999809265137). |
 #' | weight | integer | Weight in kg; 0 when unknown. |
 #' | nationalities | character | Nationalities, ISO 3166-1 alpha-2 codes. |
 #' | is_all_star | logical | All-Star selection flag. |
@@ -1265,7 +1265,7 @@ scb_season_player <- function(season_player_id, league = "dbbl") {
 #' @title
 #' **Get BBL / DBBL Team Profile**
 #' @description
-#' Club profile: names, code, home page, ticket shop, year joined and honours.
+#' Club profile: names, code, home page, ticket shop, year joined and honors.
 #'
 #' Endpoint: `GET https://api.basketball-bundesliga.de/teams/{team_id}` (DBBL: the same route on
 #'   `https://api-1.dbbl.scb.world`).
@@ -1274,7 +1274,7 @@ scb_season_player <- function(season_player_id, league = "dbbl") {
 #'   api.basketball-bundesliga.de) or `dbbl` (women, Toyota Damen-Basketball-Bundesliga,
 #'   api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id).
 #' @return
-#' A `wehoop_data` tibble: Club profile: names, code, home page, ticket shop, year joined and honours. An empty
+#' A `wehoop_data` tibble: Club profile: names, code, home page, ticket shop, year joined and honors. An empty
 #'   valid answer raises `wehoop_no_data`; the columns are always these, in this order (sportsdataverse-py `scb_team`):
 #'
 #' | col_name | type | description |
@@ -1289,7 +1289,7 @@ scb_season_player <- function(season_player_id, league = "dbbl") {
 #' | ticket_url | character | Ticket shop URL. |
 #' | year_joined_bbl | integer | Year the club joined the league. |
 #' | order_id | integer | Display order of the club on the site; null on some clubs. |
-#' | best_achievements | character | Honours, German free text (Deutscher Meister = German champion, Pokalsieger = cup winner, Vizepokalsieger = cup runner-up). |
+#' | best_achievements | character | Honors, German free text (Deutscher Meister = German champion, Pokalsieger = cup winner, Vizepokalsieger = cup runner-up). |
 #' @eval .intl_details(.scb_seasons_details, 'scb_team(team_id = "413")')
 #' @export
 #' @concept SCB Functions
@@ -1482,7 +1482,7 @@ scb_transfers_teams <- function() {
 #' | birth_date | character | Date of birth, YYYY-MM-DD. |
 #' | position | character | Position: POINT_GUARD, SHOOTING_GUARD, SMALL_FORWARD, POWER_FORWARD, CENTER. |
 #' | shirt_number | character | Jersey number as sent (a string: it can be `00`). |
-#' | height | double | Height in metres (float32 noise: 1.77 arrives as 1.7699999809265137). |
+#' | height | double | Height in meters (float32 noise: 1.77 arrives as 1.7699999809265137). |
 #' | weight | integer | Weight in kg; 0 when unknown. |
 #' | nationalities | character | Nationalities, ISO 3166-1 alpha-2 codes. |
 #' | is_all_star | logical | All-Star selection flag. |

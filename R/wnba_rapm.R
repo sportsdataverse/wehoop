@@ -109,7 +109,7 @@ wnba_rapm <- function(possessions, ...) {
   n  <- nrow(X)
   nf <- min(10L, n)                           # 10-fold, or fewer if tiny n
 
-  # No player column correlates with the centred points (this includes
+  # No player column correlates with the centered points (this includes
   # constant points): every ridge solution is exactly 0, and glmnet errors
   # here (NaN lambda path, or "y is constant"), so return 0 directly.
   foldid <- ((seq_len(n) - 1L) %% nf) + 1L
@@ -163,9 +163,9 @@ wnba_rapm <- function(possessions, ...) {
     make_wehoop_data("WNBA RAPM", Sys.time())
 }
 
-# TRUE when no column of X correlates with the centred points (this includes
+# TRUE when no column of X correlates with the centered points (this includes
 # constant points): every ridge solution is then exactly 0. The tolerance
-# scales with the centred points, so adding a constant to every possession
+# scales with the centered points, so adding a constant to every possession
 # cannot turn real signal into zeros.
 .rapm_no_signal <- function(X, y) {
   yc <- y - mean(y)
