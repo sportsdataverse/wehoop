@@ -11,12 +11,12 @@ nbl_rosetta_next_match_team(team_code, season, org = "wnbl")
 
 \item{season}{(\emph{integer} required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.}
 
-\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 }
 \value{
 A \code{wehoop_data} tibble (one row: the next match):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    match_id \tab character \tab DataCore fixture id (UUID v1); equal to \code{id}. \cr
    external_media_id \tab character \tab Media id. Through NBL25 (2024-25): the Genius Sports match id (7 digits, e.g. 2636769; 6 or fewer in older seasons). From NBL26: mostly an 8-digit number of unverified origin (e.g. 61386925), date-like codes on some games (05042026 = DDMMYYYY on the 2026 Championship game, 1409252 = DDMMYY + n on the Blitz), null on many preseason games. NBL1 and WNBL 2025 carry 8-digit numbers. \cr
    date_updated \tab character \tab Record last-edit time, ISO 8601 UTC. \cr
@@ -75,7 +75,7 @@ A \code{wehoop_data} tibble (one row: the next match):\tabular{lll}{
 Columns the body adds beyond these follow, in body order (sportsdataverse-py keeps them too).
 }
 \description{
-Next match; the team segment is ignored by Rosetta (the body is the organisation's next match).
+Next match; the team segment is ignored by Rosetta (the body is the organization's next match).
 
 Endpoint: \verb{GET https://prod.rosetta.nbl.com.au/get/next/match/for/team/\{team_code\}/\{org\}/\{season\}}
 }

@@ -9,7 +9,7 @@ nbl_rosetta_players(season, org = "wnbl", limit = NULL, offset = NULL)
 \arguments{
 \item{season}{(\emph{integer} required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.}
 
-\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 
 \item{limit}{(\emph{integer} default \code{NULL}): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).}
 
@@ -18,7 +18,7 @@ nbl_rosetta_players(season, org = "wnbl", limit = NULL, offset = NULL)
 \value{
 A \code{wehoop_data} tibble (one row per roster entry):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    jersey_number \tab character \tab Jersey number, a STRING. \cr
    playing_position \tab character \tab Playing position code (G, F, C, PG, SF, FC, ...); null when not recorded. \cr
    player_id \tab character \tab DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. \cr
@@ -27,7 +27,7 @@ A \code{wehoop_data} tibble (one row per roster entry):\tabular{lll}{
    player_first_name \tab character \tab The player's given name, e.g. Elijah. \cr
    player_last_name \tab character \tab The player's family name, e.g. Pepper. \cr
    player_date_of_birth \tab character \tab Date of birth, ISO date. \cr
-   player_height \tab double \tab Height in centimetres. \cr
+   player_height \tab double \tab Height in centimeters. \cr
    player_weight \tab double \tab Weight in kilograms. \cr
    player_dominant_hand \tab character \tab Unobserved in samples (null in every capture); type and meaning unverified. \cr
    player_gender \tab character \tab Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) \cr

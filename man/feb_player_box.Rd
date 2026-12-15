@@ -14,7 +14,7 @@ feb_player_box(game_id)
 A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    col_name \tab type \tab description \cr
    game_id \tab integer \tab FEB game id (one global sequence): the \{gameId\} of every LiveStats route and the p= of Partido.aspx. Game bodies do not print it, so it comes from the request. \cr
-   team_side \tab character \tab Side of the game the row belongs to: home or away (the feed's TEAM[0] / TEAM[1], or its 1/2 and 0/1 side codes, normalised). \cr
+   team_side \tab character \tab Side of the game the row belongs to: home or away (the feed's TEAM[0] / TEAM[1], or its 1/2 and 0/1 side codes, normalized). \cr
    team_id \tab integer \tab Team-season id (key space: FEB team registrations; a NEW id every season, e.g. HLA Alicante = 979989 in 2025-26 and 1008687 in 2026-27). Joins the schedule's home_team_id / away_team_id; not a club or player id. \cr
    team \tab character \tab Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). \cr
    player_id \tab integer \tab FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season licence_id. \cr

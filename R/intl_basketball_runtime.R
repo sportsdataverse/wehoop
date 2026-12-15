@@ -239,7 +239,7 @@
 
 #' The response body as text, read as UTF-8 when the server names no charset.
 #'
-#' Mirrors sportsdataverse-py `genius_runtime._body_text`: a declared charset is honoured;
+#' Mirrors sportsdataverse-py `genius_runtime._body_text`: a declared charset is honored;
 #' without one the bytes are read as UTF-8, and bytes that are not valid UTF-8
 #' fall back to ISO-8859-1 (what `requests` would have given). No body is `""`.
 #'

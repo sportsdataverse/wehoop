@@ -12,7 +12,7 @@ fiba_gdap_national_teams(return_parsed = TRUE)
 \value{
 A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}) with the following columns:\tabular{lll}{
    col_name \tab type \tab description \cr
-   national_federation_id \tab integer \tab Federation organisation id (organisationId key space: 64 = Germany). \cr
+   national_federation_id \tab integer \tab Federation organization id (organisationId key space: 64 = Germany). \cr
    display_name \tab character \tab English display name of the federation (the country), as the FIBA site shows it. \cr
    official_name \tab character \tab Federation's official name. \cr
    country_id \tab integer \tab FIBA country id (country table key space; not an organisationId). \cr
@@ -20,7 +20,7 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    country_fiba_code \tab character \tab FIBA code of the federation's country. \cr
    zone_id \tab integer \tab FIBA zone id (1 = World, 23 = Europe; zone table key space). \cr
    zone_name \tab character \tab FIBA zone (Europe, Africa...). \cr
-   organisation_status_code \tab character \tab Organisation status: ACT active. \cr
+   organisation_status_code \tab character \tab Organization status: ACT active. \cr
    membership_status_code \tab character \tab FIBA membership status: ACT active. \cr
 }
 }

@@ -21,7 +21,7 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    team_side \tab character \tab Side of the acting team: home (feed code 1) or away (2); null on period lines. \cr
    team_id \tab integer \tab Team-season id of the acting team (new every season); null on period lines and 2020-21 games. \cr
    player_id \tab integer \tab FEB person id of the actor (stable across seasons); null on team, period and 2020-21 lines. \cr
-   license_id \tab integer \tab Per-season player licence id of the actor (changes when the player re-registers; A. Jorda Rodriguez = 10901171 in 2025-26, 11266668 in 2026-27). Null on team and period lines and 2020-21 games. \cr
+   license_id \tab integer \tab Per-season player license id of the actor (changes when the player re-registers; A. Jorda Rodriguez = 10901171 in 2025-26, 11266668 in 2026-27). Null on team and period lines and 2020-21 games. \cr
    action \tab character \tab Action code: shoot, fthrow, rebound, assist, recovery (steal), lose (turnover), blockshot, foul, subst, timeout, period. Null on 2020-21 games. \cr
    text \tab character \tab Play description in Spanish: '(TEAM) I. SURNAME: ACTION (running count)'; 2020-21 games use older wording and are text only. \cr
    score_home \tab integer \tab Home score AFTER the play; filled on scoring plays only. \cr
@@ -29,9 +29,9 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    x \tab double \tab Court x position of a shoot line: percent (0-100) of the length of a horizontal full-court image, origin top-left (the same scale as feb_shots). Null when the action has none and on 2020-21 games. \cr
    y \tab double \tab Court y position of a shoot line: percent (0-100) of the width from the top edge (the same scale as feb_shots). Null when the action has none and on 2020-21 games. \cr
    log_param1 \tab character \tab Action parameter 1 (string). Team and player actions: a pseudo-GUID '00000000-0000-000\{side\}-0000-\{game id, 12 digits\}' (side 1 home, 2 away); period lines: the period number. \cr
-   log_param2 \tab character \tab Action parameter 2 (string). The actor's licence id on shoot, fthrow, foul, rebound, assist, recovery and blockshot lines; period lines: '0' start, '1' end; lose: '0' or '1' (meaning unverified). \cr
-   log_param3 \tab character \tab Action parameter 3 (string). fthrow: '1' made, '0' missed; subst: the outgoing player's licence; foul: a foul-type code. Others unverified. \cr
-   log_param4 \tab character \tab Action parameter 4 (string). shoot and fthrow: '1' made, '0' missed; foul: the licence of the fouled player; lose: a licence (role unverified). \cr
+   log_param2 \tab character \tab Action parameter 2 (string). The actor's license id on shoot, fthrow, foul, rebound, assist, recovery and blockshot lines; period lines: '0' start, '1' end; lose: '0' or '1' (meaning unverified). \cr
+   log_param3 \tab character \tab Action parameter 3 (string). fthrow: '1' made, '0' missed; subst: the outgoing player's license; foul: a foul-type code. Others unverified. \cr
+   log_param4 \tab character \tab Action parameter 4 (string). shoot and fthrow: '1' made, '0' missed; foul: the license of the fouled player; lose: a license (role unverified). \cr
    log_param5 \tab character \tab Action parameter 5 (string); action-dependent, meaning unverified. \cr
    log_param6 \tab character \tab Action parameter 6 (string). shoot: shot value '2' or '3'; fthrow: '1'; foul: free throws awarded. \cr
    log_param7 \tab character \tab Action parameter 7 (string); action-dependent, meaning unverified. \cr

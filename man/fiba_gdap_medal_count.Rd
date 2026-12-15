@@ -17,7 +17,7 @@ World Cup, 112 = BCL tier 1, 211 = EuroLeague Women.}
 A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}) with the following columns:\tabular{lll}{
    col_name \tab type \tab description \cr
    team_name \tab character \tab Team name (country or club). \cr
-   organisation_id \tab integer \tab Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
+   organisation_id \tab integer \tab Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
    fiba_code \tab character \tab FIBA three-letter country code (GER, USA; historic URS, YUG). \cr
    team_zone_code \tab character \tab Zone code of the team (E Europe, NAM Americas north...). \cr
    rank \tab integer \tab Rank (1 = first). \cr

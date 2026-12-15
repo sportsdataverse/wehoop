@@ -29,11 +29,11 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    team_id \tab integer \tab Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. \cr
    team_name \tab character \tab Player's team name. \cr
    team_code \tab character \tab Player's team code. \cr
-   team_organisation_id \tab integer \tab Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
+   team_organisation_id \tab integer \tab Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
    versus_team_id \tab integer \tab Opponent's competition team id (see teamId). \cr
    versus_team_name \tab character \tab Opponent's name. \cr
    versus_team_code \tab character \tab Opponent's code. \cr
-   versus_team_organisation_id \tab integer \tab Opponent's organisation id (see organisationId). \cr
+   versus_team_organisation_id \tab integer \tab Opponent's organization id (see organisationId). \cr
    play_duration_in_seconds \tab integer \tab Playing time in seconds in the game. \cr
    points \tab integer \tab Points in the game. \cr
    field_goals_made \tab integer \tab Field goals made in the game. \cr

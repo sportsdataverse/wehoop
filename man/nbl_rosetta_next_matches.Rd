@@ -9,12 +9,12 @@ nbl_rosetta_next_matches(season, org = "wnbl")
 \arguments{
 \item{season}{(\emph{integer} required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.}
 
-\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 }
 \value{
 A \code{wehoop_data} tibble (one row per team and upcoming match):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    rosetta_team_id \tab character \tab Rosetta's own id (UUID v4; v5 on NBL1) of the team; routes that take this entity accept it as well as the DataCore id. \cr
    team_name \tab character \tab Name of the team as Rosetta spells it, e.g. Perth Wildcats. \cr
    team_code \tab character \tab Team code, e.g. PER (the \code{{team_code}} path value) \cr

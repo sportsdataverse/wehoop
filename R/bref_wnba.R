@@ -126,7 +126,7 @@ bref_wnba_team_stats <- function(season = most_recent_wnba_season(), table = "pe
 #' **Get WNBA standings (both conferences) from
 #' Basketball-Reference.**
 #'
-#' One row per team with record and win percentage, labelled by a `conference`
+#' One row per team with record and win percentage, labeled by a `conference`
 #' column (`Eastern` / `Western`). No account or API key is required.
 #' @param season Season, 4-digit year format (e.g. `2024`). Defaults to
 #'   `most_recent_wnba_season()`.

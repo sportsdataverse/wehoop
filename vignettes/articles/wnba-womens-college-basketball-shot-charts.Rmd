@@ -123,7 +123,7 @@ top_shooter <- wnba_fga |>
 top_shooter
 ```
 
-```{r make-miss, fig.alt = "Half-court shot chart of one WNBA player's 2025 field goal attempts, makes in purple and misses in grey."}
+```{r make-miss, fig.alt = "Half-court shot chart of one WNBA player's 2025 field goal attempts, makes in purple and misses in gray."}
 player_shots <- wnba_fga |> filter(athlete_name_1 == top_shooter)
 
 geom_basketball("wnba", display_range = "defense") +
@@ -236,7 +236,7 @@ the restricted area are prized: they return the most per attempt.
 
 Compare one player against the league in each zone:
 
-```{r player-zone-chart, fig.alt = "Half-court chart with one WNBA player's shots colored by zone and labelled with her field goal percentage in each zone."}
+```{r player-zone-chart, fig.alt = "Half-court chart with one WNBA player's shots colored by zone and labeled with her field goal percentage in each zone."}
 # Fixed label positions, one per zone, so labels do not pile up at the rim
 label_spots <- tibble(
   zone = levels(wnba_fga$zone),

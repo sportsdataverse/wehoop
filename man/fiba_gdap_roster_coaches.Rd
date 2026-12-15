@@ -39,7 +39,7 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    coach_display_order \tab integer \tab Display order; null when unset. \cr
    is_on_final_roster \tab logical \tab True when on the final (12-player) roster. \cr
    nationalities \tab character \tab Nationalities (FIBA codes on player info; country objects on rosters and officials). Stored as a JSON string. \cr
-   coach_license_organisation_name \tab character \tab Federation that issued the coaching licence. \cr
+   coach_license_organisation_name \tab character \tab Federation that issued the coaching license. \cr
    coach_license_country_code \tab character \tab FIBA code of the licensing federation's country. \cr
    final_roster_member_status_code \tab character \tab Roster entry status: VALID, PARTIAL (incomplete registration). \cr
 }

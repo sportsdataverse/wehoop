@@ -27,7 +27,7 @@
   "  answers an error envelope (wehoop_asset_fetch). Coverage: schedules from 1999-2000, box scores from 2013-14,",
   "  play-by-play and the period stats from 2018-19 (earlier games answer \\[\\] on the /pbp routes: wehoop_no_data).",
   "  No route carries shot coordinates.",
-  "* Personal data: the organiser's contact details (phones, e-mail) and the player's blood type are never output,",
+  "* Personal data: the organizer's contact details (phones, e-mail) and the player's blood type are never output,",
   "  and phone numbers and e-mail addresses inside free text are replaced by \\[redacted-phone\\] /",
   "  \\[redacted-email\\]. Do not add them back. Player bio fields and referee names are public and stay.",
   "* Errors are classed conditions, all inheriting `wehoop_error`: `wehoop_no_data` (HTTP 404 or the API has",
@@ -143,7 +143,7 @@ wjbl_game_months <- function(season) {
 #' | game_status | character | Game state: 'fixed' = final (confirmed result), 'scheduled' = not played yet (seen on 26-27 games); the site's JS also handles 'live', 'canceled' and 'delayed'. The capture banks only 'fixed' games. |
 #' | box_flg | integer | Box-score flag (integer). 1 on every sampled game, scheduled ones included, so it does NOT prove a box score exists. |
 #' | pbp_flg | integer | Play-by-play flag: 1 = /pbp/* routes have data (2018-19 onward), 0 = not (they answer \[\]). |
-#' | cancel_flg | integer | Cancelled flag: 1 = cancelled, 0 = not. |
+#' | cancel_flg | integer | Canceled flag: 1 = canceled, 0 = not. |
 #' | delay_flg | integer | Postponed flag: 1 = postponed, 0 = not. |
 #' | ot_flg | integer | Overtime flag: 1 = the game went to overtime, 0 = not. |
 #' | home_team_id | integer | Home team: Franchise id team_id (key space: W League franchises, STABLE across seasons and sponsor renames: 13 = Toyota Antelopes, 12 = Denso Iris, 8 = ENEOS Sunflowers; all-star sides have their own ids, e.g. 591). The team_id of /team/roster and of the site's /team/roster/?team_id=. Not season_team_id. |
@@ -312,7 +312,7 @@ wjbl_period_scores <- function(play_schedule_id) {
 #' | cs_url | character | Cable/satellite (CS) broadcast URL; empty string in every sample. |
 #' | ground_url | character | Terrestrial-TV broadcast URL; empty string in every sample. |
 #' | other_url | character | Other broadcast URL; empty string in every sample. |
-#' | cancel_flg | integer | Cancelled flag: 1 = cancelled, 0 = not. |
+#' | cancel_flg | integer | Canceled flag: 1 = canceled, 0 = not. |
 #' | delay_flg | integer | Postponed flag: 1 = postponed, 0 = not. |
 #' | game_status | character | Game state: 'fixed' = final (confirmed result), 'scheduled' = not played yet (seen on 26-27 games); the site's JS also handles 'live', 'canceled' and 'delayed'. The capture banks only 'fixed' games. |
 #' | box_flg | integer | Box-score flag (integer). 1 on every sampled game, scheduled ones included, so it does NOT prove a box score exists. |
@@ -835,7 +835,7 @@ wjbl_teams <- function() {
 #' | early_entry | integer | Early-entry player ((Japanese), a student who joined before graduating): 1 = yes, 0 = no. |
 #' | picture | character | Player photo path relative to https://www.wjbl.org. |
 #' | foreign_national_flg | integer | Foreign national ((Japanese) icon): 1 = yes, 0 = no. |
-#' | naturalized_flg | integer | Naturalised player ((Japanese) icon): 1 = yes, 0 = no. |
+#' | naturalized_flg | integer | Naturalized player ((Japanese) icon): 1 = yes, 0 = no. |
 #' @eval .intl_details(.wjbl_leagues_details, "wjbl_roster(season_id = 169, team_id = 13)")
 #' @export
 #' @concept WJBL Functions
@@ -912,12 +912,12 @@ wjbl_staff <- function(team_id, season_id = NULL) {
 #' | player_home_town | character | Home prefecture, Japanese (Hokkaido). |
 #' | player_height | character | Height with unit, a string ('179cm'). |
 #' | player_weight | character | Weight with unit, a string ('77kg'). |
-#' | player_height_cm | integer | Height in whole centimetres, parsed from player_height ('179cm'). |
+#' | player_height_cm | integer | Height in whole centimeters, parsed from player_height ('179cm'). |
 #' | player_weight_kg | integer | Weight in whole kilograms, parsed from player_weight ('77kg'). |
 #' | player_affiliation_history | character | Career path, Japanese, (Japanese text)-separated (mini-basketball club (Japanese) junior high (Japanese) high school (Japanese) university (Japanese) team). |
-#' | player_independent_flg | integer | Retired flag (the site greys the team and hides the number): 1 = retired / no longer registered, 0 = active. |
+#' | player_independent_flg | integer | Retired flag (the site grays the team and hides the number): 1 = retired / no longer registered, 0 = active. |
 #' | player_national_team | character | National-team history, Japanese free text (Universiade). |
-#' | player_awards | character | Awards and honours, Japanese free text. |
+#' | player_awards | character | Awards and honors, Japanese free text. |
 #' | player_coach_history | character | Coaching history (for players who became coaches); empty string in the sample. |
 #' | player_coach_record | character | Coaching record; empty string in the sample. |
 #' | player_picture | character | Photo path relative to https://www.wjbl.org. |
@@ -925,7 +925,7 @@ wjbl_staff <- function(team_id, season_id = NULL) {
 #' | player_rookie | integer | Rookie ((Japanese) icon): 1 = yes, 0 = no. |
 #' | player_early_entry | integer | Early-entry player ((Japanese), a student who joined before graduating): 1 = yes, 0 = no. |
 #' | player_foreign_national_flg | integer | Foreign national ((Japanese) icon): 1 = yes, 0 = no. |
-#' | player_naturalized_flg | integer | Naturalised player ((Japanese) icon): 1 = yes, 0 = no. |
+#' | player_naturalized_flg | integer | Naturalized player ((Japanese) icon): 1 = yes, 0 = no. |
 #' | player_appeal | character | Self-introduction text; empty string in the sample. |
 #' | player_championships | character | Championships text; empty string in the sample. |
 #' | player_url | character | Personal website URL; empty string in the sample. |

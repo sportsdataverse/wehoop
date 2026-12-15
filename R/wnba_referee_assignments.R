@@ -200,7 +200,7 @@ NULL
 #' sits inside one calendar year, so no end-year conversion is applied.
 #' `season_type` decodes the leading digit.
 #'
-#' Failures are signalled as classed conditions, both inheriting
+#' Failures are signaled as classed conditions, both inheriting
 #' `wehoop_error`:
 #' * `wehoop_no_data` -- HTTP 404, or HTTP 403 with an S3
 #'   `<Code>AccessDenied</Code>` XML body: official.nba.com has no report

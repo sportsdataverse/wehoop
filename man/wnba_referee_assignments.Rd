@@ -82,7 +82,7 @@ is the 2026 regular season). \code{season} is that START year: a WNBA season
 sits inside one calendar year, so no end-year conversion is applied.
 \code{season_type} decodes the leading digit.
 
-Failures are signalled as classed conditions, both inheriting
+Failures are signaled as classed conditions, both inheriting
 \code{wehoop_error}:
 \itemize{
 \item \code{wehoop_no_data} -- HTTP 404, or HTTP 403 with an S3

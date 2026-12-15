@@ -186,7 +186,7 @@ parquet_from_url <- function(url) {
 }
 
 # libcurl, whatever `download.file.method` says: it errors on an HTTP error
-# status and honours `timeout`; the "curl" method does neither.
+# status and honors `timeout`; the "curl" method does neither.
 .download_url <- function(url, dest) {
   status <- utils::download.file(url, dest, mode = "wb", method = "libcurl", quiet = TRUE)
   if (status != 0L || !file.exists(dest) || file.size(dest) == 0) {

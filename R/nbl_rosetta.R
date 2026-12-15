@@ -8,7 +8,7 @@
   "* Unofficial: the JSON proxy behind nbl.com.au (not an API the NBL documents or supports). The terms of use were not reviewed; payloads are not redistributed as release assets.",
   "* Gated by a referer, not a key: every request carries Origin / Referer set to nbl.com.au (the runtime sends them); without them the host answers 403 MISSING_API_KEY, which is raised as `wehoop_asset_fetch`.",
   "* Fills a hole in ESPN: ESPN's nbl feed has box scores but no plays for the 2025-26 NBL season (the stats provider changed from Genius Sports to Sportradar DataCore that year). nbl_rosetta_match_pbp has the full event log with shot x/y for 2025-26 and, in the same shape, back to 2011-12 (WNBL about 2014-15). Matches from 1979 have box scores only.",
-  "* One host serves three organisations; pass org='nbl' (default), 'wnbl' or 'nbl1'. NBL1 is the second tier (men's and women's conferences, calendar-year seasons).",
+  "* One host serves three organizations; pass org='nbl' (default), 'wnbl' or 'nbl1'. NBL1 is the second tier (men's and women's conferences, calendar-year seasons).",
   "* Season = the END year (2026 = 2025-26) everywhere. Rosetta's own year is the START year for the NBL and WNBL from 1998-99 and a calendar year for NBL1 and the 1979-1997 winter seasons; the runtime maps it. Year 1998 holds two seasons (calendar 1998 and 1998-99).",
   "* Ids: `<entity>`_id columns are DataCore ids (UUID v1; join on them), rosetta_`<entity>`_id Rosetta's own. match_id is the DataCore fixture id every match route is keyed on.",
   "* Unknown ids, orgs and types answer 200 with no rows (`wehoop_no_data`). Rosetta caches a body per path and serves it whatever the query string, so a page cut by someone else's limit is refused (`wehoop_asset_fetch`); retry after the cache entry expires.",
@@ -23,17 +23,17 @@
 #' @title
 #' **NBL Rosetta Seasons**
 #' @description
-#' Every season of an organisation: regular, preseason, in-season cups and test seasons, with dates.
+#' Every season of an organization: regular, preseason, in-season cups and test seasons, with dates.
 #'
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/seasons`
 #' @eval .intl_details(.nbl_rosetta_seasons_details, full = TRUE)
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @return A `wehoop_data` tibble (one row per season):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | season_id | character | DataCore season id (UUID v1); accepted as `{season_id}`. |
 #'   | rosetta_season_id | character | Rosetta season id (UUID v4; v5 on NBL1); the `{season_id}` route key. |
 #'   | name | character | Season name as Rosetta spells it (NBL26, WNBL 2024/25, 2025 South Men); names drift, key on season_year. |
@@ -68,12 +68,12 @@ nbl_rosetta_seasons <- function(org = "wnbl", limit = NULL) {
 #'
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/seasons/current`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @return A `wehoop_data` tibble (one row: the season in progress):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | season_id | character | DataCore season id (UUID v1); accepted as `{season_id}`. |
 #'   | rosetta_season_id | character | Rosetta season id (UUID v4; v5 on NBL1); the `{season_id}` route key. |
 #'   | name | character | Season name as Rosetta spells it (NBL26, WNBL 2024/25); names drift, key on season_year. |
@@ -110,7 +110,7 @@ nbl_rosetta_seasons_current <- function(org = "wnbl") {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/matches/in/season/{season}/{season_type}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param season_type (*character* default `"all"`): Season type: all (every type of the year), regular (includes finals), preseason, in_season (cups, Blitz, NBAxNBL, All-Star) or test. One of `"all"`, `"regular"`, `"preseason"`, `"in_season"`, `"test"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @param offset (*integer* default `NULL`): Rows to skip. Pages can overlap, so prefer one large limit.
@@ -118,7 +118,7 @@ nbl_rosetta_seasons_current <- function(org = "wnbl") {
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | match_id | character | DataCore fixture id (UUID v1); equal to `id`. |
 #'   | external_media_id | character | Media id. Through NBL25 (2024-25): the Genius Sports match id (7 digits, e.g. 2636769; 6 or fewer in older seasons). From NBL26: mostly an 8-digit number of unverified origin (e.g. 61386925), date-like codes on some games (05042026 = DDMMYYYY on the 2026 Championship game, 1409252 = DDMMYY + n on the Blitz), null on many preseason games. NBL1 and WNBL 2025 carry 8-digit numbers. |
 #'   | date_updated | character | Record last-edit time, ISO 8601 UTC. |
@@ -198,17 +198,17 @@ nbl_rosetta_matches <- function(season, org = "wnbl", season_type = "all", limit
 #' @title
 #' **NBL Rosetta Teams**
 #' @description
-#' Every team record of an organisation: current, defunct, exhibition and development sides.
+#' Every team record of an organization: current, defunct, exhibition and development sides.
 #'
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/teams`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @return A `wehoop_data` tibble (one row per team record):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | team_id | character | DataCore team id (UUID v1); stable across seasons. |
 #'   | rosetta_team_id | character | Rosetta team id (UUID v4; v5 on NBL1); stable across seasons; accepted as `{team_id}`. |
 #'   | name | character | Team name as Rosetta spells it, e.g. Perth Wildcats. |
@@ -281,7 +281,7 @@ nbl_rosetta_match_by_id <- function(match_id) {
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | match_id | character | DataCore fixture id (UUID v1); equal to `id`. |
 #'   | match_status | character | Status of the match in Rosetta's words (complete for a finished game): box score and play-by-play of any other status are partial. |
 #'   | start_time_datetime | character | Tip-off, UTC; same value as start_time. |
@@ -620,13 +620,13 @@ nbl_rosetta_match_pbp <- function(match_id) {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/standings/{season}/regular`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @return A `wehoop_data` tibble (one row per ladder entry):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | rosetta_standing_id | character | Rosetta's id of this ladder row (UUID v4); not an entity id. |
 #'   | position | integer | Ladder position (1 = top) |
 #'   | won | integer | Wins in the season. |
@@ -675,14 +675,14 @@ nbl_rosetta_standings <- function(season, org = "wnbl", limit = NULL) {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/players/in/season/{season}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @param offset (*integer* default `NULL`): Rows to skip. Pages can overlap, so prefer one large limit.
 #' @return A `wehoop_data` tibble (one row per roster entry):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | jersey_number | character | Jersey number, a STRING. |
 #'   | playing_position | character | Playing position code (G, F, C, PG, SF, FC, ...); null when not recorded. |
 #'   | player_id | character | DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. |
@@ -691,7 +691,7 @@ nbl_rosetta_standings <- function(season, org = "wnbl", limit = NULL) {
 #'   | player_first_name | character | The player's given name, e.g. Elijah. |
 #'   | player_last_name | character | The player's family name, e.g. Pepper. |
 #'   | player_date_of_birth | character | Date of birth, ISO date. |
-#'   | player_height | double | Height in centimetres. |
+#'   | player_height | double | Height in centimeters. |
 #'   | player_weight | double | Weight in kilograms. |
 #'   | player_dominant_hand | character | Unobserved in samples (null in every capture); type and meaning unverified. |
 #'   | player_gender | character | Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) |
@@ -745,12 +745,12 @@ nbl_rosetta_players <- function(season, org = "wnbl", limit = NULL, offset = NUL
 #' ))
 #' @param team_id (*character* required): Team id: the DataCore id (team_id of nbl_rosetta_teams) or Rosetta's own id; either is accepted.
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @return A `wehoop_data` tibble (one row per roster entry):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | jersey_number | character | Jersey number, a STRING. |
 #'   | playing_position | character | Playing position code (G, F, C, PG, SF, FC, ...); null when not recorded. |
 #'   | team_id | character | DataCore id (UUID v1, Sportradar) of the team; stable across seasons and the id to join on across routes. |
@@ -768,7 +768,7 @@ nbl_rosetta_players <- function(season, org = "wnbl", limit = NULL, offset = NUL
 #'   | player_active | logical | Player record is active. |
 #'   | player_date_of_birth | character | Date of birth, ISO date. |
 #'   | player_nationality | character | Unobserved in samples (null in every capture); type and meaning unverified. |
-#'   | player_height | double | Height in centimetres. |
+#'   | player_height | double | Height in centimeters. |
 #'   | player_weight | double | Weight in kilograms. |
 #'   | player_dominant_hand | character | Unobserved in samples (null in every capture); type and meaning unverified. |
 #'   | player_gender | character | Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) |
@@ -797,13 +797,13 @@ nbl_rosetta_team_players <- function(team_id, season, org = "wnbl") {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/match/outcomes/for/{org}/teams/in/season/{season}/{season_type}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details, 'nbl_rosetta_outcomes(org = "nbl", season = 2026, season_type = "regular")')
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param season_type (*character* default `"regular"`): Season type: all (every type of the year), regular (includes finals), preseason, in_season (cups, Blitz, NBAxNBL, All-Star) or test. One of `"all"`, `"regular"`, `"preseason"`, `"in_season"`, `"test"`.
 #' @return A `wehoop_data` tibble (one row per team name):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | team_name | character | Name of the team, the key of Rosetta's outcomes map (the body carries no team id). |
 #'   | wins | integer | Wins of the team in the season type asked for. |
 #'   | losses | integer | Losses of the team in the season type asked for. |
@@ -838,13 +838,13 @@ nbl_rosetta_outcomes <- function(season, org = "wnbl", season_type = "regular") 
 #' ))
 #' @param player_id (*character* required): Player id: the DataCore person id (player_id of nbl_rosetta_players) or Rosetta's own id; either is accepted.
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param participated (*integer* default `NULL`): 1 = only games the player played in (without it, games on the roster that he sat out too). Sent as `filter[participated]`.
 #' @return A `wehoop_data` tibble (one row per game):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | period | integer | Period as a STRING: 0 = game or season total, 1-4 = quarters, 11/12/13 = first/second/third overtime (inferred: fewer teams have each) |
 #'   | playing_position | character | Playing position code (G, F, C, PG, SF, FC, ...); null when not recorded. |
 #'   | points | integer | Points in the game. |
@@ -931,12 +931,12 @@ nbl_rosetta_player_game_log <- function(player_id, season, org = "wnbl", partici
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/statistics/for/player/{player_id}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
 #' @param player_id (*character* required): Player id: the DataCore person id (player_id of nbl_rosetta_players) or Rosetta's own id; either is accepted.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @return A `wehoop_data` tibble (one row per season and period):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | assists_average | double | Assists per game. |
 #'   | blocks_average | double | Blocks per game. |
 #'   | field_goals_attempted | integer | Field goals attempted, season total. |
@@ -1023,7 +1023,7 @@ nbl_rosetta_player_game_log <- function(player_id, season, org = "wnbl", partici
 #'   | player_active | logical | Player record is active. |
 #'   | player_date_of_birth | character | Date of birth, ISO date. |
 #'   | player_nationality | character | Unobserved in samples (null in every capture); type and meaning unverified. |
-#'   | player_height | double | Height in centimetres. |
+#'   | player_height | double | Height in centimeters. |
 #'   | player_weight | double | Unobserved in samples (null in every capture); type and meaning unverified. |
 #'   | team_gender | character | Gender (MALE/FEMALE upper case on seasons and players, male/female lower case on competitions and divisions; UNKNOWN seen) |
 #'   | synthetic_from_roster | logical | Row built from the roster because the player has no season statistics (all stats 0) |
@@ -1052,13 +1052,13 @@ nbl_rosetta_player_stats <- function(player_id, org = "wnbl") {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/stats/leaders/for/season/id/{season_id}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details, 'nbl_rosetta_stats_leaders(org = "nbl", season_id = "1f8e4a79-e98b-457b-85a5-e4b898c6c0bd")')
 #' @param season_id (*character* required): Season id: the DataCore season id (season_id of nbl_rosetta_seasons) or Rosetta's own id (rosetta_season_id); either is accepted. Not the year.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @return A `wehoop_data` tibble (one row per player and period):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | assists_average | double | Assists per game. |
 #'   | blocks_average | double | Blocks per game. |
 #'   | field_goals_attempted | integer | Field goals attempted, season total. |
@@ -1165,7 +1165,7 @@ nbl_rosetta_stats_leaders <- function(season_id, org = "wnbl", limit = NULL) {
 #' ))
 #' @param season_id (*character* required): Season id: the DataCore season id (season_id of nbl_rosetta_seasons) or Rosetta's own id (rosetta_season_id); either is accepted. Not the year.
 #' @param team_code (*character* required): Team code (team_code of nbl_rosetta_teams), e.g. PER for the Perth Wildcats.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @param period (*integer* default `NULL`): Period to keep: 0 = whole game, 1-4 quarters, 5 and up overtime. Sent as `filter[period]`.
 #' @param sort (*character* default `NULL`): Sort key; a leading minus sorts descending, e.g. -points.
@@ -1173,7 +1173,7 @@ nbl_rosetta_stats_leaders <- function(season_id, org = "wnbl", limit = NULL) {
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | assists_average | double | Assists per game. |
 #'   | blocks_average | double | Blocks per game. |
 #'   | field_goals_attempted | integer | Field goals attempted, season total. |
@@ -1257,13 +1257,13 @@ nbl_rosetta_team_stats_leaders <- function(season_id, team_code, org = "wnbl", l
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/team/stats/for/season/{season}/regular`
 #' @eval .intl_details(.nbl_rosetta_seasons_details, 'nbl_rosetta_team_stats(org = "nbl", season = 2026)')
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @param limit (*integer* default `NULL`): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).
 #' @return A `wehoop_data` tibble (one row per team and period):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | assists | integer | Assists, team season total (in that period on period rows) |
 #'   | assists_average | double | Assists per game. |
 #'   | blocks | integer | Blocks, team season total (in that period on period rows) |
@@ -1332,17 +1332,17 @@ nbl_rosetta_team_stats <- function(season, org = "wnbl", limit = NULL) {
 #' @title
 #' **NBL Rosetta Next Match**
 #' @description
-#' The organisation's next scheduled match (empty between seasons).
+#' The organization's next scheduled match (empty between seasons).
 #'
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/next/match/for/{org}/{season}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details, 'nbl_rosetta_next_match(org = "nbl", season = 2027)')
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @return A `wehoop_data` tibble (one row: the next match):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | match_id | character | DataCore fixture id (UUID v1); equal to `id`. |
 #'   | external_media_id | character | Media id. Through NBL25 (2024-25): the Genius Sports match id (7 digits, e.g. 2636769; 6 or fewer in older seasons). From NBL26: mostly an 8-digit number of unverified origin (e.g. 61386925), date-like codes on some games (05042026 = DDMMYYYY on the 2026 Championship game, 1409252 = DDMMYY + n on the Blitz), null on many preseason games. NBL1 and WNBL 2025 carry 8-digit numbers. |
 #'   | date_updated | character | Record last-edit time, ISO 8601 UTC. |
@@ -1411,18 +1411,18 @@ nbl_rosetta_next_match <- function(season, org = "wnbl") {
 #' @title
 #' **NBL Rosetta Next Match Team**
 #' @description
-#' Next match; the team segment is ignored by Rosetta (the body is the organisation's next match).
+#' Next match; the team segment is ignored by Rosetta (the body is the organization's next match).
 #'
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/next/match/for/team/{team_code}/{org}/{season}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details, 'nbl_rosetta_next_match_team(org = "nbl", season = 2027, team_code = "PER")')
 #' @param team_code (*character* required): Team code (team_code of nbl_rosetta_teams), e.g. PER for the Perth Wildcats.
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @return A `wehoop_data` tibble (one row: the next match):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | match_id | character | DataCore fixture id (UUID v1); equal to `id`. |
 #'   | external_media_id | character | Media id. Through NBL25 (2024-25): the Genius Sports match id (7 digits, e.g. 2636769; 6 or fewer in older seasons). From NBL26: mostly an 8-digit number of unverified origin (e.g. 61386925), date-like codes on some games (05042026 = DDMMYYYY on the 2026 Championship game, 1409252 = DDMMYY + n on the Blitz), null on many preseason games. NBL1 and WNBL 2025 carry 8-digit numbers. |
 #'   | date_updated | character | Record last-edit time, ISO 8601 UTC. |
@@ -1496,12 +1496,12 @@ nbl_rosetta_next_match_team <- function(team_code, season, org = "wnbl") {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/next/matches/for/teams/in/{org}/{season}`
 #' @eval .intl_details(.nbl_rosetta_seasons_details, 'nbl_rosetta_next_matches(org = "nbl", season = 2027)')
 #' @param season (*integer* required): Season END year (2026 = 2025-26). The runtime maps it to Rosetta's year: the START year for the NBL and WNBL from 1998-99, the calendar year for NBL1 and the NBL / WNBL winter seasons up to 1998. END 1998 and 1999 both read Rosetta year 1998, which holds two seasons; the matches frame keeps the one asked for.
-#' @param org (*character* default `"wnbl"`, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
+#' @param org (*character* default `"wnbl"`, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 #' @return A `wehoop_data` tibble (one row per team and upcoming match):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
-#'   | org | character | Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
+#'   | org | character | Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. |
 #'   | rosetta_team_id | character | Rosetta's own id (UUID v4; v5 on NBL1) of the team; routes that take this entity accept it as well as the DataCore id. |
 #'   | team_name | character | Name of the team as Rosetta spells it, e.g. Perth Wildcats. |
 #'   | team_code | character | Team code, e.g. PER (the `{team_code}` path value) |

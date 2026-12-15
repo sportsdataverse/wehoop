@@ -17,7 +17,7 @@ with nothing in it raises \code{wehoop_no_data}, as in sportsdataverse-py.\tabul
    person_id \tab integer \tab TBF person id of the player asked for (the player_id argument). \cr
    player_name \tab character \tab Player's full name from the profile (the same on every row). \cr
    nationality \tab character \tab Nationality as a TURKISH country name from the profile (country). \cr
-   height_cm \tab integer \tab Height in centimetres from the profile; null when TBF has none. \cr
+   height_cm \tab integer \tab Height in centimeters from the profile; null when TBF has none. \cr
    season_label \tab character \tab Career season as TBF writes it (seasonCode), e.g. 2025-2026. \cr
    season \tab integer \tab Career season END year, read from the season label. \cr
    team_name \tab character \tab Team the player represented that season, uppercase with Turkish letters (teamName). \cr

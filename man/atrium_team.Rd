@@ -43,7 +43,7 @@ A \code{wehoop_data} tibble, one row for the team:\tabular{lll}{
    website_id \tab integer \tab Site config id the body came from (12 LNB, 14 LNBP, 3 NBL1, 13 El Salvador, 22 Panama, 236 Austria, 326 Montenegro), read from the body's links.self. \cr
    entity_id \tab character \tab Team UUID, decoded from the page's tab links (the body does not echo it elsewhere). \cr
    name \tab character \tab Team name from the page banner. \cr
-   color \tab character \tab Team colour from the banner, hex string with its #. \cr
+   color \tab character \tab Team color from the banner, hex string with its #. \cr
    logo_url \tab character \tab URL of the banner's team logo. \cr
    previous_fixture_id \tab character \tab Game UUID of the last played game shown on the team page. \cr
    previous_round \tab character \tab Round of the last played game as the site words it (e.g. 30). \cr

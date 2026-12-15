@@ -14,7 +14,7 @@ api.basketball-bundesliga.de) or \code{dbbl} (women, Toyota Damen-Basketball-Bun
 api-1.dbbl.scb.world). The two share one API; game ids overlap, so a game is (league, game_id).}
 }
 \value{
-A \code{wehoop_data} tibble: Club profile: names, code, home page, ticket shop, year joined and honours. An empty
+A \code{wehoop_data} tibble: Club profile: names, code, home page, ticket shop, year joined and honors. An empty
 valid answer raises \code{wehoop_no_data}; the columns are always these, in this order (sportsdataverse-py \code{scb_team}):\tabular{lll}{
    col_name \tab type \tab description \cr
    league \tab character \tab League the row belongs to: \code{bbl} (men) or \code{dbbl} (women); BBL and DBBL game ids overlap, so a game is (league, game_id). \cr
@@ -27,11 +27,11 @@ valid answer raises \code{wehoop_no_data}; the columns are always these, in this
    ticket_url \tab character \tab Ticket shop URL. \cr
    year_joined_bbl \tab integer \tab Year the club joined the league. \cr
    order_id \tab integer \tab Display order of the club on the site; null on some clubs. \cr
-   best_achievements \tab character \tab Honours, German free text (Deutscher Meister = German champion, Pokalsieger = cup winner, Vizepokalsieger = cup runner-up). \cr
+   best_achievements \tab character \tab Honors, German free text (Deutscher Meister = German champion, Pokalsieger = cup winner, Vizepokalsieger = cup runner-up). \cr
 }
 }
 \description{
-Club profile: names, code, home page, ticket shop, year joined and honours.
+Club profile: names, code, home page, ticket shop, year joined and honors.
 
 Endpoint: \verb{GET https://api.basketball-bundesliga.de/teams/\{team_id\}} (DBBL: the same route on
 \verb{https://api-1.dbbl.scb.world}).

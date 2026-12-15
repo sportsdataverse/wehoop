@@ -42,7 +42,7 @@ A \code{wehoop_data} tibble, one row per record; the columns are always these, i
    cs_url \tab character \tab Cable/satellite (CS) broadcast URL; empty string in every sample. \cr
    ground_url \tab character \tab Terrestrial-TV broadcast URL; empty string in every sample. \cr
    other_url \tab character \tab Other broadcast URL; empty string in every sample. \cr
-   cancel_flg \tab integer \tab Cancelled flag: 1 = cancelled, 0 = not. \cr
+   cancel_flg \tab integer \tab Canceled flag: 1 = canceled, 0 = not. \cr
    delay_flg \tab integer \tab Postponed flag: 1 = postponed, 0 = not. \cr
    game_status \tab character \tab Game state: 'fixed' = final (confirmed result), 'scheduled' = not played yet (seen on 26-27 games); the site's JS also handles 'live', 'canceled' and 'delayed'. The capture banks only 'fixed' games. \cr
    box_flg \tab integer \tab Box-score flag (integer). 1 on every sampled game, scheduled ones included, so it does NOT prove a box score exists. \cr

@@ -22,8 +22,8 @@ with nothing in it raises \code{wehoop_no_data}, as in sportsdataverse-py.\tabul
    shot_player_id \tab integer \tab Shooter id in the SHOT-CHART key space, which is NOT the TBF person id of the box score (Quentin Peterson = 2814324 here, 501076 as a TBF person): join shots to box rows on player_name + jersey_number + side. \cr
    player_name \tab character \tab Player name as TBF prints it for that route (title case, Turkish letters kept). \cr
    jersey_number \tab character \tab Shirt number as a string, so '0' and '00' stay distinct. \cr
-   x \tab integer \tab Court x position: integer percent (0-100) of the LENGTH of a horizontal full court from the LEFT baseline (baskets near 5 and 95); teams change ends at half-time. Metres (x / 100 x 28) are an inference. \cr
-   y \tab integer \tab Court y position: integer percent (0-100) of the court WIDTH from the BOTTOM sideline (baskets near 50), verified from the app's drawing code (top = 100 - y). Metres (y / 100 x 15) are an inference. \cr
+   x \tab integer \tab Court x position: integer percent (0-100) of the LENGTH of a horizontal full court from the LEFT baseline (baskets near 5 and 95); teams change ends at half-time. Meters (x / 100 x 28) are an inference. \cr
+   y \tab integer \tab Court y position: integer percent (0-100) of the court WIDTH from the BOTTOM sideline (baskets near 50), verified from the app's drawing code (top = 100 - y). Meters (y / 100 x 15) are an inference. \cr
    made \tab logical \tab True when the attempt was made (isSucceed). \cr
 }
 }

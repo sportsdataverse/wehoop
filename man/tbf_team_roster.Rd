@@ -30,7 +30,7 @@ with nothing in it raises \code{wehoop_no_data}, as in sportsdataverse-py.\tabul
    first_name \tab character \tab Given name as registered with TBF, mixed case ('Yigitcan'). \cr
    last_name \tab character \tab Family name as registered with TBF, mixed case ('Saybir'). \cr
    nationality \tab character \tab Nationality as a TURKISH country name (country); there is no code on this route. \cr
-   height_cm \tab integer \tab Height in centimetres; null when TBF has none. \cr
+   height_cm \tab integer \tab Height in centimeters; null when TBF has none. \cr
    jersey_number \tab character \tab Shirt number as a string, so '0' and '00' stay distinct. \cr
    games \tab integer \tab Games played (macSayisi = game count). \cr
    seconds_played \tab integer \tab Season time on court in seconds (sure 'hh:mm:ss'). \cr

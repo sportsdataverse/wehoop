@@ -22,8 +22,8 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    shirt_number \tab character \tab Shirt number (dorsal) as a string, so '00' and '0' stay distinct. The shot feed names the shooter by this number. \cr
    player_id \tab integer \tab FEB person id of the shooter, resolved from side + shirt number in the game's roster; null when that pair is not unique. The feed itself carries no player id. \cr
    made \tab logical \tab True when the shot was made, false when missed. Free throws are not in the feed. \cr
-   x \tab double \tab Court x position: percent (0-100) of the length of a horizontal full-court image, origin top-left. Teams change ends at half-time; metres (x/100 x 28) are an unverified inference. \cr
-   y \tab double \tab Court y position: percent (0-100) of the width of a horizontal full-court image from the top edge; baskets sit near y = 50. Metres (y/100 x 15) are an unverified inference. \cr
+   x \tab double \tab Court x position: percent (0-100) of the length of a horizontal full-court image, origin top-left. Teams change ends at half-time; meters (x/100 x 28) are an unverified inference. \cr
+   y \tab double \tab Court y position: percent (0-100) of the width of a horizontal full-court image from the top edge; baskets sit near y = 50. Meters (y/100 x 15) are an unverified inference. \cr
 }
 }
 \description{

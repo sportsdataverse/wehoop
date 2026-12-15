@@ -35,8 +35,8 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    current_points \tab double \tab Ranking points (one decimal). \cr
    world_rank_variation \tab integer \tab Change in world rank since the previous release (positive = up). \cr
    comments \tab character \tab Ranking note; null in every sample. \cr
-   organisation_id \tab integer \tab Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
-   organisation_status_code \tab character \tab Organisation status: ACT active. \cr
+   organisation_id \tab integer \tab Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
+   organisation_status_code \tab character \tab Organization status: ACT active. \cr
 }
 }
 \description{

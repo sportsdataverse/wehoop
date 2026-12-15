@@ -12,7 +12,7 @@ nbl_rosetta_match(match_id)
 \value{
 A \code{wehoop_data} tibble (one row):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    match_id \tab character \tab DataCore fixture id (UUID v1); equal to \code{id}. \cr
    match_status \tab character \tab Status of the match in Rosetta's words (complete for a finished game): box score and play-by-play of any other status are partial. \cr
    start_time_datetime \tab character \tab Tip-off, UTC; same value as start_time. \cr

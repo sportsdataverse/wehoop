@@ -120,7 +120,7 @@ Reach for a live wrapper when you need a game that finished an hour ago, or a
 dataset that is not pre-built. Live wrappers are slower, and the sources behind
 them can throttle you if you loop over hundreds of requests.
 
-A season is labelled by the calendar year for the WNBA (`2025` is the 2025
+A season is labeled by the calendar year for the WNBA (`2025` is the 2025
 season) and by the **ending** year for college (`2026` is the 2025-26 season).
 `most_recent_wnba_season()` and `most_recent_wbb_season()` return the current
 label.
@@ -346,7 +346,7 @@ court. A substitution ends a stint. `load_ncaa_wbb_matchup_stints()` publishes
 them for college.
 
 **Lineup.** The five players one team has on the court. `load_wnba_stats_lineups()`
-and `load_ncaa_wbb_lineups()` summarise lineup performance.
+and `load_ncaa_wbb_lineups()` summarize lineup performance.
 
 **RAPM (regularized adjusted plus-minus).** A regression that estimates each
 player's effect on points per 100 possessions while holding the other nine

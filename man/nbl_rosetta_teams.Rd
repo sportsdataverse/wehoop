@@ -7,14 +7,14 @@
 nbl_rosetta_teams(org = "wnbl", limit = NULL)
 }
 \arguments{
-\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"wnbl"}, the women's WNBL): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 
 \item{limit}{(\emph{integer} default \code{NULL}): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).}
 }
 \value{
 A \code{wehoop_data} tibble (one row per team record):\tabular{lll}{
    col_name \tab type \tab description \cr
-   org \tab character \tab Organisation the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
+   org \tab character \tab Organization the row belongs to: nbl, wnbl or nbl1. From the row's competition, else from the request. \cr
    team_id \tab character \tab DataCore team id (UUID v1); stable across seasons. \cr
    rosetta_team_id \tab character \tab Rosetta team id (UUID v4; v5 on NBL1); stable across seasons; accepted as \code{{team_id}}. \cr
    name \tab character \tab Team name as Rosetta spells it, e.g. Perth Wildcats. \cr
@@ -42,7 +42,7 @@ A \code{wehoop_data} tibble (one row per team record):\tabular{lll}{
 Columns the body adds beyond these follow, in body order (sportsdataverse-py keeps them too).
 }
 \description{
-Every team record of an organisation: current, defunct, exhibition and development sides.
+Every team record of an organization: current, defunct, exhibition and development sides.
 
 Endpoint: \verb{GET https://prod.rosetta.nbl.com.au/get/\{org\}/teams}
 }

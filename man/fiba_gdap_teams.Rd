@@ -20,7 +20,7 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    team_code \tab character \tab Team abbreviation (FIBA country code or club abbreviation). \cr
    short_name \tab character \tab Short team name: the country code for a national team, the club's short name for a club. \cr
    profile_team_id \tab integer \tab Competition team id: one per team per competition (Germany = 279569 at the 2023 World Cup, 281545 at Paris 2024). Joins getgdapcompetitionteamrosterbyteamid / getgdapcompetitionteamstatisticsbyteamid gdapTeamId; not an organisationId. \cr
-   profile_organisation_id \tab integer \tab Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
+   profile_organisation_id \tab integer \tab Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
    profile_name \tab character \tab Team name as registered for the competition. \cr
    profile_code \tab character \tab Team code (FIBA country code or club abbreviation). \cr
    profile_country_name \tab character \tab Country of the team, in English. \cr
@@ -44,7 +44,7 @@ A \code{wehoop_data} tibble (the raw JSON list when \code{return_parsed = FALSE}
    profile_competition_id \tab integer \tab FIBA competition id (GDAP key space): one per edition (2023 World Cup = 208182, BCL 2024-25 = 208850); gdapCompetitionId. \cr
    status_code \tab character \tab Team entry status: APPR approved. \cr
    status_name \tab character \tab Team entry status label (Approved). \cr
-   organisation_id \tab integer \tab Organisation id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
+   organisation_id \tab integer \tab Organization id, stable across competitions and seasons: the national federation for a national team (64 = Germany), the club for a club team (396 = Filou Oostende). Same key space as nationalFederationId, clubId, play-by-play oId and the game page's T_\verb{<id>}. \cr
 }
 }
 \description{

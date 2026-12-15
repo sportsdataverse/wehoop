@@ -25,7 +25,7 @@ A \code{wehoop_data} tibble with one row per team:\tabular{ll}{
 \strong{Get WNBA standings (both conferences) from
 Basketball-Reference.}
 
-One row per team with record and win percentage, labelled by a \code{conference}
+One row per team with record and win percentage, labeled by a \code{conference}
 column (\code{Eastern} / \code{Western}). No account or API key is required.
 }
 \examples{

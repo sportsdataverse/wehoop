@@ -38,7 +38,7 @@ A \code{wehoop_data} tibble, one row per record; the columns are always these, i
    early_entry \tab integer \tab Early-entry player ((Japanese), a student who joined before graduating): 1 = yes, 0 = no. \cr
    picture \tab character \tab Player photo path relative to https://www.wjbl.org. \cr
    foreign_national_flg \tab integer \tab Foreign national ((Japanese) icon): 1 = yes, 0 = no. \cr
-   naturalized_flg \tab integer \tab Naturalised player ((Japanese) icon): 1 = yes, 0 = no. \cr
+   naturalized_flg \tab integer \tab Naturalized player ((Japanese) icon): 1 = yes, 0 = no. \cr
 }
 }
 \description{

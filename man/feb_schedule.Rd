@@ -47,7 +47,7 @@ Endpoint: \verb{GET https://baloncestoenvivo.feb.es/calendario.aspx?g=\{group\}&
 Played games carry no date or time on this page: use \code{round_date} or
 \code{\link[=feb_game_info]{feb_game_info()}}'s \code{start_time}. The page renders only the FIRST phase of
 the group (Segunda FEB shows group A); other phases and the playoffs need an
-ASP.NET postback and are not modelled. A page for another group or season
+ASP.NET postback and are not modeled. A page for another group or season
 is refused (\code{wehoop_asset_fetch}), an unknown group is \code{wehoop_no_data}.
 }
 \details{
