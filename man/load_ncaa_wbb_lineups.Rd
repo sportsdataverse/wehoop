@@ -488,7 +488,7 @@ Returns a \code{wehoop_data} tibble with one row per player-season.
       player \tab character \tab Player display name ('LAST.FIRST' format). \cr
       team \tab character \tab Team name. \cr
       orapm \tab numeric \tab League-wide offensive regularized adjusted plus-minus. \cr
-      drapm \tab numeric \tab League-wide defensive regularized adjusted plus-minus. \cr
+      drapm \tab numeric \tab League-wide defensive regularized adjusted plus-minus (positive is good). \cr
       rapm_net \tab numeric \tab League-wide net regularized adjusted plus-minus (orapm + drapm). \cr
       off_poss \tab integer \tab Offensive possessions used in the RAPM fit. \cr
       def_poss \tab integer \tab Defensive possessions used in the RAPM fit. \cr
