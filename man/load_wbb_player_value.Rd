@@ -221,6 +221,13 @@ published to the \code{wbb_ratings} release tag.
   try(load_wbb_ratings(seasons = most_recent_wbb_season()))
 }
 }
+\seealso{
+Other Model Dataset loader functions:
+\code{\link[=load_wnba_current_impact]{load_wnba_current_impact()}},
+\code{\link[=load_wnba_playtype_impact]{load_wnba_playtype_impact()}},
+\code{\link[=load_wnba_shot_value_players]{load_wnba_shot_value_players()}},
+\code{\link[=load_wnba_shot_value_teams]{load_wnba_shot_value_teams()}}
+}
 \author{
 Saiem Gilani
 }

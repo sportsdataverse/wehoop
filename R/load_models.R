@@ -319,3 +319,219 @@ load_wbb_ratings <- function(seasons = most_recent_wbb_season(),
   out
 }
 
+
+
+# The four loaders below read the sportsdataverse-py WNBA model releases with
+# .load_wnba_stats_release() (R/load_wnba_stats_extra.R), named as in
+# sportsdataverse-py. The .rds assets already carry integer ids and Date
+# columns; id_cols keeps the ids integer if a rebuild ever writes them as
+# double or character.
+
+#' @title
+#' **Load WNBA current player impact (weekly, Kalman-filtered) from the data repo**
+#' @author Saiem Gilani
+#' @description Loads the `wnba_current_impact` release: each WNBA player's
+#'   current offensive, defensive and net impact per 100 possessions entering
+#'   each `as_of` date (weekly, plus the day after the season's last game),
+#'   from a box-score prior and the regular-season games played before that
+#'   date. Filter to one `as_of` for a point-in-time table, and never use a row
+#'   whose `as_of` is after the decision date. A season lists the players whose
+#'   last game is within 365 days of `as_of`; only regular-season games count.
+#'   Produced by the sportsdataverse-py WNBA current-impact model.
+#' @param seasons A vector of 4-digit years associated with given WNBA seasons,
+#'   or `TRUE` for every published season. Published coverage runs 2007 through
+#'   [most_recent_wnba_stats_season()], with no gaps. (Min: 2007)
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return `load_wnba_current_impact()` returns a `wehoop_data` tibble with one
+#'   row per player per `as_of` date.
+#'
+#'    \if{html}{\tabular{lll}{
+#'       col_name \tab types \tab description \cr
+#'       player_id \tab integer \tab WNBA stats person id. \cr
+#'       as_of \tab Date \tab The rating date: only games dated strictly before it are used. \cr
+#'       season \tab integer \tab Season of the as_of dates (calendar year). \cr
+#'       o_current_impact \tab numeric \tab Expected offensive impact per 100 on as_of: o_prior plus the Kalman-filtered offensive deviation from it. \cr
+#'       d_current_impact \tab numeric \tab Expected defensive impact per 100 on as_of (positive = good defense): d_prior plus the filtered defensive deviation. \cr
+#'       current_impact \tab numeric \tab o_current_impact + d_current_impact. \cr
+#'       o_prior \tab numeric \tab The offensive box prior in force on as_of (the latest prior date on or before it), per 100. \cr
+#'       d_prior \tab numeric \tab The defensive box prior in force on as_of, per 100 (positive = good defense). \cr
+#'       off_poss \tab integer \tab Offensive possessions this season before as_of (0 for a player carried from an earlier season who has not played in this one). \cr
+#'       def_poss \tab integer \tab Defensive possessions this season before as_of. \cr
+#'       last_game_date \tab Date \tab Date of the player's last game before as_of in the input. \cr
+#'       o_prior_weight \tab numeric \tab Prior weight of o_current_impact (0-1): the offensive deviation's posterior variance over its variance with no game updates. Equals the box prior's weight in the estimate while the prior is fixed and no shock falls between the player's games, and sits above it with shocks. Near 1 for a player with few games; falls as the player's games (this season's and carried earlier ones) accumulate, and a season, team-change or drift shock raises it. \cr
+#'       d_prior_weight \tab numeric \tab Prior weight of d_current_impact (0-1): the same variance ratio for the defensive deviation. \cr
+#'       prior_weight \tab numeric \tab Prior weight of current_impact (0-1): the net (offense + defense) deviation's posterior variance over its no-update variance. \cr
+#'       o_current_impact_sd \tab numeric \tab Posterior SD of o_current_impact (per 100): the filter's own uncertainty, taking the box prior as known and the fitted shock SDs and points variance as true, so a floor on the error rather than a resampled interval. Falls as the player's games accumulate. \cr
+#'       d_current_impact_sd \tab numeric \tab Posterior SD of d_current_impact (per 100), as o_current_impact_sd. \cr
+#'       current_impact_sd \tab numeric \tab Posterior SD of current_impact (per 100): the net deviation's, with the offense-defense covariance. \cr
+#'    }}
+#'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
+#'
+#' @source <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_current_impact>
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_wnba_current_impact(seasons = most_recent_wnba_stats_season()))
+#' }
+load_wnba_current_impact <- function(seasons = most_recent_wnba_stats_season(),
+                                     ...,
+                                     dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(seasons, "wnba_current_impact", "wnba_current_impact", 2007,
+                           fn = "load_wnba_current_impact", default = missing(seasons),
+                           id_cols = "player_id",
+                           dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
+#' @title
+#' **Load WNBA player shot value (points above the zone model) from the data repo**
+#' @author Saiem Gilani
+#' @description Loads the player table of the `wnba_shot_value` release: one
+#'   row per shooter per season, with the field-goal points scored above the
+#'   zone model's expectation and the quality of the shooter's shot selection.
+#'   Every regular-season shooter with 1 or more attempts is listed (no
+#'   minimum). The team table of the same release is
+#'   [load_wnba_shot_value_teams()]. Produced by the sportsdataverse-py WNBA
+#'   shot-value model.
+#' @param seasons A vector of 4-digit years associated with given WNBA seasons,
+#'   or `TRUE` for every published season. Published coverage runs 1997 through
+#'   [most_recent_wnba_stats_season()], with no gaps. (Min: 1997)
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return `load_wnba_shot_value_players()` returns a `wehoop_data` tibble with
+#'   one row per shooter per season.
+#'
+#'    \if{html}{\tabular{lll}{
+#'       col_name \tab types \tab description \cr
+#'       season \tab integer \tab WNBA season (calendar year; 2026 = the 2026 season). \cr
+#'       player_id \tab integer \tab WNBA stats person id of the shooter (no name column: the shots carry surnames only). \cr
+#'       fga \tab integer \tab Regular-season field-goal attempts (two and three) with a team and shooter. Every shooter with 1 or more attempts is listed (no minimum). \cr
+#'       fgm \tab integer \tab Field goals made. \cr
+#'       points \tab numeric \tab Field-goal points scored (free throws excluded). \cr
+#'       xpoints \tab numeric \tab Expected field-goal points: each attempt's zone make rate that season x its value. \cr
+#'       exp_makes \tab numeric \tab Expected makes: the sum of each attempt's zone make rate (the league's make rate in that zone that season, from the same shots). \cr
+#'       points_above_expected \tab numeric \tab points minus xpoints. Positive = scored more than the zones' league rates imply. \cr
+#'       raw_above_pct \tab numeric \tab Makes above expected per attempt, (fgm - exp_makes) / fga, as a fraction (0.05 = 5 points of FG\%). \cr
+#'       talent_pct \tab numeric \tab raw_above_pct shrunk toward 0 by fga / (fga + 60), a fraction; k = 60 is a placeholder, not fitted on WNBA data. Positive = better shooter than their zones' league rates. \cr
+#'       xev_per_shot \tab numeric \tab Mean expected points per attempt: the value of the zones they shoot from, independent of makes. \cr
+#'       league_xev_per_shot \tab numeric \tab League mean expected points per regular-season attempt that season; the same on every row. \cr
+#'       selection_quality \tab numeric \tab xev_per_shot minus league_xev_per_shot, points per shot. Positive = higher-value zones than the league average. \cr
+#'    }}
+#'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
+#'
+#' @source <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value>
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_wnba_shot_value_players(seasons = most_recent_wnba_stats_season()))
+#' }
+load_wnba_shot_value_players <- function(seasons = most_recent_wnba_stats_season(),
+                                         ...,
+                                         dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(seasons, "wnba_shot_value", "wnba_shot_value_players", 1997,
+                           fn = "load_wnba_shot_value_players", default = missing(seasons),
+                           id_cols = "player_id",
+                           dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
+#' @title
+#' **Load WNBA team shot value (points above the zone model) from the data repo**
+#' @author Saiem Gilani
+#' @description Loads the team table of the `wnba_shot_value` release: one row
+#'   per team per season, with the field-goal points scored above the zone
+#'   model's expectation. The player table of the same release is
+#'   [load_wnba_shot_value_players()]. Produced by the sportsdataverse-py WNBA
+#'   shot-value model.
+#' @param seasons A vector of 4-digit years associated with given WNBA seasons,
+#'   or `TRUE` for every published season. Published coverage runs 1997 through
+#'   [most_recent_wnba_stats_season()], with no gaps. (Min: 1997)
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return `load_wnba_shot_value_teams()` returns a `wehoop_data` tibble with
+#'   one row per team per season.
+#'
+#'    \if{html}{\tabular{lll}{
+#'       col_name \tab types \tab description \cr
+#'       season \tab integer \tab WNBA season (calendar year; 2026 = the 2026 season). \cr
+#'       team_id \tab integer \tab WNBA stats team id. \cr
+#'       team_tricode \tab character \tab Team three-letter code from the shots table. \cr
+#'       fga \tab integer \tab Regular-season field-goal attempts (two and three) with a team and shooter. \cr
+#'       fgm \tab integer \tab Field goals made. \cr
+#'       points \tab numeric \tab Field-goal points scored (free throws excluded). \cr
+#'       xpoints \tab numeric \tab Expected field-goal points: each attempt's zone make rate that season x its value. \cr
+#'       points_above_expected \tab numeric \tab points minus xpoints. Positive = scored more than the zones' league rates imply. \cr
+#'       fg_pct \tab numeric \tab fgm / fga, a fraction. \cr
+#'       xev_per_shot \tab numeric \tab xpoints / fga: expected points per attempt from the team's shot zones. \cr
+#'       pps \tab numeric \tab points / fga: field-goal points per attempt. \cr
+#'    }}
+#'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
+#'
+#' @source <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value>
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_wnba_shot_value_teams(seasons = most_recent_wnba_stats_season()))
+#' }
+load_wnba_shot_value_teams <- function(seasons = most_recent_wnba_stats_season(),
+                                       ...,
+                                       dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(seasons, "wnba_shot_value", "wnba_shot_value_teams", 1997,
+                           fn = "load_wnba_shot_value_teams", default = missing(seasons),
+                           id_cols = "team_id",
+                           dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
+#' @title
+#' **Load WNBA matchup defensive RAPM (play-type impact) from the data repo**
+#' @author Saiem Gilani
+#' @description Loads the `wnba_playtype_impact` release: one row per defender
+#'   per regular season, with a matchup defensive RAPM (`matchup_drapm`) fit on
+#'   stats.wnba.com's matchup data, which starts in 2023. Produced by the
+#'   sportsdataverse-py WNBA play-type impact model.
+#' @param seasons A vector of 4-digit years associated with given WNBA seasons,
+#'   or `TRUE` for every published season. Published coverage runs 2023 through
+#'   [most_recent_wnba_stats_season()], with no gaps. (Min: 2023)
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return `load_wnba_playtype_impact()` returns a `wehoop_data` tibble with
+#'   one row per defender per season.
+#'
+#'    \if{html}{\tabular{lll}{
+#'       col_name \tab types \tab description \cr
+#'       season \tab integer \tab WNBA season (calendar year; 2026 = the 2026 season). Regular season; stats.wnba.com matchup data starts in 2023. \cr
+#'       player_id \tab integer \tab WNBA stats person id of the defender. \cr
+#'       player_name \tab character \tab Defender's name as the matchups table gives it. \cr
+#'       matchup_drapm \tab numeric \tab Matchup defensive RAPM: points allowed per 100 matchup possessions vs the average rated defender, from a ridge fit with offense and defense effects. Higher = better defense. Point estimate, no standard error. \cr
+#'       matchup_poss \tab numeric \tab Partial matchup possessions they guarded, summed over the matchup rows the fit used (rows with 25 or more partial possessions). \cr
+#'    }}
+#'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
+#'
+#' @source <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_playtype_impact>
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_wnba_playtype_impact(seasons = most_recent_wnba_stats_season()))
+#' }
+load_wnba_playtype_impact <- function(seasons = most_recent_wnba_stats_season(),
+                                      ...,
+                                      dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(seasons, "wnba_playtype_impact", "wnba_playtype_impact_matchup_drapm", 2023,
+                           fn = "load_wnba_playtype_impact", default = missing(seasons),
+                           id_cols = "player_id",
+                           dbConnection = dbConnection, tablename = tablename, ...)
+}

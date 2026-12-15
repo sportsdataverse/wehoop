@@ -537,6 +537,16 @@
   each playoff game's `boxscorematchupsv3` matchups, since stats.wnba.com serves no playoff
   season table; there are no 2026 playoffs, and the 2026 regular season lacks 111 of its 330
   games upstream.
+* Four WNBA model releases published by sportsdataverse-py have loaders, named
+  as there: `load_wnba_current_impact()` (each player's current offensive,
+  defensive and net impact per 100 entering each weekly `as_of` date, 2007
+  onward; filter to one `as_of` for a point-in-time table),
+  `load_wnba_shot_value_players()` / `load_wnba_shot_value_teams()` (field-goal
+  points above the zone model's expectation and shot-selection quality, from
+  the `wnba_shot_value` release, 1997 onward) and `load_wnba_playtype_impact()`
+  (matchup defensive RAPM per defender, 2023 onward, when stats.wnba.com's
+  matchup data starts). They accept only published seasons and return the ids
+  as integer.
 * `load_wnba_stats_coaches()` no longer requests the unpublished 2019 season:
   `seasons = TRUE` (and `update_wnba_stats_db()`) leave it out, and an
   explicit 2019 warns and is skipped without a download.
@@ -585,10 +595,12 @@ the `httr2` and `testthat` floors (see Dependencies). (#84)
   release tag each loader reads, 60 tags in all.
 * The README has a data status table for the release-data producers (#88), a companion-package
   section, and one line per function family. The README, vignettes and contributor guides give the
-  current counts (180 ESPN wrappers, 778 exports, 112 `load_*()` loaders).
+  current counts (180 ESPN wrappers, 782 exports, 116 `load_*()` loaders).
 * `load_ncaa_wbb_rapm_within_team()` documented `rapm_net` as `rapm_off + rapm_def`. The data
   has `rapm_net = rapm_off - rapm_def`, because `rapm_def` is on a points-allowed scale (lower
   is better). The docs now say so.
+* `load_ncaa_wbb_rapm()` documents `drapm` as positive-is-good, the opposite of the within-team
+  file's `rapm_def`, so the two sign conventions read side by side.
 * The returns tables of the three model loaders now list every column of the published files:
   `load_wnba_player_impact()` 76 (was 28; adds the `_n`, `_rank` and `_pct` columns of each
   of the 16 ratings), `load_wbb_ratings()` 16 (was 11; adds `adj_o_blend`, `adj_d_blend`,
