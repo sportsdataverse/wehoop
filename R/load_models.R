@@ -347,6 +347,8 @@ load_wbb_ratings <- function(seasons = most_recent_wbb_season(),
 #' @param tablename The name of the data table within the database
 #' @return `load_wnba_current_impact()` returns a `wehoop_data` tibble with one
 #'   row per player per `as_of` date.
+#'   When both `dbConnection` and `tablename` are supplied, the rows are
+#'   appended to that table and `NULL` is returned instead.
 #'
 #'    \if{html}{\tabular{lll}{
 #'       col_name \tab types \tab description \cr
@@ -411,6 +413,8 @@ load_wnba_current_impact <- function(seasons = most_recent_wnba_stats_season(),
 #' @param tablename The name of the data table within the database
 #' @return `load_wnba_shot_value_players()` returns a `wehoop_data` tibble with
 #'   one row per shooter per season.
+#'   When both `dbConnection` and `tablename` are supplied, the rows are
+#'   appended to that table and `NULL` is returned instead.
 #'
 #'    \if{html}{\tabular{lll}{
 #'       col_name \tab types \tab description \cr
@@ -469,6 +473,8 @@ load_wnba_shot_value_players <- function(seasons = most_recent_wnba_stats_season
 #' @param tablename The name of the data table within the database
 #' @return `load_wnba_shot_value_teams()` returns a `wehoop_data` tibble with
 #'   one row per team per season.
+#'   When both `dbConnection` and `tablename` are supplied, the rows are
+#'   appended to that table and `NULL` is returned instead.
 #'
 #'    \if{html}{\tabular{lll}{
 #'       col_name \tab types \tab description \cr
@@ -519,6 +525,8 @@ load_wnba_shot_value_teams <- function(seasons = most_recent_wnba_stats_season()
 #' @param tablename The name of the data table within the database
 #' @return `load_wnba_playtype_impact()` returns a `wehoop_data` tibble with
 #'   one row per defender per season.
+#'   When both `dbConnection` and `tablename` are supplied, the rows are
+#'   appended to that table and `NULL` is returned instead.
 #'
 #'    \if{html}{\tabular{lll}{
 #'       col_name \tab types \tab description \cr

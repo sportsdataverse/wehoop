@@ -545,8 +545,11 @@
   points above the zone model's expectation and shot-selection quality, from
   the `wnba_shot_value` release, 1997 onward) and `load_wnba_playtype_impact()`
   (matchup defensive RAPM per defender, 2023 onward, when stats.wnba.com's
-  matchup data starts). They accept only published seasons and return the ids
-  as integer.
+  matchup data starts). They accept seasons from each release's first season
+  through the current one and return the ids as integer. When the current
+  season has no file yet, the default season falls back to the newest
+  published one with a message, while an explicit request for it warns and
+  returns an empty table.
 * `load_wnba_stats_coaches()` no longer requests the unpublished 2019 season:
   `seasons = TRUE` (and `update_wnba_stats_db()`) leave it out, and an
   explicit 2019 warns and is skipped without a download.

@@ -29,6 +29,8 @@ the season data into a database.}
 \value{
 \code{load_wnba_shot_value_players()} returns a \code{wehoop_data} tibble with
 one row per shooter per season.
+When both \code{dbConnection} and \code{tablename} are supplied, the rows are
+appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
