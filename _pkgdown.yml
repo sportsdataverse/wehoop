@@ -364,6 +364,10 @@ reference:
     desc: Functions exported by wehoop to access published WNBA / NCAA WBB model-output datasets
     contents:
       - '`load_wnba_player_impact`'
+      - '`load_wnba_current_impact`'
+      - '`load_wnba_shot_value_players`'
+      - '`load_wnba_shot_value_teams`'
+      - '`load_wnba_playtype_impact`'
       - '`load_wbb_player_value`'
       - '`load_wbb_ratings`'
   - subtitle: Conference and Division Group Loaders
