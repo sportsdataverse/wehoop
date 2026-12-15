@@ -50,7 +50,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_calendar(season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Calendar from ESPN.com ─────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:10:33 UTC
+#> ℹ Data updated: 2026-12-15 07:48:06 UTC
 #> # A tibble: 116 × 12
 #>    season season_type season_type_label season_start_date season_end_date  
 #>    <chr>  <chr>       <chr>             <chr>             <chr>            

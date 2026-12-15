@@ -21,10 +21,10 @@
 
 The goal of [**`wehoop`**](https://wehoop.sportsdataverse.org/) is to
 provide tools for working with women’s college and professional
-basketball data. It exports 778 functions: live wrappers for ESPN, the
+basketball data. It exports 782 functions: live wrappers for ESPN, the
 WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop
 Stats, Bart Torvik, official.nba.com and eight international data
-providers, plus 112 `load_*()` functions that read pre-built season
+providers, plus 116 `load_*()` functions that read pre-built season
 files (play-by-play, box scores, rosters, schedules, crosswalks and
 model outputs) instead of calling the sources.
 
@@ -170,7 +170,7 @@ reference](https://wehoop.sportsdataverse.org/reference/index.html).
 
 ## **Bulk datasets**
 
-The 112 `load_*()` functions read pre-built season files (rds or
+The 116 `load_*()` functions read pre-built season files (rds or
 parquet) from the
 [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data/releases)
 releases instead of calling the source APIs. Most take `seasons` and
@@ -200,6 +200,10 @@ split by season); most can also write to a database through
   the pre-built team, player and schedule crosswalks.
 - **Models**:
   [`load_wnba_player_impact()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md),
+  [`load_wnba_current_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.md),
+  [`load_wnba_shot_value_players()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_players.md),
+  [`load_wnba_shot_value_teams()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_teams.md),
+  [`load_wnba_playtype_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.md),
   [`load_wbb_player_value()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md)
   and
   [`load_wbb_ratings()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md).

@@ -43,7 +43,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wnba_league_leaders("scoring"))
 #> ── Fox Sports WNBA league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:04 UTC
+#> ℹ Data updated: 2026-12-15 07:49:40 UTC
 #> # A tibble: 75 × 6
 #>    players v2          gp    entity_id min   mpg  
 #>    <chr>   <chr>       <chr> <chr>     <chr> <chr>
@@ -62,20 +62,20 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_league_leaders("scoring"))
 #> ── Fox Sports WCBK league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:04 UTC
+#> ℹ Data updated: 2026-12-15 07:49:40 UTC
 #> # A tibble: 100 × 8
-#>    players v2        gp    entity_id gs    mpg   ppg   pts  
-#>    <chr>   <chr>     <chr> <chr>     <chr> <chr> <chr> <chr>
-#>  1 1       K. Allen  14    15209     NA    NA    NA    NA   
-#>  2 2       C. Baker  14    16263     NA    NA    NA    NA   
-#>  3 3       I. Berry  14    21605     NA    NA    NA    NA   
-#>  4 4       Z. Jones  14    21630     NA    NA    NA    NA   
-#>  5 5       V. Morris 14    22897     NA    NA    NA    NA   
-#>  6 6       A. Grant  14    26746     NA    NA    NA    NA   
-#>  7 7       D. Ward   14    27057     NA    NA    NA    NA   
-#>  8 8       M. Ayers  14    27194     NA    NA    NA    NA   
-#>  9 9       E. Clay   14    29296     NA    NA    NA    NA   
-#> 10 10      S. Amer   14    30741     NA    NA    NA    NA   
+#>    players v2          gp    entity_id gs    mpg   ppg   pts  
+#>    <chr>   <chr>       <chr> <chr>     <chr> <chr> <chr> <chr>
+#>  1 1       K. Allen    15    15209     NA    NA    NA    NA   
+#>  2 2       C. Baker    15    16263     NA    NA    NA    NA   
+#>  3 3       I. Berry    15    21605     NA    NA    NA    NA   
+#>  4 4       Z. Jones    15    21630     NA    NA    NA    NA   
+#>  5 5       D. Ward     15    27057     NA    NA    NA    NA   
+#>  6 6       M. Ayers    15    27194     NA    NA    NA    NA   
+#>  7 7       A. Cradle   15    31141     NA    NA    NA    NA   
+#>  8 8       F. Williams 15    31697     NA    NA    NA    NA   
+#>  9 9       J. Bonderer 15    31698     NA    NA    NA    NA   
+#> 10 10      Z. Newland  15    31700     NA    NA    NA    NA   
 #> # ℹ 90 more rows
 # }
 ```

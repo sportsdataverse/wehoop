@@ -814,6 +814,25 @@
   game’s `boxscorematchupsv3` matchups, since stats.wnba.com serves no
   playoff season table; there are no 2026 playoffs, and the 2026 regular
   season lacks 111 of its 330 games upstream.
+- Four WNBA model releases published by sportsdataverse-py have loaders,
+  named as there:
+  [`load_wnba_current_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.md)
+  (each player’s current offensive, defensive and net impact per 100
+  entering each weekly `as_of` date, 2007 onward; filter to one `as_of`
+  for a point-in-time table),
+  [`load_wnba_shot_value_players()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_players.md)
+  /
+  [`load_wnba_shot_value_teams()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_teams.md)
+  (field-goal points above the zone model’s expectation and
+  shot-selection quality, from the `wnba_shot_value` release, 1997
+  onward) and
+  [`load_wnba_playtype_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.md)
+  (matchup defensive RAPM per defender, 2023 onward, when
+  stats.wnba.com’s matchup data starts). They accept seasons from each
+  release’s first season through the current one and return the ids as
+  integer. When the current season has no file yet, the default season
+  falls back to the newest published one with a message, while an
+  explicit request for it warns and returns an empty table.
 - [`load_wnba_stats_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
   no longer requests the unpublished 2019 season: `seasons = TRUE` (and
   [`update_wnba_stats_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_stats_db.md))
@@ -884,11 +903,14 @@ raises the `httr2` and `testthat` floors (see Dependencies).
   ([\#88](https://github.com/sportsdataverse/wehoop/issues/88)), a
   companion-package section, and one line per function family. The
   README, vignettes and contributor guides give the current counts (180
-  ESPN wrappers, 778 exports, 112 `load_*()` loaders).
+  ESPN wrappers, 782 exports, 116 `load_*()` loaders).
 - [`load_ncaa_wbb_rapm_within_team()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_lineups.md)
   documented `rapm_net` as `rapm_off + rapm_def`. The data has
   `rapm_net = rapm_off - rapm_def`, because `rapm_def` is on a
   points-allowed scale (lower is better). The docs now say so.
+- [`load_ncaa_wbb_rapm()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_lineups.md)
+  documents `drapm` as positive-is-good, the opposite of the within-team
+  file’s `rapm_def`, so the two sign conventions read side by side.
 - The returns tables of the three model loaders now list every column of
   the published files:
   [`load_wnba_player_impact()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md)

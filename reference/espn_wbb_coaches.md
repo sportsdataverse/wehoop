@@ -54,8 +54,8 @@ Saiem Gilani
 # \donttest{
   espn_wbb_coaches(season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Coaches from ESPN.com ──────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:10:34 UTC
-#> # A tibble: 375 × 6
+#> ℹ Data updated: 2026-12-15 07:48:07 UTC
+#> # A tibble: 376 × 6
 #>    coach_id first_name last_name full_name experience team_id
 #>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
 #>  1 NA       NA         NA        NA                NA NA     
@@ -68,6 +68,6 @@ Saiem Gilani
 #>  8 NA       NA         NA        NA                NA NA     
 #>  9 NA       NA         NA        NA                NA NA     
 #> 10 NA       NA         NA        NA                NA NA     
-#> # ℹ 365 more rows
+#> # ℹ 366 more rows
 # }
 ```

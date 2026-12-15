@@ -842,7 +842,7 @@ Saiem Gilani
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_stats_player_game_logs(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 4,715 × 35
+#> # A tibble: 7,727 × 35
 #>    season_id team_id team_abbreviation team_name game_id game_date matchup wl   
 #>    <chr>       <int> <chr>             <chr>     <chr>   <chr>     <chr>   <chr>
 #>  1 42026      1.61e9 LVA               Las Vega… 104260… 2026-09-… LVA vs… W    
@@ -855,7 +855,7 @@ Saiem Gilani
 #>  8 42026      1.61e9 MIN               Minnesot… 104260… 2026-09-… MIN vs… L    
 #>  9 42026      1.61e9 LVA               Las Vega… 104260… 2026-09-… LVA @ … L    
 #> 10 42026      1.61e9 NYL               New York… 104260… 2026-09-… NYL vs… W    
-#> # ℹ 4,705 more rows
+#> # ℹ 7,717 more rows
 #> # ℹ 27 more variables: min <int>, fgm <int>, fga <int>, fg_pct <dbl>,
 #> #   fg3m <int>, fg3a <int>, fg3_pct <dbl>, ftm <int>, fta <int>, ft_pct <dbl>,
 #> #   oreb <int>, dreb <int>, reb <int>, ast <int>, stl <int>, blk <int>,

@@ -83,7 +83,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wnba_team_roster("1"))
 #> ── Fox Sports WNBA roster ────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:05 UTC
+#> ℹ Data updated: 2026-12-15 07:49:40 UTC
 #> # A tibble: 14 × 9
 #>    team_id position_group player      pos   age   ht    wt    college athlete_id
 #>    <chr>   <chr>          <chr>       <chr> <chr> <chr> <chr> <chr>   <chr>     
@@ -105,7 +105,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_team_roster("11"))
 #> ── Fox Sports WCBK roster ────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:05 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 13 × 7
 #>    team_id position_group player            pos   cls   ht       athlete_id
 #>    <chr>   <chr>          <chr>             <chr> <chr> <chr>    <chr>     
@@ -126,7 +126,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wnba_team_stats("1"))
 #> ── Fox Sports WNBA team_stats ────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:05 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 17 × 6
 #>    team_id category     stat       stat_abbreviation player        value
 #>    <chr>   <chr>        <chr>      <chr>             <chr>         <chr>
@@ -151,26 +151,26 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_team_stats("11"))
 #> ── Fox Sports WCBK team_stats ────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:05 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 29 × 6
 #>    team_id category     stat                      stat_abbreviation player value
 #>    <chr>   <chr>        <chr>                     <chr>             <chr>  <chr>
-#>  1 11      PLAYER STATS Points Per Game           PPG               Sarah… 21.9 
-#>  2 11      PLAYER STATS Three Point Field Goals … 3FGM/G            Sarah… 2.5  
-#>  3 11      PLAYER STATS Free Throws Made Per Game FTM/G             Sarah… 2.9  
+#>  1 11      PLAYER STATS Points Per Game           PPG               Sarah… 22.5 
+#>  2 11      PLAYER STATS Three Point Field Goals … 3FGM/G            Sarah… 2.3  
+#>  3 11      PLAYER STATS Free Throws Made Per Game FTM/G             Sarah… 3.3  
 #>  4 11      PLAYER STATS High Game Points          HIGH              Sarah… 39   
-#>  5 11      PLAYER STATS Rebounds Per Game         RPG               Sarah… 8.9  
+#>  5 11      PLAYER STATS Rebounds Per Game         RPG               Sarah… 9.3  
 #>  6 11      PLAYER STATS True Shooting Percentage  TS%               Marin… 91.7 
-#>  7 11      PLAYER STATS Assists Per Game          APG               KK Ar… 5.1  
-#>  8 11      PLAYER STATS Turnovers Per Game        TPG               Sarah… 3.1  
+#>  7 11      PLAYER STATS Assists Per Game          APG               KK Ar… 5.0  
+#>  8 11      PLAYER STATS Turnovers Per Game        TPG               Sarah… 3.2  
 #>  9 11      PLAYER STATS Steals Per Game           SPG               Sarah… 3.9  
-#> 10 11      PLAYER STATS Blocks Per Game           BPG               Sarah… 1.6  
+#> 10 11      PLAYER STATS Blocks Per Game           BPG               Sarah… 1.8  
 #> # ℹ 19 more rows
 # }
 # \donttest{
   try(fox_wnba_team_gamelog("1"))
 #> ── Fox Sports WNBA gamelog ───────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:05 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type category game_id game_date opponent stat         value
 #>    <chr>   <chr>       <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
@@ -189,26 +189,26 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_team_gamelog("11"))
 #> ── Fox Sports WCBK gamelog ───────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:05 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 110 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 11      REGULAR SEASON scoring  391001  12/9      @ND      fgm          26   
-#>  2 11      REGULAR SEASON scoring  391001  12/9      @ND      fga          58   
-#>  3 11      REGULAR SEASON scoring  391001  12/9      @ND      fg_percent   44.8 
-#>  4 11      REGULAR SEASON scoring  391001  12/9      @ND      ftm          8    
-#>  5 11      REGULAR SEASON scoring  391001  12/9      @ND      fta          10   
-#>  6 11      REGULAR SEASON scoring  391001  12/9      @ND      ft_percent   80   
-#>  7 11      REGULAR SEASON scoring  391001  12/9      @ND      x3fgm        10   
-#>  8 11      REGULAR SEASON scoring  391001  12/9      @ND      x3fga        31   
-#>  9 11      REGULAR SEASON scoring  391001  12/9      @ND      x3fg_percent 32.3 
-#> 10 11      REGULAR SEASON scoring  391001  12/9      @ND      pts          70   
+#>  1 11      REGULAR SEASON scoring  391107  12/12     TENN     fgm          31   
+#>  2 11      REGULAR SEASON scoring  391107  12/12     TENN     fga          65   
+#>  3 11      REGULAR SEASON scoring  391107  12/12     TENN     fg_percent   47.7 
+#>  4 11      REGULAR SEASON scoring  391107  12/12     TENN     ftm          19   
+#>  5 11      REGULAR SEASON scoring  391107  12/12     TENN     fta          27   
+#>  6 11      REGULAR SEASON scoring  391107  12/12     TENN     ft_percent   70.4 
+#>  7 11      REGULAR SEASON scoring  391107  12/12     TENN     x3fgm        5    
+#>  8 11      REGULAR SEASON scoring  391107  12/12     TENN     x3fga        22   
+#>  9 11      REGULAR SEASON scoring  391107  12/12     TENN     x3fg_percent 22.7 
+#> 10 11      REGULAR SEASON scoring  391107  12/12     TENN     pts          86   
 #> # ℹ 100 more rows
 # }
 # \donttest{
   try(fox_wnba_standings("1"))
 #> ── Fox Sports WNBA standings ─────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:05 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 30 × 16
 #>    team_id section eastern v2    w_l   pct   gb    pf    pa    home  away  conf 
 #>    <chr>   <chr>   <chr>   <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr>
@@ -228,27 +228,27 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_standings("11"))
 #> ── Fox Sports WCBK standings ─────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:06 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 11 × 13
 #>    team_id section    big_east v2     conf  w_l   top_25 home  away  pf    pa   
 #>    <chr>   <chr>      <chr>    <chr>  <chr> <chr> <chr>  <chr> <chr> <chr> <chr>
-#>  1 11      CONFERENCE 1        Butler 3-0   12-0  0-0    6-0   5-0   982   662  
-#>  2 11      CONFERENCE 2        St. J… 3-0   8-3   0-2    6-0   1-1   797   603  
-#>  3 11      CONFERENCE 3        Villa… 2-0   7-5   0-2    3-1   2-2   875   833  
-#>  4 11      CONFERENCE 4        UConn  1-0   7-4   4-4    4-0   1-3   841   674  
+#>  1 11      CONFERENCE 1        Butler 3-0   13-0  0-0    7-0   5-0   1060  723  
+#>  2 11      CONFERENCE 2        St. J… 3-0   9-3   0-2    7-0   1-1   884   658  
+#>  3 11      CONFERENCE 3        Villa… 2-0   7-6   0-3    3-2   2-2   936   914  
+#>  4 11      CONFERENCE 4        UConn  1-0   8-4   4-4    5-0   1-3   927   752  
 #>  5 11      CONFERENCE 5        Xavier 1-1   7-4   0-0    4-1   2-2   829   709  
-#>  6 11      CONFERENCE 6        Georg… 1-1   6-6   0-0    6-0   0-4   892   793  
-#>  7 11      CONFERENCE 7        Seton… 1-2   6-7   0-2    4-2   1-4   806   797  
-#>  8 11      CONFERENCE 8        DePaul 0-3   9-4   0-1    7-1   2-2   1081  985  
-#>  9 11      CONFERENCE 9        Creig… 0-0   6-3   0-1    2-1   4-0   591   563  
-#> 10 11      CONFERENCE 10       Marqu… 0-3   5-7   0-2    3-3   2-2   808   790  
-#> 11 11      CONFERENCE 11       Provi… 0-2   3-9   0-1    3-4   0-3   679   758  
+#>  6 11      CONFERENCE 6        Georg… 1-1   7-6   0-0    7-0   0-4   972   841  
+#>  7 11      CONFERENCE 7        Seton… 1-2   6-8   0-2    4-2   1-5   861   870  
+#>  8 11      CONFERENCE 8        DePaul 0-3   9-5   0-1    7-1   2-3   1155  1079 
+#>  9 11      CONFERENCE 9        Creig… 0-0   6-4   0-1    2-1   4-0   654   627  
+#> 10 11      CONFERENCE 10       Marqu… 0-3   6-7   0-2    4-3   2-2   884   820  
+#> 11 11      CONFERENCE 11       Provi… 0-2   4-9   0-1    4-4   0-3   733   810  
 #> # ℹ 2 more variables: strk <chr>, entity_id <chr>
 # }
 # \donttest{
   try(fox_wnba_teams())
 #> ── Fox Sports WNBA teams ─────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:06 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 15 × 3
 #>    fox_team_id fox_team_name          fox_section    
 #>    <chr>       <chr>                  <chr>          
@@ -271,7 +271,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_teams("11"))
 #> ── Fox Sports WCBK teams ─────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:12:06 UTC
+#> ℹ Data updated: 2026-12-15 07:49:41 UTC
 #> # A tibble: 11 × 3
 #>    fox_team_id fox_team_name           fox_section
 #>    <chr>       <chr>                   <chr>      

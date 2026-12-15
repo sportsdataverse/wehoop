@@ -183,7 +183,7 @@
 </div>
 <!-- badges: start -->
 
-<p>The goal of <a href="https://wehoop.sportsdataverse.org/"><strong><code>wehoop</code></strong></a> is to provide tools for working with women’s college and professional basketball data. It exports 778 functions: live wrappers for ESPN, the WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop Stats, Bart Torvik, official.nba.com and eight international data providers, plus 112 <code>load_*()</code> functions that read pre-built season files (play-by-play, box scores, rosters, schedules, crosswalks and model outputs) instead of calling the sources.</p>
+<p>The goal of <a href="https://wehoop.sportsdataverse.org/"><strong><code>wehoop</code></strong></a> is to provide tools for working with women’s college and professional basketball data. It exports 782 functions: live wrappers for ESPN, the WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop Stats, Bart Torvik, official.nba.com and eight international data providers, plus 116 <code>load_*()</code> functions that read pre-built season files (play-by-play, box scores, rosters, schedules, crosswalks and model outputs) instead of calling the sources.</p>
 <div class="section level2">
 <h2 id="data-status">
 <strong>Data status</strong><a class="anchor" aria-label="anchor" href="#data-status"></a>
@@ -324,7 +324,7 @@
 <h2 id="bulk-datasets">
 <strong>Bulk datasets</strong><a class="anchor" aria-label="anchor" href="#bulk-datasets"></a>
 </h2>
-<p>The 112 <code>load_*()</code> functions read pre-built season files (rds or parquet) from the <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases" class="external-link">sportsdataverse-data</a> releases instead of calling the source APIs. Most take <code>seasons</code> and return a <code>wehoop_data</code> tibble (<code><a href="reference/load_wnba_draft.html">load_wnba_draft_manifest()</a></code> takes no arguments and the <code>load_*_groups()</code> lineage tables are not split by season); most can also write to a database through <code>dbConnection</code> and <code>tablename</code>.</p>
+<p>The 116 <code>load_*()</code> functions read pre-built season files (rds or parquet) from the <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases" class="external-link">sportsdataverse-data</a> releases instead of calling the source APIs. Most take <code>seasons</code> and return a <code>wehoop_data</code> tibble (<code><a href="reference/load_wnba_draft.html">load_wnba_draft_manifest()</a></code> takes no arguments and the <code>load_*_groups()</code> lineage tables are not split by season); most can also write to a database through <code>dbConnection</code> and <code>tablename</code>.</p>
 <ul>
 <li>
 <strong>ESPN-backed</strong> (<code>load_wnba_*</code>, <code>load_wbb_*</code>): play-by-play, player and team box scores, schedules, rosters, player and team season stats, standings, shots, game rosters, officials, player cores and the WNBA draft.</li>
@@ -335,7 +335,7 @@
 <li>
 <strong>Crosswalks</strong> (<code>load_wnba_*_crosswalk()</code>, <code>load_wbb_*_crosswalk()</code>): the pre-built team, player and schedule crosswalks.</li>
 <li>
-<strong>Models</strong>: <code><a href="reference/load_wbb_player_value.html">load_wnba_player_impact()</a></code>, <code><a href="reference/load_wbb_player_value.html">load_wbb_player_value()</a></code> and <code><a href="reference/load_wbb_player_value.html">load_wbb_ratings()</a></code>.</li>
+<strong>Models</strong>: <code><a href="reference/load_wbb_player_value.html">load_wnba_player_impact()</a></code>, <code><a href="reference/load_wnba_current_impact.html">load_wnba_current_impact()</a></code>, <code><a href="reference/load_wnba_shot_value_players.html">load_wnba_shot_value_players()</a></code>, <code><a href="reference/load_wnba_shot_value_teams.html">load_wnba_shot_value_teams()</a></code>, <code><a href="reference/load_wnba_playtype_impact.html">load_wnba_playtype_impact()</a></code>, <code><a href="reference/load_wbb_player_value.html">load_wbb_player_value()</a></code> and <code><a href="reference/load_wbb_player_value.html">load_wbb_ratings()</a></code>.</li>
 <li>
 <strong>Conference and division groups</strong>: <code><a href="reference/load_wbb_groups.html">load_wnba_groups()</a></code>, <code><a href="reference/load_wbb_groups.html">load_wbb_groups()</a></code> and their <code>_group_seasons()</code>, <code>_group_aliases()</code> and <code>_team_group_seasons()</code> companions record membership as it was each season.</li>
 </ul>

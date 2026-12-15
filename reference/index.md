@@ -316,6 +316,30 @@ model-output datasets
   **Load WNBA player-impact ratings (RAPM / SPM / BPM / DARKO) from the
   data repo**
 
+- [`load_wnba_current_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.md)
+  :
+
+  **Load WNBA current player impact (weekly, Kalman-filtered) from the
+  data repo**
+
+- [`load_wnba_shot_value_players()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_players.md)
+  :
+
+  **Load WNBA player shot value (points above the zone model) from the
+  data repo**
+
+- [`load_wnba_shot_value_teams()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_teams.md)
+  :
+
+  **Load WNBA team shot value (points above the zone model) from the
+  data repo**
+
+- [`load_wnba_playtype_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.md)
+  :
+
+  **Load WNBA matchup defensive RAPM (play-type impact) from the data
+  repo**
+
 ### Conference and Division Group Loaders
 
 Season-by-season conference and division lineages, names, aliases, and

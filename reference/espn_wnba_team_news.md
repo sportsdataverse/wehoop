@@ -50,14 +50,14 @@ Saiem Gilani
 # \donttest{
   espn_wnba_team_news(team_id = "17", limit = 5)
 #> ── ESPN WNBA Team News (team_id=17) from ESPN.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-12 06:11:28 UTC
+#> ℹ Data updated: 2026-12-15 07:49:02 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Story The fou… When free … 2026-12-… FALSE   Karee… https:/… 59       
-#> 2  2.96e7 Story Tom Bra… The legend… 2026-11-… FALSE   ESPN   https:/… 59       
-#> 3  5.05e7 Story 2027 WN… Toronto ed… 2026-11-… FALSE   Micha… https:/… 59       
-#> 4  5.05e7 Story JuJu Wa… JuJu Watki… 2026-11-… FALSE   Micha… https:/… 59       
-#> 5  5.04e7 Story 2027 WN… An early l… 2026-11-… FALSE   Doug … https:/… 22000    
+#> 1  5.08e7 Head… WNBA's … The 2027 r… 2026-12-… FALSE   Kendr… https:/… 59       
+#> 2  5.08e7 Head… Olympic… Olympic fi… 2026-12-… FALSE   NA     https:/… 3700     
+#> 3  5.06e7 Story The fou… When free … 2026-12-… FALSE   Karee… https:/… 59       
+#> 4  2.96e7 Story Tom Bra… The legend… 2026-11-… FALSE   ESPN   https:/… 59       
+#> 5  5.05e7 Story 2027 WN… Toronto ed… 2026-11-… FALSE   Micha… https:/… 59       
 # }
 ```

@@ -345,7 +345,11 @@
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wbb_team_aliases.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wbb_team_group_seasons.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_draft.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_players.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_teams.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_game_lineups.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_leaguedash.html</loc></url>
