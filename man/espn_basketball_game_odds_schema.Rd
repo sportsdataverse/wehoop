@@ -17,10 +17,10 @@ Columns shared verbatim across: espn_wbb_game_odds, espn_wnba_game_odds.
    spread \tab numeric \tab Spread. \cr
    home_money_line \tab integer \tab Home team's money line. \cr
    away_money_line \tab integer \tab Away team's money line. \cr
-   home_team_odds_open \tab numeric \tab Home team's team odds open. \cr
-   home_team_odds_close \tab numeric \tab Home team's team odds close. \cr
-   away_team_odds_open \tab numeric \tab Away team's team odds open. \cr
-   away_team_odds_close \tab numeric \tab Away team's team odds close. \cr
+   home_team_odds_open \tab numeric \tab Home team's opening money line. \cr
+   home_team_odds_close \tab numeric \tab Home team's closing money line. \cr
+   away_team_odds_open \tab numeric \tab Away team's opening money line. \cr
+   away_team_odds_close \tab numeric \tab Away team's closing money line. \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

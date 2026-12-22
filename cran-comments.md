@@ -30,6 +30,8 @@ full list of changes is in NEWS.md. The main additions:
   (2025 onward).
 * `wnba_shot_zones()` uses a corner-three rule that fits the WNBA line, so it
   relabels some threes and close twos.
+* `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_game_odds()`,
+  `espn_*_seasons()` and other ESPN functions fill columns that were `NA`.
 * `wnba_pbp(version = "v2")` computes `minute_game` and `time_remaining`
   correctly (the seconds had the wrong sign).
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
