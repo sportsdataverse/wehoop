@@ -86,7 +86,7 @@ stated_params <- function(body) {
   if (is.list(j$params)) {
     p <- c(p, LeagueID = j$params$leagueId, SeasonType = j$params$seasonType, Season = j$params$seasonYear)
   }
-  p
+  as.list(p)
 }
 blank <- function(x) is.null(x) || !length(x) || !nzchar(x) || x %in% c("0", "N")
 as_date <- function(x) {
@@ -95,6 +95,8 @@ as_date <- function(x) {
 }
 differences <- function(query, stated) {
   out <- character()
+  # some payloads echo the request's Season as SeasonYear
+  if (is.null(query$SeasonYear) && is.null(stated$Season) && !is.null(stated$SeasonYear)) stated$Season <- stated$SeasonYear
   for (n in intersect(names(query), names(stated))) {
     asked <- as.character(query[[n]])
     has <- paste(as.character(unlist(stated[[n]])), collapse = ",")
@@ -109,7 +111,14 @@ index <- list()
 problems <- character()
 unstated <- character()   # payloads that name no parameters: listed for a check by eye
 current <- ""
+# the wrappers report a request's error and carry on, so an error in here is kept as well
 importer <- function(req) {
+  tryCatch(file_response(req), error = function(e) {
+    problems <<- c(problems, paste0(current, " -- error: ", conditionMessage(e)))
+    stop(e)
+  })
+}
+file_response <- function(req) {
   url <- req$url
   hit <- find_response(url)
   if (is.null(hit)) {
@@ -125,7 +134,7 @@ importer <- function(req) {
   }
   if (is.null(index[[url]])) {
     file <- paste0(substr(rlang::hash(url), 1, 16), ".gz")
-    writeBin(memCompress(hit$body, "gzip"), file.path(fix_dir, file))
+    writeBin(memCompress(hit$body, "gzip"), file.path(new_dir, file))
     index[[url]] <<- list(file = file, status = 200L, type = "application/json; charset=utf-8",
                           source = hit$source)
   }
@@ -136,7 +145,9 @@ importer <- function(req) {
 calls <- readLines(file.path("data-raw", "http_fixtures", "wnba_stats_calls.txt"))
 calls <- trimws(sub("#.*$", "", calls))
 calls <- calls[nzchar(calls)]
-unlink(Sys.glob(file.path(fix_dir, "*.gz")))
+# the new bodies replace the committed ones only after every call has matched
+new_dir <- tempfile("fixtures")
+dir.create(new_dir)
 for (current in calls) {
   httr2::with_mocked_responses(importer, tryCatch(
     suppressMessages(suppressWarnings(eval(parse(text = current)))),
@@ -148,6 +159,8 @@ if (length(problems)) {
   writeLines(problems, stderr())   # one line each: stop() would cut a long message short
   stop(length(problems), " call(s) without a matching saved response; index not written", call. = FALSE)
 }
+unlink(Sys.glob(file.path(fix_dir, "*.gz")))
+stopifnot(all(file.copy(Sys.glob(file.path(new_dir, "*.gz")), fix_dir)))
 jsonlite::write_json(index[order(names(index))], index_json, auto_unbox = TRUE, pretty = TRUE)
 if (length(unstated)) {
   message("These payloads do not say what they were requested with:\n", paste(unique(unstated), collapse = "\n"))

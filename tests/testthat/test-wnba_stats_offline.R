@@ -931,10 +931,10 @@ test_that("wnba_leagueplayerondetails(per_mode = 'PerGame', season = '2023', tea
     c(`GROUP_SET` = "character", `TEAM_ID` = "character", `TEAM_ABBREVIATION` = "character", `TEAM_NAME` = "character", `VS_PLAYER_ID` = "character", `VS_PLAYER_NAME` = "character", `COURT_STATUS` = "character", `GP` = "character", `W` = "character", `L` = "character", `W_PCT` = "character", `MIN` = "character"))
 })
 
-test_that("wnba_leagueseasonmatchups(per_mode = 'PerGame') parses a saved stats.wnba.com response", {
+test_that("wnba_leagueseasonmatchups(per_mode = 'PerGame', season = '2023') parses a saved stats.wnba.com response", {
   skip_on_cran()
   local_http_fixtures(dir = "wnba_stats_http")
-  x <- suppressMessages(wnba_leagueseasonmatchups(per_mode = "PerGame"))
+  x <- suppressMessages(wnba_leagueseasonmatchups(per_mode = "PerGame", season = "2023"))
   expect_named(x, c("SeasonMatchups"))
   expect_s3_class(x[["SeasonMatchups"]], "data.frame")
   expect_equal(nrow(x[["SeasonMatchups"]]), 2L)
@@ -943,10 +943,10 @@ test_that("wnba_leagueseasonmatchups(per_mode = 'PerGame') parses a saved stats.
     c(`SEASON_ID` = "character", `OFF_PLAYER_ID` = "character", `OFF_PLAYER_NAME` = "character", `DEF_PLAYER_ID` = "character", `DEF_PLAYER_NAME` = "character", `GP` = "character", `MATCHUP_MIN` = "character", `PARTIAL_POSS` = "character", `PLAYER_PTS` = "character", `TEAM_PTS` = "character", `MATCHUP_AST` = "character", `MATCHUP_TOV` = "character"))
 })
 
-test_that("wnba_leaguestandingsv3(season_year = '2023') parses a saved stats.wnba.com response", {
+test_that("wnba_leaguestandingsv3(season = '2023', season_year = '2023') parses a saved stats.wnba.com response", {
   skip_on_cran()
   local_http_fixtures(dir = "wnba_stats_http")
-  x <- suppressMessages(wnba_leaguestandingsv3(season_year = "2023"))
+  x <- suppressMessages(wnba_leaguestandingsv3(season = "2023", season_year = "2023"))
   expect_named(x, c("Standings"))
   expect_s3_class(x[["Standings"]], "data.frame")
   expect_equal(nrow(x[["Standings"]]), 3L)
@@ -1469,10 +1469,10 @@ test_that("wnba_playergamelog(player_id = '203826', season = '2023') parses a sa
     c(`SEASON_ID` = "character", `Player_ID` = "character", `Game_ID` = "character", `GAME_DATE` = "character", `MATCHUP` = "character", `WL` = "character", `MIN` = "character", `FGM` = "character", `FGA` = "character", `FG_PCT` = "character", `FG3M` = "character", `FG3A` = "character"))
 })
 
-test_that("wnba_playergamelogs(per_mode = 'PerGame', player_id = '203826', team_id = '0') parses a saved stats.wnba.com response", {
+test_that("wnba_playergamelogs(per_mode = 'PerGame', player_id = '203826', team_id = '0', season = '2023') parses a saved stats.wnba.com response", {
   skip_on_cran()
   local_http_fixtures(dir = "wnba_stats_http")
-  x <- suppressMessages(wnba_playergamelogs(per_mode = "PerGame", player_id = "203826", team_id = "0"))
+  x <- suppressMessages(wnba_playergamelogs(per_mode = "PerGame", player_id = "203826", team_id = "0", season = "2023"))
   expect_named(x, c("PlayerGameLogs"))
   expect_s3_class(x[["PlayerGameLogs"]], "data.frame")
   expect_equal(nrow(x[["PlayerGameLogs"]]), 2L)
@@ -2142,10 +2142,10 @@ test_that("wnba_teamgamelog(season = '2023', team_id = '1611661319') parses a sa
     c(`Team_ID` = "character", `Game_ID` = "character", `GAME_DATE` = "character", `MATCHUP` = "character", `WL` = "character", `W` = "character", `L` = "character", `W_PCT` = "character", `MIN` = "character", `FGM` = "character", `FGA` = "character", `FG_PCT` = "character"))
 })
 
-test_that("wnba_teamgamelogs(per_mode = 'PerGame', player_id = '203826', team_id = '0') parses a saved stats.wnba.com response", {
+test_that("wnba_teamgamelogs(per_mode = 'PerGame', player_id = '203826', team_id = '0', season = '2023') parses a saved stats.wnba.com response", {
   skip_on_cran()
   local_http_fixtures(dir = "wnba_stats_http")
-  x <- suppressMessages(wnba_teamgamelogs(per_mode = "PerGame", player_id = "203826", team_id = "0"))
+  x <- suppressMessages(wnba_teamgamelogs(per_mode = "PerGame", player_id = "203826", team_id = "0", season = "2023"))
   expect_named(x, c("TeamGameLogs"))
   expect_s3_class(x[["TeamGameLogs"]], "data.frame")
   expect_equal(nrow(x[["TeamGameLogs"]]), 2L)

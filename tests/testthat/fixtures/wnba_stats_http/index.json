@@ -311,14 +311,14 @@
     "type": "application/json; charset=utf-8",
     "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leagueplayerondetails.json"
   },
-  "https://stats.wnba.com/stats/leagueseasonmatchups?DefPlayerID=&DefTeamID=&LeagueID=10&OffPlayerID=&OffTeamID=&PerMode=PerGame&Season=2025&SeasonType=Regular%20Season": {
-    "file": "6e896c2361973fcb.gz",
+  "https://stats.wnba.com/stats/leagueseasonmatchups?DefPlayerID=&DefTeamID=&LeagueID=10&OffPlayerID=&OffTeamID=&PerMode=PerGame&Season=2023&SeasonType=Regular%20Season": {
+    "file": "e8af8163d6b298df.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leagueseasonmatchups.json"
   },
-  "https://stats.wnba.com/stats/leaguestandingsv3?LeagueID=10&Season=2025&SeasonType=Regular%20Season&SeasonYear=2023": {
-    "file": "990989396490755d.gz",
+  "https://stats.wnba.com/stats/leaguestandingsv3?LeagueID=10&Season=2023&SeasonType=Regular%20Season&SeasonYear=2023": {
+    "file": "ddcb58f23e89ed85.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguestandingsv3.json"
@@ -437,8 +437,8 @@
     "type": "application/json; charset=utf-8",
     "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playergamelog.json"
   },
-  "https://stats.wnba.com/stats/playergamelogs?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PerMode=PerGame&Period=0&PlayerID=203826&Season=2025&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
-    "file": "49bf941570bfe2d0.gz",
+  "https://stats.wnba.com/stats/playergamelogs?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PerMode=PerGame&Period=0&PlayerID=203826&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
+    "file": "53557f84bd8da722.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playergamelogs.json"
@@ -581,8 +581,8 @@
     "type": "application/json; charset=utf-8",
     "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamgamelog.json"
   },
-  "https://stats.wnba.com/stats/teamgamelogs?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PerMode=PerGame&Period=0&PlayerID=203826&Season=2025&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
-    "file": "0f1d195826558391.gz",
+  "https://stats.wnba.com/stats/teamgamelogs?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PerMode=PerGame&Period=0&PlayerID=203826&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
+    "file": "9ad23d14af6008ee.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamgamelogs.json"
