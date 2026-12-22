@@ -65,7 +65,8 @@ full list of changes is in NEWS.md. The main additions:
   `load_wbb_standings()` in 2001, `load_wbb_player_crosswalk()` in 2007
   (the WBB schedule and player crosswalks also gain integer stats.ncaa.org
   ids), `load_wnba_rosters()` in 2002 (2002-2023 built from box scores), and
-  `load_wnba_team_stats()` and `load_wnba_player_stats()` in 1997. `load_wnba_stats_coaches()` skips the unpublished 2019 season (also
+  `load_wnba_team_stats()` and `load_wnba_player_stats()` in 1997.
+  `load_wnba_stats_coaches()` skips the unpublished 2019 season (also
   for `seasons = TRUE` and `update_wnba_stats_db()`), warning without a
   download when 2019 is asked for.
 * Dependencies: jsonlite now requires (>= 1.6) for parse_json(), httr2
