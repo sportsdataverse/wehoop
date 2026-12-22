@@ -23,7 +23,7 @@
 
 ## Package Overview
 
-wehoop is an R package providing clean, tidy women's basketball play-by-play and box score data. It wraps the WNBA Stats API, ESPN API (WNBA & WBB), and NCAA women's basketball endpoints, exporting 782 functions (3.1.0; `grep -c "^export(" NAMESPACE` for the current count) across multiple data-source families: `wnba_*()` (WNBA Stats API), `espn_wnba_*()` / `espn_wbb_*()` (ESPN, 180 wrappers), `ncaa_wbb_*()` (NCAA), `fox_*()` (Fox Sports Bifrost), `bref_wnba_*()` (Basketball-Reference), `hhs_*()` (Her Hoop Stats, subscription), and `bart_wbb_*()` (Bart Torvik T-Rank), `wnba_referee_assignments()` (official.nba.com), plus the eight international families added in 3.1.0 (`fiba_*`, `genius_*`, `atrium_*`, `nbl_*`, `scb_*`, `feb_*`, `tbf_*`, `wjbl_*`, with per-competition aliases; 289 exports). The `load_wnba_*()` / `load_wbb_*()` / `load_wnba_stats_*()` / `load_ncaa_wbb_*()` loaders (116 total) pull pre-built season parquet/rds from the sibling `wehoop-data` (and `wehoop-{wnba,wbb}-data`, `wehoop-wnba-stats-data`) release repos rather than hitting the live APIs. As of 3.0.0 the loader surface also covers the `load_ncaa_wbb_*` family (13 loaders from the sportsdataverse-py NCAA WBB engine over stats.ncaa.org, plus league-wide `load_ncaa_wbb_rapm()`) and model-dataset loaders (`load_wnba_player_impact()`, `load_wbb_player_value()`, `load_wbb_ratings()`, `load_wnba_stats_possessions()`).
+wehoop is an R package providing clean, tidy women's basketball play-by-play and box score data. It wraps the WNBA Stats API, ESPN API (WNBA & WBB), and NCAA women's basketball endpoints, exporting 788 functions (3.1.0; `grep -c "^export(" NAMESPACE` for the current count) across multiple data-source families: `wnba_*()` (WNBA Stats API), `espn_wnba_*()` / `espn_wbb_*()` (ESPN, 180 wrappers), `ncaa_wbb_*()` (NCAA), `fox_*()` (Fox Sports Bifrost), `bref_wnba_*()` (Basketball-Reference), `hhs_*()` (Her Hoop Stats, subscription), and `bart_wbb_*()` (Bart Torvik T-Rank), `wnba_referee_assignments()` (official.nba.com), plus the eight international families added in 3.1.0 (`fiba_*`, `genius_*`, `atrium_*`, `nbl_*`, `scb_*`, `feb_*`, `tbf_*`, `wjbl_*`, with per-competition aliases; 289 exports). The `load_wnba_*()` / `load_wbb_*()` / `load_wnba_stats_*()` / `load_ncaa_wbb_*()` loaders (122 total) pull pre-built season parquet/rds from the sibling `wehoop-data` (and `wehoop-{wnba,wbb}-data`, `wehoop-wnba-stats-data`) release repos rather than hitting the live APIs. As of 3.0.0 the loader surface also covers the `load_ncaa_wbb_*` family (13 loaders from the sportsdataverse-py NCAA WBB engine over stats.ncaa.org, plus league-wide `load_ncaa_wbb_rapm()`) and model-dataset loaders (`load_wnba_player_impact()`, `load_wbb_player_value()`, `load_wbb_ratings()`, `load_wnba_stats_possessions()`).
 
 `wehoop` is the women's-basketball analogue of `hoopR` (men's) and shares its architecture; companion data repos are `wehoop-wbb-raw/-data`, `wehoop-wnba-raw/-data`, and `wehoop-wnba-stats-raw/-data`.
 
@@ -124,7 +124,8 @@ BPM, 2014-2026), `load_wbb_ratings()` (adjusted-efficiency team ratings,
 2008-2026), and `load_wnba_stats_possessions()` (possession-level data
 derived from WNBA Stats API pbp, 1997-2026). The three player/team-rating
 loaders are parquet-only, so they wrap `parquet_from_url()` instead of
-`rds_from_url()`.
+`rds_from_url()`. `load_wbb_team_adjustment_ledger()` (3.1.0, also parquet)
+is the game-by-game table behind `load_wbb_ratings()`, 2017 onward.
 
 ### Function Pattern (WNBA Stats API)
 

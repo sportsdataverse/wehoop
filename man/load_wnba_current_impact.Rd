@@ -71,6 +71,7 @@ Produced by the sportsdataverse-py WNBA current-impact model.
 }
 \seealso{
 Other Model Dataset loader functions:
+\code{\link[=load_wbb_team_adjustment_ledger]{load_wbb_team_adjustment_ledger()}},
 \code{\link[=load_wnba_player_impact]{load_wnba_player_impact()}},
 \code{\link[=load_wnba_playtype_impact]{load_wnba_playtype_impact()}},
 \code{\link[=load_wnba_shot_value_players]{load_wnba_shot_value_players()}},

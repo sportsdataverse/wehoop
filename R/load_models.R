@@ -320,6 +320,95 @@ load_wbb_ratings <- function(seasons = most_recent_wbb_season(),
 }
 
 
+#' **Load women's college basketball game-by-game opponent adjustments**
+#' @name load_wbb_team_adjustment_ledger
+NULL
+#' @title
+#' **Load women's college basketball game-by-game opponent adjustments from the data repo**
+#' @rdname load_wbb_team_adjustment_ledger
+#' @description Loads the `wbb_team_adjustment_ledger` release: how each game adds
+#'   up to a team's season rating in [load_wbb_ratings()]. One row per team per
+#'   game, with the game's efficiency, the opponent's season rating, the home
+#'   edge and the game's own opponent-adjusted offense, defense and margin
+#'   (`game_adj_em`). A team's `adj_em` is the mean of its `game_adj_em`.
+#'
+#'   Two columns answer different questions. `contribution_em` is the game's
+#'   share of `adj_em` (a team's shares add up to it). `loo_influence` is how
+#'   far the game moved `adj_em`: the rating minus what it would be without
+#'   that game.
+#'
+#'   The season ratings here (`adj_o`, `adj_d`, `adj_em`) leave out the
+#'   preseason prior, like the same columns of [load_wbb_ratings()]. The two
+#'   agree to about 0.001, except in 2021, when few games linked some
+#'   conferences to the rest and they differ by up to 0.25. In the current season
+#'   they can also differ when one file was rebuilt after the other. A team with
+#'   no schedule link to the other teams is left out of its season. Ids are
+#'   integer: `game_id` and `team_id` join [load_wbb_team_box()].
+#'   `load_wbb_ratings()` has `team_id` as character.
+#'
+#'   The files are Parquet, so this function needs the `arrow` package.
+#' @param seasons A vector of 4-digit years, the season's **END** year (2026 = 2025-26).
+#'   Published coverage starts at 2017 (2016-17):
+#'   before it ESPN has a team box score for at most a third of the games.
+#'   Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return Returns a `wehoop_data` tibble with one row per team per game. When both
+#'   `dbConnection` and `tablename` are supplied, the rows are appended to that table
+#'   and `NULL` is returned instead.
+#'
+#'    |col_name       |types    |description|
+#'    |:--------------|:--------|:----------|
+#'    |season         |integer  |Season, as the year it ends in (2025 = 2024-25).|
+#'    |game_id        |integer  |ESPN game id.|
+#'    |date           |Date     |Calendar day the game was played (ESPN's `game_date`).|
+#'    |team_id        |integer  |ESPN id of the team this row describes.|
+#'    |opp_team_id    |integer  |ESPN id of its opponent.|
+#'    |is_home        |logical  |`TRUE` when the team is the home side.|
+#'    |neutral_site   |logical  |`TRUE` for a neutral-site game (no home edge).|
+#'    |poss           |numeric  |Possessions in the game (box-score estimate averaged over both teams).|
+#'    |off_eff        |numeric  |Points scored per 100 possessions in the game.|
+#'    |def_eff        |numeric  |Points allowed per 100 possessions in the game.|
+#'    |league_avg     |numeric  |The season's mean `off_eff` over every game row, the ratings' baseline.|
+#'    |home_term      |numeric  |Home edge on the net rating for this row: positive at home, the same amount negative away, 0 at a neutral site. Half of it goes to the offense term and half to the defense term.|
+#'    |opp_adj_o      |numeric  |The opponent's season adjusted offensive efficiency (`adj_o`).|
+#'    |opp_adj_d      |numeric  |The opponent's season adjusted defensive efficiency (`adj_d`).|
+#'    |opp_adj_em     |numeric  |The opponent's season adjusted efficiency margin (`adj_em`).|
+#'    |game_adj_o     |numeric  |The game's adjusted offense: off_eff - (opp_adj_d - league_avg) - home_term / 2. The team's `adj_o` is the mean of these over its games.|
+#'    |game_adj_d     |numeric  |The game's adjusted defense: def_eff - (opp_adj_o - league_avg) + home_term / 2. The team's `adj_d` is the mean of these over its games.|
+#'    |game_adj_em    |numeric  |The game's adjusted margin: game_adj_o - game_adj_d, the same as (off_eff - def_eff) + opp_adj_em - home_term.|
+#'    |games          |integer  |The team's rated games in the season.|
+#'    |weight         |numeric  |The game's weight in the team's season rating: 1 / games.|
+#'    |contribution_o |numeric  |game_adj_o * weight: the game's share of `adj_o`. A team's shares add up to it.|
+#'    |contribution_d |numeric  |game_adj_d * weight: the game's share of `adj_d`. A team's shares add up to it.|
+#'    |contribution_em|numeric  |game_adj_em * weight: the game's share of `adj_em`. A team's shares add up to it. How far the game moved the rating is `loo_influence`.|
+#'    |adj_o          |numeric  |The team's season adjusted offensive efficiency, without the preseason prior.|
+#'    |adj_d          |numeric  |The team's season adjusted defensive efficiency, without the preseason prior (lower is better).|
+#'    |adj_em         |numeric  |adj_o - adj_d: the team's season adjusted efficiency margin.|
+#'    |loo_influence  |numeric  |How far the game moved the team's `adj_em`: `adj_em` minus what it would be if the game had not been played. `NA` for a team whose only game it is.|
+#'    |team           |character|The team's display name.|
+#'    |opponent       |character|The opponent's display name.|
+#'
+#' @source The `wbb_team_adjustment_ledger` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wbb_team_adjustment_ledger>, published by <https://github.com/sportsdataverse/wehoop-wbb-data>.
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_wbb_team_adjustment_ledger(seasons = most_recent_wbb_season()))
+#' }
+load_wbb_team_adjustment_ledger <- function(seasons = most_recent_wbb_season(), ...,
+                                            dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(
+    seasons, "wbb_team_adjustment_ledger", "wbb_team_adjustment_ledger", 2017,
+    fn = "load_wbb_team_adjustment_ledger", default = missing(seasons),
+    last = most_recent_wbb_season(), id_cols = c("game_id", "team_id", "opp_team_id"),
+    ext = "parquet", dbConnection = dbConnection, tablename = tablename, ...
+  )
+}
+
+
 
 # The four loaders below read the sportsdataverse-py WNBA model releases with
 # .load_wnba_stats_release() (R/load_wnba_stats_extra.R), named as in

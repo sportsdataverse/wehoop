@@ -17,7 +17,7 @@
 
 ## Project Context
 
-wehoop is an R package (v3.1.0) that wraps the WNBA Stats API, ESPN API (WNBA & WBB), NCAA women's basketball endpoints, Fox Sports, Basketball-Reference, Her Hoop Stats, Bart Torvik, official.nba.com and eight international data providers. It exports 782 functions (including 180 ESPN wrappers, 289 international wrappers and 116 `load_*()` release-dataset loaders) and uses roxygen2 for documentation, testthat for testing, and pkgdown for the documentation site.
+wehoop is an R package (v3.1.0) that wraps the WNBA Stats API, ESPN API (WNBA & WBB), NCAA women's basketball endpoints, Fox Sports, Basketball-Reference, Her Hoop Stats, Bart Torvik, official.nba.com and eight international data providers. It exports 788 functions (including 180 ESPN wrappers, 289 international wrappers and 116 `load_*()` release-dataset loaders) and uses roxygen2 for documentation, testthat for testing, and pkgdown for the documentation site.
 
 When there is any conflict between this file and repository contributor docs, follow `CONTRIBUTING.md` and the current test implementations under `tests/testthat/` as the source of truth.
 
@@ -87,7 +87,7 @@ reading datasets produced by the sportsdataverse-py NCAA engine over
 stats.ncaa.org — wehoop ships loaders only. Coverage 2010-2026 (`shots`
 2019-2026, `rapm` 2011-2026). **Model-dataset loaders (3.0.0)**:
 `load_wnba_player_impact()`, `load_wbb_player_value()`, `load_wbb_ratings()`,
-`load_wnba_stats_possessions()`.
+`load_wnba_stats_possessions()`; 3.1.0 adds `load_wbb_team_adjustment_ledger()`.
 
 ## Roxygen Documentation
 
