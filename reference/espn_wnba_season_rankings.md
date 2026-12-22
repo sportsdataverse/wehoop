@@ -53,7 +53,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_season_rankings(season = 2025)
 #> ── ESPN WNBA Season Rankings Index ───────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:59:54 UTC
+#> ℹ Data updated: 2026-12-22 03:31:05 UTC
 #> # A tibble: 0 × 4
 #> # ℹ 4 variables: league <chr>, season <int>, ranking_id <chr>, ref <chr>
 # }

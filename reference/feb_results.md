@@ -82,6 +82,12 @@ Other FEB Functions:
 # \donttest{
   try(feb_results(group = 1, season = 2027))
 #> Error in feb_results(group = 1, season = 2027) : 
-#>   baloncestoenvivo.feb.es/resultados.aspx answered HTTP 403, not 200.
+#>   baloncestoenvivo.feb.es/resultados.aspx: fetch failed after 3 attempts:
+#> Failed to perform HTTP request. Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [baloncestoenvivo.feb.es]: Connection timed out after
+#> 60002 milliseconds Caused by error in `httr2::req_perform()` at
+#> wehoop/R/intl_basketball_runtime.R:234:3: ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`: ! Timeout was reached
+#> [baloncestoenvivo.feb.es]: Connection timed out after 60002 milliseconds
 # }
 ```

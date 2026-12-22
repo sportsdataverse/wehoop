@@ -184,7 +184,13 @@ sent to the site as its START-year key <code>t = season - 1</code>.</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">feb_results</span><span class="op">(</span>group <span class="op">=</span> <span class="fl">1</span>, season <span class="op">=</span> <span class="fl">2027</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Error in feb_results(group = 1, season = 2027) : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   baloncestoenvivo.feb.es/resultados.aspx answered HTTP 403, not 200.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   baloncestoenvivo.feb.es/resultados.aspx: fetch failed after 3 attempts:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Failed to perform HTTP request. <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Timeout was reached [baloncestoenvivo.feb.es]: Connection timed out after</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60002 milliseconds <span style="font-weight: bold;">Caused by error in `httr2::req_perform()` at</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">wehoop/R/intl_basketball_runtime.R:234:3:</span> <span style="color: #BBBB00;">!</span> Failed to perform HTTP request.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span> <span style="color: #BBBB00;">!</span> Timeout was reached</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [baloncestoenvivo.feb.es]: Connection timed out after 60002 milliseconds</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
