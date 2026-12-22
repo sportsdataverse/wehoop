@@ -32,10 +32,10 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_wnba_conferences())
-#> ✖ 2026-12-22 06:40:37.565196: Invalid arguments or no conferences info available!
+#> ✖ 2026-12-22 07:35:19.427783: Invalid arguments or no conferences info available!
 #> ✖ Error: `select()` doesn't handle lists.
 #> ── ESPN WNBA Conferences Information from ESPN.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 06:40:37 UTC
+#> ℹ Data updated: 2026-12-22 07:35:19 UTC
 #> # A tibble: 0 × 7
 #> # ℹ 7 variables: conference_uid <chr>, group_id <int>, conference_name <chr>,
 #> #   conference_short_name <chr>, conference_logo <chr>, parent_group_id <int>,

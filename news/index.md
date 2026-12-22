@@ -183,6 +183,13 @@
 
 #### **Behavior changes and bug fixes**
 
+- `wnba_pbp(version = "v2")` returns the right `minute_game` and
+  `time_remaining`. The seconds were added with the wrong sign, so
+  `time_remaining` rose as a minute ran (40.27 with 9:44 left in the
+  first quarter, now 39.73), and an overtime counted as 10 minutes
+  instead of 5. The two columns now follow the default `version = "v3"`
+  path.
+
 - [`wnba_shot_zones()`](https://wehoop.sportsdataverse.org/reference/wnba_shot_zones.md)
   finds every corner three. It asked for 22 ft to the side, the NBA’s
   corner, which the WNBA’s line has never reached: 1,239 of 2,088 corner
@@ -767,7 +774,10 @@
   HTTP responses recorded once by
   `data-raw/http_fixtures/record_fixtures.R`, so they run on CI with no
   network. The fixtures stay out of the built package (`.Rbuildignore`)
-  and the tests skip without them. Offline tests also cover the loaders’
+  and the tests skip without them. `test-wnba_stats_offline.R` does the
+  same for 124 WNBA Stats calls, on responses sportsdataverse-py and
+  wehoop-wnba-stats-raw had already saved; nothing is requested from
+  stats.wnba.com to build it. Offline tests also cover the loaders’
   database write path and the `update_*_db()` functions, with the
   release reads mocked.
 

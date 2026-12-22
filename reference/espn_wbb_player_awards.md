@@ -44,7 +44,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_player_awards(athlete_id = "4433404")
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Awards from ESPN.com ─────────────────
-#> ℹ Data updated: 2026-12-22 06:40:14 UTC
+#> ℹ Data updated: 2026-12-22 07:35:01 UTC
 #> # A tibble: 2 × 7
 #>   season award_id name  description date  type  ref_url                         
 #>   <chr>  <chr>    <chr> <chr>       <chr> <chr> <chr>                           
