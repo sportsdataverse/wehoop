@@ -64,3 +64,29 @@ test_that("season floors match the first season each tag publishes", {
                  paste0("Published seasons: ", floor), info = fn)
   }
 })
+
+test_that("the first published season is accepted", {
+  for (fn in names(.derived_floor)) {
+    released <- .released(fn)
+    local_mocked_bindings(
+      rds_from_url = function(url) data.table::copy(released),
+      .release_asset_exists = function(url) TRUE
+    )
+    out <- getFromNamespace(fn, "wehoop")(.derived_floor[[fn]])
+    expect_identical(nrow(out), nrow(released), info = fn)
+  }
+})
+
+test_that("no readable release leaves the database alone", {
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  local_mocked_bindings(
+    rds_from_url = function(url) data.table::data.table(),
+    .release_asset_exists = function(url) TRUE
+  )
+  for (fn in names(.derived)) {
+    expect_null(getFromNamespace(fn, "wehoop")(2026, dbConnection = con, tablename = "t"))
+  }
+  expect_identical(DBI::dbListTables(con), character())
+})

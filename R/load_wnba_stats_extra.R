@@ -24,8 +24,8 @@
   out <- lapply(url_for(seasons), progressively(read, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (!is.null(dbConnection) && !is.null(tablename)) {
-    # Nothing read: a zero-column table cannot be written.
-    if (length(seasons)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    # No season asked for, or none could be read: a zero-column table cannot be written.
+    if (ncol(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     return(NULL)
   }
   class(out) <- c("wehoop_data", "tbl_df", "tbl", "data.frame")
