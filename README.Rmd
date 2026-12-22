@@ -116,7 +116,7 @@ The `r n_exports("load_")` `load_*()` functions read pre-built season files (rds
 * **WNBA Stats API** (`load_wnba_stats_*`): play-by-play, schedules, rosters, coaches, player game logs, the league dashboard cube (`load_wnba_stats_leaguedash()`), draft, shots, game rosters, officials, player matchups (`load_wnba_stats_matchups()`) and possessions (`load_wnba_stats_possessions()`).
 * **NCAA play-by-play engine** (`load_ncaa_wbb_*`, `r n_exports("load_ncaa_wbb_")` loaders): play-by-play, shots, lineups, matchup stints, possessions, RAPM (within-team and league-wide), box scores, rosters, schedules and team ids, built by [sportsdataverse-py](https://py.sportsdataverse.org/) from stats.ncaa.org.
 * **Crosswalks** (`load_wnba_*_crosswalk()`, `load_wbb_*_crosswalk()`): the pre-built team, player and schedule crosswalks.
-* **Models**: `load_wnba_player_impact()`, `load_wnba_current_impact()`, `load_wnba_shot_value_players()`, `load_wnba_shot_value_teams()`, `load_wnba_playtype_impact()`, `load_wbb_player_value()` and `load_wbb_ratings()`.
+* **Models**: `load_wnba_player_impact()`, `load_wnba_current_impact()`, `load_wnba_shot_value_players()`, `load_wnba_shot_value_teams()`, `load_wnba_playtype_impact()`, `load_wbb_player_value()`, `load_wbb_ratings()` and `load_wbb_team_adjustment_ledger()`.
 * **Conference and division groups**: `load_wnba_groups()`, `load_wbb_groups()` and their `_group_seasons()`, `_group_aliases()` and `_team_group_seasons()` companions record membership as it was each season.
 
 ## **Documentation**

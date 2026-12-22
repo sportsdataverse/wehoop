@@ -375,6 +375,7 @@ reference:
       - '`load_wnba_playtype_impact`'
       - '`load_wbb_player_value`'
       - '`load_wbb_ratings`'
+      - '`load_wbb_team_adjustment_ledger`'
   - subtitle: Conference and Division Group Loaders
     desc: Season-by-season conference and division lineages, names, aliases, and team membership published to sportsdataverse-data
     contents:

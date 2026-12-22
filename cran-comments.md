@@ -47,6 +47,8 @@ full list of changes is in NEWS.md. The main additions:
   `load_wbb_ncaa_espn_school_seasons()`), and the `load_ncaa_wbb_*()`
   loaders now return their numeric stats.ncaa.org and ESPN join ids as
   integer.
+* `load_wbb_team_adjustment_ledger()` (needs arrow) breaks the women's
+  college team ratings down by game.
 * The release loaders accept exactly the seasons the data releases
   publish, fall back to the newest published season when the current one
   is not out yet, retry slow downloads, and return ESPN and WNBA Stats join

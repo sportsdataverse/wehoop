@@ -228,6 +228,9 @@ core |>
 ## Reproducing it yourself
 
 - Ratings: `load_wbb_ratings(seasons = ...)` (needs `arrow`).
+- Game by game: `load_wbb_team_adjustment_ledger(seasons = ...)` (2017 onward)
+  has each game's opponent-adjusted margin, its share of `adj_em` and how far it
+  moved it.
 - Inputs: `load_wbb_team_box()` and `load_wbb_pbp()` for the same season.
 - Raw ratings by hand: the [advanced metrics article](womens-basketball-advanced-metrics.html#womens-college-basketball)
   computes the unadjusted version from box scores.

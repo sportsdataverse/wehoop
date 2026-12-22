@@ -1,18 +1,21 @@
 # Per-season WNBA Stats release loaders for the tags published after the
 # original load_wnba_stats_*() set (R/load_wnba_stats.R).
 
-# Shared body: reads `<tag>/<prefix>_<season>.rds`, accepting only
-# `first`..`last` (see .loader_seasons()). Also behind the loaders of R/load_derived.R.
+# Shared body: reads `<tag>/<prefix>_<season>.<ext>` ("rds" or "parquet"), accepting only
+# `first`..`last` (see .loader_seasons()). Also behind the loaders of R/load_derived.R and
+# load_wbb_team_adjustment_ledger().
 .load_wnba_stats_release <- function(seasons, tag, prefix, first, fn, default = FALSE, id_cols = NULL,
-                                     last = most_recent_wnba_stats_season(),
+                                     last = most_recent_wnba_stats_season(), ext = "rds",
                                      dbConnection = NULL, tablename = NULL, ...) {
-  old <- options(list(stringsAsFactors = FALSE, scipen = 999))
+  # arrow.int64_downcast = TRUE: an int64 column whose values fit is read as
+  # integer, as documented, even when the caller set it FALSE.
+  old <- options(list(stringsAsFactors = FALSE, scipen = 999, arrow.int64_downcast = TRUE))
   on.exit(options(old))
 
-  # recycle0: zero seasons give zero urls, not one bogus "<prefix>_.rds".
+  # recycle0: zero seasons give zero urls, not one bogus "<prefix>_.<ext>".
   url_for <- function(seasons) paste0(
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/",
-    tag, "/", prefix, "_", seasons, ".rds", recycle0 = TRUE
+    tag, "/", prefix, "_", seasons, ".", ext, recycle0 = TRUE
   )
   seasons <- .loader_seasons(seasons, first, last,
                              fn = fn, url_for = url_for, default = default)
@@ -20,7 +23,8 @@
   p <- NULL
   if (is_installed("progressr")) p <- progressr::progressor(along = seasons)
 
-  read <- function(url) .ids_as_integer(rds_from_url(url), id_cols)
+  reader <- if (ext == "rds") rds_from_url else parquet_from_url
+  read <- function(url) .ids_as_integer(reader(url), id_cols)
   out <- lapply(url_for(seasons), progressively(read, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (!is.null(dbConnection) && !is.null(tablename)) {

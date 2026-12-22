@@ -124,7 +124,8 @@ BPM, 2014-2026), `load_wbb_ratings()` (adjusted-efficiency team ratings,
 2008-2026), and `load_wnba_stats_possessions()` (possession-level data
 derived from WNBA Stats API pbp, 1997-2026). The three player/team-rating
 loaders are parquet-only, so they wrap `parquet_from_url()` instead of
-`rds_from_url()`.
+`rds_from_url()`. `load_wbb_team_adjustment_ledger()` (3.1.0, also parquet)
+is the game-by-game table behind `load_wbb_ratings()`, 2017 onward.
 
 ### Function Pattern (WNBA Stats API)
 

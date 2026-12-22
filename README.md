@@ -216,7 +216,8 @@ season); most can also write to a database through `dbConnection` and
   - **Models**: `load_wnba_player_impact()`,
     `load_wnba_current_impact()`, `load_wnba_shot_value_players()`,
     `load_wnba_shot_value_teams()`, `load_wnba_playtype_impact()`,
-    `load_wbb_player_value()` and `load_wbb_ratings()`.
+    `load_wbb_player_value()`, `load_wbb_ratings()` and
+    `load_wbb_team_adjustment_ledger()`.
   - **Conference and division groups**: `load_wnba_groups()`,
     `load_wbb_groups()` and their `_group_seasons()`, `_group_aliases()`
     and `_team_group_seasons()` companions record membership as it was

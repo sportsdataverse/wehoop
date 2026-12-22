@@ -69,6 +69,7 @@ Every value is a point estimate, with no standard error.
 }
 \seealso{
 Other Model Dataset loader functions:
+\code{\link[=load_wbb_team_adjustment_ledger]{load_wbb_team_adjustment_ledger()}},
 \code{\link[=load_wnba_current_impact]{load_wnba_current_impact()}},
 \code{\link[=load_wnba_player_impact]{load_wnba_player_impact()}},
 \code{\link[=load_wnba_playtype_impact]{load_wnba_playtype_impact()}},

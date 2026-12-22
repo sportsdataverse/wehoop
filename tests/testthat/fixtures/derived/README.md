@@ -1,0 +1,19 @@
+# Derived season tables
+
+Slices of the season-2026 `.rds` files that `R/load_derived.R` reads, each saved as `<tag>.rds` (short paths,
+so the package tarball stays portable):
+
+| File | Rows kept | Where it came from |
+|---|---|---|
+| `espn_wnba_percentiles.rds` | all 99 | downloaded from the release, 2026-12-22 |
+| `espn_womens_college_basketball_rolling_windows.rds` | first 3 of 17,548 | built 2026-12-22 |
+| `ncaa_wbb_metric_curves.rds` | first league, team and player row of 103,695 | built 2026-12-22 |
+| `espn_womens_college_basketball_percentiles.rds` | all 99 | built 2026-12-22 |
+
+"Built" means the producer's own command, `python -m wbb_data_build --dataset <name> -s 2026 -e 2026`
+in wehoop-wbb-data, over that repository's committed shots, box scores and schedules, before the
+tags' first publish. Ids are character there; the loaders return them as integers.
+
+`wbb_team_adjustment_ledger.parquet` holds every row of three teams from the
+published season-2026 file (Parquet only, 65 rows: Auburn, Arkansas and a team with a single
+game), downloaded 2026-12-22 and written with polars, so each column keeps the producer's type.

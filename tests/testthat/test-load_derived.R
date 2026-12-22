@@ -1,5 +1,5 @@
 # The derived season tables of wehoop-wbb-data and wehoop-wnba-data. Every fixture is a slice of
-# the released season-2026 .rds (fixtures/derived_tables/README.md).
+# the released season-2026 .rds (fixtures/derived/README.md).
 
 .derived <- list(
   load_wbb_rolling_windows = "espn_womens_college_basketball_rolling_windows/rolling_windows_%d.rds",
@@ -12,7 +12,7 @@
   load_wbb_percentiles = 2004, load_wnba_percentiles = 2004
 )
 .released <- function(fn) {
-  readRDS(test_path("fixtures", "derived_tables", sprintf(.derived[[fn]], 2026)))
+  readRDS(test_path("fixtures", "derived", paste0(dirname(.derived[[fn]]), ".rds")))
 }
 
 test_that("each derived loader reads its asset and returns integer ids", {
@@ -89,4 +89,75 @@ test_that("no readable release leaves the database alone", {
     expect_null(getFromNamespace(fn, "wehoop")(2026, dbConnection = con, tablename = "t"))
   }
   expect_identical(DBI::dbListTables(con), character())
+})
+
+# The opponent-adjustment ledger is published as Parquet only.
+.ledger <- function() {
+  skip_if_not_installed("arrow")
+  file <- test_path("fixtures", "derived", "wbb_team_adjustment_ledger.parquet")
+  as.data.frame(arrow::read_parquet(file))
+}
+
+test_that("load_wbb_team_adjustment_ledger() reads its asset, columns and types as documented", {
+  released <- .ledger()
+  urls <- character()
+  local_mocked_bindings(
+    parquet_from_url = function(url) {
+      urls <<- c(urls, url)
+      data.table::as.data.table(released)
+    },
+    .release_asset_exists = function(url) TRUE
+  )
+  out <- load_wbb_team_adjustment_ledger(2026)
+  expect_s3_class(out, "wehoop_data")
+  expect_identical(sub(".*/download/", "", urls), "wbb_team_adjustment_ledger/wbb_team_adjustment_ledger_2026.parquet")
+  expect_identical(names(out), names(released))
+  expect_identical(nrow(out), nrow(released))
+
+  ids <- c("game_id", "team_id", "opp_team_id")
+  for (id in ids) expect_identical(out[[id]], as.integer(released[[id]]), info = id)
+  rest <- setdiff(names(released), ids)
+  expect_identical(lapply(out, identity)[rest], lapply(released, identity)[rest])
+})
+
+test_that("each game's share in the ledger adds up to the team's season rating", {
+  released <- .ledger()
+  local_mocked_bindings(
+    parquet_from_url = function(url) data.table::as.data.table(released),
+    .release_asset_exists = function(url) TRUE
+  )
+  out <- load_wbb_team_adjustment_ledger(2026)
+  expect_equal(out$game_adj_em, out$game_adj_o - out$game_adj_d)
+  expect_equal(out$weight, 1 / out$games)
+  for (d in split(out, out$team_id)) {
+    expect_equal(nrow(d), d$games[1])
+    expect_equal(sum(d$contribution_o), d$adj_o[1])
+    expect_equal(sum(d$contribution_d), d$adj_d[1])
+    expect_equal(sum(d$contribution_em), d$adj_em[1])
+  }
+  # A team with one game has no rating without it.
+  expect_identical(is.na(out$loo_influence), out$games == 1L)
+})
+
+test_that("load_wbb_team_adjustment_ledger() starts at the first published season", {
+  released <- .ledger()
+  local_mocked_bindings(
+    parquet_from_url = function(url) data.table::as.data.table(released),
+    .release_asset_exists = function(url) TRUE
+  )
+  expect_error(load_wbb_team_adjustment_ledger(2016), "Published seasons: 2017")
+  expect_identical(nrow(load_wbb_team_adjustment_ledger(2017)), nrow(released))
+})
+
+test_that("load_wbb_team_adjustment_ledger() writes the ledger to a database", {
+  skip_if_not_installed("RSQLite")
+  released <- .ledger()
+  local_mocked_bindings(
+    parquet_from_url = function(url) data.table::as.data.table(released),
+    .release_asset_exists = function(url) TRUE
+  )
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  load_wbb_team_adjustment_ledger(2026, dbConnection = con, tablename = "ledger")
+  expect_identical(DBI::dbReadTable(con, "ledger")$game_id, as.integer(released$game_id))
 })
