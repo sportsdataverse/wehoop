@@ -32,8 +32,9 @@ full list of changes is in NEWS.md. The main additions:
   relabels some threes and close twos.
 * `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_game_odds()`,
   `espn_*_seasons()` and other ESPN functions fill columns that were `NA`.
-* `wnba_pbp(version = "v2")` computes `minute_game` and `time_remaining`
-  correctly (the seconds had the wrong sign).
+* `wnba_pbp()` returns the right players on court when a play and a
+  substitution share a clock time, and with `version = "v2"` computes
+  `minute_game` and `time_remaining` correctly.
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
   `wnba_todays_scoreboard()` and the cdn.nba.com / cdn.wnba.com headers,
   `wbb_team_crosswalk()` and `bart_wbb_ratings()`.
