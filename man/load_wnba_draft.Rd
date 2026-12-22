@@ -481,4 +481,8 @@ modern players, while college and date of birth thin out the other way.
 }
 \dontshow{\}) # examplesIf}
 }
+\seealso{
+Other WNBA loader functions:
+\code{\link[=load_wnba_percentiles]{load_wnba_percentiles()}}
+}
 \concept{WNBA loader functions}

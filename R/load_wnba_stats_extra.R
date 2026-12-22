@@ -2,8 +2,9 @@
 # original load_wnba_stats_*() set (R/load_wnba_stats.R).
 
 # Shared body: reads `<tag>/<prefix>_<season>.rds`, accepting only
-# `first`..most_recent_wnba_stats_season() (see .loader_seasons()).
+# `first`..`last` (see .loader_seasons()). Also behind the loaders of R/load_derived.R.
 .load_wnba_stats_release <- function(seasons, tag, prefix, first, fn, default = FALSE, id_cols = NULL,
+                                     last = most_recent_wnba_stats_season(),
                                      dbConnection = NULL, tablename = NULL, ...) {
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old))
@@ -13,7 +14,7 @@
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/",
     tag, "/", prefix, "_", seasons, ".rds", recycle0 = TRUE
   )
-  seasons <- .loader_seasons(seasons, first, most_recent_wnba_stats_season(),
+  seasons <- .loader_seasons(seasons, first, last,
                              fn = fn, url_for = url_for, default = default)
 
   p <- NULL

@@ -947,6 +947,10 @@ coverage runs seasons 2011 through 2026.
   try(load_ncaa_wbb_team_ids(seasons = most_recent_wbb_season()))
 }
 }
+\seealso{
+Other NCAA WBB loader functions:
+\code{\link[=load_ncaa_wbb_metric_curves]{load_ncaa_wbb_metric_curves()}}
+}
 \author{
 Saiem Gilani
 }

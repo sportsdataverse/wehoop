@@ -561,6 +561,14 @@
   200 attempts, 1997 onward) and `load_wnba_stats_team_strength()` (adjusted
   team ratings, strength of schedule, pace and the four factors, each with its
   rank, percentile and sample, 1997 onward). They accept only published seasons.
+* Four loaders for the season tables wehoop-wbb-data and wehoop-wnba-data build
+  from the box scores and the shots, named as in sportsdataverse-py:
+  `load_wbb_rolling_windows()` (every Division I shooter's field-goal and
+  three-point percentage over her last 50 and 200 attempts, 2004 onward),
+  `load_ncaa_wbb_metric_curves()` (field-goal percentage by shot distance for
+  the league, each team and each player, 2019 onward), and
+  `load_wbb_percentiles()` / `load_wnba_percentiles()` (2004 onward), the 1st
+  to 99th percentile of a season's team-games for 24 box-score rates.
 * `load_wnba_stats_matchups()` reads the new `wnba_stats_matchups` release: one row per
   (offensive player, defender) pair per season, season type and per mode, 2023 onward, with
   `load_wnba_stats_matchups_manifest()` for its manifest. The playoffs rows are summed from

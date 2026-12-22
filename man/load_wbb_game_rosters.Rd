@@ -454,4 +454,9 @@ modern players, while college and date of birth thin out the other way.
 }
 \dontshow{\}) # examplesIf}
 }
+\seealso{
+Other WBB loader functions:
+\code{\link[=load_wbb_percentiles]{load_wbb_percentiles()}},
+\code{\link[=load_wbb_rolling_windows]{load_wbb_rolling_windows()}}
+}
 \concept{WBB loader functions}
