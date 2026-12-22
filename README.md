@@ -48,10 +48,10 @@ Follow](https://img.shields.io/twitter/follow/hutchngo?label=%40hutchngo&logo=x&
 
 The goal of [**`wehoop`**](https://wehoop.sportsdataverse.org/) is to
 provide tools for working with women’s college and professional
-basketball data. It exports 782 functions: live wrappers for ESPN, the
+basketball data. It exports 788 functions: live wrappers for ESPN, the
 WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop
 Stats, Bart Torvik, official.nba.com and eight international data
-providers, plus 116 `load_*()` functions that read pre-built season
+providers, plus 122 `load_*()` functions that read pre-built season
 files (play-by-play, box scores, rosters, schedules, crosswalks and
 model outputs) instead of calling the sources.
 
@@ -186,7 +186,7 @@ reference](https://wehoop.sportsdataverse.org/reference/index.html).
 
 ## **Bulk datasets**
 
-The 116 `load_*()` functions read pre-built season files (rds or
+The 122 `load_*()` functions read pre-built season files (rds or
 parquet) from the
 [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data/releases)
 releases instead of calling the source APIs. Most take `seasons` and

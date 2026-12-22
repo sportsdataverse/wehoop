@@ -58,8 +58,9 @@ full list of changes is in NEWS.md. The main additions:
   `update_wbb_db()` / `update_wnba_db()` read the games index in full
   before they drop or rebuild a table. After the data releases' 2026-11
   backfill, the WBB and WNBA loaders no longer skip seasons that used to be
-  missing, every published season is available as `.rds`, so no loader
-  needs arrow for an older season, and `load_wbb_player_stats()` starts in
+  missing, every published season of these loaders is available as `.rds`,
+  so they do not need arrow for an older season (the team adjustment
+  ledger is parquet only), and `load_wbb_player_stats()` starts in
   2010 (the withdrawn 2006-2009 files held multi-season totals),
   `load_wbb_standings()` in 2001, `load_wbb_player_crosswalk()` in 2007
   (the WBB schedule and player crosswalks also gain integer stats.ncaa.org

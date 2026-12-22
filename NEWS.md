@@ -585,8 +585,10 @@
   college team's opponent-adjusted rating in `load_wbb_ratings()`: one row per
   team per game with the game's efficiency, the opponent's rating, the home
   edge, the game's own adjusted margin, its share of the season `adj_em`
-  (`contribution_em`) and how far it moved it (`loo_influence`). Seasons 2017
-  onward, the same table as in sportsdataverse-py; needs `arrow`.
+  (`contribution_em`) and how far it moved it (`loo_influence`). The two tables
+  agree to about 0.001, except in 2021 (up to 0.25) and when one file of the
+  current season was rebuilt after the other. Seasons 2017 onward, the same
+  table as in sportsdataverse-py; needs `arrow`.
 * `load_wnba_stats_matchups()` reads the new `wnba_stats_matchups` release: one row per
   (offensive player, defender) pair per season, season type and per mode, 2023 onward, with
   `load_wnba_stats_matchups_manifest()` for its manifest. The playoffs rows are summed from

@@ -355,7 +355,9 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @return Returns a `wehoop_data` tibble with one row per team per game.
+#' @return Returns a `wehoop_data` tibble with one row per team per game. When both
+#'   `dbConnection` and `tablename` are supplied, the rows are appended to that table
+#'   and `NULL` is returned instead.
 #'
 #'    |col_name       |types    |description|
 #'    |:--------------|:--------|:----------|
