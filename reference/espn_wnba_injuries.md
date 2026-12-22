@@ -14,9 +14,9 @@ espn_wnba_injuries(season = most_recent_wnba_season(), ...)
 
 - season:
 
-  Numeric or character season year (e.g. `2025`). The ESPN injury
-  endpoint does not filter by season server-side; the value is attached
-  as a constant column on the returned tibble for downstream joins.
+  Numeric or character season year (e.g. `2025`). ESPN serves today's
+  report whatever season is asked for, so the `season` column is that
+  report's own season; this value is used only if ESPN names none.
   Defaults to
   [`most_recent_wnba_season()`](https://wehoop.sportsdataverse.org/reference/most_recent_wnba_season.md).
 
@@ -50,23 +50,21 @@ Saiem Gilani
 # \donttest{
   espn_wnba_injuries()
 #> ── ESPN WNBA Injury Information from ESPN.com ────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 07:35:28 UTC
-#> # A tibble: 13 × 12
-#>    team_id athlete_id athlete_name position status date  type  side  returns_at
-#>    <chr>   <chr>      <chr>        <chr>    <chr>  <chr> <chr> <chr> <chr>     
-#>  1 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  2 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  3 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  4 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  5 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  6 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  7 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  8 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  9 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#> 10 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#> 11 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#> 12 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#> 13 NA      NA         NA           NA       NA     NA    NA    NA    NA        
+#> ℹ Data updated: 2026-12-22 08:01:21 UTC
+#> # A tibble: 45 × 12
+#>    team_id athlete_id athlete_name  position status date  type  side  returns_at
+#>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     
+#>  1 20      5209602    Matilde Villa G        Out    2026… Coac… NA    2027-05-01
+#>  2 20      3058895    Brionna Jones F        Out    2026… Leg   Left  2027-05-01
+#>  3 19      4066548    DiJonai Carr… G        Out    2026… Foot  Left  2027-05-01
+#>  4 19      4433433    Aicha Coulib… G        Out    2026… Knee  Right 2027-05-01
+#>  5 19      3142010    Azura Stevens F        Out    2026… Knee  Right 2027-05-01
+#>  6 19      2529137    Natasha Cloud G        Out    2026… Knee  Left  2027-05-01
+#>  7 19      2491205    Skylar Diggi… G        Out    2026… Knee  Right 2027-05-01
+#>  8 19      4433630    Rickea Jacks… F        Out    2026… Knee  Left  2027-05-01
+#>  9 3       3913881    Alanna Smith  F        Out    2026… Lowe… Left  2027-05-01
+#> 10 3       4433790    Azzi Fudd     G        Out    2026… Knee  Right 2027-05-01
+#> # ℹ 35 more rows
 #> # ℹ 3 more variables: short_comment <chr>, long_comment <chr>, season <int>
 # }
 ```

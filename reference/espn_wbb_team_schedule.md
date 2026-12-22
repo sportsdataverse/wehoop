@@ -57,20 +57,20 @@ Saiem Gilani
 # \donttest{
   espn_wbb_team_schedule(team_id = "2509", season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Schedule from ESPN.com ── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 07:35:14 UTC
+#> ℹ Data updated: 2026-12-22 08:01:04 UTC
 #> # A tibble: 29 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
-#>  1 401713616   2025          NA     1 2024-11-07T0… Purd… PFW @ PUR  NA         
-#>  2 401703046   2025          NA     1 2024-11-11T0… Notr… ND @ PUR   NA         
-#>  3 401713617   2025          NA     2 2024-11-15T0… IU I… IUIN @ PUR NA         
-#>  4 401713618   2025          NA     3 2024-11-19T0… Bell… BELL @ PUR NA         
-#>  5 401713619   2025          NA     3 2024-11-24T1… UT A… UTA @ PUR  NA         
-#>  6 401703047   2025          NA     4 2024-11-28T2… Purd… PUR VS MT… NA         
-#>  7 401703048   2025          NA     4 2024-11-30T1… Purd… PUR VS SC  NA         
-#>  8 401713620   2025          NA     5 2024-12-05T0… Main… ME @ PUR   NA         
-#>  9 401721485   2025          NA     5 2024-12-07T1… Mary… MD @ PUR   NA         
-#> 10 401703049   2025          NA     6 2024-12-14T2… Kent… UK @ PUR   NA         
+#>  1 401713616   2025           2     1 2024-11-07T0… Purd… PFW @ PUR  2870       
+#>  2 401703046   2025           2     1 2024-11-11T0… Notr… ND @ PUR   87         
+#>  3 401713617   2025           2     2 2024-11-15T0… IU I… IUIN @ PUR 85         
+#>  4 401713618   2025           2     3 2024-11-19T0… Bell… BELL @ PUR 91         
+#>  5 401713619   2025           2     3 2024-11-24T1… UT A… UTA @ PUR  250        
+#>  6 401703047   2025           2     4 2024-11-28T2… Purd… PUR VS MT… 2393       
+#>  7 401703048   2025           2     4 2024-11-30T1… Purd… PUR VS SC  2579       
+#>  8 401713620   2025           2     5 2024-12-05T0… Main… ME @ PUR   311        
+#>  9 401721485   2025           2     5 2024-12-07T1… Mary… MD @ PUR   120        
+#> 10 401703049   2025           2     6 2024-12-14T2… Kent… UK @ PUR   96         
 #> # ℹ 19 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,

@@ -43,20 +43,20 @@ Saiem Gilani
 # \donttest{
   espn_wbb_venues()
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Venues from ESPN.com ───────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 07:35:17 UTC
+#> ℹ Data updated: 2026-12-22 08:01:08 UTC
 #> # A tibble: 981 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl>  <lgl>
-#>  1 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  2 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  3 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  4 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  5 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  6 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  7 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  8 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  9 NA       NA    NA        NA           NA                  NA NA     NA   
-#> 10 NA       NA    NA        NA           NA                  NA NA     NA   
+#>  1 14       NA    NA        NA           NA                  NA NA     NA   
+#>  2 20       NA    NA        NA           NA                  NA NA     NA   
+#>  3 26       NA    NA        NA           NA                  NA NA     NA   
+#>  4 45       NA    NA        NA           NA                  NA NA     NA   
+#>  5 64       NA    NA        NA           NA                  NA NA     NA   
+#>  6 112      NA    NA        NA           NA                  NA NA     NA   
+#>  7 117      NA    NA        NA           NA                  NA NA     NA   
+#>  8 135      NA    NA        NA           NA                  NA NA     NA   
+#>  9 137      NA    NA        NA           NA                  NA NA     NA   
+#> 10 138      NA    NA        NA           NA                  NA NA     NA   
 #> # ℹ 971 more rows
 #> # ℹ 1 more variable: images_url <chr>
 # }

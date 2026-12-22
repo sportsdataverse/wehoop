@@ -183,6 +183,32 @@
 
 #### **Behavior changes and bug fixes**
 
+- [`espn_wnba_injuries()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_injuries.md)
+  and
+  [`espn_wbb_injuries()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_injuries.md)
+  return a row per injured player. They returned one row of `NA` per
+  team, because ESPN nests the players under the team. `athlete_id`
+  comes from the player’s page link, and `season` is the season of
+  ESPN’s report, which is always the current one.
+
+- [`espn_wnba_team_schedule()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_team_schedule.md)
+  /
+  [`espn_wbb_team_schedule()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_team_schedule.md)
+  fill the opponent, home or away, score, winner, season type and
+  broadcast columns, and
+  [`espn_wnba_game_odds()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_game_broadcasts.md)
+  /
+  [`espn_wbb_game_odds()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_game_broadcasts.md)
+  the money lines with the opening and closing ones. All of these were
+  `NA`.
+
+- Where ESPN lists links only, the id in the link is read: `season` in
+  `espn_*_seasons()` (which returned one row in all), `venue_id` in
+  `espn_*_venues()`, `coach_id` in `espn_*_coaches()`, `season` and
+  `award_id` in `espn_*_player_awards()`, and `play_id` in
+  `espn_*_game_probabilities()`. `espn_*_player_overview()` finds the
+  next game again.
+
 - `wnba_pbp(version = "v2")` returns the right `minute_game` and
   `time_remaining`. The seconds were added with the wrong sign, so
   `time_remaining` rose as a minute ran (40.27 with 9:44 left in the

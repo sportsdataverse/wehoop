@@ -85,16 +85,16 @@ espn_wbb_team_schedule(team_id = team_id, season = season)    # the slate
 #> # A tibble: 30 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
-#>  1 401921451   2027          NA     1 2026-11-03T0… IU I… IUIN @ PUR NA         
-#>  2 401921452   2027          NA     1 2026-11-06T0… East… EMU @ PUR  NA         
-#>  3 401921453   2027          NA     2 2026-11-11T0… Sout… SEMO @ PUR NA         
-#>  4 401921454   2027          NA     2 2026-11-15T1… Samf… SAM @ PUR  NA         
-#>  5 401913709   2027          NA     3 2026-11-19T1… Purd… PUR VS FSU NA         
-#>  6 401918944   2027          NA     3 2026-11-21T1… Purd… PUR VS TTU NA         
-#>  7 401919711   2027          NA     4 2026-11-25T1… Murr… MUR @ PUR  NA         
-#>  8 401921455   2027          NA     4 2026-11-29T1… UT M… UTM @ PUR  NA         
-#>  9 401921852   2027          NA     5 2026-12-06T1… Minn… MINN @ PUR NA         
-#> 10 401921456   2027          NA     6 2026-12-10T1… Cent… CMU @ PUR  NA         
+#>  1 401921451   2027           2     1 2026-11-03T0… IU I… IUIN @ PUR 85         
+#>  2 401921452   2027           2     1 2026-11-06T0… East… EMU @ PUR  2199       
+#>  3 401921453   2027           2     2 2026-11-11T0… Sout… SEMO @ PUR 2546       
+#>  4 401921454   2027           2     2 2026-11-15T1… Samf… SAM @ PUR  2535       
+#>  5 401913709   2027           2     3 2026-11-19T1… Purd… PUR VS FSU 52         
+#>  6 401918944   2027           2     3 2026-11-21T1… Purd… PUR VS TTU 2641       
+#>  7 401919711   2027           2     4 2026-11-25T1… Murr… MUR @ PUR  93         
+#>  8 401921455   2027           2     4 2026-11-29T1… UT M… UTM @ PUR  2630       
+#>  9 401921852   2027           2     5 2026-12-06T1… Minn… MINN @ PUR 135        
+#> 10 401921456   2027           2     6 2026-12-10T1… Cent… CMU @ PUR  2117       
 #> # ℹ 20 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,
@@ -403,18 +403,18 @@ espn_wbb_pbp(game_id = game_id)           # play-by-play
 # ESPN's win-probability-per-play for the same game.
 espn_wbb_game_probabilities(event_id = game_id)
 #> # A tibble: 200 × 10
-#>    event_id  sequence_number play_id period clock home_win_percentage
-#>    <chr>     <chr>           <chr>    <int> <chr>               <dbl>
-#>  1 401276115 101899901       NA          NA NA                  0.26 
-#>  2 401276115 101904901       NA          NA NA                  0.283
-#>  3 401276115 101907701       NA          NA NA                  0.241
-#>  4 401276115 101914901       NA          NA NA                  0.233
-#>  5 401276115 101914902       NA          NA NA                  0.243
-#>  6 401276115 101915701       NA          NA NA                  0.29 
-#>  7 401276115 101919001       NA          NA NA                  0.307
-#>  8 401276115 101919002       NA          NA NA                  0.294
-#>  9 401276115 101919501       NA          NA NA                  0.27 
-#> 10 401276115 101924601       NA          NA NA                  0.255
+#>    event_id  sequence_number play_id            period clock home_win_percentage
+#>    <chr>     <chr>           <chr>               <int> <chr>               <dbl>
+#>  1 401276115 101899901       401276115101899901     NA NA                  0.26 
+#>  2 401276115 101904901       401276115101904901     NA NA                  0.283
+#>  3 401276115 101907701       401276115101907701     NA NA                  0.241
+#>  4 401276115 101914901       401276115101914901     NA NA                  0.233
+#>  5 401276115 101914902       401276115101914902     NA NA                  0.243
+#>  6 401276115 101915701       401276115101915701     NA NA                  0.29 
+#>  7 401276115 101919001       401276115101919001     NA NA                  0.307
+#>  8 401276115 101919002       401276115101919002     NA NA                  0.294
+#>  9 401276115 101919501       401276115101919501     NA NA                  0.27 
+#> 10 401276115 101924601       401276115101924601     NA NA                  0.255
 #> # ℹ 190 more rows
 #> # ℹ 4 more variables: away_win_percentage <dbl>, tie_percentage <dbl>,
 #> #   secs_to_end_of_period <dbl>, secs_to_end_of_game <dbl>

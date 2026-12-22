@@ -190,18 +190,18 @@ Two engines, and the prefix tells you which:
 # Route A -- ESPN's per-play win probability.
 espn_wnba_game_probabilities(event_id = 401736171)
 #> # A tibble: 200 × 10
-#>    event_id  sequence_number play_id period clock home_win_percentage
-#>    <chr>     <chr>           <chr>    <int> <chr>               <dbl>
-#>  1 401736171 4               NA          NA NA                  0.764
-#>  2 401736171 7               NA          NA NA                  0.756
-#>  3 401736171 9               NA          NA NA                  0.744
-#>  4 401736171 10              NA          NA NA                  0.761
-#>  5 401736171 11              NA          NA NA                  0.743
-#>  6 401736171 12              NA          NA NA                  0.737
-#>  7 401736171 13              NA          NA NA                  0.753
-#>  8 401736171 14              NA          NA NA                  0.759
-#>  9 401736171 15              NA          NA NA                  0.781
-#> 10 401736171 17              NA          NA NA                  0.789
+#>    event_id  sequence_number play_id     period clock home_win_percentage
+#>    <chr>     <chr>           <chr>        <int> <chr>               <dbl>
+#>  1 401736171 4               4017361714      NA NA                  0.764
+#>  2 401736171 7               4017361717      NA NA                  0.756
+#>  3 401736171 9               4017361719      NA NA                  0.744
+#>  4 401736171 10              40173617110     NA NA                  0.761
+#>  5 401736171 11              40173617111     NA NA                  0.743
+#>  6 401736171 12              40173617112     NA NA                  0.737
+#>  7 401736171 13              40173617113     NA NA                  0.753
+#>  8 401736171 14              40173617114     NA NA                  0.759
+#>  9 401736171 15              40173617115     NA NA                  0.781
+#> 10 401736171 17              40173617117     NA NA                  0.789
 #> # ℹ 190 more rows
 #> # ℹ 4 more variables: away_win_percentage <dbl>, tie_percentage <dbl>,
 #> #   secs_to_end_of_period <dbl>, secs_to_end_of_game <dbl>
@@ -320,16 +320,16 @@ espn_wnba_team_schedule(team_id = team_id, season = season)
 #> # A tibble: 45 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
-#>  1 401856894   2026          NA    NA 2026-05-09T1… Phoe… PHX @ LV   NA         
-#>  2 401856898   2026          NA    NA 2026-05-10T2… Las … LV @ LA    NA         
-#>  3 401856905   2026          NA    NA 2026-05-14T0… Las … LV @ CON   NA         
-#>  4 401856910   2026          NA    NA 2026-05-15T2… Las … LV @ CON   NA         
-#>  5 401856915   2026          NA    NA 2026-05-17T1… Las … LV @ ATL   NA         
-#>  6 401856932   2026          NA    NA 2026-05-24T0… Los … LA @ LV    NA         
-#>  7 401856943   2026          NA    NA 2026-05-29T0… Las … LV @ DAL   NA         
-#>  8 401856952   2026          NA    NA 2026-05-31T1… Las … LV @ GS    NA         
-#>  9 401856958   2026          NA    NA 2026-06-03T0… Las … LV @ LA    NA         
-#> 10 401856967   2026          NA    NA 2026-06-06T1… Gold… GS @ LV    NA         
+#>  1 401856894   2026           2    NA 2026-05-09T1… Phoe… PHX @ LV   11         
+#>  2 401856898   2026           2    NA 2026-05-10T2… Las … LV @ LA    6          
+#>  3 401856905   2026           2    NA 2026-05-14T0… Las … LV @ CON   18         
+#>  4 401856910   2026           2    NA 2026-05-15T2… Las … LV @ CON   18         
+#>  5 401856915   2026           2    NA 2026-05-17T1… Las … LV @ ATL   20         
+#>  6 401856932   2026           2    NA 2026-05-24T0… Los … LA @ LV    6          
+#>  7 401856943   2026           2    NA 2026-05-29T0… Las … LV @ DAL   3          
+#>  8 401856952   2026           2    NA 2026-05-31T1… Las … LV @ GS    129689     
+#>  9 401856958   2026           2    NA 2026-06-03T0… Las … LV @ LA    6          
+#> 10 401856967   2026           2    NA 2026-06-06T1… Gold… GS @ LV    129689     
 #> # ℹ 35 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,

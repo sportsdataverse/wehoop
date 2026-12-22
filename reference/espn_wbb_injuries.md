@@ -14,9 +14,9 @@ espn_wbb_injuries(season = most_recent_wbb_season(), ...)
 
 - season:
 
-  Numeric or character season year (e.g. `2025`). The ESPN injury
-  endpoint does not filter by season server-side; the value is attached
-  as a constant column on the returned tibble for downstream joins.
+  Numeric or character season year (e.g. `2025`). ESPN serves today's
+  report whatever season is asked for, so the `season` column is that
+  report's own season; this value is used only if ESPN names none.
   Defaults to
   [`most_recent_wbb_season()`](https://wehoop.sportsdataverse.org/reference/most_recent_wbb_season.md).
 

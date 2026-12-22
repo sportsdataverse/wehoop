@@ -131,9 +131,9 @@ Get ESPN Women's College Basketball Injuries"><meta property="og:image" content=
 
 
 <dl><dt id="arg-season">season<a class="anchor" aria-label="anchor" href="#arg-season"></a></dt>
-<dd><p>Numeric or character season year (e.g. <code>2025</code>). The ESPN
-injury endpoint does not filter by season server-side; the value is
-attached as a constant column on the returned tibble for downstream joins.
+<dd><p>Numeric or character season year (e.g. <code>2025</code>). ESPN serves
+today's report whatever season is asked for, so the <code>season</code> column is that
+report's own season; this value is used only if ESPN names none.
 Defaults to <code><a href="most_recent_wbb_season.html">most_recent_wbb_season()</a></code>.</p></dd>
 
 
