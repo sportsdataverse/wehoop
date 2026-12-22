@@ -36,7 +36,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_positions()
 #> ── ESPN WNBA Positions Index ─────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 10:57:36 UTC
+#> ℹ Data updated: 2026-12-22 21:12:52 UTC
 #> # A tibble: 12 × 3
 #>    position_id ref                                                        league
 #>    <chr>       <chr>                                                      <chr> 

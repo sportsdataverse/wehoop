@@ -137,7 +137,9 @@
 <code><a href="../reference/load_wbb_game_rosters.html">load_wbb_standings()</a></code> now starts in 2001 and <code><a href="../reference/load_wnba_draft.html">load_wnba_team_stats()</a></code> in 1997 (new ESPN scrapes; ESPN has no Sacramento Monarchs team stats in any season).</li>
 <li>
 <code><a href="../reference/load_wnba_draft.html">load_wnba_player_stats()</a></code> now starts in 1997 (1997-2001 athletes listed from ESPN’s statistics-by-athlete endpoint).</li>
-<li>The <code><a href="../reference/load_wnba_draft.html">load_wnba_draft()</a></code> and <code><a href="../reference/load_wnba_draft.html">load_wnba_rosters()</a></code> help points to <code><a href="../reference/load_wnba_stats_coaches.html">load_wnba_stats_draft()</a></code> and <code><a href="../reference/load_wnba_stats_coaches.html">load_wnba_stats_rosters()</a></code> for earlier seasons: ESPN has no drafts before 2018 and serves only current rosters.</li>
+<li>
+<code><a href="../reference/load_wnba_draft.html">load_wnba_rosters()</a></code> now starts in 2002. ESPN serves only current rosters, so 2002-2023 are built from its box scores: a row per team and player listed for a game, with age, experience and status <code>NA</code>. The new <code>roster_source</code> column marks those rows (<code>"derived_from_box_scores"</code>), and a database table written before it gains the column.</li>
+<li>The <code><a href="../reference/load_wnba_draft.html">load_wnba_draft()</a></code> and <code><a href="../reference/load_wnba_draft.html">load_wnba_rosters()</a></code> help points to <code><a href="../reference/load_wnba_stats_coaches.html">load_wnba_stats_draft()</a></code> and <code><a href="../reference/load_wnba_stats_coaches.html">load_wnba_stats_rosters()</a></code> for earlier seasons (1997 onward): ESPN has no drafts before 2018.</li>
 <li>
 <code><a href="../reference/load_wbb_game_rosters.html">load_wbb_player_stats()</a></code> now starts in 2010. The 2006-2009 release files held multi-season totals, since ESPN has no single-season WBB player rows before 2009-10, and were withdrawn.</li>
 </ul></li>

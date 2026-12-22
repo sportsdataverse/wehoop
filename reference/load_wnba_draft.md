@@ -47,9 +47,15 @@ game rosters release tag without downloading any season's full data.
 officials release tag without downloading any season's full data.
 
 Loads season-level WNBA team rosters scraped from ESPN. One row per
-athlete-team-season triple. Backed by the `wehoop-wnba-data` pipeline
-that reads raw JSONs from `wehoop-wnba-raw` and publishes parquet/rds
-artifacts to the `espn_wnba_rosters` release tag.
+athlete-team-season triple. ESPN serves only current rosters, so past
+seasons are built from its box scores: a row per team and player listed
+for at least one game, with `age`, `experience_years` and the `status_*`
+columns `NA`. `roster_source` marks those rows
+(`"derived_from_box_scores"`); the 2024 to 2026 files lack that column
+(2024 and 2025 are box-score rosters too). Backed by the
+`wehoop-wnba-data` pipeline that reads raw JSONs from `wehoop-wnba-raw`
+and publishes parquet/rds artifacts to the `espn_wnba_rosters` release
+tag.
 
 Loads season-level WNBA player statistics scraped from ESPN. One row per
 athlete-team-season-statistic-grouping. Backed by the `wehoop-wnba-data`
@@ -261,7 +267,8 @@ load_wnba_player_core(
 
   - `load_wnba_pbp()`, `load_wnba_player_box()`,
     `load_wnba_standings()`, `load_wnba_shots()`,
-    `load_wnba_game_rosters()`, `load_wnba_player_core()`: 2002 onward.
+    `load_wnba_game_rosters()`, `load_wnba_player_core()`,
+    `load_wnba_rosters()`: 2002 onward.
 
   - `load_wnba_team_box()`, `load_wnba_officials()`: 2003 onward.
 
@@ -273,12 +280,11 @@ load_wnba_player_core(
     [`load_wnba_stats_draft()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
     has 1997 onward, keyed on WNBA Stats ids.
 
-  - `load_wnba_rosters()`: 2024 onward. ESPN serves only current
-    rosters;
-    [`load_wnba_stats_rosters()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
-    has 1997 onward, keyed on WNBA Stats ids, and
-    [`load_wnba_player_crosswalk()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_crosswalk.md)
-    maps those ids to ESPN `athlete_id`.
+  For rosters before 2002,
+  [`load_wnba_stats_rosters()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
+  has 1997 onward, keyed on WNBA Stats ids, and
+  [`load_wnba_player_crosswalk()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_crosswalk.md)
+  maps those ids to ESPN `athlete_id`.
 
   The upper bound is
   [`most_recent_wnba_season()`](https://wehoop.sportsdataverse.org/reference/most_recent_wnba_season.md).

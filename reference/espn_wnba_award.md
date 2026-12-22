@@ -54,7 +54,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_award(award_id = 247, season = 2024)
 #> ── ESPN WNBA Season Award Detail from ESPN.com ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 10:57:22 UTC
+#> ℹ Data updated: 2026-12-22 21:12:38 UTC
 #> # A tibble: 1 × 9
 #>   league season award_id name         description athlete_id team_id athlete_ref
 #>   <chr>   <int> <chr>    <chr>        <chr>       <chr>      <chr>   <chr>      

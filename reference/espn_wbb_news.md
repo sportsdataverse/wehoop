@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 10:57:04 UTC
+#> ℹ Data updated: 2026-12-22 21:12:19 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50856192 Media 'Tis the Seas… "SEC Netwo… 2026-12-… FALSE   https:/… 41       
-#> 2 50856167 Media Nell Fortner … "SEC Netwo… 2026-12-… FALSE   https:/… 54       
-#> 3 50856159 Media Nell Yes or N… "Nell Fort… 2026-12-… FALSE   https:/… 54       
-#> 4 50854178 Media Baylor Bears … "Baylor Be… 2026-12-… FALSE   https:/… 54       
-#> 5 50854057 Media Hendrix Colle… "Hendrix C… 2026-12-… FALSE   https:/… 54       
+#> 1 50861362 Media St. Francis (… St. Franci… 2026-12-… FALSE   https:/… 54       
+#> 2 50861207 Media Florida's Viv… After sett… 2026-12-… FALSE   https:/… 54       
+#> 3 50861066 Media Davidson Wild… Davidson W… 2026-12-… FALSE   https:/… 54       
+#> 4 50860998 Media Florida A&M R… Florida A&… 2026-12-… FALSE   https:/… 54       
+#> 5 50860891 Media Stony Brook S… Stony Broo… 2026-12-… FALSE   https:/… 54       
 # }
 ```

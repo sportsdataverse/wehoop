@@ -65,7 +65,7 @@ espn_wbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
-#> 1 Overall Record <df [30 × 2]> 8-4     total
+#> 1 Overall Record <df [30 × 2]> 8-5     total
 #> 
 #> $NextEvent
 #> # A tibble: 1 × 4
@@ -193,21 +193,22 @@ espn_wbb_player_info(athlete_id = athlete_id)            # bio
 #> $Draft
 #> # A tibble: 0 × 0
 espn_wbb_player_gamelog(athlete_id = athlete_id, season = most_recent_wbb_season())
-#> # A tibble: 12 × 29
+#> # A tibble: 13 × 29
 #>    athlete_id season id    week  at_vs game_date score home_team_id away_team_id
 #>    <chr>       <int> <chr> <chr> <chr> <chr>     <chr> <chr>        <chr>       
-#>  1 5239976      2027 4019… 7     @     2026-12-… 73-61 2168         2509        
-#>  2 5239976      2027 4019… 6     vs    2026-12-… 86-45 2509         2197        
-#>  3 5239976      2027 4019… 6     vs    2026-12-… 73-61 2509         2117        
-#>  4 5239976      2027 4019… 5     vs    2026-12-… 85-73 2509         135         
-#>  5 5239976      2027 4019… 4     vs    2026-11-… 85-67 2509         2630        
-#>  6 5239976      2027 4019… 4     vs    2026-11-… 110-… 2509         93          
-#>  7 5239976      2027 4019… 3     vs    2026-11-… 58-57 2641         2509        
-#>  8 5239976      2027 4019… 3     vs    2026-11-… 63-50 52           2509        
-#>  9 5239976      2027 4019… 2     vs    2026-11-… 70-61 2509         2535        
-#> 10 5239976      2027 4019… 2     vs    2026-11-… 73-50 2509         2546        
-#> 11 5239976      2027 4019… 1     vs    2026-11-… 83-73 2509         2199        
-#> 12 5239976      2027 4019… 1     vs    2026-11-… 81-73 2509         85          
+#>  1 5239976      2027 4019… 8     vs    2026-12-… 77-67 2509         2711        
+#>  2 5239976      2027 4019… 7     @     2026-12-… 73-61 2168         2509        
+#>  3 5239976      2027 4019… 6     vs    2026-12-… 86-45 2509         2197        
+#>  4 5239976      2027 4019… 6     vs    2026-12-… 73-61 2509         2117        
+#>  5 5239976      2027 4019… 5     vs    2026-12-… 85-73 2509         135         
+#>  6 5239976      2027 4019… 4     vs    2026-11-… 85-67 2509         2630        
+#>  7 5239976      2027 4019… 4     vs    2026-11-… 110-… 2509         93          
+#>  8 5239976      2027 4019… 3     vs    2026-11-… 58-57 2641         2509        
+#>  9 5239976      2027 4019… 3     vs    2026-11-… 63-50 52           2509        
+#> 10 5239976      2027 4019… 2     vs    2026-11-… 70-61 2509         2535        
+#> 11 5239976      2027 4019… 2     vs    2026-11-… 73-50 2509         2546        
+#> 12 5239976      2027 4019… 1     vs    2026-11-… 83-73 2509         2199        
+#> 13 5239976      2027 4019… 1     vs    2026-11-… 81-73 2509         85          
 #> # ℹ 20 more variables: home_team_score <chr>, away_team_score <chr>,
 #> #   game_result <chr>, league_name <chr>, league_abbreviation <chr>,
 #> #   league_short_name <chr>, team_id <chr>, team_uid <chr>,
@@ -485,7 +486,7 @@ espn_wbb_standings(year = season)
 #>  5     160 New Hampshire W… America E…             54.6         65.3         1.5
 #>  6    2066 Binghamton Bear… America E…             60.7         65.9         2  
 #>  7    2378 UMBC Retrievers  America E…             59.4         71.4         2.5
-#>  8    2349 UMass Lowell Ri… America E…             62.2         61.2         3  
+#>  8    2349 UMass Lowell Ri… America E…             62.8         61.3         3.5
 #>  9     311 Maine Black Bea… America E…             68.6         58.4         5  
 #> 10     242 Rice Owls        American …             53.3         69.6         0  
 #> # ℹ 353 more rows

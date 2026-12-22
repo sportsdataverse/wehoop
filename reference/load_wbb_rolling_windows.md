@@ -94,7 +94,7 @@ Other WBB loader functions:
 # \donttest{
   try(load_wbb_rolling_windows(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 17,164 × 21
+#> # A tibble: 17,202 × 21
 #>    season entity_type entity_id entity_name  team_id metric window_unit window_n
 #>     <int> <chr>           <int> <chr>          <int> <chr>  <chr>          <int>
 #>  1   2027 player        4433418 Kateri Poole       8 fg3_p… fg3a              50
@@ -107,7 +107,7 @@ Other WBB loader functions:
 #>  8   2027 player        4565525 Amiya Joyner      97 fg3_p… fg3a              50
 #>  9   2027 player        4565530 Mila Reynol…     167 fg3_p… fg3a              50
 #> 10   2027 player        4586315 Saniyah Gle…     238 fg3_p… fg3a              50
-#> # ℹ 17,154 more rows
+#> # ℹ 17,192 more rows
 #> # ℹ 13 more variables: cur <dbl>, prev <dbl>, season_start <dbl>,
 #> #   career_baseline <dbl>, delta_prev <dbl>, delta_season <dbl>,
 #> #   delta_career <dbl>, delta_prev_rank <int>, n <int>, qualified <lgl>,

@@ -43,6 +43,13 @@
   - [`load_wnba_player_stats()`](https://wehoop.sportsdataverse.org/reference/load_wnba_draft.md)
     now starts in 1997 (1997-2001 athletes listed from ESPN’s
     statistics-by-athlete endpoint).
+  - [`load_wnba_rosters()`](https://wehoop.sportsdataverse.org/reference/load_wnba_draft.md)
+    now starts in 2002. ESPN serves only current rosters, so 2002-2023
+    are built from its box scores: a row per team and player listed for
+    a game, with age, experience and status `NA`. The new
+    `roster_source` column marks those rows
+    (`"derived_from_box_scores"`), and a database table written before
+    it gains the column.
   - The
     [`load_wnba_draft()`](https://wehoop.sportsdataverse.org/reference/load_wnba_draft.md)
     and
@@ -51,8 +58,7 @@
     [`load_wnba_stats_draft()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
     and
     [`load_wnba_stats_rosters()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
-    for earlier seasons: ESPN has no drafts before 2018 and serves only
-    current rosters.
+    for earlier seasons (1997 onward): ESPN has no drafts before 2018.
   - [`load_wbb_player_stats()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_rosters.md)
     now starts in 2010. The 2006-2009 release files held multi-season
     totals, since ESPN has no single-season WBB player rows before

@@ -68,8 +68,8 @@ Saiem Gilani
 # \donttest{
   try(espn_wbb_rankings())
 #> ── ESPN WBB Rankings Information from ESPN.com ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 10:57:08 UTC
-#> # A tibble: 32 × 37
+#> ℹ Data updated: 2026-12-22 21:12:23 UTC
+#> # A tibble: 65 × 37
 #>       id name   short_name type  headline short_headline current previous points
 #>    <int> <chr>  <chr>      <chr> <chr>    <chr>            <int>    <int>  <dbl>
 #>  1     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        1        1    800
@@ -82,7 +82,7 @@ Saiem Gilani
 #>  8     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        8        8    569
 #>  9     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        9        9    567
 #> 10     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8       10       12    460
-#> # ℹ 22 more rows
+#> # ℹ 55 more rows
 #> # ℹ 28 more variables: first_place_votes <int>, trend <chr>, date <chr>,
 #> #   last_updated <chr>, record_summary <chr>, team_id <int>, team_uid <chr>,
 #> #   team_location <chr>, team_name <chr>, team_nickname <chr>,

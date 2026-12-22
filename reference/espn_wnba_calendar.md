@@ -50,7 +50,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_calendar(season = 2025)
 #> ── ESPN WNBA Calendar from ESPN.com ──────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 10:57:23 UTC
+#> ℹ Data updated: 2026-12-22 21:12:38 UTC
 #> # A tibble: 126 × 12
 #>    season season_type season_type_label season_start_date season_end_date  
 #>    <chr>  <chr>       <chr>             <chr>             <chr>            
