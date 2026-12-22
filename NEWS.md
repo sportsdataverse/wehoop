@@ -48,8 +48,11 @@
     no Sacramento Monarchs team stats in any season).
   * `load_wnba_player_stats()` now starts in 1997 (1997-2001 athletes listed from ESPN's statistics-by-athlete
     endpoint).
+  * `load_wnba_rosters()` now starts in 2002. ESPN serves only current rosters, so 2002-2023 are built from its box
+    scores: a row per team and player listed for a game, with age, experience and status `NA`. The new
+    `roster_source` column marks those rows (`"derived_from_box_scores"`).
   * The `load_wnba_draft()` and `load_wnba_rosters()` help points to `load_wnba_stats_draft()` and
-    `load_wnba_stats_rosters()` for earlier seasons: ESPN has no drafts before 2018 and serves only current rosters.
+    `load_wnba_stats_rosters()` for earlier seasons (1997 onward): ESPN has no drafts before 2018.
   * `load_wbb_player_stats()` now starts in 2010. The 2006-2009 release files held multi-season totals, since ESPN
     has no single-season WBB player rows before 2009-10, and were withdrawn.
 * Every season in each documented range is now published as `.rds`, so the WBB 2005 box scores, the WBB 2023-2025

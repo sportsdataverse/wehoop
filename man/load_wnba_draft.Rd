@@ -164,16 +164,17 @@ load_wnba_player_core(
 release tag publishes (any other season is an error):
 \itemize{
 \item \code{load_wnba_pbp()}, \code{load_wnba_player_box()}, \code{load_wnba_standings()},
-\code{load_wnba_shots()}, \code{load_wnba_game_rosters()}, \code{load_wnba_player_core()}: 2002 onward.
+\code{load_wnba_shots()}, \code{load_wnba_game_rosters()}, \code{load_wnba_player_core()},
+\code{load_wnba_rosters()}: 2002 onward.
 \item \code{load_wnba_team_box()}, \code{load_wnba_officials()}: 2003 onward.
 \item \code{load_wnba_schedule()}, \code{load_wnba_team_stats()}, \code{load_wnba_player_stats()}: 1997
 onward. ESPN has no Sacramento Monarchs team stats in any season.
 \item \code{load_wnba_draft()}: 2018 onward. ESPN has no earlier drafts; \code{\link[=load_wnba_stats_draft]{load_wnba_stats_draft()}}
 has 1997 onward, keyed on WNBA Stats ids.
-\item \code{load_wnba_rosters()}: 2024 onward. ESPN serves only current rosters;
-\code{\link[=load_wnba_stats_rosters]{load_wnba_stats_rosters()}} has 1997 onward, keyed on WNBA Stats ids, and
-\code{\link[=load_wnba_player_crosswalk]{load_wnba_player_crosswalk()}} maps those ids to ESPN \code{athlete_id}.
 }
+
+For rosters before 2002, \code{\link[=load_wnba_stats_rosters]{load_wnba_stats_rosters()}} has 1997 onward, keyed on
+WNBA Stats ids, and \code{\link[=load_wnba_player_crosswalk]{load_wnba_player_crosswalk()}} maps those ids to ESPN \code{athlete_id}.
 
 The upper bound is \code{\link[=most_recent_wnba_season]{most_recent_wnba_season()}}.
 When \code{seasons} is left at its default and that season's
@@ -343,7 +344,12 @@ manifest CSV (\code{season}, \code{row_count}, \code{generated_at_utc},
 any season's full data.
 
 Loads season-level WNBA team rosters scraped from ESPN. One row
-per athlete-team-season triple. Backed by the \code{wehoop-wnba-data} pipeline
+per athlete-team-season triple. ESPN serves only current rosters, so past
+seasons are built from its box scores: a row per team and player listed for
+at least one game, with \code{age}, \code{experience_years} and the \verb{status_*} columns
+\code{NA}. \code{roster_source} marks those rows (\code{"derived_from_box_scores"}); the
+2024 to 2026 files lack that column (2024 and 2025 are box-score rosters
+too). Backed by the \code{wehoop-wnba-data} pipeline
 that reads raw JSONs from \code{wehoop-wnba-raw} and publishes parquet/rds
 artifacts to the \code{espn_wnba_rosters} release tag.
 
