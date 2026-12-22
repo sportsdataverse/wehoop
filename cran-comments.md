@@ -28,6 +28,8 @@ full list of changes is in NEWS.md. The main additions:
 * `wnba_shotqualityleaders()` and `wnba_gravityleaders()`: the WNBA.com
   "Inside the Game" shot quality and gravity leaders from stats.wnba.com
   (2025 onward).
+* `wnba_shot_zones()` uses the WNBA's own corner-three distance, so it
+  relabels some threes and close twos.
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
   `wnba_todays_scoreboard()` and the cdn.nba.com / cdn.wnba.com headers,
   `wbb_team_crosswalk()` and `bart_wbb_ratings()`.

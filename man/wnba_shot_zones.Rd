@@ -21,7 +21,7 @@ Returns a \code{data.frame} containing the full V3 play-by-play for
    x_legacy \tab numeric \tab Horizontal court coordinate (legacy units). Negative = left side of the court. \cr
    y_legacy \tab numeric \tab Vertical court coordinate (legacy units). Values near 0 = baseline. \cr
    shot_distance \tab numeric \tab Distance from the basket in feet. \cr
-   shot_zone \tab character \tab Shot-zone classification. One of \code{"corner_3"}, \code{"above_the_break_3"}, \code{"restricted_area"}, \code{"in_the_paint_non_ra"}, \code{"mid_range"}. \code{NA} on non-field-goal rows. \cr
+   shot_zone \tab character \tab Shot-zone classification. One of \code{"corner_3"}, \code{"above_the_break_3"}, \code{"restricted_area"}, \code{"in_the_paint_non_ra"}, \code{"mid_range"}. \code{NA} on non-field-goal rows and unlocated attempts. \cr
 }
 
 
@@ -31,15 +31,21 @@ present.  Returns a 0-row frame when the game cannot be fetched (never-raise).
 \strong{Shot zone definitions (pbpstats-core aligned):}
 \itemize{
 \item \code{"corner_3"} -- three-point attempt with
-\code{abs(x_legacy) >= 220} and \code{y_legacy <= 87.5}
-(baseline corner area).
+\code{y_legacy <= 87.5} (the baseline corner area). Unlike the NBA's,
+it has no 22 ft minimum: the WNBA's corner line has always been nearer.
 \item \code{"above_the_break_3"} -- all other three-point attempts.
-\item \code{"restricted_area"} -- two-point attempt within 4 ft of the basket.
+\item \code{"restricted_area"} -- two-point attempt at the rim: under 4 ft
+by the whole-foot \code{shot_distance} where it reads 3 or under or 5
+or over, else by the exact \code{x_legacy}/\code{y_legacy} distance; with
+no location, a dunk, layup, tip-in or finger roll \code{sub_type}.
 \item \code{"in_the_paint_non_ra"} -- two-point attempt 4-8 ft from
 the basket and within 80 legacy units of the paint center
 (\code{abs(x_legacy) <= 80}).
 \item \code{"mid_range"} -- all remaining two-point attempts.
 }
+
+Seasons through 2010 record many attempts at exactly \code{(0, 0)}: the feed
+had no location for them, so their \code{shot_zone} is \code{NA}.
 }
 \description{
 \strong{Fetch WNBA Play-by-Play and Classify Field-Goal Attempts by Shot Zone}

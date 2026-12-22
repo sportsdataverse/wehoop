@@ -5,11 +5,11 @@
 ## smoke test for wnba_shot_zones().
 ##
 ## Classification contract mirrors sdv-py add_shot_zones() (Phase 6d port):
-##   FG rows: event_type %in% c("1", "2")
-##   Rule 1: NOT FG → NA
-##   Rule 2: shot_value == 3 & abs(x_legacy) >= 220 & y_legacy <= 87.5 → "corner_3"
+##   FG rows: is_field_goal == 1 (no such column: event_type %in% c("1", "2"))
+##   Rule 1: NOT FG, or an attempt with no location (through 2010) → NA
+##   Rule 2: shot_value == 3 & y_legacy <= 87.5 → "corner_3" (no 22 ft test: the WNBA's corner is nearer)
 ##   Rule 3: shot_value == 3 (other) → "above_the_break_3"
-##   Rule 4: shot_distance < 4 → "restricted_area"
+##   Rule 4: at the rim (R/shot_rim.R, sdv-py's shared rim) → "restricted_area"
 ##   Rule 5: shot_distance < 8 & abs(x_legacy) <= 80 → "in_the_paint_non_ra"
 ##   Rule 6: else → "mid_range"
 
@@ -34,13 +34,13 @@ test_that(".add_shot_zones classifies all zones correctly", {
   expect_true("shot_zone" %in% colnames(result),
               label = "shot_zone column present in result")
 
-  # Row 1: corner_3 — shot_value=3, abs(x_legacy)=230 >= 220, y_legacy=50 <= 87.5
+  # Row 1: corner_3 — shot_value=3, y_legacy=50 <= 87.5
   expect_equal(result$shot_zone[1], "corner_3",
-               label = "corner_3: abs(x)=230 >= 220 & y=50 <= 87.5")
+               label = "corner_3: y=50 <= 87.5")
 
-  # Row 2: above_the_break_3 — shot_value=3, abs(x_legacy)=50 < 220
+  # Row 2: above_the_break_3 — shot_value=3, y_legacy=250 > 87.5
   expect_equal(result$shot_zone[2], "above_the_break_3",
-               label = "above_the_break_3: shot_value=3 but abs(x)=50 < 220")
+               label = "above_the_break_3: shot_value=3 but y=250 > 87.5")
 
   # Row 3: restricted_area — shot_distance=2 < 4
   expect_equal(result$shot_zone[3], "restricted_area",
@@ -60,30 +60,32 @@ test_that(".add_shot_zones classifies all zones correctly", {
 })
 
 # ---------------------------------------------------------------------------
-# Corner-3 boundary — abs(x_legacy) exactly at threshold (negative x)
+# Parity with sportsdataverse-py on three seasons' lines
 # ---------------------------------------------------------------------------
 
-test_that(".add_shot_zones handles negative x_legacy (left corner) correctly", {
-  skip_on_cran()
-  df <- data.frame(
-    event_type    = c("1",   "2",   "1"),
-    shot_value    = c(3L,    3L,    3L),
-    x_legacy      = c(-220,  -219,  -221),
-    y_legacy      = c(50,    50,    50),
-    shot_distance = c(22,    22,    22),
-    stringsAsFactors = FALSE
-  )
-  result <- .add_shot_zones(df)
+test_that(".add_shot_zones() gives sportsdataverse-py's WNBA zones on release rows", {
+  # fixtures/shot_zones/README.md: 2010 (20 ft 6 in line, unlocated attempts), 2012 (the last season of that line) and 2026
+  want <- utils::read.csv(test_path("fixtures", "shot_zones", "wnba_shot_zones.csv"),
+                          colClasses = c(game_id = "character"), na.strings = "")
+  got <- .add_shot_zones(want[setdiff(names(want), "shot_zone")])
+  expect_identical(got$shot_zone, want$shot_zone)
+  fg3 <- want[want$is_field_goal == 1 & want$shot_value == 3, ]
+  corner <- fg3[fg3$shot_zone %in% "corner_3", ]
+  # the corner threes a 22 ft test calls above the break
+  near <- tapply(abs(corner$x_legacy) < 220, corner$game_id, sum)
+  expect_identical(as.vector(near), c(8L, 8L, 3L))
+  # the unlocated attempts are the 2010 game's; it is the only one with field goals in no zone
+  no_zone <- want[want$is_field_goal == 1 & is.na(want$shot_zone), ]
+  expect_identical(unique(no_zone$game_id), "1021000183")
+  expect_true(all(no_zone$x_legacy == 0 & no_zone$y_legacy == 0))
+})
 
-  # abs(x)=220 >= 220 & y=50 <= 87.5 → corner_3
-  expect_equal(result$shot_zone[1], "corner_3",
-               label = "abs(x)=220 is at threshold → corner_3")
-  # abs(x)=219 < 220 → above_the_break_3
-  expect_equal(result$shot_zone[2], "above_the_break_3",
-               label = "abs(x)=219 < threshold → above_the_break_3")
-  # abs(x)=221 >= 220 → corner_3
-  expect_equal(result$shot_zone[3], "corner_3",
-               label = "abs(x)=221 > threshold → corner_3")
+test_that(".wnba_unlocated() reads the season from the game id", {
+  at_hoop <- function(id) .wnba_unlocated(data.frame(game_id = id, x_legacy = 0, y_legacy = 0))
+  expect_true(all(at_hoop(c("1029700001", "1020400001", "1021000001", "1041000301"))))
+  expect_false(any(at_hoop(c("1021100001", "1022600001", NA))))
+  expect_false(.wnba_unlocated(data.frame(game_id = "1021000001", x_legacy = 0, y_legacy = 12)))
+  expect_identical(.wnba_unlocated(data.frame(x_legacy = 0, y_legacy = 0)), FALSE)
 })
 
 # ---------------------------------------------------------------------------
