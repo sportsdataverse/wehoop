@@ -9,7 +9,9 @@ wnba_pbp(game_id, on_court = TRUE, version = "v3", p = NULL, ...)
 \arguments{
 \item{game_id}{Game ID}
 
-\item{on_court}{IF TRUE will be added ID of players on court}
+\item{on_court}{If TRUE (default), on-court player IDs are added for each play event.
+V3 uses \code{wnba_gamerotation()} stint data, or the substitutions of a game it does not cover;
+V2 infers lineups from substitution events. A V3 substitution row has the lineup after it.}
 
 \item{version}{Play-by-play version - \code{"v3"} (default) or \code{"v2"}. V3 returns richer data
 with shot coordinates, shot values, and V3 action types. V2 is available from 2016-17 onwards.}

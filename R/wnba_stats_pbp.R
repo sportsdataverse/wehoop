@@ -269,7 +269,7 @@ NULL
 #' **Build player roster lookup from WNBA boxscore data**
 #' @param game_id Game ID - 10-digit zero-padded ID
 #' @return Returns a data frame with person_id, first_name, family_name, name_i,
-#'   full_name, team_id, team_name, team_city, team_tricode
+#'   full_name, team_id, team_name, team_city, team_tricode and position
 #' @noRd
 #' @family WNBA PBP Functions
 .build_player_roster_wnba <- function(game_id) {
@@ -304,6 +304,8 @@ NULL
         return(empty_roster)
       }
 
+      # `position` is set for the starters only
+      cols <- c(cols, intersect("position", colnames(home)))
       roster <- dplyr::bind_rows(
         home[, cols, drop = FALSE],
         away[, cols, drop = FALSE]
@@ -566,38 +568,32 @@ NULL
   )
 
   # --- Resolve player2/player3 IDs from roster lookup ---
-  .lookup_player <- function(name, roster) {
-    if (is.null(roster) || is.na(name) || nchar(name) == 0) {
-      return(list(
-        person_id = NA_character_, team_id = NA_character_,
-        team_city = NA_character_, team_name = NA_character_,
-        team_tricode = NA_character_, full_name = NA_character_
-      ))
+  # `id` settles it when the feed gives one. A name is looked up on `team` (`other` for the
+  # opponent), and one that still fits several players names none of them: two teams often
+  # share a last name.
+  people <- if (is.null(player_roster)) NULL else .oncourt_people(player_roster, pbp_data)
+  .lookup_player <- function(name, roster, id = NA, team = NA, other = NA, except = NA) {
+    idx <- integer(0)
+    if (!is.null(roster)) {
+      if (!is.na(id)) {
+        idx <- which(as.numeric(roster$person_id) == as.numeric(id))
+      } else if (!is.na(name) && nzchar(name)) {
+        able <- !people$id %in% as.numeric(except) & (is.na(team) | people$team == as.numeric(team)) &
+          !people$team %in% as.numeric(other)
+        idx <- match(.oncourt_match_name(.oncourt_fold_name(name), people, people$id[able]), people$id)
+        if (length(idx) == 0) {
+          idx <- which(able[seq_len(nrow(roster))] & grepl(name, roster$full_name, fixed = TRUE))
+        }
+      }
     }
-    idx <- which(roster$family_name == name)
-    if (length(idx) == 0) idx <- which(roster$name_i == name)
-    if (length(idx) == 0) {
-      idx <- which(vapply(seq_len(nrow(roster)), function(r) {
-        fn <- roster$first_name[r]
-        ln <- roster$family_name[r]
-        abbr <- paste0(substr(fn, 1, 1), ". ", ln)
-        abbr == name
-      }, logical(1)))
-    }
-    if (length(idx) == 0) {
-      idx <- which(vapply(seq_len(nrow(roster)), function(r) {
-        grepl(name, roster$full_name[r], fixed = TRUE) ||
-          grepl(name, roster$family_name[r], fixed = TRUE)
-      }, logical(1)))
-    }
-    if (length(idx) == 0) {
+    if (length(idx) != 1) {
       return(list(
         person_id = NA_character_, team_id = NA_character_,
         team_city = NA_character_, team_name = NA_character_,
         team_tricode = NA_character_, full_name = name
       ))
     }
-    r <- roster[idx[1], ]
+    r <- roster[idx, ]
     list(
       person_id = as.character(r$person_id),
       team_id = as.character(r$team_id),
@@ -629,7 +625,10 @@ NULL
     at <- pbp_data$action_type[i]
 
     if (at == "Made Shot" && !is.na(pbp_data$assist_player_name[i])) {
-      info <- .lookup_player(pbp_data$assist_player_name[i], player_roster)
+      info <- .lookup_player(
+        pbp_data$assist_player_name[i], player_roster,
+        team = pbp_data$team_id[i], except = pbp_data$person_id[i]
+      )
       p2_id[i] <- info$person_id
       p2_name[i] <- info$full_name
       p2_team_id[i] <- info$team_id
@@ -642,7 +641,7 @@ NULL
       p3_id[i] <- as.character(pbp_data$block_person_id[i])
       p3_name[i] <- pbp_data$block_player_name[i]
       if (!is.null(player_roster)) {
-        info <- .lookup_player(pbp_data$block_player_name[i], player_roster)
+        info <- .lookup_player(pbp_data$block_player_name[i], player_roster, id = pbp_data$block_person_id[i])
         if (!is.na(info$person_id)) p3_id[i] <- info$person_id
         p3_name[i] <- info$full_name %||% pbp_data$block_player_name[i]
         p3_team_id[i] <- info$team_id
@@ -656,7 +655,7 @@ NULL
       p2_id[i] <- as.character(pbp_data$steal_person_id[i])
       p2_name[i] <- pbp_data$steal_player_name[i]
       if (!is.null(player_roster)) {
-        info <- .lookup_player(pbp_data$steal_player_name[i], player_roster)
+        info <- .lookup_player(pbp_data$steal_player_name[i], player_roster, id = pbp_data$steal_person_id[i])
         if (!is.na(info$person_id)) p2_id[i] <- info$person_id
         p2_name[i] <- info$full_name %||% pbp_data$steal_player_name[i]
         p2_team_id[i] <- info$team_id
@@ -667,7 +666,7 @@ NULL
     }
 
     if (at == "Substitution" && !is.na(pbp_data$sub_in_player_name[i])) {
-      info <- .lookup_player(pbp_data$sub_in_player_name[i], player_roster)
+      info <- .lookup_player(pbp_data$sub_in_player_name[i], player_roster, team = pbp_data$team_id[i])
       p2_id[i] <- info$person_id
       p2_name[i] <- info$full_name %||% pbp_data$sub_in_player_name[i]
       p2_team_id[i] <- info$team_id %||% as.character(pbp_data$team_id[i])
@@ -678,7 +677,7 @@ NULL
 
     if (at == "Jump Ball") {
       if (!is.na(pbp_data$jb_player2_name[i])) {
-        info <- .lookup_player(pbp_data$jb_player2_name[i], player_roster)
+        info <- .lookup_player(pbp_data$jb_player2_name[i], player_roster, other = pbp_data$team_id[i])
         p2_id[i] <- info$person_id
         p2_name[i] <- info$full_name
         p2_team_id[i] <- info$team_id
@@ -875,7 +874,7 @@ NULL
 #' @return Returns a data frame: PlayByPlay with on-court player columns
 #' @noRd
 #' @family WNBA PBP Functions
-.players_on_court_v3_wnba <- function(pbp_data) {
+.players_on_court_v3_wnba <- function(pbp_data, player_roster = NULL) {
   .args <- mget(setdiff(names(formals()), "..."))
   game_id <- pbp_data$game_id[1]
   if (inherits(game_id, "integer")) {
@@ -886,125 +885,53 @@ NULL
     wnba_gamerotation(game_id = game_id),
     error = function(e) .report_api_error(
       e,
-      hint = "Could not retrieve game rotation for {game_id}. On-court data will be NA.",
+      hint = "Could not retrieve game rotation for {game_id}.",
       args = .args
     )
   )
 
-  empty_rotation <- is.null(rotation) || length(rotation) == 0 ||
+  no_rotation <- is.null(rotation) || length(rotation) == 0 ||
     is.null(rotation$AwayTeam) || is.null(rotation$HomeTeam) ||
-    nrow(rotation$AwayTeam) == 0 || nrow(rotation$HomeTeam) == 0
+    nrow(rotation$AwayTeam) == 0 || nrow(rotation$HomeTeam) == 0 ||
+    !.oncourt_rotation_covers_game(rotation)
 
-  if (empty_rotation) {
-    # gamerotation is flaky under batched calls: infer lineups from
-    # substitution events (the pre-v3 path) before degrading to all-NA
-    fallback <- tryCatch(.players_on_court(pbp_data), error = function(e) {
-      cli::cli_alert_warning(
-        "Could not infer on-court players for {game_id} from substitution events: {conditionMessage(e)}"
-      )
-      NULL
+  # Without a rotation, or with one that repeats or misses stints, the lineups come from the
+  # substitutions
+  on_court <- if (no_rotation) {
+    .oncourt_from_substitutions(pbp_data, player_roster)
+  } else {
+    .oncourt_from_rotation(pbp_data, rotation)
+  }
+  if (no_rotation) {
+    cli::cli_alert_warning(if (is.null(on_court)) {
+      "No usable game rotation for {game_id}: on-court player columns are NA."
+    } else {
+      "No usable game rotation for {game_id}: on-court players inferred from substitution events."
     })
-    if (!is.null(fallback)) {
-      cli::cli_alert_warning(
-        "No game rotation for {game_id}: on-court players inferred from substitution events."
-      )
-      # bind_rows inside .players_on_court drops the wehoop_data attributes;
-      # re-normalize so this path returns the same contract as the rotation path
-      fallback <- make_wehoop_data(fallback, "WNBA Game Play-by-Play Information from WNBA.com", Sys.time())
-      return(fallback)
-    }
+  }
+  if (is.null(on_court)) {
+    on_court <- list(away = matrix(NA_real_, nrow(pbp_data), 5))
+    on_court$home <- on_court$away
   }
 
   for (i in 1:5) {
-    pbp_data[[paste0("away_player", i)]] <- NA_real_
+    pbp_data[[paste0("away_player", i)]] <- on_court$away[, i]
   }
   for (i in 1:5) {
-    pbp_data[[paste0("home_player", i)]] <- NA_real_
+    pbp_data[[paste0("home_player", i)]] <- on_court$home[, i]
   }
 
-  if (empty_rotation) {
-    cli::cli_alert_warning(
-      "No game rotation for {game_id}: on-court player columns are NA."
-    )
-    return(pbp_data)
+  # Team city and nickname, from the rotation or else the box score
+  teams <- if (no_rotation) {
+    player_roster[c("team_id", "team_city", "team_name")]
+  } else {
+    dplyr::bind_rows(rotation$AwayTeam[1, ], rotation$HomeTeam[1, ]) %>%
+      dplyr::select("team_id" = "TEAM_ID", "team_city" = "TEAM_CITY", "team_name" = "TEAM_NAME")
   }
-
-  # WNBA: 10-minute quarters (600 seconds), 5-minute OT (300 seconds)
-  remaining_sec <- pbp_data$minute_remaining_quarter * 60 + pbp_data$seconds_remaining_quarter
-  pbp_times <- ifelse(
-    pbp_data$period <= 4,
-    ((pbp_data$period - 1) * 600 + (600 - remaining_sec)) * 10,
-    (2400 + (pbp_data$period - 5) * 300 + (300 - remaining_sec)) * 10
-  )
-
-  .resolve_team_oncourt <- function(stints, times) {
-    in_times <- as.numeric(stints$IN_TIME_REAL)
-    out_times <- as.numeric(stints$OUT_TIME_REAL)
-    person_ids <- as.numeric(stints$PERSON_ID)
-    n_pbp <- length(times)
-
-    boundaries <- sort(unique(c(in_times, out_times)))
-    n_bounds <- length(boundaries)
-
-    if (n_bounds < 2) {
-      active <- unique(person_ids)
-      lineup <- rep(NA_real_, 5)
-      n_a <- min(length(active), 5)
-      if (n_a > 0) lineup[1:n_a] <- active[1:n_a]
-      return(matrix(rep(lineup, each = n_pbp), nrow = n_pbp, ncol = 5))
-    }
-
-    n_intervals <- n_bounds - 1
-    midpoints <- (boundaries[-n_bounds] + boundaries[-1]) / 2
-    lineup_mat <- matrix(NA_real_, nrow = n_intervals, ncol = 5)
-    for (k in seq_len(n_intervals)) {
-      mid <- midpoints[k]
-      active <- unique(person_ids[in_times <= mid & out_times > mid])
-      n_a <- min(length(active), 5)
-      if (n_a > 0) lineup_mat[k, 1:n_a] <- active[1:n_a]
-    }
-
-    max_t <- boundaries[n_bounds]
-    final_active <- unique(person_ids[in_times <= max_t & out_times >= max_t])
-    final_lineup <- rep(NA_real_, 5)
-    n_f <- min(length(final_active), 5)
-    if (n_f > 0) final_lineup[1:n_f] <- final_active[1:n_f]
-
-    all_lineups <- rbind(lineup_mat, matrix(final_lineup, nrow = 1))
-
-    idx <- findInterval(times, boundaries)
-    idx[idx == 0L] <- 1L
-    idx[idx == n_bounds] <- n_intervals + 1L
-    idx <- pmin(pmax(idx, 1L), n_intervals + 1L)
-
-    return(all_lineups[idx, , drop = FALSE])
-  }
-
-  away_mat <- .resolve_team_oncourt(rotation$AwayTeam, pbp_times)
-  home_mat <- .resolve_team_oncourt(rotation$HomeTeam, pbp_times)
-
-  for (i in 1:5) {
-    pbp_data[[paste0("away_player", i)]] <- away_mat[, i]
-  }
-  for (i in 1:5) {
-    pbp_data[[paste0("home_player", i)]] <- home_mat[, i]
-  }
-
-  away_team_id <- rotation$AwayTeam$TEAM_ID[1]
-  away_team_city <- rotation$AwayTeam$TEAM_CITY[1]
-  away_team_name <- rotation$AwayTeam$TEAM_NAME[1]
-  home_team_id <- rotation$HomeTeam$TEAM_ID[1]
-  home_team_city <- rotation$HomeTeam$TEAM_CITY[1]
-  home_team_name <- rotation$HomeTeam$TEAM_NAME[1]
-
-  is_away <- pbp_data$player1_team_id == away_team_id
-  is_home <- pbp_data$player1_team_id == home_team_id
-  is_away[is.na(is_away)] <- FALSE
-  is_home[is.na(is_home)] <- FALSE
-  pbp_data$player1_team_city[is_away] <- away_team_city
-  pbp_data$player1_team_city[is_home] <- home_team_city
-  pbp_data$player1_team_nickname[is_away] <- away_team_name
-  pbp_data$player1_team_nickname[is_home] <- home_team_name
+  row <- match(as.numeric(pbp_data$player1_team_id), as.numeric(teams$team_id))
+  known <- !is.na(row)
+  pbp_data$player1_team_city[known] <- teams$team_city[row[known]]
+  pbp_data$player1_team_nickname[known] <- teams$team_name[row[known]]
 
   return(pbp_data)
 }
@@ -1017,7 +944,9 @@ NULL
 #' **Get WNBA Stats API play-by-play**
 #' @rdname wnba_pbp
 #' @param game_id Game ID
-#' @param on_court IF TRUE will be added ID of players on court
+#' @param on_court If TRUE (default), on-court player IDs are added for each play event.
+#'   V3 uses `wnba_gamerotation()` stint data, or the substitutions of a game it does not cover;
+#'   V2 infers lineups from substitution events. A V3 substitution row has the lineup after it.
 #' @param version Play-by-play version - `"v3"` (default) or `"v2"`. V3 returns richer data
 #'   with shot coordinates, shot values, and V3 action types. V2 is available from 2016-17 onwards.
 #' @param p Progress bar
@@ -1099,7 +1028,7 @@ wnba_pbp <- function(game_id,
         data <- .v3_to_v2_format_wnba(data, player_roster = player_roster)
         
         if (on_court) {
-          data <- .players_on_court_v3_wnba(data)
+          data <- .players_on_court_v3_wnba(data, player_roster = player_roster)
         }
       }),
       error = function(e) .report_api_error(

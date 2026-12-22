@@ -157,6 +157,18 @@
   (which returned one row in all), `venue_id` in `espn_*_venues()`, `coach_id` in
   `espn_*_coaches()`, `season` and `award_id` in `espn_*_player_awards()`, and `play_id`
   in `espn_*_game_probabilities()`. `espn_*_player_overview()` finds the next game again.
+* `wnba_pbp(version = "v3")`, the default, returns the right players on court when a
+  play and a substitution share a clock time. Every play at that time got the lineup
+  after the substitution, so on 14% of fouls in the 62 games checked, the player charged
+  with it was not among the five. The lineups are now those of sportsdataverse-py: a
+  play before the team's substitution has the lineup before it, and the clock's tenths
+  of a second count. A game whose `gamerotation` does not add up to five players for the
+  whole game (about one in ten from 2016 to 2019, and every one of 2004 and 2005
+  checked) gets its lineups from the substitutions. The players were wrong on a third of
+  its plays. Inferring lineups no longer asks for a second box score.
+* `wnba_pbp()` names the right assister, stealer, blocker and incoming player when both
+  teams have a player of that last name. The first one in the box score was taken, an
+  opponent about 1% of the time. A name that still fits several players gives `NA`.
 * `wnba_pbp(version = "v2")` returns the right `minute_game` and `time_remaining`. The
   seconds were added with the wrong sign, so `time_remaining` rose as a minute ran (40.27
   with 9:44 left in the first quarter, now 39.73), and an overtime counted as 10 minutes
