@@ -304,7 +304,7 @@ NULL
         return(empty_roster)
       }
 
-      # `position` is set for the starters only
+      # `position` marks the starters (older WNBA box scores give one to every player)
       cols <- c(cols, intersect("position", colnames(home)))
       roster <- dplyr::bind_rows(
         home[, cols, drop = FALSE],
@@ -946,7 +946,8 @@ NULL
 #' @param game_id Game ID
 #' @param on_court If TRUE (default), on-court player IDs are added for each play event.
 #'   V3 uses `wnba_gamerotation()` stint data, or the substitutions of a game it does not cover;
-#'   V2 infers lineups from substitution events. A V3 substitution row has the lineup after it.
+#'   V2 infers lineups from substitution events. A V3 substitution row has the lineup after it. A
+#'   player who cannot be told is `NA`, as are all ten without a rotation and a box score.
 #' @param version Play-by-play version - `"v3"` (default) or `"v2"`. V3 returns richer data
 #'   with shot coordinates, shot values, and V3 action types. V2 is available from 2016-17 onwards.
 #' @param p Progress bar

@@ -53,10 +53,27 @@ test_that("every player who acts is on court, a foul and a substitution at one t
 })
 
 test_that("a rotation that does not cover the game gives way to the substitutions", {
-  for (game_id in c("1021700174", "1020500163")) {
+  for (game_id in "1020500163") {
     x <- on_court_game(game_id)
     expect_equal(nrow(off_court(x)), 0, info = game_id)
     expect_same_players(x, game_id, "substitutions")
+  }
+})
+
+test_that("a player who came on under a name the box score lacks is found from her plays", {
+  x <- on_court_game("1021700174")
+  expect_equal(nrow(off_court(x)), 0)
+  expect_true(all(!is.na(x[unlist(on_court_sides)])))
+  # "SUB: Little FOR Cannon" at 4:58; Little's first play is at 4:24
+  sub <- which(x$period == 2 & x$description == "SUB: Little FOR Cannon")
+  expect_length(sub, 1)
+  expect_same_players(x[seq_len(sub), ], "1021700174", "substitutions")
+  after <- which(x$period == 2 & seq_len(nrow(x)) >= sub & x$clock > "PT04M23")
+  expect_gt(length(after), 2)
+  for (i in after) {
+    five <- unlist(x[i, on_court_sides[[x$location[sub]]]])
+    expect_true(201067 %in% five)
+    expect_false(1628242 %in% five)
   }
 })
 

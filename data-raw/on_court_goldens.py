@@ -27,7 +27,7 @@ from sportsdataverse.nba.nba_enhanced_pbp import enhanced_pbp_from_payload  # no
 GAMES = {
     # a substitution typed between two free throws and listed after them
     "1021900179": "wnba_stats/json/{}/2019/1021900179.json",
-    # a rotation that repeats stints
+    # a rotation that repeats stints, and a player the box score has under a new name (Little)
     "1021700174": "wnba_stats/json/{}/2017/1021700174.json",
     # 20-minute halves, two overtimes and a rotation with a negative clock
     "1020500163": "wnba_stats/json/{}/2005/1020500163.json",
