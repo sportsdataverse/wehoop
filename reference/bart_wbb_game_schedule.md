@@ -35,7 +35,7 @@ Other Bart Torvik Functions:
 # \donttest{
   try(bart_wbb_game_schedule(year = 2024))
 #> ── Bart Torvik women's season schedule from barttorvik.com ───── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 12:01:15 UTC
+#> ℹ Data updated: 2026-12-22 02:58:58 UTC
 #> # A tibble: 5,899 × 56
 #>    muid    date  conmatch matchup prediction   ttq  conf venue team1  t1oe  t1de
 #>    <chr>   <chr> <chr>    <chr>   <chr>      <dbl> <int> <int> <chr> <dbl> <dbl>

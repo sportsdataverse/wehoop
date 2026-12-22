@@ -36,7 +36,7 @@ with an appended `shot_zone` column:
 | x_legacy | numeric | Horizontal court coordinate (legacy units). Negative = left side of the court. |
 | y_legacy | numeric | Vertical court coordinate (legacy units). Values near 0 = baseline. |
 | shot_distance | numeric | Distance from the basket in feet. |
-| shot_zone | character | Shot-zone classification. One of `"corner_3"`, `"above_the_break_3"`, `"restricted_area"`, `"in_the_paint_non_ra"`, `"mid_range"`. `NA` on non-field-goal rows. |
+| shot_zone | character | Shot-zone classification. One of `"corner_3"`, `"above_the_break_3"`, `"restricted_area"`, `"in_the_paint_non_ra"`, `"mid_range"`. `NA` on non-field-goal rows and unlocated attempts. |
 
 All other columns from the V3 PBP schema
 ([`wnba_pbp()`](https://wehoop.sportsdataverse.org/reference/wnba_pbp.md))
@@ -45,17 +45,24 @@ are also present. Returns a 0-row frame when the game cannot be fetched
 
 **Shot zone definitions (pbpstats-core aligned):**
 
-- `"corner_3"` – three-point attempt with `abs(x_legacy) >= 220` and
-  `y_legacy <= 87.5` (baseline corner area).
+- `"corner_3"` – three-point attempt with `y_legacy <= 87.5` (the
+  baseline corner area). Unlike the NBA's, it has no 22 ft minimum: the
+  WNBA's corner line has always been nearer.
 
 - `"above_the_break_3"` – all other three-point attempts.
 
-- `"restricted_area"` – two-point attempt within 4 ft of the basket.
+- `"restricted_area"` – two-point attempt at the rim: under 4 ft by the
+  whole-foot `shot_distance` where it reads 3 or under or 5 or over,
+  else by the exact `x_legacy`/`y_legacy` distance; with no location, a
+  dunk, layup, tip-in or finger roll `sub_type`.
 
 - `"in_the_paint_non_ra"` – two-point attempt 4-8 ft from the basket and
   within 80 legacy units of the paint center (`abs(x_legacy) <= 80`).
 
 - `"mid_range"` – all remaining two-point attempts.
+
+Seasons through 2010 record many attempts at exactly `(0, 0)`: the feed
+had no location for them, so their `shot_zone` is `NA`.
 
 ## Details
 

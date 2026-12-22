@@ -50,14 +50,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_team_news(team_id = "2509", limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team News (team_id=2509) from ESPN.com ───────
-#> ℹ Data updated: 2026-12-15 12:01:49 UTC
+#> ℹ Data updated: 2026-12-22 02:59:32 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50743165 Media Central Michi… Central Mi… 2026-12-… FALSE   https:/… 54       
-#> 2 50706967 Recap Freshman Nata… — Freshman… 2026-12-… FALSE   http://… 54       
-#> 3 50706446 Media Minnesota Gol… Minnesota … 2026-12-… FALSE   https:/… 54       
-#> 4 50554327 Media Purdue Boiler… Purdue Boi… 2026-11-… FALSE   https:/… 54       
-#> 5 50532516 Media Purdue Boiler… Purdue Boi… 2026-11-… FALSE   https:/… 54       
+#> 1 50829420 Media Purdue Boiler… Purdue Boi… 2026-12-… FALSE   https:/… 54       
+#> 2 50743165 Media Central Michi… Central Mi… 2026-12-… FALSE   https:/… 54       
+#> 3 50706967 Recap Freshman Nata… — Freshman… 2026-12-… FALSE   http://… 54       
+#> 4 50706446 Media Minnesota Gol… Minnesota … 2026-12-… FALSE   https:/… 54       
+#> 5 50554327 Media Purdue Boiler… Purdue Boi… 2026-11-… FALSE   https:/… 54       
 # }
 ```

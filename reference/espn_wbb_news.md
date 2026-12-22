@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-15 12:01:35 UTC
+#> ℹ Data updated: 2026-12-22 02:59:19 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50786422 Media UTEP Miners v… UTEP Miner… 2026-12-… FALSE   https:/… 54       
-#> 2 50786281 Media New Mexico St… New Mexico… 2026-12-… FALSE   https:/… 54       
-#> 3 50786010 Media Pacific Tiger… Pacific Ti… 2026-12-… FALSE   https:/… 54       
-#> 4 50785482 Media Mississippi V… Mississipp… 2026-12-… FALSE   https:/… 54       
-#> 5 50785255 Media North Texas M… North Texa… 2026-12-… FALSE   https:/… 54       
+#> 1 50853937 Media Northwestern … Northweste… 2026-12-… FALSE   https:/… 54       
+#> 2 50853850 Media Central Bapti… Central Ba… 2026-12-… FALSE   https:/… 54       
+#> 3 50853807 Media Bowling Green… Bowling Gr… 2026-12-… FALSE   https:/… 54       
+#> 4 50853716 Media Iona Gaels vs… Iona Gaels… 2026-12-… FALSE   https:/… 54       
+#> 5 50853684 Media North Alabama… North Alab… 2026-12-… FALSE   https:/… 54       
 # }
 ```

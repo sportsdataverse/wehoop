@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   try(load_wbb_player_aliases())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 120,578 × 12
+#> # A tibble: 120,373 × 12
 #>    league athlete_id athlete_id_source source source_player_id team_id
 #>    <chr>  <chr>      <chr>             <chr>  <chr>            <chr>  
 #>  1 wbb    10002      espn              ncaa   3564815          58     
@@ -96,14 +96,14 @@ Saiem Gilani
 #>  8 wbb    10028      espn              ncaa   3576633          2670   
 #>  9 wbb    10029      espn              ncaa   3727937          166    
 #> 10 wbb    10035      espn              ncaa   3288173          2427   
-#> # ℹ 120,568 more rows
+#> # ℹ 120,363 more rows
 #> # ℹ 6 more variables: source_team_id <chr>, valid_from <int>, valid_to <int>,
 #> #   match_method <chr>, match_confidence <dbl>, evidence <chr>
 # }
 # \donttest{
   try(load_wnba_player_aliases())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 3,512 × 12
+#> # A tibble: 4,523 × 12
 #>    league athlete_id athlete_id_source source     source_player_id team_id
 #>    <chr>  <chr>      <chr>             <chr>      <chr>            <chr>  
 #>  1 wnba   1          espn              wnba_stats 100027           6      
@@ -115,8 +115,8 @@ Saiem Gilani
 #>  7 wnba   10         espn              wnba_stats 100724           3      
 #>  8 wnba   1001       espn              wnba_stats 202270           14     
 #>  9 wnba   1001       espn              wnba_stats 202657           11     
-#> 10 wnba   1002       espn              fox        80               20     
-#> # ℹ 3,502 more rows
+#> 10 wnba   1001       espn              yahoo      wnba.p.4632      11     
+#> # ℹ 4,513 more rows
 #> # ℹ 6 more variables: source_team_id <chr>, valid_from <int>, valid_to <int>,
 #> #   match_method <chr>, match_confidence <dbl>, evidence <chr>
 # }

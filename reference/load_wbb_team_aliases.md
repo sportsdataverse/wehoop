@@ -85,7 +85,7 @@ Saiem Gilani
 # \donttest{
   try(load_wbb_team_aliases())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 2,179 × 12
+#> # A tibble: 2,184 × 12
 #>    league team_id team_id_source source    source_id  id_kind name_kind value   
 #>    <chr>  <chr>   <chr>          <chr>     <chr>      <chr>   <chr>     <chr>   
 #>  1 wbb    103     espn           fox       36         team    name      Boston …
@@ -98,7 +98,7 @@ Saiem Gilani
 #>  8 wbb    104     espn           ncaa      68         school  NA        NA      
 #>  9 wbb    104     espn           on3       20481      school  name      Boston …
 #> 10 wbb    104     espn           sports247 24325      school  name      Boston …
-#> # ℹ 2,169 more rows
+#> # ℹ 2,174 more rows
 #> # ℹ 4 more variables: valid_from <int>, valid_to <int>, match_method <chr>,
 #> #   evidence <chr>
 # }
