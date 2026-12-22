@@ -437,6 +437,8 @@ load_wnba_rosters <- function(seasons = most_recent_wnba_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
+    # the 2002-2023 files have `roster_source`; a table written before them lacks it
+    .db_add_missing_columns(dbConnection, tablename, out)
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {

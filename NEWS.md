@@ -50,7 +50,8 @@
     endpoint).
   * `load_wnba_rosters()` now starts in 2002. ESPN serves only current rosters, so 2002-2023 are built from its box
     scores: a row per team and player listed for a game, with age, experience and status `NA`. The new
-    `roster_source` column marks those rows (`"derived_from_box_scores"`).
+    `roster_source` column marks those rows (`"derived_from_box_scores"`), and a database table written before it
+    gains the column.
   * The `load_wnba_draft()` and `load_wnba_rosters()` help points to `load_wnba_stats_draft()` and
     `load_wnba_stats_rosters()` for earlier seasons (1997 onward): ESPN has no drafts before 2018.
   * `load_wbb_player_stats()` now starts in 2010. The 2006-2009 release files held multi-season totals, since ESPN

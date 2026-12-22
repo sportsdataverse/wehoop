@@ -242,6 +242,24 @@ rds_or_parquet_from_url <- function(url) {
   df
 }
 
+# Add to an existing database table the columns of `df` it lacks, so appending a
+# release file that gained a column does not fail ("Columns not found"). Rows
+# already stored read NA there. A table that does not exist yet is left to
+# `DBI::dbWriteTable()`.
+.db_add_missing_columns <- function(conn, tablename, df) {
+  if (!DBI::dbExistsTable(conn, tablename)) {
+    return(invisible(character()))
+  }
+  new <- setdiff(colnames(df), DBI::dbListFields(conn, tablename))
+  for (col in new) {
+    DBI::dbExecute(conn, paste(
+      "ALTER TABLE", DBI::dbQuoteIdentifier(conn, tablename),
+      "ADD COLUMN", DBI::dbQuoteIdentifier(conn, col), DBI::dbDataType(conn, df[[col]])
+    ))
+  }
+  invisible(new)
+}
+
 # TRUE unless the release asset answers 404 (a network failure counts as TRUE,
 # so the loader goes on and reports the failed read as before).
 .release_asset_exists <- function(url) {
