@@ -1,0 +1,632 @@
+{
+  "https://stats.wnba.com/stats/alltimeleadersgrids?LeagueID=10&PerMode=PerGame&SeasonType=Regular%20Season&TopX=10": {
+    "file": "aaa3b5adc0d7fdc7.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/alltimeleadersgrids.json"
+  },
+  "https://stats.wnba.com/stats/assistleaders?LeagueID=10&PerMode=PerGame&PlayerOrTeam=Player&Season=2023&SeasonType=Regular%20Season": {
+    "file": "79e26d9b12a81256.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/assistleaders.json"
+  },
+  "https://stats.wnba.com/stats/assisttracker?LeagueID=10&PerMode=PerGame&Season=2023&SeasonType=Regular%20Season": {
+    "file": "7f197688375d9e95.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/assisttracker.json"
+  },
+  "https://stats.wnba.com/stats/boxscoreadvancedv2?EndPeriod=14&EndRange=0&GameID=1022600128&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "8ef77131b6ce521a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoreadvancedv2/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/boxscoreadvancedv3?EndPeriod=14&EndRange=0&GameID=1022400001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "ff8c426b549587e4.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoreadvancedv3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/boxscorefourfactorsv2?EndPeriod=14&EndRange=0&GameID=1022600128&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "7fcb5391f714941f.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscorefourfactorsv2/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/boxscorefourfactorsv3?EndPeriod=14&EndRange=0&GameID=1022400001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "a39e3bb5bf67df2b.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscorefourfactorsv3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/boxscoremiscv2?EndPeriod=14&EndRange=0&GameID=1022600128&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "f86e2ea78eea76d6.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoremiscv2/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/boxscoremiscv3?EndPeriod=14&EndRange=0&GameID=1022400001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "a536169297819945.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoremiscv3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/boxscoreplayertrackv3?EndPeriod=14&EndRange=0&GameID=1022400001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "ca789d81b251e240.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoreplayertrackv3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/boxscorescoringv2?EndPeriod=14&EndRange=0&GameID=1022600128&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "6e8200e932503ad9.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscorescoringv2/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/boxscorescoringv3?EndPeriod=14&EndRange=0&GameID=1022400001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "80a06a11abc15121.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscorescoringv3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/boxscoresummaryv2?GameID=1022600128": {
+    "file": "cee75fc60d01fb82.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoresummaryv2/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/boxscoresummaryv3?GameID=1022600128": {
+    "file": "c287cae453e9bf1e.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/boxscoresummaryv3.json"
+  },
+  "https://stats.wnba.com/stats/boxscoretraditionalv2?EndPeriod=0&EndRange=0&GameID=1022600128&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "e6bd9de49ac98f00.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoretraditionalv2/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/boxscoretraditionalv3?EndPeriod=14&EndRange=0&GameID=1022300001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "b9b0319407b368c6.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoretraditionalv3/2023/1022300001.json"
+  },
+  "https://stats.wnba.com/stats/boxscoretraditionalv3?EndPeriod=14&EndRange=0&GameID=1022400001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "b4d164af54361481.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoretraditionalv3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/boxscoreusagev2?EndPeriod=14&EndRange=0&GameID=1022600128&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "31d4327bd11d3238.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoreusagev2/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/boxscoreusagev3?EndPeriod=14&EndRange=0&GameID=1022400001&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "eeb66fa9c9a23500.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/boxscoreusagev3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/commonallplayers?IsOnlyCurrentSeason=0&LeagueID=10&Season=2023": {
+    "file": "cb76100a9c8a6c16.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/commonallplayers.json"
+  },
+  "https://stats.wnba.com/stats/commonplayerinfo?LeagueID=10&PlayerID=203826": {
+    "file": "898fa17e6971946b.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/commonplayerinfo.json"
+  },
+  "https://stats.wnba.com/stats/commonplayoffseries?LeagueID=10&Season=2023&SeriesID=": {
+    "file": "ff462d477fb4fcc7.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/commonplayoffseries.json"
+  },
+  "https://stats.wnba.com/stats/commonteamroster?LeagueID=10&Season=2023&TeamID=1611661319": {
+    "file": "16179fbed5e94fbb.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/commonteamroster.json"
+  },
+  "https://stats.wnba.com/stats/cumestatsplayer?GameIDs=1022600128&LeagueID=10&PlayerID=203826&Season=2023&SeasonType=Regular%20Season&TeamID=": {
+    "file": "66730aba0b614842.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/cumestatsplayer.json"
+  },
+  "https://stats.wnba.com/stats/cumestatsplayergames?LeagueID=10&Location=&Outcome=&PlayerID=203826&Season=2023&SeasonType=Regular%20Season&VsConference=&VsDivision=&VsTeamID=0": {
+    "file": "97c62a6bca215dd3.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/cumestatsplayergames.json"
+  },
+  "https://stats.wnba.com/stats/cumestatsteam?GameIDs=1022600128&LeagueID=10&Season=2023&SeasonType=Regular%20Season&TeamID=0": {
+    "file": "196e5c8bf45cb227.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/cumestatsteam.json"
+  },
+  "https://stats.wnba.com/stats/cumestatsteamgames?LeagueID=10&Location=&Outcome=&Season=2021-22&SeasonID=2023&SeasonType=Regular%20Season&TeamID=1611661319&VsConference=&VsDivision=&VsTeamID=1611661320": {
+    "file": "3d898c469452528a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/cumestatsteamgames.json"
+  },
+  "https://stats.wnba.com/stats/draftcombinestats?LeagueID=10&SeasonYear=2023": {
+    "file": "ae50abf003e3a090.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/draftcombinestats.json"
+  },
+  "https://stats.wnba.com/stats/drafthistory?College=&LeagueID=10&OverallPick=&RoundNum=&RoundPick=&Season=2023&TeamID=0&TopX=": {
+    "file": "95dbf0277fc76d24.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/drafthistory.json"
+  },
+  "https://stats.wnba.com/stats/fantasywidget?ActivePlayers=Y&DateFrom=&DateTo=&LastNGames=0&LeagueID=10&Location=&Month=0&OpponentTeamID=0&PORound=0&PlayerID=203826&Position=&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&TodaysOpponent=0&TodaysPlayers=N&VsConference=&VsDivision=": {
+    "file": "66a6aa289740838f.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/fantasywidget.json"
+  },
+  "https://stats.wnba.com/stats/franchisehistory?LeagueID=10": {
+    "file": "23ec3d1ac85509be.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/franchisehistory.json"
+  },
+  "https://stats.wnba.com/stats/franchiseleaders?LeagueID=10&TeamID=0": {
+    "file": "080fe811bda47568.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/franchiseleaders.json"
+  },
+  "https://stats.wnba.com/stats/franchiseleaderswrank?LeagueID=10&PerMode=PerGame&SeasonType=Regular%20Season&TeamID=1611661319": {
+    "file": "569f50ba181662f1.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/franchiseleaderswrank.json"
+  },
+  "https://stats.wnba.com/stats/franchiseplayers?LeagueID=10&PerMode=PerGame&SeasonType=Regular%20Season&TeamID=1611661319": {
+    "file": "4655a55f1aeb78a2.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/franchiseplayers.json"
+  },
+  "https://stats.wnba.com/stats/gamerotation?GameID=1022300001&LeagueID=10&RotationStat=PLAYER_PTS": {
+    "file": "3806be9c64cf7c63.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/gamerotation/2023/1022300001.json"
+  },
+  "https://stats.wnba.com/stats/gamerotation?GameID=1022400001&LeagueID=10&RotationStat=PLAYER_PTS": {
+    "file": "a9ad751602d6c6d4.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/gamerotation/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/gamerotation?GameID=1022600128&LeagueID=10&RotationStat=PLAYER_PTS": {
+    "file": "8a892fc5438b062e.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/gamerotation/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/gravityleaders?LeagueID=10&Season=2025&SeasonType=Regular%20Season&TeamID=0": {
+    "file": "d97eb53c40d101c2.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/nba/fixtures/cap_gravityleaders_wnba.json"
+  },
+  "https://stats.wnba.com/stats/infographicfanduelplayer?GameID=1022600128": {
+    "file": "a75e04140c074ed1.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/infographicfanduelplayer/2026/1022600128.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashlineups?Conference=&DateFrom=&DateTo=&Division=&GameSegment=&GroupQuantity=5&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "ebd070113aeb9467.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashlineups.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashplayerbiostats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=10&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&TouchTimeRange=&VsConference=&VsDivision=&Weight=": {
+    "file": "b1fa3b5b9ba39dfc.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashplayerbiostats.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashplayerclutch?AheadBehind=Ahead%20or%20Behind&ClutchTime=Last%205%20Minutes&College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&PointDiff=5&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&TouchTimeRange=&VsConference=&VsDivision=&Weight=": {
+    "file": "255df42134ae8a2b.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashplayerclutch.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashplayershotlocations?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DistanceRange=5ft%20Range&DraftPick=&DraftYear=&DribbleRange=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight=": {
+    "file": "24de6978f3b2dc27.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashplayershotlocations.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&TwoWay=0&VsConference=&VsDivision=&Weight=": {
+    "file": "85c2ac68ce4791c1.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashplayerstats.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashteamclutch?AheadBehind=Ahead%20or%20Behind&ClutchTime=Last%205%20Minutes&Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&PointDiff=5&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "05cf712f35d5486c.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashteamclutch.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashteamshotlocations?Conference=&DateFrom=&DateTo=&Division=&DistanceRange=5ft%20Range&GameScope=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "7939b9e27b650759.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashteamshotlocations.json"
+  },
+  "https://stats.wnba.com/stats/leaguedashteamstats?Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&TwoWay=0&VsConference=&VsDivision=": {
+    "file": "fa1cc1cadd37c96a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguedashteamstats.json"
+  },
+  "https://stats.wnba.com/stats/leaguegamefinder?Conference=&DateFrom=&DateTo=&Division=&DraftNumber=&DraftRound=&DraftTeamID=&DraftYear=&EqAST=&EqBLK=&EqDD=&EqDREB=&EqFG3A=&EqFG3M=&EqFG3_PCT=&EqFGA=&EqFGM=&EqFG_PCT=&EqFTA=&EqFTM=&EqFT_PCT=&EqMINUTES=&EqOREB=&EqPF=&EqPTS=&EqREB=&EqSTL=&EqTD=&EqTOV=&GameID=1022600128&GtAST=&GtBLK=&GtDD=&GtDREB=&GtFG3A=&GtFG3M=&GtFG3_PCT=&GtFGA=&GtFGM=&GtFG_PCT=&GtFTA=&GtFTM=&GtFT_PCT=&GtMINUTES=&GtOREB=&GtPF=&GtPTS=&GtREB=&GtSTL=&GtTD=&GtTOV=&LeagueID=10&Location=&LtAST=&LtBLK=&LtDD=&LtDREB=&LtFG3A=&LtFG3M=&LtFG3_PCT=&LtFGA=&LtFGM=&LtFG_PCT=&LtFTA=&LtFTM=&LtFT_PCT=&LtMINUTES=&LtOREB=&LtPF=&LtPTS=&LtREB=&LtSTL=&LtTD=&LtTOV=&Outcome=&PORound=&PlayerID=203826&PlayerOrTeam=T&RookieYear=&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&StarterBench=&TeamID=0&VsConference=&VsDivision=&VsTeamID=1611661320&YearsExperience=": {
+    "file": "b8adca78d8e10eac.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguegamefinder.json"
+  },
+  "https://stats.wnba.com/stats/leaguegamelog?LeagueID=10&Season=2023&SeasonType=Regular%20Season&PlayerOrTeam=T&Counter=1000&Direction=DESC&Sorter=DATE&DateFrom=&DateTo=": {
+    "file": "a9cfcdd0fc8d800c.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguegamelog.json"
+  },
+  "https://stats.wnba.com/stats/leagueleaders?ActiveFlag=&LeagueID=10&PerMode=PerGame&Scope=S&Season=2023&SeasonType=Regular%20Season&StatCategory=PTS": {
+    "file": "aacc6b590e7ba788.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leagueleaders.json"
+  },
+  "https://stats.wnba.com/stats/leaguelineupviz?Conference=&DateFrom=&DateTo=&Division=&GameSegment=&GroupQuantity=5&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&MinutesMin=10&Month=0&OpponentTeamID=0&Outcome=&PORound=&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "1879a1d8dd50c32e.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguelineupviz.json"
+  },
+  "https://stats.wnba.com/stats/leagueplayerondetails?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
+    "file": "bcb78573db795c33.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leagueplayerondetails.json"
+  },
+  "https://stats.wnba.com/stats/leagueseasonmatchups?DefPlayerID=&DefTeamID=&LeagueID=10&OffPlayerID=&OffTeamID=&PerMode=PerGame&Season=2023&SeasonType=Regular%20Season": {
+    "file": "e8af8163d6b298df.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leagueseasonmatchups.json"
+  },
+  "https://stats.wnba.com/stats/leaguestandingsv3?LeagueID=10&Season=2023&SeasonType=Regular%20Season&SeasonYear=2023": {
+    "file": "ddcb58f23e89ed85.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/leaguestandingsv3.json"
+  },
+  "https://stats.wnba.com/stats/playbyplayv2?EndPeriod=0&GameID=1022600128&StartPeriod=0": {
+    "file": "9a92082a75f78bcf.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playbyplayv2.json"
+  },
+  "https://stats.wnba.com/stats/playbyplayv3?EndPeriod=0&GameID=1022300001&StartPeriod=0": {
+    "file": "70765794630e8edf.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/playbyplayv3/2023/1022300001.json"
+  },
+  "https://stats.wnba.com/stats/playbyplayv3?EndPeriod=0&GameID=1022400001&StartPeriod=0": {
+    "file": "abd6a8115f4387a8.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "wehoop-wnba-stats-raw/wnba_stats/json/playbyplayv3/2024/1022400001.json"
+  },
+  "https://stats.wnba.com/stats/playerawards?PlayerID=203826": {
+    "file": "acf4db356905db31.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerawards.json"
+  },
+  "https://stats.wnba.com/stats/playercareerbycollegerollup?LeagueID=10&PerMode=Totals&Season=2024&SeasonType=Regular%20Season": {
+    "file": "4fc1ee2a16611f65.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playercareerbycollegerollup.json"
+  },
+  "https://stats.wnba.com/stats/playercareerstats?LeagueID=10&PerMode=PerGame&PlayerID=203826": {
+    "file": "d158a11f7cca36d7.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playercareerstats.json"
+  },
+  "https://stats.wnba.com/stats/playercompare?Conference=&DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerIDList=203826%2C1628886&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=&VsPlayerIDList=203399%2C1629483": {
+    "file": "399a0f00fadcd62f.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playercompare.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbyclutch?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "102d362e011020fa.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbyclutch.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbygamesplits?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "c34f84c397ab478d.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbygamesplits.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbygeneralsplits?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "fbb5697fd45d2d73.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbygeneralsplits.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbylastngames?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "8bdea9ac7e7efcfe.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbylastngames.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbyopponent?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "6ebc60a6a3d5bdbd.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbyopponent.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbyshootingsplits?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "b808c1066bc007c3.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbyshootingsplits.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbyteamperformance?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "2aab7ddbbb9b1a5d.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbyteamperformance.json"
+  },
+  "https://stats.wnba.com/stats/playerdashboardbyyearoveryear?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&VsConference=&VsDivision=": {
+    "file": "073c357409452cf2.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerdashboardbyyearoveryear.json"
+  },
+  "https://stats.wnba.com/stats/playerestimatedmetrics?LeagueID=10&Season=2023&SeasonType=Regular%20Season": {
+    "file": "f630197de97c17d0.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerestimatedmetrics.json"
+  },
+  "https://stats.wnba.com/stats/playerfantasyprofile?LeagueID=10&MeasureType=Base&PaceAdjust=N&PerMode=PerGame&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonType=Regular%20Season": {
+    "file": "839671e7733d0c4d.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerfantasyprofile.json"
+  },
+  "https://stats.wnba.com/stats/playerfantasyprofilebargraph?LeagueID=10&PlayerID=203826&Season=2023&SeasonType=Regular%20Season": {
+    "file": "de2b13e435563318.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerfantasyprofilebargraph.json"
+  },
+  "https://stats.wnba.com/stats/playergamelog?DateFrom=&DateTo=&LeagueID=10&PlayerID=203826&Season=2023&SeasonType=Regular%20Season": {
+    "file": "6e6ad961e8c2f147.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playergamelog.json"
+  },
+  "https://stats.wnba.com/stats/playergamelogs?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PerMode=PerGame&Period=0&PlayerID=203826&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
+    "file": "53557f84bd8da722.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playergamelogs.json"
+  },
+  "https://stats.wnba.com/stats/playergamestreakfinder?ActiveStreaksOnly=&Conference=&DateFrom=&DateTo=&Division=&DraftNumber=&DraftRound=&DraftTeamID=&DraftYear=&EqAST=&EqBLK=&EqDD=&EqDREB=&EqFG3A=&EqFG3M=&EqFG3_PCT=&EqFGA=&EqFGM=&EqFG_PCT=&EqFTA=&EqFTM=&EqFT_PCT=&EqMINUTES=&EqOREB=&EqPF=&EqPTS=&EqREB=&EqSTL=&EqTD=&EqTOV=&GameID=1022600128&GtAST=&GtBLK=&GtDD=&GtDREB=&GtFG3A=&GtFG3M=&GtFG3_PCT=&GtFGA=&GtFGM=&GtFG_PCT=&GtFTA=&GtFTM=&GtFT_PCT=&GtMINUTES=&GtOREB=&GtPF=&GtPTS=&GtREB=&GtSTL=&GtTD=&GtTOV=&LeagueID=10&Location=&LtAST=&LtBLK=&LtDD=&LtDREB=&LtFG3A=&LtFG3M=&LtFG3_PCT=&LtFGA=&LtFGM=&LtFG_PCT=&LtFTA=&LtFTM=&LtFT_PCT=&LtMINUTES=&LtOREB=&LtPF=&LtPTS=&LtREB=&LtSTL=&LtTD=&LtTOV=&MinGames=&Outcome=&PORound=&PlayerID=203826&RookieYear=&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&StarterBench=&TeamID=0&VsConference=&VsDivision=&VsTeamID=&YearsExperience=": {
+    "file": "f486bad57f6fdcbd.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playergamestreakfinder.json"
+  },
+  "https://stats.wnba.com/stats/playerindex?College=&Country=&DraftPick=&DraftRound=&DraftYear=&Height=&Historical=0&LeagueID=10&Season=2023&SeasonType=Regular%20Season&TeamID=0&Weight=": {
+    "file": "04f4d545a9689cd6.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerindex.json"
+  },
+  "https://stats.wnba.com/stats/playernextngames?LeagueID=10&NumberOfGames=5&PlayerID=203826&Season=2026&SeasonType=Regular%20Season": {
+    "file": "d8c6bb3a07a84f0c.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playernextngames.json"
+  },
+  "https://stats.wnba.com/stats/playerprofilev2?LeagueID=10&PerMode=PerGame&PlayerID=203826": {
+    "file": "bc17724d73d357fb.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playerprofilev2.json"
+  },
+  "https://stats.wnba.com/stats/playervsplayer?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerID=203826&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&VsConference=&VsDivision=&VsPlayerID=1628886": {
+    "file": "fa6852412ffb6ac3.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/playervsplayer.json"
+  },
+  "https://stats.wnba.com/stats/scoreboardv2?LeagueID=10&GameDate=08%2F15%2F2024&DayOffset=0": {
+    "file": "bb4faff897cef238.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/scoreboardv2.json"
+  },
+  "https://stats.wnba.com/stats/scoreboardv3?LeagueID=10&GameDate=2025-07-15": {
+    "file": "a046a910dfd2280d.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/scoreboardv3.json"
+  },
+  "https://stats.wnba.com/stats/shotchartdetail?ContextMeasure=FGM&DateFrom=&DateTo=&GameID=1022600128&GameSegment=&LastNGames=0&LeagueID=10&Location=&Month=0&OpponentTeamID=0&Outcome=&Period=0&PlayerID=203826&PlayerPosition=&RookieYear=&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
+    "file": "b6a6e14f174c6785.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/shotchartdetail.json"
+  },
+  "https://stats.wnba.com/stats/shotchartleaguewide?LeagueID=10&Season=2023": {
+    "file": "78d04c1296618925.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/shotchartleaguewide.json"
+  },
+  "https://stats.wnba.com/stats/shotchartlineupdetail?AheadBehind=&CFID=&CFPARAMS=&ClutchTime=&Conference=&ContextFilter=&ContextMeasure=FGM&DateFrom=&DateTo=&Division=&EndPeriod=10&EndRange=28800&GROUP_ID=-1628899-1629481-1630096-1631019-1642784-&GameEventID=&GameID=1022600128&GameSegment=&GroupID=-1628899-1629481-1630096-1631019-1642784-&GroupMode=&GroupQuantity=5&LastNGames=0&LeagueID=10&Location=&Month=0&OnOff=&OppPlayerID=&OpponentTeamID=0&Outcome=&PORound=0&Period=0&PlayerID=0&PlayerID1=&PlayerID2=&PlayerID3=&PlayerID4=&PlayerID5=&PlayerPosition=&PointDiff=&Position=&RangeType=0&RookieYear=&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StartPeriod=1&StartRange=0&StarterBench=&TeamID=0&VsConference=&VsDivision=&VsPlayerID1=&VsPlayerID2=&VsPlayerID3=&VsPlayerID4=&VsPlayerID5=&VsTeamID=": {
+    "file": "406bcf2822c7d2fe.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/shotchartlineupdetail.json"
+  },
+  "https://stats.wnba.com/stats/shotqualityleaders?LeagueID=10&Season=2025&SeasonType=Regular%20Season&TeamID=0": {
+    "file": "7f42c487fa0d3f55.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/nba/fixtures/cap_shotqualityleaders_wnba.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbyclutch?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=1611661319&VsConference=&VsDivision=": {
+    "file": "d1026447fa767df2.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbyclutch.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbygamesplits?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=1611661319&VsConference=&VsDivision=": {
+    "file": "77f1693fe49def8a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbygamesplits.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbygeneralsplits?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "0de282e55f626c7e.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbygeneralsplits.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbylastngames?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=1611661319&VsConference=&VsDivision=": {
+    "file": "6f7c99e204b168ce.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbylastngames.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbyopponent?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=1611661319&VsConference=&VsDivision=": {
+    "file": "62a799ee08001cf4.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbyopponent.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbyshootingsplits?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "c0684cf225d91a39.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbyshootingsplits.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbyteamperformance?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=1611661319&VsConference=&VsDivision=": {
+    "file": "484f13dd9644c947.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbyteamperformance.json"
+  },
+  "https://stats.wnba.com/stats/teamdashboardbyyearoveryear?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=1611661319&VsConference=&VsDivision=": {
+    "file": "4cd175d6d309057d.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashboardbyyearoveryear.json"
+  },
+  "https://stats.wnba.com/stats/teamdashlineups?DateFrom=&DateTo=&GameID=1022600128&GameSegment=&GroupQuantity=5&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "200f54f61f8ee4ec.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdashlineups.json"
+  },
+  "https://stats.wnba.com/stats/teamdetails?TeamID=1611661319": {
+    "file": "41128f39118c814c.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamdetails.json"
+  },
+  "https://stats.wnba.com/stats/teamestimatedmetrics?LeagueID=10&Season=2023&SeasonType=Regular%20Season": {
+    "file": "b25a0bce444fdcd6.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamestimatedmetrics.json"
+  },
+  "https://stats.wnba.com/stats/teamgamelog?DateFrom=&DateTo=&LeagueID=10&Season=2023&SeasonType=Regular%20Season&TeamID=1611661319": {
+    "file": "6cc7ca4541dcc65a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamgamelog.json"
+  },
+  "https://stats.wnba.com/stats/teamgamelogs?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PerMode=PerGame&Period=0&PlayerID=203826&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&TeamID=0&VsConference=&VsDivision=": {
+    "file": "9ad23d14af6008ee.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamgamelogs.json"
+  },
+  "https://stats.wnba.com/stats/teaminfocommon?LeagueID=10&Season=&SeasonType=&TeamID=1611661319": {
+    "file": "ad902a6d9172fa0a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teaminfocommon.json"
+  },
+  "https://stats.wnba.com/stats/teamplayerdashboard?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=0&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "23e406b098ad4c43.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamplayerdashboard.json"
+  },
+  "https://stats.wnba.com/stats/teamplayeronoffdetails?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "b5eb454e509115e5.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamplayeronoffdetails.json"
+  },
+  "https://stats.wnba.com/stats/teamplayeronoffsummary?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PaceAdjust=N&PORound=&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=": {
+    "file": "b74f86f90f3815dc.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamplayeronoffsummary.json"
+  },
+  "https://stats.wnba.com/stats/teamvsplayer?DateFrom=&DateTo=&GameSegment=&LastNGames=0&LeagueID=10&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerID=&PlusMinus=N&Rank=N&Season=2023&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&TeamID=0&VsConference=&VsDivision=&VsPlayerID=1628886": {
+    "file": "9847a817faad64e0.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamvsplayer.json"
+  },
+  "https://stats.wnba.com/stats/teamyearbyyearstats?LeagueID=10&PerMode=PerGame&SeasonType=Regular%20Season&TeamID=1611661319": {
+    "file": "3190a6a59ac154e7.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/teamyearbyyearstats.json"
+  },
+  "https://stats.wnba.com/stats/videostatus?GameDate=08%2F15%2F2024&LeagueID=10": {
+    "file": "05254bcaeb6e903a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/wnba_stats/endpoints/videostatus.json"
+  }
+}

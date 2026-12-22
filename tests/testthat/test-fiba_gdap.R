@@ -369,6 +369,69 @@ test_that("an alias season picks the family's one edition of that season", {
   expect_error(fiba_wwc_pbp(game_id = 100720), "pass", class = "wehoop_bad_request")
 })
 
+test_that("the wrappers not called above send their documented query and return sdv-py's frame", {
+  wc <- 208182L
+  ger <- fiba_json("roster_wc2023_ger.json")$teamId
+  final <- fiba_json("game_wc2023_final.json")$gameId
+  bcl <- fiba_json("roster_latest_bcl2025.json")$teamId
+  # the body as FIBA sent it: toJSON() would round its averages to four digits
+  fiba_text <- function(name) paste(readLines(fiba_fx("fiba_gdap", name), warn = FALSE), collapse = "\n")
+  # route = list(GDAP method, query sent, wrapper arguments)
+  calls <- list(
+    gateway_competition_ids = list(
+      "getcustomgateway",
+      list(fibaFunction = "competitionIdsBetweenTwoDates", startDate = "2025-01-14T00:00:00Z",
+           endDate = "2025-01-14T00:00:00Z"),
+      list(start_date = "2025-01-14", end_date = "2025-01-14")
+    ),
+    player_game_stats = list(
+      "getgdapplayergamestatisticsbyplayerid", list(gdapPlayerId = 211501L, gdapCompetitionId = wc),
+      list(player_id = 211501, comp = wc)
+    ),
+    player_stats = list(
+      "getgdapplayercompetitionstatisticsbyplayerid", list(gdapPlayerId = 211501L, gdapCompetitionId = wc),
+      list(player_id = 211501, comp = wc)
+    ),
+    roster_coaches = list(
+      "getgdapcompetitionteamrosterbyteamid", list(gdapTeamId = ger), list(team_id = ger)
+    ),
+    game_officials = list("getgdapgamebyid", list(gdapGameId = final), list(game_id = final)),
+    game_periods = list("getgdapgamebyid", list(gdapGameId = final), list(game_id = final)),
+    medal_count = list("getgdapmedalcount", list(competitionMarketingNameId = 201L), list(family_id = 201)),
+    national_teams = list("getgdapnationalteams", list(), list()),
+    roster_latest = list(
+      "getgdapcompetitionteamlatestrosterbyteamid", list(gdapTeamId = bcl), list(team_id = bcl)
+    ),
+    round_gamedays = list(
+      "getgdapcompetitionroundgamedaysbyid", list(gdapCompetitionId = wc), list(comp = wc)
+    ),
+    round_standings = list("getgdaproundsbycompetitionid", list(gdapCompetitionId = wc), list(comp = wc)),
+    rounds = list("getgdaproundsbycompetitionid", list(gdapCompetitionId = wc), list(comp = wc)),
+    team_player_stats = list(
+      "getgdapcompetitionteamstatisticsbyteamid", list(gdapTeamId = ger), list(team_id = ger)
+    ),
+    team_staff = list("getgdapteamstaffbycompetitionid", list(gdapCompetitionId = wc), list(comp = wc))
+  )
+  routes <- fiba_parity_routes()
+  names(routes) <- vapply(routes, `[[`, "", "route")
+  for (route in names(calls)) {
+    call <- calls[[route]]
+    log <- fiba_net(stats::setNames(list(fiba_text(routes[[route]]$fixture)), call[[1]]))
+    df <- do.call(paste0("fiba_gdap_", route), call[[3]])
+    expect_s3_class(df, "wehoop_data")
+    ref <- intl_read_oracle(fiba_fx("fiba_gdap", routes[[route]]$csv))
+    expect_gt(nrow(df), 0L)
+    expect_identical(names(df), names(ref), label = route)
+    expect_identical(nrow(df), nrow(ref), label = route)
+    mis <- fiba_mismatches(df, ref)
+    expect_identical(names(mis)[mis > 0], character(), label = route)
+    sent <- gdap_calls(log)
+    expect_length(sent, 1L)
+    expect_identical(sub(".*/", "", sent[[1]]$url), call[[1]], label = route)
+    expect_identical(sent[[1]]$query, call[[2]], label = route)
+  }
+})
+
 test_that("live: the EuroLeague Women 2025 schedule", {
   skip_intl_live()
   .fiba_cache_reset()
