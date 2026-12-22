@@ -1,0 +1,1094 @@
+game_id,order_index,action_type,sub_type,is_field_goal,shot_value,shot_distance,x_legacy,y_legacy,shot_zone
+1021000183,0,period,start,0,0,0,0,0,
+1021000183,1,Jump Ball,"",0,0,0,0,0,
+1021000183,2,Missed Shot,Jump Shot,1,3,0,-152,154,above_the_break_3
+1021000183,3,Rebound,Unknown,0,0,0,0,0,
+1021000183,4,Missed Shot,Jump Shot,1,2,16,-155,-6,mid_range
+1021000183,5,Rebound,Unknown,0,0,0,0,0,
+1021000183,6,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,7,Foul,Shooting,0,0,0,0,0,
+1021000183,8,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,9,Rebound,Normal Rebound,0,0,0,0,0,
+1021000183,10,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,11,Made Shot,Jump Shot,1,2,16,-106,118,mid_range
+1021000183,12,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,13,"","",0,0,0,0,0,
+1021000183,14,Turnover,Out of Bounds Lost Ball Turnover,0,0,0,0,0,
+1021000183,15,Made Shot,Turnaround Jump Shot,1,2,7,-10,66,in_the_paint_non_ra
+1021000183,16,Made Shot,Jump Shot,1,2,13,125,0,mid_range
+1021000183,17,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,18,"","",0,0,0,0,0,
+1021000183,19,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,20,Missed Shot,Jump Shot,1,2,5,-43,26,in_the_paint_non_ra
+1021000183,21,Rebound,Unknown,0,0,0,0,0,
+1021000183,22,Made Shot,Jump Shot,1,2,19,190,0,mid_range
+1021000183,23,Made Shot,Jump Shot,1,3,0,-190,110,above_the_break_3
+1021000183,24,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,25,"","",0,0,0,0,0,
+1021000183,26,Missed Shot,Jump Shot,1,2,8,-73,34,mid_range
+1021000183,27,Rebound,Unknown,0,0,0,0,0,
+1021000183,28,Missed Shot,Jump Shot,1,3,0,125,175,above_the_break_3
+1021000183,29,Rebound,Unknown,0,0,0,0,0,
+1021000183,30,Substitution,"",0,0,0,0,0,
+1021000183,31,Timeout,Regular,0,0,0,0,0,
+1021000183,32,Jump Ball,"",0,0,0,0,0,
+1021000183,33,Turnover,Lost Ball,0,0,0,0,0,
+1021000183,34,"","",0,0,0,0,0,
+1021000183,35,Missed Shot,Jump Shot,1,3,0,-146,160,above_the_break_3
+1021000183,36,Rebound,Unknown,0,0,0,0,0,
+1021000183,37,Missed Shot,Jump Shot,1,2,5,6,52,in_the_paint_non_ra
+1021000183,38,Rebound,Unknown,0,0,0,0,0,
+1021000183,39,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,40,Rebound,Unknown,0,0,0,0,0,
+1021000183,41,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,42,"","",0,0,0,0,0,
+1021000183,43,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,44,Turnover,Out of Bounds Lost Ball Turnover,0,0,0,0,0,
+1021000183,45,Made Shot,Jump Shot,1,2,4,2,37,restricted_area
+1021000183,46,Substitution,"",0,0,0,0,0,
+1021000183,47,Missed Shot,Jump Shot,1,2,16,2,164,mid_range
+1021000183,48,Rebound,Unknown,0,0,0,0,0,
+1021000183,49,Foul,Shooting,0,0,0,0,0,
+1021000183,50,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,51,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,52,Made Shot,Jump Shot,1,2,12,118,6,mid_range
+1021000183,53,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,54,"","",0,0,0,0,0,
+1021000183,55,Made Shot,Jump Shot,1,2,15,1,148,mid_range
+1021000183,56,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,57,"","",0,0,0,0,0,
+1021000183,58,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,59,Missed Shot,Jump Shot,1,2,17,-169,-3,mid_range
+1021000183,60,Rebound,Unknown,0,0,0,0,0,
+1021000183,61,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,62,Rebound,Unknown,0,0,0,0,0,
+1021000183,63,Made Shot,Jump Shot,1,3,0,-27,225,above_the_break_3
+1021000183,64,Missed Shot,Jump Shot,1,2,14,138,3,mid_range
+1021000183,65,Rebound,Unknown,0,0,0,0,0,
+1021000183,66,Made Shot,Jump Shot,1,2,18,181,-8,mid_range
+1021000183,67,Missed Shot,Jump Shot,1,3,0,160,153,above_the_break_3
+1021000183,68,Rebound,Unknown,0,0,0,0,0,
+1021000183,69,Turnover,Traveling,0,0,0,0,0,
+1021000183,70,Substitution,"",0,0,0,0,0,
+1021000183,71,Substitution,"",0,0,0,0,0,
+1021000183,72,Substitution,"",0,0,0,0,0,
+1021000183,73,Made Shot,Jump Shot,1,3,0,-198,83,corner_3
+1021000183,74,Made Shot,Jump Shot,1,3,0,-95,189,above_the_break_3
+1021000183,75,Missed Shot,Jump Shot,1,3,0,-218,-3,corner_3
+1021000183,76,Rebound,Unknown,0,0,0,0,0,
+1021000183,77,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,78,"","",0,0,0,0,0,
+1021000183,79,Made Shot,Jump Shot,1,3,0,-164,129,above_the_break_3
+1021000183,80,Foul,Shooting,0,0,0,0,0,
+1021000183,81,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,82,Substitution,"",0,0,0,0,0,
+1021000183,83,Substitution,"",0,0,0,0,0,
+1021000183,84,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,85,Made Shot,Jump Shot,1,3,0,190,116,above_the_break_3
+1021000183,86,Missed Shot,Jump Shot,1,3,0,168,131,above_the_break_3
+1021000183,87,Rebound,Unknown,0,0,0,0,0,
+1021000183,88,period,end,0,0,0,0,0,
+1021000183,89,period,start,0,0,0,0,0,
+1021000183,90,Foul,Shooting,0,0,0,0,0,
+1021000183,91,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,92,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,93,Rebound,Unknown,0,0,0,0,0,
+1021000183,94,Missed Shot,Jump Shot,1,2,16,159,4,mid_range
+1021000183,95,Rebound,Unknown,0,0,0,0,0,
+1021000183,96,Missed Shot,Jump Shot,1,2,18,-120,135,mid_range
+1021000183,97,Rebound,Unknown,0,0,0,0,0,
+1021000183,98,Foul,Personal,0,0,0,0,0,
+1021000183,99,Turnover,Traveling,0,0,0,0,0,
+1021000183,100,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,101,"","",0,2,0,0,0,
+1021000183,102,Rebound,Unknown,0,0,0,0,0,
+1021000183,103,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,104,Made Shot,Jump Shot,1,3,0,189,113,above_the_break_3
+1021000183,105,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,106,Missed Shot,Jump Shot,1,3,0,220,-19,corner_3
+1021000183,107,Rebound,Unknown,0,0,0,0,0,
+1021000183,108,Foul,Loose Ball,0,0,0,0,0,
+1021000183,109,Substitution,"",0,0,0,0,0,
+1021000183,110,Substitution,"",0,0,0,0,0,
+1021000183,111,Substitution,"",0,0,0,0,0,
+1021000183,112,Missed Shot,Jump Shot,1,3,0,-207,17,corner_3
+1021000183,113,Rebound,Unknown,0,0,0,0,0,
+1021000183,114,Missed Shot,Jump Shot,1,3,0,-8,222,above_the_break_3
+1021000183,115,Rebound,Unknown,0,0,0,0,0,
+1021000183,116,Missed Shot,Jump Shot,1,2,9,-57,74,mid_range
+1021000183,117,Rebound,Unknown,0,0,0,0,0,
+1021000183,118,Missed Shot,Jump Shot,1,3,0,-4,214,above_the_break_3
+1021000183,119,Rebound,Unknown,0,0,0,0,0,
+1021000183,120,Made Shot,Turnaround Jump Shot,1,2,10,102,22,mid_range
+1021000183,121,Made Shot,Jump Shot,1,2,19,125,138,mid_range
+1021000183,122,Missed Shot,Jump Shot,1,2,10,-100,12,mid_range
+1021000183,123,Rebound,Unknown,0,0,0,0,0,
+1021000183,124,Made Shot,Layup Shot,1,2,3,-10,33,restricted_area
+1021000183,125,Substitution,"",0,0,0,0,0,
+1021000183,126,Substitution,"",0,0,0,0,0,
+1021000183,127,Jump Ball,"",0,0,0,0,0,
+1021000183,128,Timeout,Official,0,0,0,0,0,
+1021000183,129,Made Shot,Jump Shot,1,2,16,-5,162,mid_range
+1021000183,130,Made Shot,Jump Shot,1,3,0,-212,-10,corner_3
+1021000183,131,Missed Shot,Jump Shot,1,3,0,-217,-11,corner_3
+1021000183,132,Rebound,Unknown,0,0,0,0,0,
+1021000183,133,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,134,Foul,Shooting,0,0,0,0,0,
+1021000183,135,Substitution,"",0,0,0,0,0,
+1021000183,136,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,137,Rebound,Normal Rebound,0,0,0,0,0,
+1021000183,138,Substitution,"",0,0,0,0,0,
+1021000183,139,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,140,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,141,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,142,"","",0,0,0,0,0,
+1021000183,143,Made Shot,Jump Shot,1,2,19,45,184,mid_range
+1021000183,144,Timeout,Regular,0,0,0,0,0,
+1021000183,145,Substitution,"",0,0,0,0,0,
+1021000183,146,Made Shot,Running Jump Shot,1,2,6,15,58,in_the_paint_non_ra
+1021000183,147,Missed Shot,Jump Shot,1,2,14,-141,-3,mid_range
+1021000183,148,Rebound,Unknown,0,0,0,0,0,
+1021000183,149,Missed Shot,Jump Shot,1,2,7,-57,39,in_the_paint_non_ra
+1021000183,150,Rebound,Unknown,0,0,0,0,0,
+1021000183,151,Made Shot,Jump Shot,1,2,9,91,-3,mid_range
+1021000183,152,Foul,Personal,0,0,0,0,0,
+1021000183,153,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,154,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,155,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,156,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,157,"","",0,0,0,0,0,
+1021000183,158,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,159,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,160,"","",0,2,0,0,0,
+1021000183,161,Rebound,Unknown,0,0,0,0,0,
+1021000183,162,Foul,Personal,0,0,0,0,0,
+1021000183,163,Missed Shot,Jump Shot,1,2,18,-119,138,mid_range
+1021000183,164,Rebound,Unknown,0,0,0,0,0,
+1021000183,165,Made Shot,Jump Shot,1,3,0,-172,134,above_the_break_3
+1021000183,166,Made Shot,Jump Bank Shot,1,2,7,-62,42,in_the_paint_non_ra
+1021000183,167,Made Shot,Jump Shot,1,2,13,132,-2,mid_range
+1021000183,168,Made Shot,Jump Shot,1,3,0,-215,-16,corner_3
+1021000183,169,Foul,Offensive,0,0,0,0,0,
+1021000183,170,Turnover,Foul,0,0,0,0,0,
+1021000183,171,Missed Shot,Jump Shot,1,2,10,94,42,mid_range
+1021000183,172,Rebound,Unknown,0,0,0,0,0,
+1021000183,173,period,end,0,0,0,0,0,
+1021000183,174,period,start,0,0,0,0,0,
+1021000183,175,Made Shot,Jump Shot,1,3,0,-119,189,above_the_break_3
+1021000183,176,Made Shot,Jump Shot,1,2,16,157,-5,mid_range
+1021000183,177,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,178,Missed Shot,Jump Shot,1,3,0,59,217,above_the_break_3
+1021000183,179,Rebound,Unknown,0,0,0,0,0,
+1021000183,180,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,181,"","",0,0,0,0,0,
+1021000183,182,Foul,Personal,0,0,0,0,0,
+1021000183,183,Jump Ball,"",0,0,0,0,0,
+1021000183,184,Foul,Shooting,0,0,0,0,0,
+1021000183,185,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,186,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,187,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,188,Turnover,Backcourt Turnover,0,0,0,0,0,
+1021000183,189,Missed Shot,Jump Shot,1,2,19,56,181,mid_range
+1021000183,190,Rebound,Unknown,0,0,0,0,0,
+1021000183,191,Missed Shot,Jump Shot,1,3,0,165,154,above_the_break_3
+1021000183,192,Rebound,Unknown,0,0,0,0,0,
+1021000183,193,Missed Shot,Jump Shot,1,2,14,-127,47,mid_range
+1021000183,194,Rebound,Unknown,0,0,0,0,0,
+1021000183,195,Made Shot,Jump Shot,1,2,9,-84,44,mid_range
+1021000183,196,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,197,Foul,Shooting,0,0,0,0,0,
+1021000183,198,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,199,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,200,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,201,Made Shot,Running Jump Shot,1,2,6,9,64,in_the_paint_non_ra
+1021000183,202,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,203,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,204,Rebound,Unknown,0,0,0,0,0,
+1021000183,205,Missed Shot,Jump Shot,1,3,0,-52,216,above_the_break_3
+1021000183,206,Rebound,Unknown,0,0,0,0,0,
+1021000183,207,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,208,Timeout,Regular,0,0,0,0,0,
+1021000183,209,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,210,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,211,"","",0,0,0,0,0,
+1021000183,212,Missed Shot,Jump Shot,1,2,18,-183,0,mid_range
+1021000183,213,Rebound,Unknown,0,0,0,0,0,
+1021000183,214,Foul,Shooting,0,0,0,0,0,
+1021000183,215,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,216,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,217,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,218,Rebound,Unknown,0,0,0,0,0,
+1021000183,219,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,220,Rebound,Unknown,0,0,0,0,0,
+1021000183,221,Foul,Personal,0,0,0,0,0,
+1021000183,222,Missed Shot,Jump Shot,1,2,12,47,113,mid_range
+1021000183,223,Rebound,Unknown,0,0,0,0,0,
+1021000183,224,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,225,"","",0,0,0,0,0,
+1021000183,226,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,227,Timeout,Regular,0,0,0,0,0,
+1021000183,228,Substitution,"",0,0,0,0,0,
+1021000183,229,Missed Shot,Jump Shot,1,2,13,127,14,mid_range
+1021000183,230,Rebound,Unknown,0,0,0,0,0,
+1021000183,231,Foul,Personal,0,0,0,0,0,
+1021000183,232,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,233,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,234,Rebound,Unknown,0,0,0,0,0,
+1021000183,235,Foul,Shooting,0,0,0,0,0,
+1021000183,236,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,237,Rebound,Normal Rebound,0,0,0,0,0,
+1021000183,238,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,239,Rebound,Unknown,0,0,0,0,0,
+1021000183,240,Turnover,Traveling,0,0,0,0,0,
+1021000183,241,Foul,Shooting,0,0,0,0,0,
+1021000183,242,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,243,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,244,Rebound,Unknown,0,0,0,0,0,
+1021000183,245,Foul,Personal,0,0,0,0,0,
+1021000183,246,Substitution,"",0,0,0,0,0,
+1021000183,247,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,248,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,249,Made Shot,Jump Shot,1,3,0,207,74,corner_3
+1021000183,250,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,251,"","",0,0,0,0,0,
+1021000183,252,Made Shot,Jump Shot,1,3,0,-141,160,above_the_break_3
+1021000183,253,Timeout,Regular,0,0,0,0,0,
+1021000183,254,Substitution,"",0,0,0,0,0,
+1021000183,255,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,256,"","",0,0,0,0,0,
+1021000183,257,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,258,Rebound,Unknown,0,0,0,0,0,
+1021000183,259,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,260,Foul,Shooting,0,0,0,0,0,
+1021000183,261,Substitution,"",0,0,0,0,0,
+1021000183,262,Substitution,"",0,0,0,0,0,
+1021000183,263,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1021000183,264,Rebound,Unknown,0,0,0,0,0,
+1021000183,265,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,266,"","",0,0,0,0,0,
+1021000183,267,Foul,Personal,0,0,0,0,0,
+1021000183,268,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,269,Rebound,Normal Rebound,0,0,0,0,0,
+1021000183,270,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,271,Made Shot,Jump Shot,1,3,0,29,214,above_the_break_3
+1021000183,272,Missed Shot,Jump Shot,1,3,40,56,400,above_the_break_3
+1021000183,273,Rebound,Unknown,0,0,0,0,0,
+1021000183,274,period,end,0,0,0,0,0,
+1021000183,275,period,start,0,0,0,0,0,
+1021000183,276,Made Shot,Jump Shot,1,2,19,67,183,mid_range
+1021000183,277,Missed Shot,Jump Shot,1,2,6,54,22,in_the_paint_non_ra
+1021000183,278,Rebound,Unknown,0,0,0,0,0,
+1021000183,279,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,280,Rebound,Unknown,0,0,0,0,0,
+1021000183,281,Missed Shot,Jump Shot,1,2,17,4,172,mid_range
+1021000183,282,Rebound,Unknown,0,0,0,0,0,
+1021000183,283,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,284,"","",0,0,0,0,0,
+1021000183,285,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,286,Rebound,Unknown,0,0,0,0,0,
+1021000183,287,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,288,Foul,Shooting,0,0,0,0,0,
+1021000183,289,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1021000183,290,Foul,Shooting,0,0,0,0,0,
+1021000183,291,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,292,Substitution,"",0,0,0,0,0,
+1021000183,293,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,294,Missed Shot,Jump Shot,1,2,5,-16,50,in_the_paint_non_ra
+1021000183,295,Rebound,Unknown,0,0,0,0,0,
+1021000183,296,Foul,Offensive,0,0,0,0,0,
+1021000183,297,Turnover,Foul,0,0,0,0,0,
+1021000183,298,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,299,Made Shot,Jump Shot,1,2,18,140,110,mid_range
+1021000183,300,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,301,"","",0,0,0,0,0,
+1021000183,302,Missed Shot,Jump Shot,1,2,6,56,20,in_the_paint_non_ra
+1021000183,303,Rebound,Unknown,0,0,0,0,0,
+1021000183,304,Missed Shot,Layup Shot,1,2,3,-27,17,restricted_area
+1021000183,305,Rebound,Unknown,0,0,0,0,0,
+1021000183,306,Missed Shot,Jump Shot,1,2,6,18,55,in_the_paint_non_ra
+1021000183,307,Rebound,Unknown,0,0,0,0,0,
+1021000183,308,Missed Shot,Jump Shot,1,3,0,-202,72,corner_3
+1021000183,309,Rebound,Unknown,0,0,0,0,0,
+1021000183,310,Timeout,Regular,0,0,0,0,0,
+1021000183,311,Made Shot,Jump Shot,1,2,18,29,173,mid_range
+1021000183,312,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,313,"","",0,2,0,0,0,
+1021000183,314,Rebound,Unknown,0,0,0,0,0,
+1021000183,315,Foul,Offensive,0,0,0,0,0,
+1021000183,316,Turnover,Foul,0,0,0,0,0,
+1021000183,317,Turnover,Bad Pass,0,0,0,0,0,
+1021000183,318,"","",0,0,0,0,0,
+1021000183,319,Made Shot,Jump Shot,1,2,4,13,33,restricted_area
+1021000183,320,Made Shot,Jump Shot,1,2,14,-15,137,mid_range
+1021000183,321,Missed Shot,Jump Shot,1,2,12,-108,41,mid_range
+1021000183,322,Rebound,Unknown,0,0,0,0,0,
+1021000183,323,Foul,Personal,0,0,0,0,0,
+1021000183,324,Substitution,"",0,0,0,0,0,
+1021000183,325,Substitution,"",0,0,0,0,0,
+1021000183,326,Turnover,Shot Clock Turnover,0,0,0,0,0,
+1021000183,327,Missed Shot,Jump Shot,1,2,7,56,37,in_the_paint_non_ra
+1021000183,328,Rebound,Unknown,0,0,0,0,0,
+1021000183,329,Missed Shot,Jump Shot,1,2,14,135,0,mid_range
+1021000183,330,Rebound,Unknown,0,0,0,0,0,
+1021000183,331,Missed Shot,Jump Shot,1,2,19,108,159,mid_range
+1021000183,332,Rebound,Unknown,0,0,0,0,0,
+1021000183,333,Made Shot,Turnaround Jump Shot,1,2,6,53,28,in_the_paint_non_ra
+1021000183,334,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,335,"","",0,2,0,0,0,
+1021000183,336,Rebound,Unknown,0,0,0,0,0,
+1021000183,337,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,338,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,339,Missed Shot,Jump Shot,1,3,0,174,142,above_the_break_3
+1021000183,340,Rebound,Unknown,0,0,0,0,0,
+1021000183,341,Missed Shot,Layup Shot,1,2,0,0,0,
+1021000183,342,"","",0,2,0,0,0,
+1021000183,343,Rebound,Unknown,0,0,0,0,0,
+1021000183,344,Foul,Shooting,0,0,0,0,0,
+1021000183,345,Timeout,Official,0,0,0,0,0,
+1021000183,346,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,347,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,348,Made Shot,Jump Shot,1,3,0,146,157,above_the_break_3
+1021000183,349,Turnover,Traveling,0,0,0,0,0,
+1021000183,350,Made Shot,Jump Shot,1,2,19,154,107,mid_range
+1021000183,351,Foul,Shooting,0,0,0,0,0,
+1021000183,352,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1021000183,353,Missed Shot,Jump Shot,1,2,6,54,31,in_the_paint_non_ra
+1021000183,354,Rebound,Unknown,0,0,0,0,0,
+1021000183,355,Foul,Shooting,0,0,0,0,0,
+1021000183,356,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,357,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,358,Foul,Shooting,0,0,0,0,0,
+1021000183,359,Timeout,Short,0,0,0,0,0,
+1021000183,360,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,361,Rebound,Normal Rebound,0,0,0,0,0,
+1021000183,362,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,363,Timeout,Short,0,0,0,0,0,
+1021000183,364,Foul,Personal,0,0,0,0,0,
+1021000183,365,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,366,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,367,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,368,Foul,Personal,0,0,0,0,0,
+1021000183,369,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021000183,370,Rebound,Normal Rebound,0,0,0,0,0,
+1021000183,371,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021000183,372,Timeout,Short,0,0,0,0,0,
+1021000183,373,Missed Shot,Jump Shot,1,3,0,31,217,above_the_break_3
+1021000183,374,Rebound,Unknown,0,0,0,0,0,
+1021000183,375,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,376,Made Shot,Layup Shot,1,2,0,0,0,
+1021000183,377,period,end,0,0,0,0,0,
+1021200142,0,period,start,0,0,0,0,0,
+1021200142,1,Jump Ball,"",0,0,0,0,0,
+1021200142,2,Made Shot,Layup Shot,1,2,3,23,-14,restricted_area
+1021200142,3,Foul,Personal,0,0,0,0,0,
+1021200142,4,Made Shot,Jump Shot,1,2,17,-166,-24,mid_range
+1021200142,5,Made Shot,Jump Shot,1,2,14,-5,143,mid_range
+1021200142,6,Missed Shot,Layup Shot,1,2,3,-5,28,restricted_area
+1021200142,7,Rebound,Unknown,0,0,0,0,0,
+1021200142,8,Missed Shot,Jump Shot,1,3,0,119,179,above_the_break_3
+1021200142,9,Rebound,Unknown,0,0,0,0,0,
+1021200142,10,Made Shot,Layup Shot,1,2,3,7,-25,restricted_area
+1021200142,11,Made Shot,Jump Shot,1,3,0,225,-19,corner_3
+1021200142,12,Missed Shot,Jump Shot,1,3,0,-155,167,above_the_break_3
+1021200142,13,"","",0,3,0,0,0,
+1021200142,14,Rebound,Unknown,0,0,0,0,0,
+1021200142,15,Missed Shot,Jump Shot,1,3,0,146,164,above_the_break_3
+1021200142,16,Rebound,Unknown,0,0,0,0,0,
+1021200142,17,Made Shot,Turnaround Jump Shot,1,2,12,-111,37,mid_range
+1021200142,18,Made Shot,Driving Finger Roll Layup Shot,1,2,2,1,19,restricted_area
+1021200142,19,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,20,"","",0,0,0,0,0,
+1021200142,21,Missed Shot,Jump Shot,1,3,0,-10,222,above_the_break_3
+1021200142,22,Rebound,Unknown,0,0,0,0,0,
+1021200142,23,Made Shot,Jump Shot,1,2,18,119,140,mid_range
+1021200142,24,Missed Shot,Layup Shot,1,2,2,15,-6,restricted_area
+1021200142,25,Rebound,Unknown,0,0,0,0,0,
+1021200142,26,Made Shot,Jump Bank Shot,1,2,5,-45,12,in_the_paint_non_ra
+1021200142,27,Missed Shot,Layup Shot,1,2,3,-26,0,restricted_area
+1021200142,28,Rebound,Unknown,0,0,0,0,0,
+1021200142,29,Turnover,Shot Clock Turnover,0,0,0,0,0,
+1021200142,30,Foul,Offensive Charge,0,0,0,0,0,
+1021200142,31,Turnover,Foul,0,0,0,0,0,
+1021200142,32,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,33,Timeout,Official,0,0,0,0,0,
+1021200142,34,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,35,"","",0,0,0,0,0,
+1021200142,36,Substitution,"",0,0,0,0,0,
+1021200142,37,Made Shot,Jump Shot,1,3,0,157,142,above_the_break_3
+1021200142,38,Foul,Shooting,0,0,0,0,0,
+1021200142,39,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,40,Substitution,"",0,0,0,0,0,
+1021200142,41,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,42,Rebound,Unknown,0,0,0,0,0,
+1021200142,43,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,44,"","",0,0,0,0,0,
+1021200142,45,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,46,Foul,Shooting Block,0,0,0,0,0,
+1021200142,47,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,48,Substitution,"",0,0,0,0,0,
+1021200142,49,Substitution,"",0,0,0,0,0,
+1021200142,50,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,51,Foul,Shooting,0,0,0,0,0,
+1021200142,52,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,53,Rebound,Normal Rebound,0,0,0,0,0,
+1021200142,54,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,55,Missed Shot,Jump Shot,1,3,0,-109,194,above_the_break_3
+1021200142,56,Rebound,Unknown,0,0,0,0,0,
+1021200142,57,Turnover,Traveling,0,0,0,0,0,
+1021200142,58,Made Shot,Hook Bank Shot,1,2,3,-27,-5,restricted_area
+1021200142,59,Made Shot,Jump Shot,1,3,0,-221,-19,corner_3
+1021200142,60,Made Shot,Jump Shot,1,3,0,214,53,corner_3
+1021200142,61,Missed Shot,Jump Shot,1,3,0,-220,-11,corner_3
+1021200142,62,Rebound,Unknown,0,0,0,0,0,
+1021200142,63,Foul,Personal,0,0,0,0,0,
+1021200142,64,Substitution,"",0,0,0,0,0,
+1021200142,65,Missed Shot,Jump Shot,1,2,16,102,127,mid_range
+1021200142,66,Rebound,Unknown,0,0,0,0,0,
+1021200142,67,Made Shot,Jump Shot,1,3,0,-209,4,corner_3
+1021200142,68,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,69,"","",0,0,0,0,0,
+1021200142,70,Foul,Shooting,0,0,0,0,0,
+1021200142,71,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,72,Substitution,"",0,0,0,0,0,
+1021200142,73,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,74,Missed Shot,Jump Shot,1,2,15,-146,-22,mid_range
+1021200142,75,Rebound,Unknown,0,0,0,0,0,
+1021200142,76,Missed Shot,Jump Shot,1,2,11,-114,3,mid_range
+1021200142,77,Rebound,Unknown,0,0,0,0,0,
+1021200142,78,period,end,0,0,0,0,0,
+1021200142,79,period,start,0,0,0,0,0,
+1021200142,80,Missed Shot,Jump Shot,1,2,10,102,-5,mid_range
+1021200142,81,Rebound,Unknown,0,0,0,0,0,
+1021200142,82,Missed Shot,Layup Shot,1,2,1,-4,9,restricted_area
+1021200142,83,"","",0,2,0,0,0,
+1021200142,84,Rebound,Unknown,0,0,0,0,0,
+1021200142,85,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,86,Made Shot,Jump Shot,1,2,3,-32,-10,restricted_area
+1021200142,87,Missed Shot,Layup Shot,1,2,3,26,-11,restricted_area
+1021200142,88,Rebound,Unknown,0,0,0,0,0,
+1021200142,89,Foul,Shooting,0,0,0,0,0,
+1021200142,90,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,91,Rebound,Normal Rebound,0,0,0,0,0,
+1021200142,92,Substitution,"",0,0,0,0,0,
+1021200142,93,Substitution,"",0,0,0,0,0,
+1021200142,94,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,95,Foul,Personal,0,0,0,0,0,
+1021200142,96,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,97,"","",0,0,0,0,0,
+1021200142,98,Missed Shot,Jump Shot,1,2,18,-5,183,mid_range
+1021200142,99,Rebound,Unknown,0,0,0,0,0,
+1021200142,100,Made Shot,Jump Shot,1,3,24,-235,9,corner_3
+1021200142,101,Missed Shot,Layup Shot,1,2,2,-5,15,restricted_area
+1021200142,102,Rebound,Unknown,0,0,0,0,0,
+1021200142,103,Made Shot,Pullup Jump shot,1,2,9,-89,-11,mid_range
+1021200142,104,Made Shot,Jump Shot,1,3,0,162,146,above_the_break_3
+1021200142,105,Missed Shot,Jump Shot,1,3,0,215,-6,corner_3
+1021200142,106,Rebound,Unknown,0,0,0,0,0,
+1021200142,107,Made Shot,Jump Shot,1,3,0,144,176,above_the_break_3
+1021200142,108,Made Shot,Turnaround Jump Shot,1,2,13,-131,-30,mid_range
+1021200142,109,Missed Shot,Jump Shot,1,2,18,-182,-14,mid_range
+1021200142,110,Rebound,Unknown,0,0,0,0,0,
+1021200142,111,Foul,Personal Take,0,0,0,0,0,
+1021200142,112,Timeout,Regular,0,0,0,0,0,
+1021200142,113,Substitution,"",0,0,0,0,0,
+1021200142,114,Substitution,"",0,0,0,0,0,
+1021200142,115,Substitution,"",0,0,0,0,0,
+1021200142,116,Missed Shot,Jump Shot,1,2,13,-56,115,mid_range
+1021200142,117,Rebound,Unknown,0,0,0,0,0,
+1021200142,118,Substitution,"",0,0,0,0,0,
+1021200142,119,Foul,Personal,0,0,0,0,0,
+1021200142,120,Made Shot,Jump Shot,1,3,0,220,25,corner_3
+1021200142,121,Made Shot,Jump Shot,1,2,17,53,157,mid_range
+1021200142,122,Made Shot,Hook Shot,1,2,4,9,41,in_the_paint_non_ra
+1021200142,123,Missed Shot,Jump Shot,1,2,15,-38,148,mid_range
+1021200142,124,Rebound,Unknown,0,0,0,0,0,
+1021200142,125,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,126,"","",0,0,0,0,0,
+1021200142,127,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,128,Substitution,"",0,0,0,0,0,
+1021200142,129,Substitution,"",0,0,0,0,0,
+1021200142,130,Substitution,"",0,0,0,0,0,
+1021200142,131,Missed Shot,Jump Shot,1,3,0,-218,-17,corner_3
+1021200142,132,Rebound,Unknown,0,0,0,0,0,
+1021200142,133,Foul,Personal Take,0,0,0,0,0,
+1021200142,134,Timeout,Regular,0,0,0,0,0,
+1021200142,135,Substitution,"",0,0,0,0,0,
+1021200142,136,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,137,"","",0,0,0,0,0,
+1021200142,138,Made Shot,Layup Shot,1,2,2,15,-3,restricted_area
+1021200142,139,Substitution,"",0,0,0,0,0,
+1021200142,140,Made Shot,Layup Shot,1,2,1,9,-6,restricted_area
+1021200142,141,Made Shot,Jump Shot,1,3,0,-144,160,above_the_break_3
+1021200142,142,Made Shot,Jump Shot,1,3,0,217,-14,corner_3
+1021200142,143,Made Shot,Driving Finger Roll Layup Shot,1,2,2,21,-6,restricted_area
+1021200142,144,Made Shot,Jump Shot,1,3,0,-212,-10,corner_3
+1021200142,145,Made Shot,Jump Shot,1,3,0,201,63,corner_3
+1021200142,146,Missed Shot,Jump Shot,1,3,0,-226,-2,corner_3
+1021200142,147,Rebound,Unknown,0,0,0,0,0,
+1021200142,148,period,end,0,0,0,0,0,
+1021200142,149,period,start,0,0,0,0,0,
+1021200142,150,Missed Shot,Jump Shot,1,2,3,32,0,restricted_area
+1021200142,151,Rebound,Unknown,0,0,0,0,0,
+1021200142,152,Violation,Kicked Ball,0,0,0,0,0,
+1021200142,153,Missed Shot,Jump Shot,1,2,17,136,102,mid_range
+1021200142,154,Rebound,Unknown,0,0,0,0,0,
+1021200142,155,Foul,Personal,0,0,0,0,0,
+1021200142,156,Made Shot,Jump Shot,1,3,0,17,214,above_the_break_3
+1021200142,157,Missed Shot,Jump Shot,1,2,4,36,4,restricted_area
+1021200142,158,"","",0,2,0,0,0,
+1021200142,159,Rebound,Unknown,0,0,0,0,0,
+1021200142,160,Missed Shot,Jump Shot,1,3,0,53,213,above_the_break_3
+1021200142,161,Rebound,Unknown,0,0,0,0,0,
+1021200142,162,Missed Shot,Jump Shot,1,2,9,-82,47,mid_range
+1021200142,163,"","",0,2,0,0,0,
+1021200142,164,Rebound,Unknown,0,0,0,0,0,
+1021200142,165,Made Shot,Jump Shot,1,2,9,31,86,mid_range
+1021200142,166,Made Shot,Driving Finger Roll Layup Shot,1,2,2,-10,-14,restricted_area
+1021200142,167,Foul,Personal,0,0,0,0,0,
+1021200142,168,Violation,Delay Of Game,0,0,0,0,0,
+1021200142,169,Made Shot,Driving Finger Roll Layup Shot,1,2,2,7,-14,restricted_area
+1021200142,170,Foul,Personal,0,0,0,0,0,
+1021200142,171,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,172,"","",0,0,0,0,0,
+1021200142,173,Foul,Shooting,0,0,0,0,0,
+1021200142,174,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,175,Substitution,"",0,0,0,0,0,
+1021200142,176,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,177,Rebound,Unknown,0,0,0,0,0,
+1021200142,178,Missed Shot,Layup Shot,1,2,3,13,23,restricted_area
+1021200142,179,Rebound,Unknown,0,0,0,0,0,
+1021200142,180,Turnover,Poss Lost Ball Turnover,0,0,0,0,0,
+1021200142,181,Made Shot,Jump Shot,1,3,0,-221,-27,corner_3
+1021200142,182,Missed Shot,Jump Shot,1,2,4,42,-2,in_the_paint_non_ra
+1021200142,183,"","",0,2,0,0,0,
+1021200142,184,Rebound,Unknown,0,0,0,0,0,
+1021200142,185,Foul,Personal Take,0,0,0,0,0,
+1021200142,186,Substitution,"",0,0,0,0,0,
+1021200142,187,Substitution,"",0,0,0,0,0,
+1021200142,188,Substitution,"",0,0,0,0,0,
+1021200142,189,Foul,Personal,0,0,0,0,0,
+1021200142,190,Made Shot,Jump Bank Shot,1,2,5,-48,-8,in_the_paint_non_ra
+1021200142,191,Made Shot,Layup Shot,1,2,3,28,-8,restricted_area
+1021200142,192,Missed Shot,Jump Shot,1,2,6,-45,39,in_the_paint_non_ra
+1021200142,193,Rebound,Unknown,0,0,0,0,0,
+1021200142,194,Missed Shot,Jump Shot,1,2,9,-86,19,mid_range
+1021200142,195,Rebound,Unknown,0,0,0,0,0,
+1021200142,196,Made Shot,Layup Shot,1,2,3,23,-16,restricted_area
+1021200142,197,Foul,Shooting,0,0,0,0,0,
+1021200142,198,Timeout,Official,0,0,0,0,0,
+1021200142,199,Substitution,"",0,0,0,0,0,
+1021200142,200,Substitution,"",0,0,0,0,0,
+1021200142,201,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1021200142,202,Missed Shot,Jump Shot,1,2,13,132,-16,mid_range
+1021200142,203,Rebound,Unknown,0,0,0,0,0,
+1021200142,204,Missed Shot,Jump Shot,1,2,4,-30,-25,restricted_area
+1021200142,205,Rebound,Unknown,0,0,0,0,0,
+1021200142,206,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,207,"","",0,0,0,0,0,
+1021200142,208,Made Shot,Layup Shot,1,2,1,-11,-2,restricted_area
+1021200142,209,Timeout,Short,0,0,0,0,0,
+1021200142,210,Substitution,"",0,0,0,0,0,
+1021200142,211,Missed Shot,Jump Shot,1,2,16,-111,112,mid_range
+1021200142,212,Rebound,Unknown,0,0,0,0,0,
+1021200142,213,Foul,Shooting,0,0,0,0,0,
+1021200142,214,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,215,Rebound,Normal Rebound,0,0,0,0,0,
+1021200142,216,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,217,Foul,Personal Block,0,0,0,0,0,
+1021200142,218,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,219,Rebound,Normal Rebound,0,0,0,0,0,
+1021200142,220,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,221,Missed Shot,Jump Shot,1,2,7,-10,74,in_the_paint_non_ra
+1021200142,222,Rebound,Unknown,0,0,0,0,0,
+1021200142,223,Missed Shot,Jump Shot,1,2,3,-30,11,restricted_area
+1021200142,224,Rebound,Unknown,0,0,0,0,0,
+1021200142,225,Made Shot,Tip Shot,1,2,4,-4,-36,restricted_area
+1021200142,226,Turnover,Lost Ball,0,0,0,0,0,
+1021200142,227,"","",0,0,0,0,0,
+1021200142,228,Made Shot,Layup Shot,1,2,3,-26,-14,restricted_area
+1021200142,229,Missed Shot,Jump Shot,1,2,15,-153,-16,mid_range
+1021200142,230,Rebound,Unknown,0,0,0,0,0,
+1021200142,231,Made Shot,Layup Shot,1,2,3,-21,-17,restricted_area
+1021200142,232,Foul,Shooting,0,0,0,0,0,
+1021200142,233,Substitution,"",0,0,0,0,0,
+1021200142,234,Substitution,"",0,0,0,0,0,
+1021200142,235,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1021200142,236,Rebound,Unknown,0,0,0,0,0,
+1021200142,237,Made Shot,Hook Shot,1,2,3,29,-5,restricted_area
+1021200142,238,Foul,Shooting,0,0,0,0,0,
+1021200142,239,Substitution,"",0,0,0,0,0,
+1021200142,240,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1021200142,241,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,242,Substitution,"",0,0,0,0,0,
+1021200142,243,Made Shot,Jump Shot,1,2,17,-174,-14,mid_range
+1021200142,244,Made Shot,Running Jump Shot,1,2,15,-95,119,mid_range
+1021200142,245,Foul,Shooting,0,0,0,0,0,
+1021200142,246,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,247,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,248,Missed Shot,Jump Shot,1,2,18,179,-14,mid_range
+1021200142,249,Rebound,Unknown,0,0,0,0,0,
+1021200142,250,Made Shot,Jump Shot,1,3,0,-217,-11,corner_3
+1021200142,251,Missed Shot,Jump Shot,1,2,17,116,129,mid_range
+1021200142,252,Rebound,Unknown,0,0,0,0,0,
+1021200142,253,period,end,0,0,0,0,0,
+1021200142,254,period,start,0,0,0,0,0,
+1021200142,255,Made Shot,Jump Shot,1,2,15,13,154,mid_range
+1021200142,256,Made Shot,Layup Shot,1,2,2,-23,-3,restricted_area
+1021200142,257,Missed Shot,Jump Shot,1,2,12,116,-3,mid_range
+1021200142,258,Rebound,Unknown,0,0,0,0,0,
+1021200142,259,Jump Ball,"",0,0,0,0,0,
+1021200142,260,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,261,"","",0,0,0,0,0,
+1021200142,262,Made Shot,Layup Shot,1,2,2,15,-19,restricted_area
+1021200142,263,Missed Shot,Jump Shot,1,2,5,51,-8,in_the_paint_non_ra
+1021200142,264,Rebound,Unknown,0,0,0,0,0,
+1021200142,265,Made Shot,Jump Shot,1,2,18,-177,-16,mid_range
+1021200142,266,Turnover,Lost Ball,0,0,0,0,0,
+1021200142,267,"","",0,0,0,0,0,
+1021200142,268,Missed Shot,Jump Shot,1,2,3,-21,-24,restricted_area
+1021200142,269,Rebound,Unknown,0,0,0,0,0,
+1021200142,270,Made Shot,Jump Shot,1,3,0,-221,-24,corner_3
+1021200142,271,Missed Shot,Jump Shot,1,3,0,-179,132,above_the_break_3
+1021200142,272,Rebound,Unknown,0,0,0,0,0,
+1021200142,273,Made Shot,Driving Finger Roll Layup Shot,1,2,1,0,14,restricted_area
+1021200142,274,Timeout,Regular,0,0,0,0,0,
+1021200142,275,Substitution,"",0,0,0,0,0,
+1021200142,276,Substitution,"",0,0,0,0,0,
+1021200142,277,Substitution,"",0,0,0,0,0,
+1021200142,278,Substitution,"",0,0,0,0,0,
+1021200142,279,Foul,Offensive,0,0,0,0,0,
+1021200142,280,Turnover,Foul,0,0,0,0,0,
+1021200142,281,Missed Shot,Jump Shot,1,2,12,-117,22,mid_range
+1021200142,282,Rebound,Unknown,0,0,0,0,0,
+1021200142,283,Foul,Personal Take,0,0,0,0,0,
+1021200142,284,Missed Shot,Jump Shot,1,2,4,39,12,in_the_paint_non_ra
+1021200142,285,"","",0,2,0,0,0,
+1021200142,286,Rebound,Unknown,0,0,0,0,0,
+1021200142,287,Made Shot,Pullup Jump shot,1,2,15,154,-10,mid_range
+1021200142,288,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,289,"","",0,0,0,0,0,
+1021200142,290,Foul,Personal Take,0,0,0,0,0,
+1021200142,291,Made Shot,Layup Shot,1,2,1,-11,-10,restricted_area
+1021200142,292,Missed Shot,Jump Shot,1,3,0,53,219,above_the_break_3
+1021200142,293,Rebound,Unknown,0,0,0,0,0,
+1021200142,294,Missed Shot,Jump Shot,1,2,18,2,183,mid_range
+1021200142,295,Rebound,Unknown,0,0,0,0,0,
+1021200142,296,Made Shot,Hook Shot,1,2,1,13,-2,restricted_area
+1021200142,297,Missed Shot,Jump Shot,1,2,9,-89,-8,mid_range
+1021200142,298,Rebound,Unknown,0,0,0,0,0,
+1021200142,299,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,300,"","",0,0,0,0,0,
+1021200142,301,Missed Shot,Jump Shot,1,3,0,-62,213,above_the_break_3
+1021200142,302,Rebound,Unknown,0,0,0,0,0,
+1021200142,303,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,304,"","",0,0,0,0,0,
+1021200142,305,Missed Shot,Layup Shot,1,2,1,9,-8,restricted_area
+1021200142,306,Rebound,Unknown,0,0,0,0,0,
+1021200142,307,Made Shot,Layup Shot,1,2,3,-21,-16,restricted_area
+1021200142,308,Timeout,Regular,0,0,0,0,0,
+1021200142,309,Substitution,"",0,0,0,0,0,
+1021200142,310,Substitution,"",0,0,0,0,0,
+1021200142,311,Substitution,"",0,0,0,0,0,
+1021200142,312,Missed Shot,Jump Shot,1,2,15,152,-11,mid_range
+1021200142,313,Rebound,Unknown,0,0,0,0,0,
+1021200142,314,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,315,Missed Shot,Jump Shot,1,2,17,62,160,mid_range
+1021200142,316,Rebound,Unknown,0,0,0,0,0,
+1021200142,317,Foul,Shooting,0,0,0,0,0,
+1021200142,318,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1021200142,319,Substitution,"",0,0,0,0,0,
+1021200142,320,Substitution,"",0,0,0,0,0,
+1021200142,321,Substitution,"",0,0,0,0,0,
+1021200142,322,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1021200142,323,Foul,Personal,0,0,0,0,0,
+1021200142,324,Substitution,"",0,0,0,0,0,
+1021200142,325,Substitution,"",0,0,0,0,0,
+1021200142,326,Substitution,"",0,0,0,0,0,
+1021200142,327,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,328,"","",0,0,0,0,0,
+1021200142,329,Made Shot,Step Back Jump shot,1,2,14,-122,67,mid_range
+1021200142,330,Turnover,Bad Pass,0,0,0,0,0,
+1021200142,331,"","",0,0,0,0,0,
+1021200142,332,Turnover,Lost Ball,0,0,0,0,0,
+1021200142,333,"","",0,0,0,0,0,
+1021200142,334,Foul,Personal,0,0,0,0,0,
+1021200142,335,Substitution,"",0,0,0,0,0,
+1021200142,336,Made Shot,Pullup Jump shot,1,2,15,81,121,mid_range
+1021200142,337,Missed Shot,Layup Shot,1,2,1,9,-11,restricted_area
+1021200142,338,Rebound,Unknown,0,0,0,0,0,
+1021200142,339,Missed Shot,Jump Shot,1,2,13,127,-24,mid_range
+1021200142,340,Rebound,Unknown,0,0,0,0,0,
+1021200142,341,Missed Shot,Jump Shot,1,2,6,-27,56,in_the_paint_non_ra
+1021200142,342,"","",0,2,0,0,0,
+1021200142,343,Rebound,Unknown,0,0,0,0,0,
+1021200142,344,Made Shot,Layup Shot,1,2,2,15,-6,restricted_area
+1021200142,345,Turnover,Inbound Turnover,0,0,0,0,0,
+1021200142,346,Missed Shot,Jump Shot,1,2,3,31,-16,restricted_area
+1021200142,347,Rebound,Unknown,0,0,0,0,0,
+1021200142,348,period,end,0,0,0,0,0,
+1022600241,0,period,start,0,0,0,0,0,
+1022600241,1,Jump Ball,"",0,0,0,0,0,
+1022600241,2,Made Shot,Turnaround Hook Shot,1,2,4,-15,36,restricted_area
+1022600241,3,Made Shot,Driving Layup Shot,1,2,4,33,21,restricted_area
+1022600241,4,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,5,"","",0,0,0,0,0,
+1022600241,6,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,7,"","",0,0,0,0,0,
+1022600241,8,Missed Shot,Running Finger Roll Layup Shot,1,2,2,5,22,restricted_area
+1022600241,9,Rebound,Unknown,0,0,0,0,0,
+1022600241,10,Missed Shot,Pullup Jump shot,1,2,12,12,123,mid_range
+1022600241,11,Rebound,Unknown,0,0,0,0,0,
+1022600241,12,Missed Shot,Jump Shot,1,3,24,-95,222,above_the_break_3
+1022600241,13,Rebound,Unknown,0,0,0,0,0,
+1022600241,14,Made Shot,Driving Layup Shot,1,2,1,7,6,restricted_area
+1022600241,15,Made Shot,Cutting Layup Shot,1,2,3,26,14,restricted_area
+1022600241,16,Missed Shot,Jump Shot,1,3,24,79,230,above_the_break_3
+1022600241,17,Rebound,Unknown,0,0,0,0,0,
+1022600241,18,Made Shot,Pullup Jump shot,1,3,25,-73,243,above_the_break_3
+1022600241,19,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,20,"","",0,0,0,0,0,
+1022600241,21,Made Shot,Running Pull-Up Jump Shot,1,2,5,12,47,in_the_paint_non_ra
+1022600241,22,Made Shot,Step Back Jump shot,1,2,10,-102,18,mid_range
+1022600241,23,Made Shot,Jump Shot,1,3,25,-26,248,above_the_break_3
+1022600241,24,Missed Shot,Jump Shot,1,3,25,163,185,above_the_break_3
+1022600241,25,Rebound,Unknown,0,0,0,0,0,
+1022600241,26,Missed Shot,Running Pull-Up Jump Shot,1,3,0,74,223,above_the_break_3
+1022600241,27,Rebound,Unknown,0,0,0,0,0,
+1022600241,28,Made Shot,Turnaround Fadeaway shot,1,2,9,-77,39,mid_range
+1022600241,29,Foul,Shooting,0,0,0,0,0,
+1022600241,30,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,31,Substitution,"",0,0,0,0,0,
+1022600241,32,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,33,Rebound,Unknown,0,0,0,0,0,
+1022600241,34,Made Shot,Pullup Jump shot,1,2,19,187,7,mid_range
+1022600241,35,Foul,Offensive,0,0,0,0,0,
+1022600241,36,Turnover,Offensive Foul Turnover,0,0,0,0,0,
+1022600241,37,Timeout,Official,0,0,0,0,0,
+1022600241,38,Substitution,"",0,0,0,0,0,
+1022600241,39,Made Shot,Driving Layup Shot,1,2,4,-36,15,restricted_area
+1022600241,40,Missed Shot,Jump Shot,1,3,0,-210,77,corner_3
+1022600241,41,Rebound,Unknown,0,0,0,0,0,
+1022600241,42,Made Shot,Tip Layup Shot,1,2,2,-16,17,restricted_area
+1022600241,43,Missed Shot,Jump Shot,1,3,24,79,226,above_the_break_3
+1022600241,44,Rebound,Unknown,0,0,0,0,0,
+1022600241,45,Missed Shot,Running Pull-Up Jump Shot,1,2,13,1,126,mid_range
+1022600241,46,Rebound,Unknown,0,0,0,0,0,
+1022600241,47,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,48,"","",0,0,0,0,0,
+1022600241,49,Made Shot,Pullup Jump shot,1,2,16,6,164,mid_range
+1022600241,50,Made Shot,Turnaround Fadeaway shot,1,2,10,-82,55,mid_range
+1022600241,51,Missed Shot,Driving Finger Roll Layup Shot,1,2,3,30,7,restricted_area
+1022600241,52,Rebound,Unknown,0,0,0,0,0,
+1022600241,53,Missed Shot,Cutting Layup Shot,1,2,3,-32,13,restricted_area
+1022600241,54,Rebound,Unknown,0,0,0,0,0,
+1022600241,55,Missed Shot,Running Pull-Up Jump Shot,1,2,17,11,168,mid_range
+1022600241,56,Rebound,Unknown,0,0,0,0,0,
+1022600241,57,Substitution,"",0,0,0,0,0,
+1022600241,58,Substitution,"",0,0,0,0,0,
+1022600241,59,Substitution,"",0,0,0,0,0,
+1022600241,60,Substitution,"",0,0,0,0,0,
+1022600241,61,Substitution,"",0,0,0,0,0,
+1022600241,62,Made Shot,Driving Layup Shot,1,2,5,-1,52,in_the_paint_non_ra
+1022600241,63,Made Shot,Jump Shot,1,3,0,-217,66,corner_3
+1022600241,64,Missed Shot,Pullup Jump shot,1,2,17,-85,149,mid_range
+1022600241,65,Rebound,Unknown,0,0,0,0,0,
+1022600241,66,Missed Shot,Driving Floating Jump Shot,1,2,7,-65,9,in_the_paint_non_ra
+1022600241,67,Rebound,Unknown,0,0,0,0,0,
+1022600241,68,Substitution,"",0,0,0,0,0,
+1022600241,69,Substitution,"",0,0,0,0,0,
+1022600241,70,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,71,"","",0,0,0,0,0,
+1022600241,72,Foul,Shooting,0,0,0,0,0,
+1022600241,73,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,74,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,75,Missed Shot,Jump Shot,1,3,26,56,249,above_the_break_3
+1022600241,76,Rebound,Unknown,0,0,0,0,0,
+1022600241,77,Made Shot,Layup Shot,1,2,1,7,10,restricted_area
+1022600241,78,Missed Shot,Jump Shot,1,3,25,139,206,above_the_break_3
+1022600241,79,Rebound,Unknown,0,0,0,0,0,
+1022600241,80,Substitution,"",0,0,0,0,0,
+1022600241,81,Made Shot,Driving Floating Bank Jump Shot,1,2,6,46,31,in_the_paint_non_ra
+1022600241,82,Turnover,Traveling,0,0,0,0,0,
+1022600241,83,Missed Shot,Driving Floating Jump Shot,1,2,13,-116,52,mid_range
+1022600241,84,"","",0,2,0,0,0,
+1022600241,85,Rebound,Unknown,0,0,0,0,0,
+1022600241,86,Made Shot,Putback Layup Shot,1,2,3,-5,33,restricted_area
+1022600241,87,period,end,0,0,0,0,0,
+1022600241,88,period,start,0,0,0,0,0,
+1022600241,89,Made Shot,Driving Layup Shot,1,2,3,-23,16,restricted_area
+1022600241,90,Turnover,Traveling,0,0,0,0,0,
+1022600241,91,Missed Shot,Jump Shot,1,2,12,48,112,mid_range
+1022600241,92,Rebound,Unknown,0,0,0,0,0,
+1022600241,93,Missed Shot,Jump Shot,1,3,0,-9,234,above_the_break_3
+1022600241,94,Rebound,Unknown,0,0,0,0,0,
+1022600241,95,Made Shot,Running Layup Shot,1,2,3,-28,16,restricted_area
+1022600241,96,Timeout,Regular,0,0,0,0,0,
+1022600241,97,Substitution,"",0,0,0,0,0,
+1022600241,98,Substitution,"",0,0,0,0,0,
+1022600241,99,Substitution,"",0,0,0,0,0,
+1022600241,100,Missed Shot,Pullup Jump shot,1,2,17,4,174,mid_range
+1022600241,101,Rebound,Unknown,0,0,0,0,0,
+1022600241,102,Made Shot,Jump Shot,1,2,14,133,55,mid_range
+1022600241,103,Made Shot,Jump Shot,1,2,20,8,197,mid_range
+1022600241,104,Foul,Shooting,0,0,0,0,0,
+1022600241,105,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1022600241,106,Made Shot,Pullup Jump shot,1,2,15,-123,85,mid_range
+1022600241,107,Made Shot,Jump Shot,1,3,25,-90,238,above_the_break_3
+1022600241,108,Substitution,"",0,0,0,0,0,
+1022600241,109,Substitution,"",0,0,0,0,0,
+1022600241,110,Substitution,"",0,0,0,0,0,
+1022600241,111,Substitution,"",0,0,0,0,0,
+1022600241,112,Turnover,Lost Ball,0,0,0,0,0,
+1022600241,113,"","",0,0,0,0,0,
+1022600241,114,Missed Shot,Running Jump Shot,1,3,24,177,164,above_the_break_3
+1022600241,115,Rebound,Unknown,0,0,0,0,0,
+1022600241,116,Missed Shot,Running Layup Shot,1,2,5,9,52,in_the_paint_non_ra
+1022600241,117,Rebound,Unknown,0,0,0,0,0,
+1022600241,118,Made Shot,Driving Reverse Layup Shot,1,2,2,-12,11,restricted_area
+1022600241,119,Made Shot,Jump Shot,1,2,14,140,-7,mid_range
+1022600241,120,Missed Shot,Jump Shot,1,3,0,140,186,above_the_break_3
+1022600241,121,Rebound,Unknown,0,0,0,0,0,
+1022600241,122,Turnover,Out of Bounds Lost Ball Turnover,0,0,0,0,0,
+1022600241,123,Missed Shot,Jump Shot,1,3,24,50,233,above_the_break_3
+1022600241,124,Rebound,Unknown,0,0,0,0,0,
+1022600241,125,Missed Shot,Running Pull-Up Jump Shot,1,3,25,188,161,above_the_break_3
+1022600241,126,Rebound,Unknown,0,0,0,0,0,
+1022600241,127,Missed Shot,Jump Shot,1,3,0,-164,156,above_the_break_3
+1022600241,128,Rebound,Unknown,0,0,0,0,0,
+1022600241,129,Made Shot,Jump Shot,1,3,0,186,143,above_the_break_3
+1022600241,130,Missed Shot,Step Back Jump shot,1,3,0,-88,215,above_the_break_3
+1022600241,131,Rebound,Unknown,0,0,0,0,0,
+1022600241,132,Jump Ball,"",0,0,0,0,0,
+1022600241,133,Made Shot,Driving Floating Jump Shot,1,2,13,0,128,mid_range
+1022600241,134,Missed Shot,Floating Jump shot,1,2,6,2,62,in_the_paint_non_ra
+1022600241,135,Rebound,Unknown,0,0,0,0,0,
+1022600241,136,Missed Shot,Tip Layup Shot,1,2,1,0,-6,restricted_area
+1022600241,137,Rebound,Unknown,0,0,0,0,0,
+1022600241,138,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,139,"","",0,0,0,0,0,
+1022600241,140,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,141,"","",0,0,0,0,0,
+1022600241,142,Foul,Personal,0,0,0,0,0,
+1022600241,143,Substitution,"",0,0,0,0,0,
+1022600241,144,Substitution,"",0,0,0,0,0,
+1022600241,145,Missed Shot,Driving Layup Shot,1,2,3,12,26,restricted_area
+1022600241,146,Rebound,Unknown,0,0,0,0,0,
+1022600241,147,Made Shot,Running Pull-Up Jump Shot,1,3,26,-166,201,above_the_break_3
+1022600241,148,Turnover,Lost Ball,0,0,0,0,0,
+1022600241,149,"","",0,0,0,0,0,
+1022600241,150,Made Shot,Running Jump Shot,1,3,0,-212,88,above_the_break_3
+1022600241,151,Timeout,Regular,0,0,0,0,0,
+1022600241,152,Missed Shot,Driving Hook Shot,1,2,7,-19,68,in_the_paint_non_ra
+1022600241,153,Rebound,Unknown,0,0,0,0,0,
+1022600241,154,Jump Ball,"",0,0,0,0,0,
+1022600241,155,Made Shot,Step Back Jump shot,1,3,24,78,224,above_the_break_3
+1022600241,156,Missed Shot,Pullup Jump shot,1,2,15,-19,152,mid_range
+1022600241,157,Rebound,Unknown,0,0,0,0,0,
+1022600241,158,Made Shot,Putback Layup Shot,1,2,2,-18,5,restricted_area
+1022600241,159,Foul,Shooting,0,0,0,0,0,
+1022600241,160,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,161,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,162,Rebound,Unknown,0,0,0,0,0,
+1022600241,163,Made Shot,Jump Shot,1,3,0,-77,220,above_the_break_3
+1022600241,164,Missed Shot,Pullup Jump shot,1,2,19,134,135,mid_range
+1022600241,165,Rebound,Unknown,0,0,0,0,0,
+1022600241,166,Made Shot,Cutting Layup Shot,1,2,3,-29,7,restricted_area
+1022600241,167,Missed Shot,Jump Shot,1,3,28,-126,248,above_the_break_3
+1022600241,168,Rebound,Unknown,0,0,0,0,0,
+1022600241,169,Made Shot,Running Jump Shot,1,3,0,-166,163,above_the_break_3
+1022600241,170,Made Shot,Cutting Layup Shot,1,2,2,-22,6,restricted_area
+1022600241,171,Missed Shot,Jump Shot,1,3,25,132,210,above_the_break_3
+1022600241,172,Rebound,Unknown,0,0,0,0,0,
+1022600241,173,Foul,Personal,0,0,0,0,0,
+1022600241,174,Made Shot,Step Back Jump shot,1,3,0,186,135,above_the_break_3
+1022600241,175,period,end,0,0,0,0,0,
+1022600241,176,period,start,0,0,0,0,0,
+1022600241,177,Made Shot,Turnaround Jump Shot,1,2,14,134,25,mid_range
+1022600241,178,Foul,Offensive,0,0,0,0,0,
+1022600241,179,Turnover,Offensive Foul Turnover,0,0,0,0,0,
+1022600241,180,Violation,Delay Of Game,0,0,0,0,0,
+1022600241,181,Turnover,Step Out of Bounds Turnover,0,0,0,0,0,
+1022600241,182,Made Shot,Jump Shot,1,3,0,22,227,above_the_break_3
+1022600241,183,Missed Shot,Pullup Jump shot,1,2,16,-43,152,mid_range
+1022600241,184,Rebound,Unknown,0,0,0,0,0,
+1022600241,185,Missed Shot,Floating Jump shot,1,2,4,5,39,restricted_area
+1022600241,186,"","",0,2,0,0,0,
+1022600241,187,Rebound,Unknown,0,0,0,0,0,
+1022600241,188,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,189,"","",0,0,0,0,0,
+1022600241,190,Made Shot,Running Layup Shot,1,2,1,-10,3,restricted_area
+1022600241,191,Made Shot,Cutting Layup Shot,1,2,0,0,1,restricted_area
+1022600241,192,Turnover,Out of Bounds - Bad Pass Turnover,0,0,0,0,0,
+1022600241,193,Made Shot,Floating Jump shot,1,2,5,-6,53,in_the_paint_non_ra
+1022600241,194,Foul,Offensive,0,0,0,0,0,
+1022600241,195,Turnover,Offensive Foul Turnover,0,0,0,0,0,
+1022600241,196,Made Shot,Jump Shot,1,3,0,-210,92,above_the_break_3
+1022600241,197,Timeout,Regular,0,0,0,0,0,
+1022600241,198,Made Shot,Driving Layup Shot,1,2,3,-21,25,restricted_area
+1022600241,199,Made Shot,Cutting Layup Shot,1,2,2,-15,6,restricted_area
+1022600241,200,Made Shot,Jump Shot,1,3,24,160,184,above_the_break_3
+1022600241,201,Made Shot,Jump Shot,1,3,0,112,204,above_the_break_3
+1022600241,202,Missed Shot,Cutting Layup Shot,1,2,2,15,8,restricted_area
+1022600241,203,Rebound,Unknown,0,0,0,0,0,
+1022600241,204,Substitution,"",0,0,0,0,0,
+1022600241,205,Substitution,"",0,0,0,0,0,
+1022600241,206,Jump Ball,"",0,0,0,0,0,
+1022600241,207,Foul,Shooting,0,0,0,0,0,
+1022600241,208,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,209,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,210,Missed Shot,Jump Shot,1,3,0,-225,5,corner_3
+1022600241,211,Rebound,Unknown,0,0,0,0,0,
+1022600241,212,Made Shot,Pullup Jump shot,1,2,13,-39,124,mid_range
+1022600241,213,Made Shot,Driving Layup Shot,1,2,2,17,18,restricted_area
+1022600241,214,Made Shot,Driving Floating Jump Shot,1,2,5,2,51,in_the_paint_non_ra
+1022600241,215,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,216,"","",0,0,0,0,0,
+1022600241,217,Made Shot,Running Layup Shot,1,2,1,7,12,restricted_area
+1022600241,218,Missed Shot,Step Back Jump shot,1,3,0,-207,101,above_the_break_3
+1022600241,219,Rebound,Unknown,0,0,0,0,0,
+1022600241,220,Made Shot,Running Layup Shot,1,2,1,6,4,restricted_area
+1022600241,221,Timeout,Regular,0,0,0,0,0,
+1022600241,222,Substitution,"",0,0,0,0,0,
+1022600241,223,Substitution,"",0,0,0,0,0,
+1022600241,224,Made Shot,Pullup Jump shot,1,2,20,110,166,mid_range
+1022600241,225,Missed Shot,Jump Shot,1,3,26,-149,207,above_the_break_3
+1022600241,226,Rebound,Unknown,0,0,0,0,0,
+1022600241,227,Missed Shot,Running Jump Shot,1,3,26,178,188,above_the_break_3
+1022600241,228,Rebound,Unknown,0,0,0,0,0,
+1022600241,229,Turnover,Out of Bounds - Bad Pass Turnover,0,0,0,0,0,
+1022600241,230,Made Shot,Pullup Jump shot,1,2,12,-87,88,mid_range
+1022600241,231,Missed Shot,Pullup Jump shot,1,2,20,138,150,mid_range
+1022600241,232,Rebound,Unknown,0,0,0,0,0,
+1022600241,233,Turnover,Lost Ball,0,0,0,0,0,
+1022600241,234,"","",0,0,0,0,0,
+1022600241,235,Missed Shot,Jump Shot,1,3,24,157,181,above_the_break_3
+1022600241,236,Rebound,Unknown,0,0,0,0,0,
+1022600241,237,Missed Shot,Running Layup Shot,1,2,2,22,6,restricted_area
+1022600241,238,Rebound,Unknown,0,0,0,0,0,
+1022600241,239,Missed Shot,Running Jump Shot,1,3,0,-213,81,corner_3
+1022600241,240,Rebound,Unknown,0,0,0,0,0,
+1022600241,241,Made Shot,Jump Shot,1,3,0,6,233,above_the_break_3
+1022600241,242,Foul,Personal,0,0,0,0,0,
+1022600241,243,Substitution,"",0,0,0,0,0,
+1022600241,244,Substitution,"",0,0,0,0,0,
+1022600241,245,Turnover,Lost Ball,0,0,0,0,0,
+1022600241,246,"","",0,0,0,0,0,
+1022600241,247,Foul,Shooting,0,0,0,0,0,
+1022600241,248,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,249,Rebound,Normal Rebound,0,0,0,0,0,
+1022600241,250,Substitution,"",0,0,0,0,0,
+1022600241,251,Substitution,"",0,0,0,0,0,
+1022600241,252,Substitution,"",0,0,0,0,0,
+1022600241,253,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,254,Rebound,Unknown,0,0,0,0,0,
+1022600241,255,Foul,Offensive Charge,0,0,0,0,0,
+1022600241,256,Turnover,Offensive Foul Turnover,0,0,0,0,0,
+1022600241,257,Made Shot,Pullup Jump shot,1,2,14,18,141,mid_range
+1022600241,258,Made Shot,Driving Layup Shot,1,2,2,21,6,restricted_area
+1022600241,259,Missed Shot,Jump Shot,1,3,24,-150,184,above_the_break_3
+1022600241,260,Rebound,Unknown,0,0,0,0,0,
+1022600241,261,Turnover,Lost Ball,0,0,0,0,0,
+1022600241,262,"","",0,0,0,0,0,
+1022600241,263,Made Shot,Running Layup Shot,1,2,4,-28,23,restricted_area
+1022600241,264,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,265,"","",0,0,0,0,0,
+1022600241,266,Missed Shot,Running Pull-Up Jump Shot,1,3,0,15,230,above_the_break_3
+1022600241,267,Rebound,Unknown,0,0,0,0,0,
+1022600241,268,Substitution,"",0,0,0,0,0,
+1022600241,269,Missed Shot,Pullup Jump shot,1,3,0,180,149,above_the_break_3
+1022600241,270,Rebound,Unknown,0,0,0,0,0,
+1022600241,271,Made Shot,Jump Shot,1,3,0,-19,232,above_the_break_3
+1022600241,272,period,end,0,0,0,0,0,
+1022600241,273,period,start,0,0,0,0,0,
+1022600241,274,Missed Shot,Jump Shot,1,3,0,31,232,above_the_break_3
+1022600241,275,Rebound,Unknown,0,0,0,0,0,
+1022600241,276,Foul,Shooting,0,0,0,0,0,
+1022600241,277,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,278,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,279,Missed Shot,Jump Shot,1,3,0,-189,124,above_the_break_3
+1022600241,280,Rebound,Unknown,0,0,0,0,0,
+1022600241,281,Turnover,Shot Clock Turnover,0,0,0,0,0,
+1022600241,282,Violation,Kicked Ball,0,0,0,0,0,
+1022600241,283,Turnover,Bad Pass,0,0,0,0,0,
+1022600241,284,"","",0,0,0,0,0,
+1022600241,285,Foul,Personal,0,0,0,0,0,
+1022600241,286,Substitution,"",0,0,0,0,0,
+1022600241,287,Substitution,"",0,0,0,0,0,
+1022600241,288,Substitution,"",0,0,0,0,0,
+1022600241,289,Missed Shot,Driving Layup Shot,1,2,5,11,52,in_the_paint_non_ra
+1022600241,290,Rebound,Unknown,0,0,0,0,0,
+1022600241,291,Made Shot,Driving Layup Shot,1,2,3,-23,12,restricted_area
+1022600241,292,Made Shot,Jump Shot,1,3,26,-102,238,above_the_break_3
+1022600241,293,Made Shot,Jump Shot,1,3,0,229,-18,corner_3
+1022600241,294,Missed Shot,Jump Shot,1,3,34,182,287,above_the_break_3
+1022600241,295,Rebound,Unknown,0,0,0,0,0,
+1022600241,296,Missed Shot,Jump Shot,1,3,0,-222,-16,corner_3
+1022600241,297,Rebound,Unknown,0,0,0,0,0,
+1022600241,298,Made Shot,Jump Shot,1,3,24,-5,240,above_the_break_3
+1022600241,299,Timeout,Regular,0,0,0,0,0,
+1022600241,300,Substitution,"",0,0,0,0,0,
+1022600241,301,Made Shot,Driving Floating Jump Shot,1,2,8,-21,82,mid_range
+1022600241,302,Made Shot,Jump Shot,1,2,20,154,123,mid_range
+1022600241,303,Turnover,Out of Bounds Lost Ball Turnover,0,0,0,0,0,
+1022600241,304,Missed Shot,Cutting Layup Shot,1,2,1,11,4,restricted_area
+1022600241,305,Rebound,Unknown,0,0,0,0,0,
+1022600241,306,Made Shot,Pullup Jump shot,1,3,0,202,103,above_the_break_3
+1022600241,307,Foul,Personal,0,0,0,0,0,
+1022600241,308,Missed Shot,Jump Shot,1,3,0,-224,-3,corner_3
+1022600241,309,Rebound,Unknown,0,0,0,0,0,
+1022600241,310,Turnover,Out of Bounds - Bad Pass Turnover,0,0,0,0,0,
+1022600241,311,Missed Shot,Pullup Jump shot,1,2,15,143,24,mid_range
+1022600241,312,Rebound,Unknown,0,0,0,0,0,
+1022600241,313,Missed Shot,Putback Layup Shot,1,2,4,0,39,restricted_area
+1022600241,314,"","",0,2,0,0,0,
+1022600241,315,Rebound,Unknown,0,0,0,0,0,
+1022600241,316,Jump Ball,"",0,0,0,0,0,
+1022600241,317,Made Shot,Running Layup Shot,1,2,2,7,20,restricted_area
+1022600241,318,Foul,Flagrant Type 1,0,0,0,0,0,
+1022600241,319,Instant Replay,Overturn Ruling,0,0,0,0,0,
+1022600241,320,Free Throw,Free Throw Flagrant 1 of 2,0,0,0,0,0,
+1022600241,321,Free Throw,Free Throw Flagrant 2 of 2,0,0,0,0,0,
+1022600241,322,Substitution,"",0,0,0,0,0,
+1022600241,323,Made Shot,Pullup Jump shot,1,2,11,49,104,mid_range
+1022600241,324,Foul,Shooting,0,0,0,0,0,
+1022600241,325,Free Throw,Free Throw 1 of 1,0,0,0,0,0,
+1022600241,326,Rebound,Unknown,0,0,0,0,0,
+1022600241,327,Made Shot,Pullup Jump shot,1,2,17,113,126,mid_range
+1022600241,328,Made Shot,Cutting Layup Shot,1,2,3,-18,22,restricted_area
+1022600241,329,Turnover,Lost Ball,0,0,0,0,0,
+1022600241,330,"","",0,0,0,0,0,
+1022600241,331,Made Shot,Running Layup Shot,1,2,3,5,27,restricted_area
+1022600241,332,Timeout,Regular,0,0,0,0,0,
+1022600241,333,Foul,Shooting,0,0,0,0,0,
+1022600241,334,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,335,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,336,Made Shot,Jump Shot,1,3,0,-225,42,corner_3
+1022600241,337,Foul,Shooting,0,0,0,0,0,
+1022600241,338,Timeout,Regular,0,0,0,0,0,
+1022600241,339,Instant Replay,Coach Challenge Support Ruling,0,0,0,0,0,
+1022600241,340,Substitution,"",0,0,0,0,0,
+1022600241,341,Substitution,"",0,0,0,0,0,
+1022600241,342,Substitution,"",0,0,0,0,0,
+1022600241,343,Free Throw,Free Throw 1 of 2,0,0,0,0,0,
+1022600241,344,Free Throw,Free Throw 2 of 2,0,0,0,0,0,
+1022600241,345,Missed Shot,Jump Shot,1,3,27,34,268,above_the_break_3
+1022600241,346,Rebound,Unknown,0,0,0,0,0,
+1022600241,347,Made Shot,Driving Layup Shot,1,2,7,-46,47,in_the_paint_non_ra
+1022600241,348,Made Shot,Step Back Jump shot,1,3,25,105,228,above_the_break_3
+1022600241,349,Made Shot,Jump Shot,1,3,24,123,203,above_the_break_3
+1022600241,350,Timeout,Reset,0,0,0,0,0,
+1022600241,351,Substitution,"",0,0,0,0,0,
+1022600241,352,Substitution,"",0,0,0,0,0,
+1022600241,353,Substitution,"",0,0,0,0,0,
+1022600241,354,Substitution,"",0,0,0,0,0,
+1022600241,355,Substitution,"",0,0,0,0,0,
+1022600241,356,Missed Shot,Jump Shot,1,3,24,-157,182,above_the_break_3
+1022600241,357,Rebound,Unknown,0,0,0,0,0,
+1022600241,358,Missed Shot,Driving Reverse Layup Shot,1,2,3,-15,27,restricted_area
+1022600241,359,Rebound,Unknown,0,0,0,0,0,
+1022600241,360,Missed Shot,Jump Shot,1,3,0,-49,228,above_the_break_3
+1022600241,361,Rebound,Unknown,0,0,0,0,0,
+1022600241,362,Made Shot,Putback Layup Shot,1,2,2,-19,7,restricted_area
+1022600241,363,Missed Shot,Jump Shot,1,3,24,-160,184,above_the_break_3
+1022600241,364,Rebound,Unknown,0,0,0,0,0,
+1022600241,365,period,end,0,0,0,0,0,

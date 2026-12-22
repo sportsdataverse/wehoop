@@ -145,6 +145,15 @@
 
 ### **Behavior changes and bug fixes**
 
+* `wnba_shot_zones()` finds every corner three. It asked for 22 ft to the side, the
+  NBA's corner, which the WNBA's line has never reached: 1,239 of 2,088 corner threes
+  in 2012 and 234 of 3,954 in 2026 were labeled `above_the_break_3`. A corner three is
+  now a three with `y_legacy <= 87.5`, sportsdataverse-py's rule for the WNBA.
+  `restricted_area` uses sportsdataverse-py's shared rim: under 4 ft by the whole-foot
+  `shot_distance` where it reads 3 or under or 5 or over, else by the exact `x_legacy` /
+  `y_legacy` distance, and with no location by a dunk, layup, tip-in or finger-roll
+  `sub_type` (12,494 to 14,198 twos in 2026). Attempts the feed parks at `(0, 0)` through
+  2010, because it had no location, get `NA` instead of `restricted_area`.
 * A stats.wnba.com result set with headers and no rows now keeps its columns: a
   0-row tibble of character columns instead of a 0x0 tibble (for example the
   `NextGame` set of `wnba_playerprofilev2()` for a player with no game
