@@ -11,7 +11,7 @@ test_that("the new WNBA Stats loaders read their release assets (offline)", {
   )
   for (f in list(load_wnba_stats_game_lineups, load_wnba_stats_metric_curves,
                  load_wnba_stats_rolling_windows, load_wnba_stats_player_boxscores,
-                 load_wnba_stats_team_boxscores)) {
+                 load_wnba_stats_team_boxscores, load_wnba_stats_team_strength)) {
     expect_s3_class(f(seasons = 2026), "wehoop_data")
   }
   expect_equal(urls, paste0(base, c(
@@ -19,7 +19,8 @@ test_that("the new WNBA Stats loaders read their release assets (offline)", {
     "wnba_stats_metric_curves/metric_curves_2026.rds",
     "wnba_stats_rolling_windows/rolling_windows_2026.rds",
     "wnba_stats_player_boxscores/player_boxscores_2026.rds",
-    "wnba_stats_team_boxscores/team_boxscores_2026.rds"
+    "wnba_stats_team_boxscores/team_boxscores_2026.rds",
+    "wnba_stats_team_strength/team_strength_2026.rds"
   )))
 })
 
@@ -46,6 +47,22 @@ test_that("metric curves and rolling windows return integer WNBA Stats ids (offl
   }
 })
 
+test_that("load_wnba_stats_team_strength() returns the released table, columns as documented", {
+  # wnba_stats_team_strength/team_strength_2026.rds as released, read 2026-12-22.
+  released <- readRDS(test_path("fixtures", "wnba_stats_team_strength", "team_strength_2026.rds"))
+  local_mocked_bindings(
+    rds_from_url = function(url) data.table::copy(released),
+    .release_asset_exists = function(url) TRUE
+  )
+  out <- load_wnba_stats_team_strength(2026)
+  expect_s3_class(out, "wehoop_data")
+  expect_identical(lapply(out, identity), lapply(released, identity))
+  expect_false(anyDuplicated(out$team_id) > 0)
+  expect_equal(out$adj_net_rtg, out$adj_off_rtg - out$adj_def_rtg)
+  best <- which.max(out$adj_net_rtg)
+  expect_identical(out$adj_net_rtg_rank[best], 1)
+})
+
 test_that("the box score loaders refuse seasons before their 2026 floor (offline)", {
   local_mocked_bindings(
     rds_from_url = function(url) stop("no download expected"),
@@ -54,6 +71,7 @@ test_that("the box score loaders refuse seasons before their 2026 floor (offline
   expect_error(load_wnba_stats_player_boxscores(seasons = 2025), "Published seasons: 2026")
   expect_error(load_wnba_stats_team_boxscores(seasons = 2025), "Published seasons: 2026")
   expect_error(load_wnba_stats_game_lineups(seasons = 1996), "Published seasons: 1997")
+  expect_error(load_wnba_stats_team_strength(seasons = 1996), "Published seasons: 1997")
 })
 
 test_that("load_wnba_stats_coaches skips the unpublished 2019 season (offline)", {
