@@ -45,7 +45,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_tournament_seasons(tournament_id = 3)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Tournament Seasons ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:30:41 UTC
+#> ℹ Data updated: 2026-12-22 06:40:34 UTC
 #> # A tibble: 11 × 4
 #>    league                    tournament_id season ref                           
 #>    <chr>                     <chr>          <int> <chr>                         

@@ -275,6 +275,11 @@ API artifacts
 
   **Load wehoop WNBA Stats rolling windows**
 
+- [`load_wnba_stats_team_strength()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_team_strength.md)
+  :
+
+  **Load wehoop WNBA Stats team strength**
+
 - [`update_wnba_stats_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_stats_db.md)
   :
 

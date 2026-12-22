@@ -98,7 +98,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_editions(family_id = 201, season = 2023))
 #> ── FIBA gdap_editions from fiba.basketball ───────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:49:26 UTC
+#> ℹ Data updated: 2026-12-22 06:41:19 UTC
 #> # A tibble: 1 × 29
 #>   hosts  competition_id competition_code season official_name start end   status
 #>   <chr>           <int> <chr>             <int> <chr>         <chr> <chr> <chr> 

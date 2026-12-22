@@ -805,7 +805,7 @@
   map an NCAA, Fox, Yahoo or WNBA Stats player id to the ESPN
   `athlete_id`. Each row carries the seasons it holds (`valid_from` /
   `valid_to`), how it was matched and where it came from.
-- Five WNBA Stats release tags that had no wehoop loader now have one,
+- Six WNBA Stats release tags that had no wehoop loader now have one,
   named as in sportsdataverse-py:
   [`load_wnba_stats_game_lineups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_game_lineups.md)
   (the ten players on court at every play-by-play event, 1997 onward),
@@ -815,9 +815,12 @@
   (`boxscoretraditionalv3` box scores, 2026 onward),
   [`load_wnba_stats_metric_curves()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_metric_curves.md)
   (field-goal percentage by shot distance for the league, each team and
-  each player, 1997 onward) and
+  each player, 1997 onward),
   [`load_wnba_stats_rolling_windows()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_rolling_windows.md)
-  (player shooting over her last 50 and 200 attempts, 1997 onward). They
+  (player shooting over her last 50 and 200 attempts, 1997 onward) and
+  [`load_wnba_stats_team_strength()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_team_strength.md)
+  (adjusted team ratings, strength of schedule, pace and the four
+  factors, each with its rank, percentile and sample, 1997 onward). They
   accept only published seasons.
 - [`load_wnba_stats_matchups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_matchups.md)
   reads the new `wnba_stats_matchups` release: one row per (offensive
