@@ -7,15 +7,16 @@
 #'   `TRUE` for every published season. Each loader accepts only the seasons its
 #'   release tag publishes (any other season is an error):
 #'   * `load_wnba_pbp()`, `load_wnba_player_box()`, `load_wnba_standings()`,
-#'     `load_wnba_shots()`, `load_wnba_game_rosters()`, `load_wnba_player_core()`: 2002 onward.
+#'     `load_wnba_shots()`, `load_wnba_game_rosters()`, `load_wnba_player_core()`,
+#'     `load_wnba_rosters()`: 2002 onward.
 #'   * `load_wnba_team_box()`, `load_wnba_officials()`: 2003 onward.
 #'   * `load_wnba_schedule()`, `load_wnba_team_stats()`, `load_wnba_player_stats()`: 1997
 #'     onward. ESPN has no Sacramento Monarchs team stats in any season.
 #'   * `load_wnba_draft()`: 2018 onward. ESPN has no earlier drafts; [load_wnba_stats_draft()]
 #'     has 1997 onward, keyed on WNBA Stats ids.
-#'   * `load_wnba_rosters()`: 2024 onward. ESPN serves only current rosters;
-#'     [load_wnba_stats_rosters()] has 1997 onward, keyed on WNBA Stats ids, and
-#'     [load_wnba_player_crosswalk()] maps those ids to ESPN `athlete_id`.
+#'
+#'   For rosters before 2002, [load_wnba_stats_rosters()] has 1997 onward, keyed on
+#'   WNBA Stats ids, and [load_wnba_player_crosswalk()] maps those ids to ESPN `athlete_id`.
 #'
 #'   The upper bound is [most_recent_wnba_season()].
 #'   When `seasons` is left at its default and that season's
@@ -390,7 +391,12 @@ load_wnba_officials_manifest <- function() {
 #' **Load cleaned WNBA season rosters from the data repo**
 #' @rdname load_wnba_draft
 #' @description Loads season-level WNBA team rosters scraped from ESPN. One row
-#'   per athlete-team-season triple. Backed by the `wehoop-wnba-data` pipeline
+#'   per athlete-team-season triple. ESPN serves only current rosters, so past
+#'   seasons are built from its box scores: a row per team and player listed for
+#'   at least one game, with `age`, `experience_years` and the `status_*` columns
+#'   `NA`. `roster_source` marks those rows (`"derived_from_box_scores"`); the
+#'   2024 to 2026 files lack that column (2024 and 2025 are box-score rosters
+#'   too). Backed by the `wehoop-wnba-data` pipeline
 #'   that reads raw JSONs from `wehoop-wnba-raw` and publishes parquet/rds
 #'   artifacts to the `espn_wnba_rosters` release tag.
 #' @param ... Additional arguments passed to an underlying function that writes
@@ -419,7 +425,7 @@ load_wnba_rosters <- function(seasons = most_recent_wnba_season(), ...,
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/",
     "espn_wnba_rosters/rosters_", seasons, ".rds"
   )
-  seasons <- .loader_seasons(seasons, 2024, most_recent_wnba_season(),
+  seasons <- .loader_seasons(seasons, 2002, most_recent_wnba_season(),
                              fn = "load_wnba_rosters", url_for = url_for,
                              default = missing(seasons))
 
@@ -431,6 +437,8 @@ load_wnba_rosters <- function(seasons = most_recent_wnba_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
+    # the 2002-2023 files have `roster_source`; a table written before them lacks it
+    .db_add_missing_columns(dbConnection, tablename, out)
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
