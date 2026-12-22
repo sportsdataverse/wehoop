@@ -168,6 +168,11 @@ Data
 
   **Load cleaned WNBA play-by-play from the data repo**
 
+- [`load_wnba_percentiles()`](https://wehoop.sportsdataverse.org/reference/load_wnba_percentiles.md)
+  :
+
+  **Load the WNBA team-game percentiles**
+
 - [`update_wnba_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_db.md)
   :
 
@@ -201,6 +206,17 @@ Women’s College Basketball Data
 
   **Load cleaned women's college basketball play-by-play from the data
   repo**
+
+- [`load_wbb_rolling_windows()`](https://wehoop.sportsdataverse.org/reference/load_wbb_rolling_windows.md)
+  :
+
+  **Load women's college basketball shooting form over rolling shot
+  windows**
+
+- [`load_wbb_percentiles()`](https://wehoop.sportsdataverse.org/reference/load_wbb_percentiles.md)
+  :
+
+  **Load women's college basketball team-game percentiles**
 
 - [`update_wbb_db()`](https://wehoop.sportsdataverse.org/reference/update_wbb_db.md)
   :
@@ -307,6 +323,12 @@ published to sportsdataverse-data
 
   **Load cleaned NCAA women's college basketball play-by-play from the
   data repo**
+
+- [`load_ncaa_wbb_metric_curves()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_metric_curves.md)
+  :
+
+  **Load women's college basketball field-goal percentage by shot
+  distance**
 
 ### Model Dataset Loaders
 

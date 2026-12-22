@@ -58,7 +58,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_futures(season = 2025)
 #> ── ESPN WNBA Season Futures ──────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 08:01:13 UTC
+#> ℹ Data updated: 2026-12-22 09:25:31 UTC
 #> # A tibble: 145 × 11
 #>    season league market_id market_name   market_type market_display provider_id
 #>     <int> <chr>      <int> <chr>         <chr>       <chr>          <chr>      

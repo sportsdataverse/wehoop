@@ -55,7 +55,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_season_leaders(season = 2025)
 #> ── ESPN WNBA Season-Type Leaders ─────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 08:01:29 UTC
+#> ℹ Data updated: 2026-12-22 09:25:47 UTC
 #> # A tibble: 750 × 15
 #>    league season season_type category_name category_display category_short
 #>    <chr>   <int>       <int> <chr>         <chr>            <chr>         

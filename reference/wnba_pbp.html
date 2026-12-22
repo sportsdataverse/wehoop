@@ -135,7 +135,10 @@ Get WNBA Stats API play-by-play"><meta property="og:image" content="https://raw.
 
 
 <dt id="arg-on-court">on_court<a class="anchor" aria-label="anchor" href="#arg-on-court"></a></dt>
-<dd><p>IF TRUE will be added ID of players on court</p></dd>
+<dd><p>If TRUE (default), on-court player IDs are added for each play event.
+V3 uses <code><a href="wnba_gamerotation.html">wnba_gamerotation()</a></code> stint data, or the substitutions of a game it does not cover;
+V2 infers lineups from substitution events. A V3 substitution row has the lineup after it. A
+player who cannot be told is <code>NA</code>, as are all ten without a rotation and a box score.</p></dd>
 
 
 <dt id="arg-version">version<a class="anchor" aria-label="anchor" href="#arg-version"></a></dt>

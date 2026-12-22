@@ -80,7 +80,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_roster(team_id = 279569))
 #> ── FIBA gdap_roster from fiba.basketball ─────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 08:01:58 UTC
+#> ℹ Data updated: 2026-12-22 09:26:16 UTC
 #> # A tibble: 12 × 26
 #>    team_id team_code team_name organisation_id competition_id person_id
 #>      <int> <chr>     <chr>               <int>          <int>     <int>

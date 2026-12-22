@@ -209,6 +209,24 @@
   `espn_*_game_probabilities()`. `espn_*_player_overview()` finds the
   next game again.
 
+- `wnba_pbp(version = "v3")`, the default, returns the right players on
+  court when a play and a substitution share a clock time. Every play at
+  that time got the lineup after the substitution, so on 14% of fouls in
+  the 62 games checked, the player charged with it was not among the
+  five. The lineups are now those of sportsdataverse-py: a play before
+  the team’s substitution has the lineup before it, and the clock’s
+  tenths of a second count. A game whose `gamerotation` does not add up
+  to five players for the whole game (about one in ten from 2016 to
+  2019, and every one of 2004 and 2005 checked) gets its lineups from
+  the substitutions. The players were wrong on a third of its plays.
+  Inferring lineups no longer asks for a second box score.
+
+- [`wnba_pbp()`](https://wehoop.sportsdataverse.org/reference/wnba_pbp.md)
+  names the right assister, stealer, blocker and incoming player when
+  both teams have a player of that last name. The first one in the box
+  score was taken, an opponent about 1% of the time. A name that still
+  fits several players gives `NA`.
+
 - `wnba_pbp(version = "v2")` returns the right `minute_game` and
   `time_remaining`. The seconds were added with the wrong sign, so
   `time_remaining` rose as a minute ran (40.27 with 9:44 left in the
@@ -858,6 +876,20 @@
   (adjusted team ratings, strength of schedule, pace and the four
   factors, each with its rank, percentile and sample, 1997 onward). They
   accept only published seasons.
+- Four loaders for the season tables wehoop-wbb-data and
+  wehoop-wnba-data build from the box scores and the shots, named as in
+  sportsdataverse-py:
+  [`load_wbb_rolling_windows()`](https://wehoop.sportsdataverse.org/reference/load_wbb_rolling_windows.md)
+  (every Division I shooter’s field-goal and three-point percentage over
+  her last 50 and 200 attempts, 2004 onward),
+  [`load_ncaa_wbb_metric_curves()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_metric_curves.md)
+  (field-goal percentage by shot distance for the league, each team and
+  each player, 2019 onward), and
+  [`load_wbb_percentiles()`](https://wehoop.sportsdataverse.org/reference/load_wbb_percentiles.md)
+  /
+  [`load_wnba_percentiles()`](https://wehoop.sportsdataverse.org/reference/load_wnba_percentiles.md)
+  (2004 onward), the 1st to 99th percentile of a season’s team-games for
+  24 box-score rates.
 - [`load_wnba_stats_matchups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_matchups.md)
   reads the new `wnba_stats_matchups` release: one row per (offensive
   player, defender) pair per season, season type and per mode, 2023

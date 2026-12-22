@@ -885,6 +885,11 @@ all Division I stints per season, distinct from
 `load_ncaa_wbb_rapm_within_team()`'s within-team fit. Published coverage
 runs seasons 2011 through 2026.
 
+## See also
+
+Other NCAA WBB loader functions:
+[`load_ncaa_wbb_metric_curves()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_metric_curves.md)
+
 ## Author
 
 Saiem Gilani

@@ -1,0 +1,100 @@
+# **Load women's college basketball field-goal percentage by shot distance**
+
+Loads the `ncaa_wbb_metric_curves` release: field-goal percentage by
+shot distance for the league, every team and every player of a season,
+computed from
+[`load_ncaa_wbb_shots()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_lineups.md)
+(the stats.ncaa.org shot charts). One row per entity per distance bucket
+(`x_lo` inclusive, `x_hi` exclusive, in feet); an empty bucket has no
+row. A team row's `entity_id` and a player row's `team_id` are ESPN team
+ids. A player row's `entity_id` is the stats.ncaa.org player id, which
+is new every season: `ncaa_player_id` in
+[`load_wbb_player_crosswalk()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_crosswalk.md)
+maps it to ESPN. `down` and `epa_per_att` are always `NA` (the football
+columns of the cross-league contract).
+
+## Usage
+
+``` r
+load_ncaa_wbb_metric_curves(
+  seasons = most_recent_wbb_season(),
+  ...,
+  dbConnection = NULL,
+  tablename = NULL
+)
+```
+
+## Source
+
+The `ncaa_wbb_metric_curves` release:
+<https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_wbb_metric_curves>,
+published by <https://github.com/sportsdataverse/wehoop-wbb-data>.
+
+## Arguments
+
+- seasons:
+
+  A vector of 4-digit years, the season's **END** year (2026 = 2025-26).
+  Published coverage starts at 2019 (2018-19). Pass `seasons = TRUE` for
+  every published season.
+
+- ...:
+
+  Additional arguments passed to an underlying function that writes the
+  season data into a database.
+
+- dbConnection:
+
+  A `DBIConnection` object, as returned by
+  [`DBI::dbConnect()`](https://dbi.r-dbi.org/reference/dbConnect.html)
+
+- tablename:
+
+  The name of the data table within the database
+
+## Value
+
+Returns a `wehoop_data` tibble with one row per entity per distance
+bucket.
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| season | integer | Season of the shot charts, as the year it ends in (2026 = 2025-26). |
+| entity_type | character | Which aggregate the row is: "league", "team" or "player". |
+| entity_id | integer | ESPN team id on a team row, the stats.ncaa.org player id on a player row (a new one every season); `NA` on the league row. |
+| entity_name | character | NCAA team name on a team row, the shooter's name on a player row, `NA` on the league row. |
+| team_id | integer | ESPN team id of the player's team; `NA` on league and team rows (a team row's id is `entity_id`). |
+| id_source | character | Whose player ids `entity_id` holds: always "ncaa" (stats.ncaa.org). |
+| metric | character | Always "fg_pct_by_shot_distance". |
+| down | integer | `NA` on every row; only the football curves of the shared contract use it. |
+| x_lo | numeric | Lower edge of the shot-distance bucket in feet, inclusive. |
+| x_hi | numeric | Upper edge of the shot-distance bucket in feet, exclusive. |
+| attempts | integer | Field-goal attempts in the bucket. An empty bucket has no row. |
+| successes | integer | Made field goals in the bucket. |
+| rate | numeric | Field-goal percentage in the bucket as a fraction, successes / attempts, with no smoothing. |
+| epa_per_att | numeric | `NA` on every row; only the football curves of the shared contract use it. |
+
+## See also
+
+Other NCAA WBB loader functions:
+[`load_ncaa_wbb_pbp()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_lineups.md)
+
+## Examples
+
+``` r
+# \donttest{
+  try(load_ncaa_wbb_metric_curves(seasons = most_recent_wbb_season()))
+#> Warning: Failed to read
+#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_metric_curves/metric_curves_2027.rds>
+#> after 1 attempt.
+#> ! The result is incomplete: it is missing this file.
+#> ✖ cannot open the connection to
+#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_metric_curves/metric_curves_2027.rds';
+#>   cannot open URL
+#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_metric_curves/metric_curves_2027.rds':
+#>   HTTP status was '404 Not Found'
+#> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
+#> # A tibble: 0 × 0
+# }
+```

@@ -414,6 +414,11 @@ table.
 
 Returns a `wehoop_data` tibble of athlete core records.
 
+## See also
+
+Other WNBA loader functions:
+[`load_wnba_percentiles()`](https://wehoop.sportsdataverse.org/reference/load_wnba_percentiles.md)
+
 ## Examples
 
 ``` r
