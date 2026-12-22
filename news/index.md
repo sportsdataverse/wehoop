@@ -890,6 +890,17 @@
   [`load_wnba_percentiles()`](https://wehoop.sportsdataverse.org/reference/load_wnba_percentiles.md)
   (2004 onward), the 1st to 99th percentile of a season’s team-games for
   24 box-score rates.
+- [`load_wbb_team_adjustment_ledger()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.md)
+  shows how each game adds up to a women’s college team’s
+  opponent-adjusted rating in
+  [`load_wbb_ratings()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md):
+  one row per team per game with the game’s efficiency, the opponent’s
+  rating, the home edge, the game’s own adjusted margin, its share of
+  the season `adj_em` (`contribution_em`) and how far it moved it
+  (`loo_influence`). The two tables agree to about 0.001, except in 2021
+  (up to 0.25) and when one file of the current season was rebuilt after
+  the other. Seasons 2017 onward, the same table as in
+  sportsdataverse-py; needs `arrow`.
 - [`load_wnba_stats_matchups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_matchups.md)
   reads the new `wnba_stats_matchups` release: one row per (offensive
   player, defender) pair per season, season type and per mode, 2023

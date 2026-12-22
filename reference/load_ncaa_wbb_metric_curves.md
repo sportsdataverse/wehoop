@@ -85,16 +85,22 @@ Other NCAA WBB loader functions:
 ``` r
 # \donttest{
   try(load_ncaa_wbb_metric_curves(seasons = most_recent_wbb_season()))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_metric_curves/metric_curves_2027.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_metric_curves/metric_curves_2027.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_metric_curves/metric_curves_2027.rds':
-#>   HTTP status was '404 Not Found'
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 0 × 0
+#> # A tibble: 82,504 × 14
+#>    season entity_type entity_id entity_name team_id id_source metric  down  x_lo
+#>     <int> <chr>           <int> <chr>         <int> <chr>     <chr>  <int> <dbl>
+#>  1   2027 league             NA NA               NA ncaa      fg_pc…    NA     0
+#>  2   2027 league             NA NA               NA ncaa      fg_pc…    NA     1
+#>  3   2027 league             NA NA               NA ncaa      fg_pc…    NA     2
+#>  4   2027 league             NA NA               NA ncaa      fg_pc…    NA     3
+#>  5   2027 league             NA NA               NA ncaa      fg_pc…    NA     4
+#>  6   2027 league             NA NA               NA ncaa      fg_pc…    NA     5
+#>  7   2027 league             NA NA               NA ncaa      fg_pc…    NA     6
+#>  8   2027 league             NA NA               NA ncaa      fg_pc…    NA     7
+#>  9   2027 league             NA NA               NA ncaa      fg_pc…    NA     8
+#> 10   2027 league             NA NA               NA ncaa      fg_pc…    NA     9
+#> # ℹ 82,494 more rows
+#> # ℹ 5 more variables: x_hi <dbl>, attempts <int>, successes <int>, rate <dbl>,
+#> #   epa_per_att <dbl>
 # }
 ```

@@ -93,16 +93,24 @@ Other WBB loader functions:
 ``` r
 # \donttest{
   try(load_wbb_percentiles(seasons = most_recent_wbb_season()))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_percentiles/percentiles_2027.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_percentiles/percentiles_2027.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_percentiles/percentiles_2027.rds':
-#>   HTTP status was '404 Not Found'
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 0 × 0
+#> # A tibble: 99 × 27
+#>    pctile   pts possessions  pace off_rtg net_rtg efg_pct ts_pct fg_pct fg2_pct
+#>     <dbl> <dbl>       <dbl> <dbl>   <dbl>   <dbl>   <dbl>  <dbl>  <dbl>   <dbl>
+#>  1   0.01    33        59.0  59.0    44.9   -84.1   0.242  0.282  0.217   0.226
+#>  2   0.02    36        60.4  60.4    50.5   -74.4   0.270  0.313  0.241   0.25 
+#>  3   0.03    38        61.3  61.2    53.9   -67.8   0.286  0.327  0.25    0.267
+#>  4   0.04    40        62.0  62.0    57.0   -63.0   0.296  0.339  0.262   0.28 
+#>  5   0.05    42        62.6  62.5    59.1   -58.4   0.306  0.348  0.270   0.288
+#>  6   0.06    43        62.9  62.9    61.0   -55.1   0.312  0.356  0.278   0.297
+#>  7   0.07    44        63.2  63.2    63.1   -51.7   0.317  0.362  0.286   0.304
+#>  8   0.08    45        63.6  63.5    64.6   -48.5   0.325  0.368  0.290   0.310
+#>  9   0.09    46        63.8  63.7    65.5   -45.7   0.331  0.374  0.295   0.316
+#> 10   0.1     47        64.1  64.0    66.3   -43.3   0.336  0.379  0.3     0.323
+#> # ℹ 89 more rows
+#> # ℹ 17 more variables: fg3_pct <dbl>, ft_pct <dbl>, fg3a_rate <dbl>,
+#> #   ft_rate <dbl>, tov_pct <dbl>, orb_pct <dbl>, drb_pct <dbl>, ast_pct <dbl>,
+#> #   stl_pct <dbl>, blk_pct <dbl>, reb <dbl>, ast <dbl>, stl <dbl>, blk <dbl>,
+#> #   tov <dbl>, season <int>, team_games <int>
 # }
 ```

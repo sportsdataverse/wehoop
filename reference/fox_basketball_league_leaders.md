@@ -43,7 +43,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wnba_league_leaders("scoring"))
 #> ── Fox Sports WNBA league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 09:26:26 UTC
+#> ℹ Data updated: 2026-12-22 10:58:15 UTC
 #> # A tibble: 75 × 6
 #>    players v2          gp    entity_id min   mpg  
 #>    <chr>   <chr>       <chr> <chr>     <chr> <chr>
@@ -62,20 +62,20 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_league_leaders("scoring"))
 #> ── Fox Sports WCBK league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 09:26:26 UTC
+#> ℹ Data updated: 2026-12-22 10:58:16 UTC
 #> # A tibble: 100 × 8
-#>    players v2          gp    entity_id gs    mpg   ppg   pts  
-#>    <chr>   <chr>       <chr> <chr>     <chr> <chr> <chr> <chr>
-#>  1 1       C. Baker    17    16263     NA    NA    NA    NA   
-#>  2 2       I. Berry    17    21605     NA    NA    NA    NA   
-#>  3 3       V. Morris   17    22897     NA    NA    NA    NA   
-#>  4 4       A. Grant    17    26746     NA    NA    NA    NA   
-#>  5 5       E. Clay     17    29296     NA    NA    NA    NA   
-#>  6 6       C. Crawford 17    30744     NA    NA    NA    NA   
-#>  7 7       A. Cradle   17    31141     NA    NA    NA    NA   
-#>  8 8       K. Clarke   16    14819     NA    NA    NA    NA   
-#>  9 9       T. Butler   16    16583     NA    NA    NA    NA   
-#> 10 10      Z. Ward     16    16869     NA    NA    NA    NA   
+#>    players v2            gp    entity_id gs    mpg   ppg   pts  
+#>    <chr>   <chr>         <chr> <chr>     <chr> <chr> <chr> <chr>
+#>  1 1       C. Baker      17    16263     NA    NA    NA    NA   
+#>  2 2       I. Berry      17    21605     NA    NA    NA    NA   
+#>  3 3       V. Morris     17    22897     NA    NA    NA    NA   
+#>  4 4       A. Grant      17    26746     NA    NA    NA    NA   
+#>  5 5       E. Clay       17    29296     NA    NA    NA    NA   
+#>  6 6       C. Crawford   17    30744     NA    NA    NA    NA   
+#>  7 7       A. Cradle     17    31141     NA    NA    NA    NA   
+#>  8 8       K. Fauntleroy 16    14735     NA    NA    NA    NA   
+#>  9 9       K. Clarke     16    14819     NA    NA    NA    NA   
+#> 10 10      K. Smikle     16    14823     NA    NA    NA    NA   
 #> # ℹ 90 more rows
 # }
 ```

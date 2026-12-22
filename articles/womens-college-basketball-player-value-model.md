@@ -55,8 +55,8 @@ pv |> count(season, qualified)
 #> # A tibble: 4 × 3
 #>   season qualified     n
 #>    <int> <lgl>     <int>
-#> 1   2025 FALSE      4921
-#> 2   2025 TRUE       2920
+#> 1   2025 FALSE      5086
+#> 2   2025 TRUE       2991
 #> 3   2026 FALSE      5293
 #> 4   2026 TRUE       3012
 ```
@@ -225,7 +225,7 @@ yoy |> summarise(players = n(), yoy_correlation = cor(bpm_2025, bpm_2026))
 #> # A tibble: 1 × 2
 #>   players yoy_correlation
 #>     <int>           <dbl>
-#> 1    1533           0.813
+#> 1    1569           0.814
 ```
 
 As reported in the model card, the same check pooled over every

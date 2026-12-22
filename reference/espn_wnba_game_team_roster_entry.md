@@ -52,7 +52,7 @@ Saiem Gilani
                                             team_id = 17,
                                             athlete_id = 3149391)
 #> ── ESPN WNBA Event Competitor Roster Entry ───────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 09:25:40 UTC
+#> ℹ Data updated: 2026-12-22 10:57:32 UTC
 #> # A tibble: 1 × 16
 #>   league event_id  team_id athlete_id player_id period active starter
 #>   <chr>  <chr>     <chr>   <chr>      <chr>      <int> <lgl>  <lgl>  

@@ -288,6 +288,12 @@ core |>
 ## Reproducing it yourself
 
 - Ratings: `load_wbb_ratings(seasons = ...)` (needs `arrow`).
+- Game by game: `load_wbb_team_adjustment_ledger(seasons = ...)` (2017
+  onward) has each game’s opponent-adjusted margin, its share of
+  `adj_em` and how far it moved it. Its ratings match
+  [`load_wbb_ratings()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md)
+  to about 0.001, except in 2021 (up to 0.25) and when one file of the
+  current season was rebuilt after the other.
 - Inputs:
   [`load_wbb_team_box()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_rosters.md)
   and

@@ -93,16 +93,24 @@ Other WBB loader functions:
 ``` r
 # \donttest{
   try(load_wbb_rolling_windows(seasons = most_recent_wbb_season()))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_rolling_windows/rolling_windows_2027.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_rolling_windows/rolling_windows_2027.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_rolling_windows/rolling_windows_2027.rds':
-#>   HTTP status was '404 Not Found'
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 0 × 0
+#> # A tibble: 17,164 × 21
+#>    season entity_type entity_id entity_name  team_id metric window_unit window_n
+#>     <int> <chr>           <int> <chr>          <int> <chr>  <chr>          <int>
+#>  1   2027 player        4433418 Kateri Poole       8 fg3_p… fg3a              50
+#>  2   2027 player        4433552 Valencia Fo…    2377 fg3_p… fg3a              50
+#>  3   2027 player        4433794 Aaliyah Moo…    2633 fg3_p… fg3a              50
+#>  4   2027 player        4433806 Kyndall Hun…    2509 fg3_p… fg3a              50
+#>  5   2027 player        4565508 KK Bransford      26 fg3_p… fg3a              50
+#>  6   2027 player        4565512 Zyanna Walk…      38 fg3_p… fg3a              50
+#>  7   2027 player        4565520 Sa'Myah Smi…     201 fg3_p… fg3a              50
+#>  8   2027 player        4565525 Amiya Joyner      97 fg3_p… fg3a              50
+#>  9   2027 player        4565530 Mila Reynol…     167 fg3_p… fg3a              50
+#> 10   2027 player        4586315 Saniyah Gle…     238 fg3_p… fg3a              50
+#> # ℹ 17,154 more rows
+#> # ℹ 13 more variables: cur <dbl>, prev <dbl>, season_start <dbl>,
+#> #   career_baseline <dbl>, delta_prev <dbl>, delta_season <dbl>,
+#> #   delta_career <dbl>, delta_prev_rank <int>, n <int>, qualified <lgl>,
+#> #   last_event_date <date>, as_of_date <date>, id_source <chr>
 # }
 ```

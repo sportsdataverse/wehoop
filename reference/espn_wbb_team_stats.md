@@ -142,7 +142,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wbb_team_stats(team_id = 2509, year = 2020))
 #> ── ESPN WBB Team Season Stats from ESPN.com ──────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 09:25:23 UTC
+#> ℹ Data updated: 2026-12-22 10:57:19 UTC
 #> # A tibble: 1 × 180
 #>   team_x_ref_4       team_id team_guid team_uid team_sdr team_slug team_location
 #>   <chr>                <int> <chr>     <chr>       <int> <chr>     <chr>        

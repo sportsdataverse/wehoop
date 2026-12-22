@@ -477,6 +477,13 @@ more games. Re-running it on the 2026 release:</p>
 <ul>
 <li>Ratings: <code>load_wbb_ratings(seasons = ...)</code> (needs
 <code>arrow</code>).</li>
+<li>Game by game:
+<code>load_wbb_team_adjustment_ledger(seasons = ...)</code> (2017
+onward) has each game’s opponent-adjusted margin, its share of
+<code>adj_em</code> and how far it moved it. Its ratings match
+<code><a href="../reference/load_wbb_player_value.html">load_wbb_ratings()</a></code> to about 0.001, except in 2021 (up to
+0.25) and when one file of the current season was rebuilt after the
+other.</li>
 <li>Inputs: <code><a href="../reference/load_wbb_game_rosters.html">load_wbb_team_box()</a></code> and
 <code><a href="../reference/load_wbb_game_rosters.html">load_wbb_pbp()</a></code> for the same season.</li>
 <li>Raw ratings by hand: the <a href="womens-basketball-advanced-metrics.html#womens-college-basketball">advanced

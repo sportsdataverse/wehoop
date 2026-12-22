@@ -367,6 +367,11 @@ model-output datasets
   **Load WNBA matchup defensive RAPM (play-type impact) from the data
   repo**
 
+- [`load_wbb_team_adjustment_ledger()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.md)
+  :
+
+  **Load women's college basketball game-by-game opponent adjustments**
+
 ### Conference and Division Group Loaders
 
 Season-by-season conference and division lineages, names, aliases, and

@@ -72,7 +72,7 @@ and one for women’s college basketball.
 | Prefix | Source | What you get | Network call? |
 |----|----|----|----|
 | `load_wnba_*()` | sportsdataverse GitHub releases (ESPN-derived) | Whole WNBA seasons: play-by-play, team and player box scores, schedules, rosters, shots, officials | Downloads a pre-built file |
-| `load_wbb_*()` | sportsdataverse GitHub releases (ESPN-derived) | The same tables for NCAA women’s college basketball, plus [`load_wbb_ratings()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md) and [`load_wbb_player_value()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md) | Downloads a pre-built file |
+| `load_wbb_*()` | sportsdataverse GitHub releases (ESPN-derived) | The same tables for NCAA women’s college basketball, plus [`load_wbb_ratings()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md), [`load_wbb_team_adjustment_ledger()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.md) and [`load_wbb_player_value()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md) | Downloads a pre-built file |
 | `load_wnba_stats_*()` | sportsdataverse GitHub releases (WNBA Stats API-derived) | WNBA Stats schedules, play-by-play, shots, lineups, league dashboards, possessions | Downloads a pre-built file |
 | `load_ncaa_wbb_*()` | sportsdataverse GitHub releases (stats.ncaa.org-derived) | NCAA play-by-play, shots, lineups, stints, possessions, RAPM | Downloads a pre-built file |
 | `espn_wnba_*()`, `espn_wbb_*()` | ESPN site and core APIs | Live scoreboards, games, rosters, athletes, standings, odds, news | Yes |
