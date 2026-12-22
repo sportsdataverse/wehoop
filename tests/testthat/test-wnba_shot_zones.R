@@ -80,6 +80,14 @@ test_that(".add_shot_zones() gives sportsdataverse-py's WNBA zones on release ro
   expect_true(all(no_zone$x_legacy == 0 & no_zone$y_legacy == 0))
 })
 
+test_that(".add_shot_zones() decides a two with no distance or location by its type", {
+  df <- data.frame(is_field_goal = 1, shot_value = 2L, shot_distance = NA_real_, x_legacy = NA_real_,
+                   y_legacy = NA_real_, sub_type = c("Driving Layup", "DUNK", "Jump Shot", NA))
+  expect_identical(.add_shot_zones(df)$shot_zone, c("restricted_area", "restricted_area", "mid_range", "mid_range"))
+  # without the type there is nothing to place it by
+  expect_identical(unique(.add_shot_zones(df[names(df) != "sub_type"])$shot_zone), "mid_range")
+})
+
 test_that(".wnba_unlocated() reads the season from the game id", {
   at_hoop <- function(id) .wnba_unlocated(data.frame(game_id = id, x_legacy = 0, y_legacy = 0))
   expect_true(all(at_hoop(c("1029700001", "1020400001", "1021000001", "1041000301"))))
