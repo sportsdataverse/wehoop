@@ -1,41 +1,54 @@
-# Offline replay of recorded HTTP responses for the test-*_offline.R files.
+# Offline replay of saved HTTP responses for the test-*_offline.R files.
 #
-# Fixtures are recorded by data-raw/http_fixtures/record_fixtures.R and listed in
-# fixtures/http/index.json by URL. Inside a test, every httr2 request is answered
-# from that index; a URL that was never recorded gets a 404, so the test fails
-# instead of reaching the network. Record with data-raw/http_fixtures/record_fixtures.R.
+# Each fixture directory holds one gzipped body per URL and an index.json that lists
+# them. Inside a test, every httr2 request is answered from that index and nothing
+# reaches the network.
+#
+# * fixtures/http: recorded by data-raw/http_fixtures/record_fixtures.R. A URL that was
+#   never recorded gets a 404.
+# * fixtures/wnba_stats_http: stats.wnba.com responses filed by
+#   data-raw/http_fixtures/import_wnba_stats.R. A URL without a saved response also
+#   fails the test by name, because the wrappers turn a 404 into an empty result.
 
 http_fixture_index <- local({
-  index <- NULL
-  function() {
-    if (is.null(index)) {
-      index <<- jsonlite::read_json(testthat::test_path("fixtures", "http", "index.json"))
+  index <- list()
+  function(dir = "http") {
+    if (is.null(index[[dir]])) {
+      index[[dir]] <<- jsonlite::read_json(testthat::test_path("fixtures", dir, "index.json"))
     }
-    index
+    index[[dir]]
   }
 })
 
-local_http_fixtures <- function(env = parent.frame()) {
-  # fixtures/http is .Rbuildignore'd (tarball size), so the built package skips these.
-  skip_if_no_fixtures("http")
+local_http_fixtures <- function(env = parent.frame(), dir = "http") {
+  # the fixture directories are .Rbuildignore'd (tarball size), so the built package skips these.
+  skip_if_no_fixtures(dir)
   testthat::skip_if_not(
     exists("local_mocked_responses", envir = asNamespace("httr2")),
     "httr2 >= 1.1.0 is needed to replay recorded responses"
   )
   # replays test parsing; a soft-deprecated wrapper's lifecycle warning is noise here
   withr::local_options(lifecycle_verbosity = "quiet", .local_envir = env)
-  index <- http_fixture_index()
-  dir <- testthat::test_path("fixtures", "http")
+  index <- http_fixture_index(dir)
+  path <- testthat::test_path("fixtures", dir)
+  missed <- character()
+  if (dir != "http") {
+    withr::defer(
+      if (length(missed)) stop("No saved response for: ", paste(unique(missed), collapse = ", "), call. = FALSE),
+      envir = env
+    )
+  }
   httr2::local_mocked_responses(function(req) {
     hit <- index[[req$url]]
     if (is.null(hit)) {
+      missed <<- c(missed, req$url)
       return(httr2::response(status_code = 404L, url = req$url))
     }
-    path <- file.path(dir, hit$file)
+    file <- file.path(path, hit$file)
     httr2::response(
       status_code = hit$status, url = req$url,
       headers = list(`Content-Type` = hit$type),
-      body = memDecompress(readBin(path, "raw", file.size(path)), "gzip")
+      body = memDecompress(readBin(file, "raw", file.size(file)), "gzip")
     )
   }, env = env)
 }

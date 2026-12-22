@@ -1,0 +1,111 @@
+# Regenerate tests/testthat/test-wnba_stats_offline.R from wnba_stats_calls.txt and the
+# responses import_wnba_stats.R filed under tests/testthat/fixtures/wnba_stats_http/.
+# Run from the package root (offline):
+#   Rscript data-raw/http_fixtures/generate_wnba_stats_tests.R
+#
+# Each call is replayed against the fixtures (a URL without one stops the script) and
+# the test asserts what it parsed: the list elements, each data frame's row count, its
+# column count, and the names and classes of its first `max_cols` columns. A call that
+# returns nothing on its saved payload is asserted empty; a retired wrapper is asserted
+# to stop with lifecycle's error.
+# The expected values come from this package's own output, so read a changed expectation
+# before committing it: it is a change in what users get.
+
+suppressMessages(devtools::load_all(".", quiet = TRUE))
+options(lifecycle_verbosity = "quiet")   # as local_http_fixtures() sets it
+fix_dir <- file.path("tests", "testthat", "fixtures", "wnba_stats_http")
+out_file <- file.path("tests", "testthat", "test-wnba_stats_offline.R")
+max_cols <- 12L
+index <- jsonlite::read_json(file.path(fix_dir, "index.json"))
+
+# URLs a call asked for that are not recorded. The wrappers swallow request
+# errors, so a miss is tracked here and generation stops before the test file is
+# rewritten (an incomplete recording would otherwise look like an empty result).
+missed <- character()
+replay <- function(req) {
+  hit <- index[[req$url]]
+  if (is.null(hit)) {
+    missed <<- c(missed, req$url)
+    return(httr2::response(status_code = 404L, url = req$url))
+  }
+  path <- file.path(fix_dir, hit$file)
+  httr2::response(
+    status_code = hit$status, url = req$url, headers = list(`Content-Type` = hit$type),
+    body = memDecompress(readBin(path, "raw", file.size(path)), "gzip")
+  )
+}
+
+dq <- function(x) paste0('"', gsub('"', '\\\\"', x), '"')
+vec <- function(x) {
+  if (!length(x)) return("character()")
+  paste0("c(", paste(dq(x), collapse = ", "), ")")
+}
+named_vec <- function(x) {
+  paste0("c(", paste0("`", names(x), "` = ", dq(x), collapse = ", "), ")")
+}
+frame_asserts <- function(d, ref) {
+  cols <- utils::head(names(d), max_cols)
+  classes <- vapply(d[cols], function(v) class(v)[1], "")
+  c(
+    sprintf("  expect_s3_class(%s, \"data.frame\")", ref),
+    sprintf("  expect_equal(nrow(%s), %dL)", ref, nrow(d)),
+    sprintf("  expect_gte(ncol(%s), %dL)", ref, ncol(d)),
+    # names and classes of the leading columns (indexing a missing column errors)
+    if (length(cols)) sprintf("  expect_equal(vapply(%s[%s], function(v) class(v)[1], \"\"),\n    %s)", ref, vec(cols), named_vec(classes))
+  )
+}
+
+calls <- readLines(file.path("data-raw", "http_fixtures", "wnba_stats_calls.txt"))
+calls <- trimws(sub("#.*$", "", calls))
+calls <- calls[nzchar(calls)]
+blocks <- character()
+for (call in calls) {
+  out <- httr2::with_mocked_responses(replay, tryCatch(
+    suppressMessages(suppressWarnings(eval(parse(text = call)))),
+    error = function(e) e
+  ))
+  if (length(missed)) {
+    stop("Not recorded (run import_wnba_stats.R): ", call, " asked for ",
+         paste(unique(missed), collapse = ", "), call. = FALSE)
+  }
+  head <- c(
+    sprintf("test_that(%s, {", dq(paste(gsub('"', "'", call), "parses a saved stats.wnba.com response"))),
+    "  skip_on_cran()",
+    "  local_http_fixtures(dir = \"wnba_stats_http\")"
+  )
+  body <- if (inherits(out, "lifecycle_error_deprecated")) {
+    head[[1]] <- sprintf("test_that(%s, {", dq(paste(gsub('"', "'", call), "is retired")))
+    # the replay stays on, so a wrapper brought back to life cannot reach the network
+    c(head, sprintf("  expect_error(%s, class = \"lifecycle_error_deprecated\")", call))
+  } else if (inherits(out, "error")) {
+    # stop rather than silently drop the call's test from the rewritten file
+    stop("Errors on its saved response: ", call, ": ", conditionMessage(out), call. = FALSE)
+  } else if (is.character(out)) {
+    c(head, sprintf("  expect_equal(%s, %s)", call, vec(out)))
+  } else if (is.data.frame(out)) {
+    c(head, sprintf("  x <- suppressMessages(%s)", call),
+      if (nrow(out) == 0) "  expect_equal(nrow(x), 0L)" else frame_asserts(out, "x"))
+  } else if (is.list(out) && !any(vapply(out, function(d) is.data.frame(d) && nrow(d) > 0, TRUE))) {
+    c(head, sprintf("  x <- suppressMessages(%s)", call),
+      "  # stats.wnba.com answers this retired endpoint with `{}`: no rows come back.",
+      "  expect_type(x, \"list\")",
+      "  expect_true(all(vapply(x, NROW, integer(1)) == 0L))")
+  } else {
+    nm <- names(out)
+    c(head, sprintf("  x <- suppressMessages(%s)", call),
+      sprintf("  expect_named(x, %s)", vec(nm)),
+      unlist(lapply(nm, function(n) if (is.data.frame(out[[n]])) frame_asserts(out[[n]], sprintf("x[[%s]]", dq(n))))))
+  }
+  blocks <- c(blocks, paste(c(body, "})"), collapse = "\n"))
+}
+
+header <- c(
+  "# Generated by data-raw/http_fixtures/generate_wnba_stats_tests.R -- do not edit by hand.",
+  "# Each call replays real stats.wnba.com responses filed by",
+  "# data-raw/http_fixtures/import_wnba_stats.R (see helper-http_fixtures.R), so these run",
+  "# offline and on CI and never reach stats.wnba.com. Row counts are the fixtures': whole",
+  "# games for the per-game endpoints, a few rows per result set for the others.",
+  ""
+)
+writeLines(c(header, paste(blocks, collapse = "\n\n")), out_file)
+message(out_file, ": ", length(blocks), " tests")
