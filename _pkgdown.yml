@@ -347,6 +347,7 @@ reference:
       - '`load_wnba_stats_metric_curves`'
       - '`load_wnba_stats_rolling_windows`'
       - '`load_wnba_stats_team_strength`'
+      - '`load_wnba_stats_shot_quality`'
       - '`update_wnba_stats_db`'
   - subtitle: NCAA Women's College Basketball Play-by-Play Engine Data Loaders
     desc: Functions exported by wehoop to access sdv-py ncaa_wbb engine artifacts published to sportsdataverse-data
@@ -373,6 +374,7 @@ reference:
       - '`load_wnba_shot_value_players`'
       - '`load_wnba_shot_value_teams`'
       - '`load_wnba_playtype_impact`'
+      - '`load_wnba_team_power_index`'
       - '`load_wbb_player_value`'
       - '`load_wbb_ratings`'
       - '`load_wbb_team_adjustment_ledger`'

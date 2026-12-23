@@ -642,3 +642,78 @@ load_wnba_playtype_impact <- function(seasons = most_recent_wnba_stats_season(),
                            id_cols = "player_id",
                            dbConnection = dbConnection, tablename = tablename, ...)
 }
+
+
+#' **Load WNBA team power index**
+#' @name load_wnba_team_power_index
+NULL
+#' @title
+#' **Load ESPN's WNBA team power index (BPI) from the data repo**
+#' @rdname load_wnba_team_power_index
+#' @description Loads the `espn_wnba_team_power_index` release: ESPN's
+#'   Basketball Power Index (BPI), one row per team and read date, with the
+#'   rating and its offensive and defensive parts, the record, the projected
+#'   record and the chances to reach each playoff round and win the title.
+#'   `team_id` is the ESPN team id, the one [load_wnba_schedule()] and
+#'   [load_wnba_team_box()] use.
+#'
+#'   Seasons through 2025 were read once. From 2026 the file gains a row per
+#'   team each day (`as_of_date`), so keep the latest `as_of_date` for one row
+#'   per team. `last_updated` is when ESPN computed the table.
+#'
+#'   The files are Parquet, so this function needs the `arrow` package.
+#' @param seasons A vector of 4-digit years associated with given WNBA seasons,
+#'   or `TRUE` for every published season. Published coverage starts at 2023.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return A `wehoop_data` tibble with one row per team per read date. When both
+#'   `dbConnection` and `tablename` are supplied, the rows are appended to that
+#'   table and `NULL` is returned instead.
+#'
+#'    |col_name                   |types    |description |
+#'    |:--------------------------|:--------|:-----------|
+#'    |as_of_date                 |Date     |UTC date the table was read from ESPN. The current season has one read a day; a season finished before daily reads began has one. Use `last_updated` for the age of the ratings.|
+#'    |league                     |character|League of the table, always `wnba` here.|
+#'    |season                     |integer  |Season, the calendar year it is played in.|
+#'    |last_updated               |POSIXct  |UTC time ESPN stamps on the table.|
+#'    |team_id                    |integer  |ESPN team identifier, the same id as the league's ESPN schedule and roster loaders.|
+#'    |team_uid                   |character|ESPN composite unique identifier for the team, combining the sport, league and team ids.|
+#'    |team_abbreviation          |character|ESPN's team abbreviation.|
+#'    |team_display_name          |character|Full team name including location.|
+#'    |team_short_display_name    |character|Shortened team name ESPN uses where space is tight.|
+#'    |team_nickname              |character|Always `NA`: ESPN sends no nickname for WNBA teams in this table.|
+#'    |bpi                        |numeric  |Basketball Power Index: expected point margin against an average opponent on a neutral court.|
+#'    |bpirank                    |numeric  |Rank by `bpi` in the league, 1 the strongest.|
+#'    |bpioffense                 |numeric  |Offensive part of `bpi`, in points; the two parts add up to `bpi`.|
+#'    |bpidefense                 |numeric  |Defensive part of `bpi`, in points, where a higher value is a better defense.|
+#'    |numwins                    |numeric  |Regular-season wins.|
+#'    |numlosses                  |numeric  |Regular-season losses.|
+#'    |numwins_projections        |numeric  |`numwins` as ESPN repeats it in its projections block.|
+#'    |numlosses_projections      |numeric  |`numlosses` as ESPN repeats it in its projections block.|
+#'    |projectedw                 |numeric  |Projected overall wins: results to date plus BPI projections of the games left.|
+#'    |projectedl                 |numeric  |Projected overall losses: results to date plus BPI projections of the games left.|
+#'    |chancemakeplayoffs         |numeric  |Chance to make the playoffs, as a percentage.|
+#'    |projdraftslot              |numeric  |Projected draft slot of the team's own pick.|
+#'    |chancemakeplayoffs_playoffs|numeric  |`chancemakeplayoffs` as ESPN repeats it in its playoffs block.|
+#'    |chancemakesemifinals       |numeric  |Chance to reach the semifinals, as a percentage.|
+#'    |chancemakefinals           |numeric  |Chance to reach the WNBA Finals, as a percentage.|
+#'    |chancechampion             |numeric  |Chance to win the championship, as a percentage.|
+#'
+#' @source The `espn_wnba_team_power_index` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_team_power_index>, published by <https://github.com/sportsdataverse/cfbfastR-cfb-data>.
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_wnba_team_power_index(seasons = most_recent_wnba_season()))
+#' }
+load_wnba_team_power_index <- function(seasons = most_recent_wnba_season(), ...,
+                                       dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(
+    seasons, "espn_wnba_team_power_index", "team_power_index", 2023,
+    fn = "load_wnba_team_power_index", default = missing(seasons),
+    last = most_recent_wnba_season(), id_cols = "team_id",
+    ext = "parquet", dbConnection = dbConnection, tablename = tablename, ...
+  )
+}
