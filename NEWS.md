@@ -78,6 +78,15 @@
   warning that counts the dropped rows per input, as sportsdataverse-py does.
   A blank or non-numeric string id used to slip past the drop and its count.
 
+* The game story and the second-chance functions read each game's plays in the
+  corrected order the releases carry (`order_index`), as sportsdataverse-py
+  does, and in `game_play_number` order only where a play of the game lacks a
+  distinct one. ESPN writes some plays late, so in `game_play_number` order the
+  running score steps back. That order moved plays in
+  289 of 354 WNBA games in 2026 and 44 of 6,011 women's college games in 2025-26;
+  longest runs change in 7 and 4 of them, the second-chance box in 9 and 3.
+  A parity test replays four of those games in seven cases.
+
 ### **Second-chance stats**
 
 * `wnba_second_chance_plays()` and `wbb_second_chance_plays()` flag every play

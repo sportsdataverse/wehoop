@@ -40,8 +40,10 @@
 #'   the row that restores it add nothing. `sc_pts_unattributed` is the gap, 0
 #'   unless the feed's score and its plays disagree.
 #'
-#' Each game's plays are read in `game_play_number` order (by its value, so a
-#' character play number sorts 2 before 10). A play without a `game_id`
+#' Each game's plays are read in `order_index` order (the corrected play order
+#' the releases carry) where every play of the game has a distinct one, else in
+#' `game_play_number` order (each by its value, so a character number sorts 2
+#' before 10). A play without a `game_id`
 #' belongs to no game and is left out of the counts, with a warning
 #' (sportsdataverse-py drops such plays, with a warning).
 #'
@@ -528,7 +530,7 @@ wbb_player_second_chance_season <- function(player_box) {
 }
 
 #' The tagged plays: every game with a play that names an offense, each read
-#' in `game_play_number` order. A list of equal-length vectors (one element per
+#' in play order. A list of equal-length vectors (one element per
 #' kept play), `row` the play's row in `pbp`; `NULL` when no game has one.
 #' @keywords internal
 #' @noRd
@@ -545,8 +547,11 @@ wbb_player_second_chance_season <- function(player_box) {
   if (!n) return(NULL)
   pbp <- pbp[rows, , drop = FALSE]
   gid <- gid[rows]
-  # play order by value (a character play number would sort "10" before "2"); NA first, as polars sorts
-  o <- order(gid, .bb_sc_play_order(pbp$game_play_number), seq_len(n), na.last = FALSE)
+  # play order by value (a character number would sort "10" before "2"); NA first, as polars sorts
+  o <- order(
+    gid, .bb_index_key(pbp[["order_index"]], gid), .bb_sc_play_order(pbp$game_play_number), seq_len(n),
+    na.last = FALSE
+  )
   col <- function(c) pbp[[c]][o]
   gid <- gid[o]
   g <- match(gid, unique(gid))

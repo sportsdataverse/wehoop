@@ -79,7 +79,7 @@ library(ggplot2)
 
 ```{r load}
 pbp <- load_wbb_pbp(seasons = 2026) |>
-  select(game_id, game_play_number, period_number, clock_display_value,
+  select(game_id, order_index, period_number, clock_display_value,
          home_team_name, away_team_name, home_score, away_score,
          home_win_prob, pregame_home_prob, text)
 
@@ -195,11 +195,13 @@ calibration error in the older era.
 The column tells the story of a comeback without any narrative input. Here is the
 2025-26 game in which the eventual winner's win probability fell lowest. To avoid
 showcasing a data glitch, keep only games whose play-by-play runs to the end: the
-probability on the last play must already agree with the result.
+probability on the last play must already agree with the result. ESPN writes some
+plays late, so read a game in `order_index`, its corrected play order, rather than
+`game_play_number`.
 
 ```{r comeback}
 comeback <- plays |>
-  arrange(game_id, game_play_number) |>
+  arrange(game_id, order_index) |>
   group_by(game_id) |>
   summarise(
     winner_low = if_else(first(home_win) == 1, min(home_win_prob), min(1 - home_win_prob)),
@@ -218,8 +220,8 @@ comeback
 ```{r trace, fig.alt = "Line chart of the home team's in-game win probability over the course of the 2025-26 NCAA women's game with the biggest comeback."}
 plays |>
   filter(game_id == comeback$game_id) |>
-  arrange(game_play_number) |>
-  ggplot(aes(game_play_number, home_win_prob)) +
+  arrange(order_index) |>
+  ggplot(aes(order_index, home_win_prob)) +
   geom_hline(yintercept = 0.5, color = "grey70") +
   geom_step(color = "#221A4D") +
   scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
