@@ -72,7 +72,7 @@ head(season[order(-season$sc_pts), ])
 #> # A tibble: 6 × 17
 #>   season season_type athlete_id team_id games sc_fga sc_fgm sc_fg3a sc_fg3m
 #>    <int>       <int>      <int>   <int> <int>  <int>  <int>   <int>   <int>
-#> 1   2024           2    3913903       3    39     86     52       0       0
+#> 1   2024           2    3913903       3    39     87     53       0       0
 #> 2   2024           2    4433402      19    39    117     52       0       0
 #> 3   2024           2        918      20    39    102     56       4       2
 #> 4   2024           2    3058895      18    40     71     47       2       1

@@ -50,7 +50,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_injuries()
 #> ── ESPN WNBA Injury Information from ESPN.com ────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 21:12:49 UTC
+#> ℹ Data updated: 2026-12-23 03:27:53 UTC
 #> # A tibble: 45 × 12
 #>    team_id athlete_id athlete_name  position status date  type  side  returns_at
 #>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     

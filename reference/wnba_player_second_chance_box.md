@@ -99,10 +99,12 @@ none.
   score and the row that restores it add nothing. `sc_pts_unattributed`
   is the gap, 0 unless the feed's score and its plays disagree.
 
-Each game's plays are read in `game_play_number` order (by its value, so
-a character play number sorts 2 before 10). A play without a `game_id`
-belongs to no game and is left out of the counts, with a warning
-(sportsdataverse-py drops such plays, with a warning).
+Each game's plays are read in `order_index` order (the corrected play
+order the releases carry) where every play of the game has a distinct
+one, else in `game_play_number` order (each by its value, so a character
+number sorts 2 before 10). A play without a `game_id` belongs to no game
+and is left out of the counts, with a warning (sportsdataverse-py drops
+such plays, with a warning).
 
 ## See also
 

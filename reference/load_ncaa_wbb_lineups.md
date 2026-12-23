@@ -1035,17 +1035,23 @@ Saiem Gilani
 # }
 # \donttest{
   try(load_ncaa_wbb_rapm(seasons = most_recent_wbb_season()))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_rapm/ncaa_wbb_rapm_2027.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_rapm/ncaa_wbb_rapm_2027.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_rapm/ncaa_wbb_rapm_2027.rds':
-#>   HTTP status was '404 Not Found'
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 0 × 0
+#> # A tibble: 4,605 × 14
+#>    season player_id person_id     player     team  orapm drapm rapm_net off_poss
+#>     <int>     <int> <chr>         <chr>      <chr> <dbl> <dbl>    <dbl>    <int>
+#>  1   2027  11519091 pb357ae48ebdf MIKAYLAH.… LSU    8.36  5.83     14.2      861
+#>  2   2027  11716989 p7a6eb46a6f53 JADA.WILL… LSU    7.40  6.37     13.8      846
+#>  3   2027  11515471 pcdfbc722c1b8 JUJU.WATK… Sout…  6.08  6.70     12.8      849
+#>  4   2027  11516106 pab075d99f5ed OLIVIA.OL… Mich…  6.95  5.17     12.1      680
+#>  5   2027  11514782 p5a58190636eb TESSA.JOH… Sout…  8.53  3.53     12.1      790
+#>  6   2027  12151514 p31f225a222b8 AJSA.SIVKA Kent…  6.92  5.12     12.0      623
+#>  7   2027  11512692 p0a161d9dbb05 AUBREY.GA… Vand…  8.30  3.70     12.0      791
+#>  8   2027  11985489 pd1a27894bc23 SANIYAH.H… Sout…  6.20  5.49     11.7      748
+#>  9   2027  11519679 p48daf733063a SYLA.SWOR… Mich…  6.72  4.96     11.7      697
+#> 10   2027  11513047 pe68e9f4f98e8 GRACE.KNOX LSU    5.88  5.67     11.5      659
+#> # ℹ 4,595 more rows
+#> # ℹ 5 more variables: def_poss <int>, estimand <chr>, orapm_se <dbl>,
+#> #   drapm_se <dbl>, rapm_net_se <dbl>
 # }
 # \donttest{
   # A season of this table is a multi-MB download, so the example runs interactively only.

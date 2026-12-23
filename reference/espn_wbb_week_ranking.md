@@ -64,7 +64,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_week_ranking(ranking_id = 1, week = 5, season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Week Ranking Detail ────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 21:12:37 UTC
+#> ℹ Data updated: 2026-12-23 03:27:37 UTC
 #> # A tibble: 25 × 19
 #>    league    season season_type  week ranking_id name  short_name type  headline
 #>    <chr>      <int>       <int> <int> <chr>      <chr> <chr>      <chr> <chr>   

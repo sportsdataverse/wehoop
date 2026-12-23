@@ -197,8 +197,10 @@ team's <code>sc_pts</code> reads the running score: the rise of the offense's hi
 score so far on each window play, so a stale row that dips the score and
 the row that restores it add nothing. <code>sc_pts_unattributed</code> is the gap, 0
 unless the feed's score and its plays disagree.</p></li>
-</ul><p>Each game's plays are read in <code>game_play_number</code> order (by its value, so a
-character play number sorts 2 before 10). A play without a <code>game_id</code>
+</ul><p>Each game's plays are read in <code>order_index</code> order (the corrected play order
+the releases carry) where every play of the game has a distinct one, else in
+<code>game_play_number</code> order (each by its value, so a character number sorts 2
+before 10). A play without a <code>game_id</code>
 belongs to no game and is left out of the counts, with a warning
 (sportsdataverse-py drops such plays, with a warning).</p>
     </div>

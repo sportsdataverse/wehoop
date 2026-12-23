@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-22 21:12:19 UTC
-#> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50861362 Media St. Francis (… St. Franci… 2026-12-… FALSE   https:/… 54       
-#> 2 50861207 Media Florida's Viv… After sett… 2026-12-… FALSE   https:/… 54       
-#> 3 50861066 Media Davidson Wild… Davidson W… 2026-12-… FALSE   https:/… 54       
-#> 4 50860998 Media Florida A&M R… Florida A&… 2026-12-… FALSE   https:/… 54       
-#> 5 50860891 Media Stony Brook S… Stony Broo… 2026-12-… FALSE   https:/… 54       
+#> ℹ Data updated: 2026-12-23 03:27:13 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.09e7 Media Souther… Southern I… 2026-12-… FALSE   NA     https:/… 54       
+#> 2  5.09e7 Media Butler … Butler Bul… 2026-12-… FALSE   NA     https:/… 54       
+#> 3  5.09e7 Media Souther… Southern I… 2026-12-… FALSE   NA     https:/… 54       
+#> 4  5.09e7 Media Texas A… Texas A&M-… 2026-12-… FALSE   NA     https:/… 54       
+#> 5  5.09e7 Head… NCAA sa… Athletes e… 2026-12-… FALSE   Dan M… https:/… 23       
 # }
 ```
