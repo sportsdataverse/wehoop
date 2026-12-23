@@ -49,49 +49,49 @@ type:\tabular{lll}{
    avg_shot_quality_2pt \tab numeric \tab Mean shot quality (modeled make probability, 0-1) of the player's two-point attempts. \cr
    avg_made_shot_quality_2pt \tab numeric \tab Mean shot quality (modeled make probability, 0-1) of the player's made two-point field goals. \cr
    avg_missed_shot_quality_2pt \tab numeric \tab Mean shot quality (modeled make probability, 0-1) of the player's missed two-point field goals. \cr
-   avg_shot_quality_3pt \tab numeric \tab Mean shot quality (modeled make probability, 0-1) of the player's three-point attempts. 0 for a player with no three-point attempts. \cr
+   avg_shot_quality_3pt \tab numeric \tab Mean shot quality (modeled make probability, 0-1) of the player's three-point attempts. 0 for a player with no three-point attempts, and on one 2025 playoff row with two attempts (Dominique Malonga), where wnba.com did not fill it. \cr
    avg_made_shot_quality_3pt \tab numeric \tab Mean shot quality (modeled make probability, 0-1) of the player's made three-point field goals. \cr
    avg_missed_shot_quality_3pt \tab numeric \tab Mean shot quality (modeled make probability, 0-1) of the player's missed three-point field goals. \cr
    fg2m \tab integer \tab Two-point field goals made in the season type. \cr
    fg2m_rank \tab integer \tab Meant as the rank of \code{fg2m} (1 = the most), but wnba.com fills it with the \code{fg2a} rank (equal to \code{fg2a_rank}) on every 2025 row and every 2026 regular-season row; only the 2026 playoff rows rank \code{fg2m}. Rank \code{fg2m} yourself. \cr
    fg2a \tab integer \tab Two-point field goals attempted in the season type. \cr
-   fg2a_rank \tab integer \tab Rank of \code{fg2a} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+   fg2a_rank \tab integer \tab Rank of \code{fg2a} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. \cr
    fg3m \tab integer \tab Three-point field goals made in the season type. \cr
-   fg3m_rank \tab integer \tab Rank of \code{fg3m} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+   fg3m_rank \tab integer \tab Rank of \code{fg3m} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. \cr
    fg3a \tab integer \tab Three-point field goals attempted in the season type (0 for a few players). \cr
-   fg3a_rank \tab integer \tab Rank of \code{fg3a} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+   fg3a_rank \tab integer \tab Rank of \code{fg3a} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. \cr
    fgm \tab integer \tab Field goals made in the season type (\code{fg2m} + \code{fg3m}). \cr
-   fgm_rank \tab integer \tab Rank of \code{fgm} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+   fgm_rank \tab integer \tab Rank of \code{fgm} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. \cr
    fga \tab integer \tab Field goals attempted in the season type (\code{fg2a} + \code{fg3a}); the endpoint lists only players above a server-side volume bar (the 2026 playoff rows go as low as 7). \cr
-   fga_rank \tab integer \tab Rank of \code{fga} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+   fga_rank \tab integer \tab Rank of \code{fga} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. \cr
    fg_pct \tab numeric \tab Field-goal percentage, \code{fgm} / \code{fga}, as a decimal (0-1). \cr
    fg_pct_above_expected \tab numeric \tab \code{fg_pct} minus \code{avg_shot_quality} (to within 0.001): positive = the player made more than the shots' difficulty predicts. \cr
    fg3_pct \tab numeric \tab Three-point percentage, \code{fg3m} / \code{fg3a}, as a decimal (0-1); 0 when \code{fg3a} is 0. \cr
-   fg3_pct_above_expected \tab numeric \tab \code{fg3_pct} minus \code{avg_shot_quality_3pt} (to within 0.001): three-point shooting above the threes' expected rate. \cr
+   fg3_pct_above_expected \tab numeric \tab \code{fg3_pct} minus \code{avg_shot_quality_3pt} (to within 0.001): three-point shooting above the threes' expected rate. 0 where \code{avg_shot_quality_3pt} is 0. \cr
    avg_defensive_hand_height \tab numeric \tab wnba.com's AVGDEFENSIVEHANDHEIGHT, passed through: mean height of the closest defender's hand at the player's shots; unit not published, and the scale can change between seasons, so check it before comparing them. \cr
    avg_defender_ball_distance \tab numeric \tab wnba.com's AVGDEFENDERBALLDISTANCE, passed through: mean distance from the closest defender to the ball at the player's shots; unit not published, and the scale can change between seasons, so check it before comparing them. \cr
    avg_shooter_speed \tab numeric \tab wnba.com's AVGSHOOTERSPEED, passed through: the shooter's mean speed at the shot; unit not published. \cr
    avg_rotation_degrees \tab numeric \tab Mean shooter body rotation at the shot, in degrees; 0 on every 2026 playoff row, where wnba.com did not fill it. \cr
    avg_defender_pressure_score \tab numeric \tab Mean defender pressure score on the player's attempts, wnba.com's own composite (unpublished formula). \cr
-   avg_shot_quality_rank \tab integer \tab Rank of \code{avg_shot_quality} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_made_shot_quality_rank \tab integer \tab Rank of \code{avg_made_shot_quality} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_missed_shot_quality_rank \tab integer \tab Rank of \code{avg_missed_shot_quality} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   min_shot_quality_on_make_rank \tab integer \tab Rank of \code{min_shot_quality_on_make} among the season type's rows (1 = the lowest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_shot_quality_2pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_made_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_2pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_missed_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_2pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_shot_quality_3pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_made_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_3pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_missed_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_3pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   fg_pct_rank \tab integer \tab Rank of \code{fg_pct} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   fg_pct_above_expected_rank \tab integer \tab Rank of \code{fg_pct_above_expected} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   fg3_pct_rank \tab integer \tab Rank of \code{fg3_pct} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   fg3_pct_above_expected_rank \tab integer \tab Rank of \code{fg3_pct_above_expected} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_defensive_hand_height_rank \tab integer \tab Rank of \code{avg_defensive_hand_height} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_defender_ball_distance_rank \tab integer \tab Rank of \code{avg_defender_ball_distance} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-   avg_shooter_speed_rank \tab integer \tab Rank of \code{avg_shooter_speed} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+   avg_shot_quality_rank \tab integer \tab Rank of \code{avg_shot_quality} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_made_shot_quality_rank \tab integer \tab Rank of \code{avg_made_shot_quality} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_missed_shot_quality_rank \tab integer \tab Rank of \code{avg_missed_shot_quality} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   min_shot_quality_on_make_rank \tab integer \tab Rank of \code{min_shot_quality_on_make} among the season type's rows (1 = the lowest value; tied values share a rank), as wnba.com ranks it. \cr
+   avg_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_shot_quality_2pt} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_made_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_2pt} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_missed_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_2pt} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_shot_quality_3pt} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_made_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_3pt} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_missed_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_3pt} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   fg_pct_rank \tab integer \tab Rank of \code{fg_pct} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. \cr
+   fg_pct_above_expected_rank \tab integer \tab Rank of \code{fg_pct_above_expected} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   fg3_pct_rank \tab integer \tab Rank of \code{fg3_pct} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. \cr
+   fg3_pct_above_expected_rank \tab integer \tab Rank of \code{fg3_pct_above_expected} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. Players with no three-point attempts (value 0) come last. \cr
+   avg_defensive_hand_height_rank \tab integer \tab Rank of \code{avg_defensive_hand_height} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_defender_ball_distance_rank \tab integer \tab Rank of \code{avg_defender_ball_distance} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
+   avg_shooter_speed_rank \tab integer \tab Rank of \code{avg_shooter_speed} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
    avg_rotation_degrees_rank \tab integer \tab Rank of \code{avg_rotation_degrees} among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. 1 on every 2026 playoff row. \cr
-   avg_defender_pressure_score_rank \tab integer \tab Rank of \code{avg_defender_pressure_score} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+   avg_defender_pressure_score_rank \tab integer \tab Rank of \code{avg_defender_pressure_score} among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. \cr
 }
 }
 \description{

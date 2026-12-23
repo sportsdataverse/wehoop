@@ -186,7 +186,7 @@ reference](https://wehoop.sportsdataverse.org/reference/index.html).
 
 ## **Bulk datasets**
 
-The 122 `load_*()` functions read pre-built season files (rds or
+The 124 `load_*()` functions read pre-built season files (rds or
 parquet) from the
 [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data/releases)
 releases instead of calling the source APIs. Most take `seasons` and

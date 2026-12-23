@@ -453,49 +453,49 @@ NULL
 #'    |avg_shot_quality_2pt            |numeric  |Mean shot quality (modeled make probability, 0-1) of the player's two-point attempts.|
 #'    |avg_made_shot_quality_2pt       |numeric  |Mean shot quality (modeled make probability, 0-1) of the player's made two-point field goals.|
 #'    |avg_missed_shot_quality_2pt     |numeric  |Mean shot quality (modeled make probability, 0-1) of the player's missed two-point field goals.|
-#'    |avg_shot_quality_3pt            |numeric  |Mean shot quality (modeled make probability, 0-1) of the player's three-point attempts. 0 for a player with no three-point attempts.|
+#'    |avg_shot_quality_3pt            |numeric  |Mean shot quality (modeled make probability, 0-1) of the player's three-point attempts. 0 for a player with no three-point attempts, and on one 2025 playoff row with two attempts (Dominique Malonga), where wnba.com did not fill it.|
 #'    |avg_made_shot_quality_3pt       |numeric  |Mean shot quality (modeled make probability, 0-1) of the player's made three-point field goals.|
 #'    |avg_missed_shot_quality_3pt     |numeric  |Mean shot quality (modeled make probability, 0-1) of the player's missed three-point field goals.|
 #'    |fg2m                            |integer  |Two-point field goals made in the season type.|
 #'    |fg2m_rank                       |integer  |Meant as the rank of `fg2m` (1 = the most), but wnba.com fills it with the `fg2a` rank (equal to `fg2a_rank`) on every 2025 row and every 2026 regular-season row; only the 2026 playoff rows rank `fg2m`. Rank `fg2m` yourself.|
 #'    |fg2a                            |integer  |Two-point field goals attempted in the season type.|
-#'    |fg2a_rank                       |integer  |Rank of `fg2a` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
+#'    |fg2a_rank                       |integer  |Rank of `fg2a` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it.|
 #'    |fg3m                            |integer  |Three-point field goals made in the season type.|
-#'    |fg3m_rank                       |integer  |Rank of `fg3m` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
+#'    |fg3m_rank                       |integer  |Rank of `fg3m` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it.|
 #'    |fg3a                            |integer  |Three-point field goals attempted in the season type (0 for a few players).|
-#'    |fg3a_rank                       |integer  |Rank of `fg3a` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
+#'    |fg3a_rank                       |integer  |Rank of `fg3a` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it.|
 #'    |fgm                             |integer  |Field goals made in the season type (`fg2m` + `fg3m`).|
-#'    |fgm_rank                        |integer  |Rank of `fgm` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
+#'    |fgm_rank                        |integer  |Rank of `fgm` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it.|
 #'    |fga                             |integer  |Field goals attempted in the season type (`fg2a` + `fg3a`); the endpoint lists only players above a server-side volume bar (the 2026 playoff rows go as low as 7).|
-#'    |fga_rank                        |integer  |Rank of `fga` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
+#'    |fga_rank                        |integer  |Rank of `fga` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it.|
 #'    |fg_pct                          |numeric  |Field-goal percentage, `fgm` / `fga`, as a decimal (0-1).|
 #'    |fg_pct_above_expected           |numeric  |`fg_pct` minus `avg_shot_quality` (to within 0.001): positive = the player made more than the shots' difficulty predicts.|
 #'    |fg3_pct                         |numeric  |Three-point percentage, `fg3m` / `fg3a`, as a decimal (0-1); 0 when `fg3a` is 0.|
-#'    |fg3_pct_above_expected          |numeric  |`fg3_pct` minus `avg_shot_quality_3pt` (to within 0.001): three-point shooting above the threes' expected rate.|
+#'    |fg3_pct_above_expected          |numeric  |`fg3_pct` minus `avg_shot_quality_3pt` (to within 0.001): three-point shooting above the threes' expected rate. 0 where `avg_shot_quality_3pt` is 0.|
 #'    |avg_defensive_hand_height       |numeric  |wnba.com's AVGDEFENSIVEHANDHEIGHT, passed through: mean height of the closest defender's hand at the player's shots; unit not published, and the scale can change between seasons, so check it before comparing them.|
 #'    |avg_defender_ball_distance      |numeric  |wnba.com's AVGDEFENDERBALLDISTANCE, passed through: mean distance from the closest defender to the ball at the player's shots; unit not published, and the scale can change between seasons, so check it before comparing them.|
 #'    |avg_shooter_speed               |numeric  |wnba.com's AVGSHOOTERSPEED, passed through: the shooter's mean speed at the shot; unit not published.|
 #'    |avg_rotation_degrees            |numeric  |Mean shooter body rotation at the shot, in degrees; 0 on every 2026 playoff row, where wnba.com did not fill it.|
 #'    |avg_defender_pressure_score     |numeric  |Mean defender pressure score on the player's attempts, wnba.com's own composite (unpublished formula).|
-#'    |avg_shot_quality_rank           |integer  |Rank of `avg_shot_quality` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_made_shot_quality_rank      |integer  |Rank of `avg_made_shot_quality` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_missed_shot_quality_rank    |integer  |Rank of `avg_missed_shot_quality` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |min_shot_quality_on_make_rank   |integer  |Rank of `min_shot_quality_on_make` among the season type's rows (1 = the lowest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_shot_quality_2pt_rank       |integer  |Rank of `avg_shot_quality_2pt` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_made_shot_quality_2pt_rank  |integer  |Rank of `avg_made_shot_quality_2pt` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_missed_shot_quality_2pt_rank|integer  |Rank of `avg_missed_shot_quality_2pt` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_shot_quality_3pt_rank       |integer  |Rank of `avg_shot_quality_3pt` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_made_shot_quality_3pt_rank  |integer  |Rank of `avg_made_shot_quality_3pt` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_missed_shot_quality_3pt_rank|integer  |Rank of `avg_missed_shot_quality_3pt` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |fg_pct_rank                     |integer  |Rank of `fg_pct` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |fg_pct_above_expected_rank      |integer  |Rank of `fg_pct_above_expected` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |fg3_pct_rank                    |integer  |Rank of `fg3_pct` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |fg3_pct_above_expected_rank     |integer  |Rank of `fg3_pct_above_expected` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_defensive_hand_height_rank  |integer  |Rank of `avg_defensive_hand_height` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_defender_ball_distance_rank |integer  |Rank of `avg_defender_ball_distance` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
-#'    |avg_shooter_speed_rank          |integer  |Rank of `avg_shooter_speed` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
+#'    |avg_shot_quality_rank           |integer  |Rank of `avg_shot_quality` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_made_shot_quality_rank      |integer  |Rank of `avg_made_shot_quality` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_missed_shot_quality_rank    |integer  |Rank of `avg_missed_shot_quality` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |min_shot_quality_on_make_rank   |integer  |Rank of `min_shot_quality_on_make` among the season type's rows (1 = the lowest value; tied values share a rank), as wnba.com ranks it.|
+#'    |avg_shot_quality_2pt_rank       |integer  |Rank of `avg_shot_quality_2pt` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_made_shot_quality_2pt_rank  |integer  |Rank of `avg_made_shot_quality_2pt` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_missed_shot_quality_2pt_rank|integer  |Rank of `avg_missed_shot_quality_2pt` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_shot_quality_3pt_rank       |integer  |Rank of `avg_shot_quality_3pt` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_made_shot_quality_3pt_rank  |integer  |Rank of `avg_made_shot_quality_3pt` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_missed_shot_quality_3pt_rank|integer  |Rank of `avg_missed_shot_quality_3pt` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |fg_pct_rank                     |integer  |Rank of `fg_pct` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it.|
+#'    |fg_pct_above_expected_rank      |integer  |Rank of `fg_pct_above_expected` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |fg3_pct_rank                    |integer  |Rank of `fg3_pct` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it.|
+#'    |fg3_pct_above_expected_rank     |integer  |Rank of `fg3_pct_above_expected` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks. Players with no three-point attempts (value 0) come last.|
+#'    |avg_defensive_hand_height_rank  |integer  |Rank of `avg_defensive_hand_height` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_defender_ball_distance_rank |integer  |Rank of `avg_defender_ball_distance` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
+#'    |avg_shooter_speed_rank          |integer  |Rank of `avg_shooter_speed` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
 #'    |avg_rotation_degrees_rank       |integer  |Rank of `avg_rotation_degrees` among the season type's rows (1 = the highest value; tied values share a rank), as wnba.com ranks it. 1 on every 2026 playoff row.|
-#'    |avg_defender_pressure_score_rank|integer  |Rank of `avg_defender_pressure_score` among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it.|
+#'    |avg_defender_pressure_score_rank|integer  |Rank of `avg_defender_pressure_score` among the season type's rows (1 = the highest value), as wnba.com ranks it before rounding: equal published values can have different ranks.|
 #' @source <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_shot_quality>
 #' @export
 #' @family WNBA Stats loader functions

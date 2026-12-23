@@ -98,6 +98,26 @@ test_that("power index seasons stack without a column changing type (offline)", 
   .sqpi_schema(out, "load_wnba_team_power_index")
 })
 
+test_that("the default asks for the latest season and TRUE for every one, once each (offline)", {
+  years <- NULL
+  read <- function(url) {
+    years <<- c(years, as.integer(sub(".*_([0-9]{4})[.][a-z]+$", "\\1", url)))
+    data.table::data.table(season = utils::tail(years, 1))
+  }
+  local_mocked_bindings(rds_from_url = read, parquet_from_url = read,
+                        .release_asset_exists = function(url) TRUE)
+  latest <- c(load_wnba_stats_shot_quality = most_recent_wnba_stats_season(),
+              load_wnba_team_power_index = most_recent_wnba_season())
+  for (fn in names(.sqpi)) {
+    years <- NULL
+    getExportedValue("wehoop", fn)()
+    expect_equal(years, latest[[fn]], label = fn)
+    years <- NULL
+    getExportedValue("wehoop", fn)(seasons = TRUE)
+    expect_equal(sort(years), .sqpi[[fn]]$first:latest[[fn]], label = fn)
+  }
+})
+
 test_that("both loaders refuse seasons before their first release (offline)", {
   local_mocked_bindings(
     rds_from_url = function(url) stop("no download expected"),

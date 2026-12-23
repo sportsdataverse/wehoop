@@ -157,9 +157,9 @@ R-hub does not run `\donttest{}` examples). The local R 4.6.0 check gave
   link to the return table of the function they wrap instead of repeating
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
-  exports 778 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), documented on 567 help pages
-  (`man/*.Rd` files), 410 of which carry a table of the columns the
+  exports 790 functions (up from 452 in 3.0.0; 289 of them belong to the new
+  international league families), documented on 579 help pages
+  (`man/*.Rd` files), 422 of which carry a table of the columns the
   function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 
