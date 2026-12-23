@@ -579,6 +579,7 @@ Other WNBA Stats loader functions:
 [`load_wnba_stats_metric_curves()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_metric_curves.md),
 [`load_wnba_stats_player_boxscores()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_player_boxscores.md),
 [`load_wnba_stats_rolling_windows()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_rolling_windows.md),
+[`load_wnba_stats_shot_quality()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_shot_quality.md),
 [`load_wnba_stats_team_strength()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_team_strength.md)
 
 ## Author
@@ -639,7 +640,7 @@ Saiem Gilani
 #>   player_stats_{base,advanced,misc,scoring,usage,defense} assets back into the
 #>   old stacked-by-measure_type contract.
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 1,980 × 213
+#> # A tibble: 1,974 × 213
 #>    player_id player_name    nickname team_id team_abbreviation   age    gp     w
 #>        <int> <chr>          <chr>      <int> <chr>             <dbl> <int> <int>
 #>  1   1628932 A'ja Wilson    A'ja      1.61e9 LVA                  30    41    30
@@ -652,7 +653,7 @@ Saiem Gilani
 #>  8   1642775 Alex Wilson    Alex      1.61e9 WAS                  32     4     2
 #>  9   1643644 Alicia Florez  Alicia    1.61e9 WAS                  22    35    23
 #> 10   1642293 Alissa Pili    Alissa    1.61e9 LAS                  25     5     2
-#> # ℹ 1,970 more rows
+#> # ℹ 1,964 more rows
 #> # ℹ 205 more variables: l <int>, w_pct <dbl>, min <dbl>, fgm <int>, fga <int>,
 #> #   fg_pct <dbl>, fg3_m <int>, fg3_a <int>, fg3_pct <dbl>, ftm <int>,
 #> #   fta <int>, ft_pct <dbl>, oreb <int>, dreb <int>, reb <int>, ast <int>,
@@ -782,7 +783,7 @@ Saiem Gilani
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_stats_shots(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 48,230 × 18
+#> # A tibble: 48,363 × 18
 #>    game_id    season period clock     team_id team_tricode person_id player_name
 #>    <chr>       <int>  <int> <chr>       <int> <chr>            <int> <chr>      
 #>  1 1022600001   2026      1 PT09M44.…  1.61e9 CON            1642800 Morrow     
@@ -795,7 +796,7 @@ Saiem Gilani
 #>  8 1022600001   2026      1 PT07M36.…  1.61e9 CON             203398 Griner     
 #>  9 1022600001   2026      1 PT07M20.…  1.61e9 NYL            1629546 Johannes   
 #> 10 1022600001   2026      1 PT07M06.…  1.61e9 NYL             204335 Laney-Hami…
-#> # ℹ 48,220 more rows
+#> # ℹ 48,353 more rows
 #> # ℹ 10 more variables: action_type <chr>, sub_type <chr>, shot_result <chr>,
 #> #   shot_value <int>, shot_distance <int>, x_legacy <int>, y_legacy <int>,
 #> #   description <chr>, score_home <chr>, score_away <chr>
@@ -804,7 +805,7 @@ Saiem Gilani
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_stats_game_rosters(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 994 × 10
+#> # A tibble: 995 × 10
 #>    player_id first_name last_name        jersey_num  team_id team_city team_name
 #>        <int> <chr>      <chr>            <chr>         <int> <chr>     <chr>    
 #>  1   1630469 Marine     Fauthoux         "4   "       1.61e9 New York  Liberty  
@@ -817,14 +818,14 @@ Saiem Gilani
 #>  8   1643424 Costanza   Verona           "6   "       1.61e9 Dallas    Wings    
 #>  9   1630389 Dana       Evans            "11  "       1.61e9 Las Vegas Aces     
 #> 10   1643434 Janiah     Barker           "2   "       1.61e9 Las Vegas Aces     
-#> # ℹ 984 more rows
+#> # ℹ 985 more rows
 #> # ℹ 3 more variables: team_abbreviation <chr>, season <int>, game_id <chr>
 # }
 # \donttest{
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_stats_officials(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 1,071 × 6
+#> # A tibble: 1,075 × 6
 #>    official_id first_name last_name        jersey_num season game_id   
 #>          <int> <chr>      <chr>            <chr>       <int> <chr>     
 #>  1      100274 Roy        Gulbeyan         "42  "       2026 1022600001
@@ -837,13 +838,13 @@ Saiem Gilani
 #>  8     1641525 Sarah      Williams         "44  "       2026 1022600003
 #>  9     1642142 Josh       Reed             "46  "       2026 1022600003
 #> 10      202297 Tim        Greene           "9   "       2026 1022600004
-#> # ℹ 1,061 more rows
+#> # ℹ 1,065 more rows
 # }
 # \donttest{
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_stats_player_game_logs(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 7,727 × 35
+#> # A tibble: 7,729 × 35
 #>    season_id team_id team_abbreviation team_name game_id game_date matchup wl   
 #>    <chr>       <int> <chr>             <chr>     <chr>   <chr>     <chr>   <chr>
 #>  1 42026      1.61e9 LVA               Las Vega… 104260… 2026-09-… LVA vs… W    
@@ -856,7 +857,7 @@ Saiem Gilani
 #>  8 42026      1.61e9 MIN               Minnesot… 104260… 2026-09-… MIN vs… L    
 #>  9 42026      1.61e9 LVA               Las Vega… 104260… 2026-09-… LVA @ … L    
 #> 10 42026      1.61e9 NYL               New York… 104260… 2026-09-… NYL vs… W    
-#> # ℹ 7,717 more rows
+#> # ℹ 7,719 more rows
 #> # ℹ 27 more variables: min <int>, fgm <int>, fga <int>, fg_pct <dbl>,
 #> #   fg3m <int>, fg3a <int>, fg3_pct <dbl>, ftm <int>, fta <int>, ft_pct <dbl>,
 #> #   oreb <int>, dreb <int>, reb <int>, ast <int>, stl <int>, blk <int>,
@@ -868,7 +869,7 @@ Saiem Gilani
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_stats_schedule(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 352 × 15
+#> # A tibble: 353 × 15
 #>    game_id    season season_type    game_date  matchup     home_team_id
 #>    <chr>       <int> <chr>          <chr>      <chr>              <int>
 #>  1 1022600001   2026 regular-season 2026-05-08 NYL vs. CON   1611661313
@@ -881,7 +882,7 @@ Saiem Gilani
 #>  8 1022600008   2026 regular-season 2026-05-10 WAS vs. NYL   1611661322
 #>  9 1022600009   2026 regular-season 2026-05-10 LAS vs. LVA   1611661320
 #> 10 1022600010   2026 regular-season 2026-05-09 MIN vs. ATL   1611661324
-#> # ℹ 342 more rows
+#> # ℹ 343 more rows
 #> # ℹ 9 more variables: home_team_abbreviation <chr>, home_team_name <chr>,
 #> #   home_pts <int>, home_wl <chr>, away_team_id <int>,
 #> #   away_team_abbreviation <chr>, away_team_name <chr>, away_pts <int>,
@@ -891,7 +892,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wnba_stats_pbp(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 149,921 × 98
+#> # A tibble: 150,317 × 98
 #>    order_index action_number clock       period   team_id team_tricode person_id
 #>          <int>         <int> <chr>        <int>     <int> <chr>            <int>
 #>  1           0             2 PT10M00.00S      1    0      ""              0     
@@ -904,7 +905,7 @@ Saiem Gilani
 #>  8           7            15 PT08M50.00S      1    1.61e9 "CON"           2.03e5
 #>  9           8            16 PT08M50.00S      1    0      ""              1.61e9
 #> 10           9            17 PT08M34.00S      1    1.61e9 "NYL"           1.63e6
-#> # ℹ 149,911 more rows
+#> # ℹ 150,307 more rows
 #> # ℹ 91 more variables: player_name <chr>, player_name_i <chr>, x_legacy <int>,
 #> #   y_legacy <int>, shot_distance <int>, shot_result <chr>,
 #> #   is_field_goal <int>, score_home <chr>, score_away <chr>,
@@ -916,7 +917,7 @@ Saiem Gilani
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_stats_possessions(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 56,159 × 45
+#> # A tibble: 56,300 × 45
 #>    game_id    period possession_number offense_team_id defense_team_id
 #>    <chr>       <int>             <int>           <int>           <int>
 #>  1 1022600001      1                 1      1611661323      1611661313
@@ -929,7 +930,7 @@ Saiem Gilani
 #>  8 1022600001      1                 8      1611661313      1611661323
 #>  9 1022600001      1                 9      1611661323      1611661313
 #> 10 1022600001      1                10      1611661313      1611661323
-#> # ℹ 56,149 more rows
+#> # ℹ 56,290 more rows
 #> # ℹ 40 more variables: start_order_index <int>, end_order_index <int>,
 #> #   start_seconds_remaining <dbl>, end_seconds_remaining <dbl>, points <int>,
 #> #   is_second_chance <lgl>, number_in_period <int>,

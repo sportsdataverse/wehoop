@@ -411,7 +411,7 @@ Other WBB loader functions:
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wbb_pbp())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 1,234,847 × 172
+#> # A tibble: 1,252,426 × 172
 #>    game_play_number id        sequence_number type_id type_text text  away_score
 #>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
 #>  1                1 40190355…       120613210     615 Jumpball  "Sta…          0
@@ -424,7 +424,7 @@ Other WBB loader functions:
 #>  8                8 40190355…       120616261     587 Defensiv… "Mac…          2
 #>  9                9 40190355…       120616341     598 Lost Bal… "Mac…          2
 #> 10               10 40190355…       120616372     572 LayUpShot "Lul…          2
-#> # ℹ 1,234,837 more rows
+#> # ℹ 1,252,416 more rows
 #> # ℹ 165 more variables: home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, wallclock <chr>, shooting_play <lgl>,
@@ -436,20 +436,20 @@ Other WBB loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wbb_team_box())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 5,158 × 87
+#> # A tibble: 5,232 × 87
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
-#>  1 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    2174 s:40~l:5…
-#>  2 401927074   2027           2 2026-12-21 2026-12-21 12:00:00     130 s:40~l:5…
-#>  3 401918838   2027           2 2026-12-21 2026-12-21 13:00:00    2634 s:40~l:5…
-#>  4 401918838   2027           2 2026-12-21 2026-12-21 13:00:00     238 s:40~l:5…
-#>  5 401911516   2027           2 2026-12-21 2026-12-21 12:00:00    2515 s:40~l:5…
-#>  6 401911516   2027           2 2026-12-21 2026-12-21 12:00:00     259 s:40~l:5…
-#>  7 401929335   2027           2 2026-12-21 2026-12-21 13:15:00    2571 s:40~l:5…
-#>  8 401929335   2027           2 2026-12-21 2026-12-21 13:15:00     145 s:40~l:5…
-#>  9 401918653   2027           2 2026-12-21 2026-12-21 14:00:00    2433 s:40~l:5…
-#> 10 401918653   2027           2 2026-12-21 2026-12-21 14:00:00     201 s:40~l:5…
-#> # ℹ 5,148 more rows
+#>  1 401927067   2027           2 2026-12-22 2026-12-22 12:00:00     295 s:40~l:5…
+#>  2 401927067   2027           2 2026-12-22 2026-12-22 12:00:00     356 s:40~l:5…
+#>  3 401913821   2027           2 2026-12-22 2026-12-22 11:00:00    2349 s:40~l:5…
+#>  4 401913821   2027           2 2026-12-22 2026-12-22 11:00:00     111 s:40~l:5…
+#>  5 401913704   2027           2 2026-12-22 2026-12-22 11:00:00    2097 s:40~l:5…
+#>  6 401913704   2027           2 2026-12-22 2026-12-22 11:00:00     257 s:40~l:5…
+#>  7 401926085   2027           2 2026-12-22 2026-12-22 12:00:00    2630 s:40~l:5…
+#>  8 401926085   2027           2 2026-12-22 2026-12-22 12:00:00       5 s:40~l:5…
+#>  9 401921458   2027           2 2026-12-22 2026-12-22 12:00:00    2711 s:40~l:5…
+#> 10 401921458   2027           2 2026-12-22 2026-12-22 12:00:00    2509 s:40~l:5…
+#> # ℹ 5,222 more rows
 #> # ℹ 80 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
 #> #   team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_color <chr>,
@@ -461,20 +461,20 @@ Other WBB loader functions:
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wbb_player_box())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 71,910 × 66
+#> # A tibble: 72,930 × 66
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
-#>  1 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5313025
-#>  2 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5243542
-#>  3 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5255112
-#>  4 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5178189
-#>  5 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5177883
-#>  6 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5459467
-#>  7 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5241107
-#>  8 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5241111
-#>  9 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5459466
-#> 10 401927074   2027           2 2026-12-21 2026-12-21 12:00:00    5459464
-#> # ℹ 71,900 more rows
+#>  1 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5174746
+#>  2 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5174727
+#>  3 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5457816
+#>  4 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5177273
+#>  5 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5174726
+#>  6 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5457819
+#>  7 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5315343
+#>  8 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5313067
+#>  9 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5175484
+#> 10 401927067   2027           2 2026-12-22 2026-12-22 12:00:00    5457820
+#> # ℹ 72,920 more rows
 #> # ℹ 60 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
@@ -510,7 +510,7 @@ Other WBB loader functions:
 # \donttest{
   try(load_wbb_rosters(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 10,006 × 36
+#> # A tibble: 10,008 × 36
 #>    season team_id team_slug team_abbreviation team_display_name         
 #>     <int>   <int> <chr>     <chr>             <chr>                     
 #>  1   2027       1 NA        UAA               Alaska Anchorage Seawolves
@@ -523,7 +523,7 @@ Other WBB loader functions:
 #>  8   2027       1 NA        UAA               Alaska Anchorage Seawolves
 #>  9   2027       1 NA        UAA               Alaska Anchorage Seawolves
 #> 10   2027       1 NA        UAA               Alaska Anchorage Seawolves
-#> # ℹ 9,996 more rows
+#> # ℹ 9,998 more rows
 #> # ℹ 31 more variables: team_short_display_name <chr>, team_color <chr>,
 #> #   team_alternate_color <chr>, team_logo <chr>, athlete_id <int>, uid <chr>,
 #> #   guid <chr>, full_name <chr>, display_name <chr>, short_name <chr>,
@@ -535,7 +535,7 @@ Other WBB loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wbb_player_stats(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 433,227 × 16
+#> # A tibble: 434,439 × 16
 #>    season athlete_id athlete_display_name athlete_first_name athlete_last_name
 #>     <int>      <int> <chr>                <chr>              <chr>            
 #>  1   2027    4433418 Kateri Poole         Kateri             Poole            
@@ -548,7 +548,7 @@ Other WBB loader functions:
 #>  8   2027    4433418 Kateri Poole         Kateri             Poole            
 #>  9   2027    4433418 Kateri Poole         Kateri             Poole            
 #> 10   2027    4433418 Kateri Poole         Kateri             Poole            
-#> # ℹ 433,217 more rows
+#> # ℹ 434,429 more rows
 #> # ℹ 11 more variables: athlete_position_abbreviation <chr>,
 #> #   athlete_jersey <chr>, team_id <int>, team_display_name <chr>,
 #> #   category <chr>, stat_label <chr>, stat_name <chr>, stat_display_name <chr>,
@@ -558,7 +558,7 @@ Other WBB loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wbb_team_stats(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 49,973 × 16
+#> # A tibble: 50,204 × 16
 #>    season team_id team_slug team_abbreviation team_display_name         
 #>     <int>   <int> <chr>     <chr>             <chr>                     
 #>  1   2027       1 NA        UAA               Alaska Anchorage Seawolves
@@ -571,7 +571,7 @@ Other WBB loader functions:
 #>  8   2027       1 NA        UAA               Alaska Anchorage Seawolves
 #>  9   2027       1 NA        UAA               Alaska Anchorage Seawolves
 #> 10   2027       1 NA        UAA               Alaska Anchorage Seawolves
-#> # ℹ 49,963 more rows
+#> # ℹ 50,194 more rows
 #> # ℹ 11 more variables: team_short_display_name <chr>, team_color <chr>,
 #> #   team_alternate_color <chr>, team_logo <chr>, category <chr>,
 #> #   stat_label <chr>, stat_name <chr>, stat_display_name <chr>,
@@ -605,20 +605,20 @@ Other WBB loader functions:
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wbb_shots(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 390,052 × 20
+#> # A tibble: 395,592 × 20
 #>      game_id season period_number clock_display_value team_id athlete_id_1
 #>        <int>  <int>         <int> <chr>                 <int>        <int>
-#>  1 401927074   2027             1 9:40                    130      5240183
-#>  2 401927074   2027             1 9:37                    130      5240185
-#>  3 401927074   2027             1 9:32                    130      5176903
-#>  4 401927074   2027             1 8:52                    130      5240186
-#>  5 401927074   2027             1 8:33                    130      5240186
-#>  6 401927074   2027             1 8:33                    130      5240186
-#>  7 401927074   2027             1 8:23                   2174      5255112
-#>  8 401927074   2027             1 8:15                    130      5240183
-#>  9 401927074   2027             1 8:09                    130      5240183
-#> 10 401927074   2027             1 7:24                    130      5240186
-#> # ℹ 390,042 more rows
+#>  1 401927067   2027             1 9:49                    356      5175679
+#>  2 401927067   2027             1 9:15                    356      5311537
+#>  3 401927067   2027             1 8:52                    356      5175679
+#>  4 401927067   2027             1 8:38                    356      5174765
+#>  5 401927067   2027             1 8:11                    295      5174746
+#>  6 401927067   2027             1 8:11                    295      5174746
+#>  7 401927067   2027             1 7:54                    356      5311537
+#>  8 401927067   2027             1 7:54                    356      5311537
+#>  9 401927067   2027             1 7:43                    295      5177273
+#> 10 401927067   2027             1 7:33                    356      5175679
+#> # ℹ 395,582 more rows
 #> # ℹ 14 more variables: athlete_id_2 <int>, type_id <int>, type_text <chr>,
 #> #   scoring_play <lgl>, score_value <int>, coordinate_x <dbl>,
 #> #   coordinate_y <dbl>, coordinate_x_raw <dbl>, coordinate_y_raw <dbl>,
@@ -629,7 +629,7 @@ Other WBB loader functions:
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wbb_game_rosters(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 71,910 × 22
+#> # A tibble: 72,930 × 22
 #>    season   game_id team_id team_slug        team_abbreviation team_display_name
 #>     <int>     <int>   <int> <chr>            <chr>             <chr>            
 #>  1   2027 401920983      87 notre-dame-figh… ND                Notre Dame Fight…
@@ -642,7 +642,7 @@ Other WBB loader functions:
 #>  8   2027 401920983      87 notre-dame-figh… ND                Notre Dame Fight…
 #>  9   2027 401920983      87 notre-dame-figh… ND                Notre Dame Fight…
 #> 10   2027 401920983      87 notre-dame-figh… ND                Notre Dame Fight…
-#> # ℹ 71,900 more rows
+#> # ℹ 72,920 more rows
 #> # ℹ 16 more variables: home_away <chr>, athlete_id <int>, athlete_uid <chr>,
 #> #   athlete_guid <chr>, athlete_display_name <chr>, athlete_short_name <chr>,
 #> #   athlete_first_name <chr>, athlete_last_name <chr>, athlete_jersey <chr>,
@@ -653,7 +653,7 @@ Other WBB loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wbb_officials(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 7,400 × 11
+#> # A tibble: 7,511 × 11
 #>    season   game_id official_id official_uid official_full_name
 #>     <int>     <int>       <int> <chr>        <chr>             
 #>  1   2027 401920983       18906 NA           Joseph Vaszily    
@@ -666,7 +666,7 @@ Other WBB loader functions:
 #>  8   2027 401911736     4316357 NA           Blanca Burns      
 #>  9   2027 401911736     4605516 NA           Cori Chambers     
 #> 10   2027 401920491       18971 NA           Michol Murray     
-#> # ℹ 7,390 more rows
+#> # ℹ 7,501 more rows
 #> # ℹ 6 more variables: official_display_name <chr>, official_first_name <chr>,
 #> #   official_last_name <chr>, official_order <int>, position_name <chr>,
 #> #   position_display_name <chr>
@@ -675,7 +675,7 @@ Other WBB loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wbb_player_core(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 9,515 × 36
+#> # A tibble: 9,534 × 36
 #>    season athlete_id guid       uid   slug  type  first_name last_name full_name
 #>     <int>      <int> <chr>      <chr> <chr> <chr> <chr>      <chr>     <chr>    
 #>  1   2027    4433418 279c890e-… s:40… kate… bask… Kateri     Poole     Kateri P…
@@ -688,7 +688,7 @@ Other WBB loader functions:
 #>  8   2027    4565520 1f430e41-… s:40… samy… bask… Sa'Myah    Smith     Sa'Myah …
 #>  9   2027    4565525 e2153da0-… s:40… amiy… bask… Amiya      Joyner    Amiya Jo…
 #> 10   2027    4565530 594f7378-… s:40… mila… bask… Mila       Reynolds  Mila Rey…
-#> # ℹ 9,505 more rows
+#> # ℹ 9,524 more rows
 #> # ℹ 27 more variables: display_name <chr>, short_name <chr>, height <dbl>,
 #> #   display_height <chr>, weight <dbl>, display_weight <chr>, age <int>,
 #> #   date_of_birth <chr>, birth_city <chr>, birth_state <chr>,

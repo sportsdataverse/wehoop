@@ -21,10 +21,10 @@
 
 The goal of [**`wehoop`**](https://wehoop.sportsdataverse.org/) is to
 provide tools for working with women’s college and professional
-basketball data. It exports 788 functions: live wrappers for ESPN, the
+basketball data. It exports 790 functions: live wrappers for ESPN, the
 WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop
 Stats, Bart Torvik, official.nba.com and eight international data
-providers, plus 122 `load_*()` functions that read pre-built season
+providers, plus 124 `load_*()` functions that read pre-built season
 files (play-by-play, box scores, rosters, schedules, crosswalks and
 model outputs) instead of calling the sources.
 
@@ -170,7 +170,7 @@ reference](https://wehoop.sportsdataverse.org/reference/index.html).
 
 ## **Bulk datasets**
 
-The 122 `load_*()` functions read pre-built season files (rds or
+The 124 `load_*()` functions read pre-built season files (rds or
 parquet) from the
 [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data/releases)
 releases instead of calling the source APIs. Most take `seasons` and
@@ -188,7 +188,9 @@ split by season); most can also write to a database through
   rosters, coaches, player game logs, the league dashboard cube
   ([`load_wnba_stats_leaguedash()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_leaguedash.md)),
   draft, shots, game rosters, officials, player matchups
-  ([`load_wnba_stats_matchups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_matchups.md))
+  ([`load_wnba_stats_matchups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_matchups.md)),
+  shot quality
+  ([`load_wnba_stats_shot_quality()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_shot_quality.md))
   and possessions
   ([`load_wnba_stats_possessions()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)).
 - **NCAA play-by-play engine** (`load_ncaa_wbb_*`, 13 loaders):
@@ -204,6 +206,7 @@ split by season); most can also write to a database through
   [`load_wnba_shot_value_players()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_players.md),
   [`load_wnba_shot_value_teams()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_teams.md),
   [`load_wnba_playtype_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.md),
+  [`load_wnba_team_power_index()`](https://wehoop.sportsdataverse.org/reference/load_wnba_team_power_index.md),
   [`load_wbb_player_value()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md),
   [`load_wbb_ratings()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md)
   and
@@ -685,6 +688,11 @@ API artifacts
 
   **Load wehoop WNBA Stats team strength**
 
+- [`load_wnba_stats_shot_quality()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_shot_quality.md)
+  :
+
+  **Load wehoop WNBA Stats shot quality**
+
 - [`update_wnba_stats_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_stats_db.md)
   :
 
@@ -755,6 +763,11 @@ model-output datasets
 
   **Load WNBA matchup defensive RAPM (play-type impact) from the data
   repo**
+
+- [`load_wnba_team_power_index()`](https://wehoop.sportsdataverse.org/reference/load_wnba_team_power_index.md)
+  :
+
+  **Load WNBA team power index**
 
 - [`load_wbb_team_adjustment_ledger()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.md)
   :

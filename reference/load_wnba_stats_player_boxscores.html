@@ -203,6 +203,7 @@ from <code>field_goals_made</code> through <code>plus_minus_points</code>, <code
 <code><a href="load_wnba_stats_metric_curves.html">load_wnba_stats_metric_curves()</a></code>,
 <code><a href="load_wnba_stats_rolling_windows.html">load_wnba_stats_rolling_windows()</a></code>,
 <code><a href="load_wnba_stats_coaches.html">load_wnba_stats_rosters()</a></code>,
+<code><a href="load_wnba_stats_shot_quality.html">load_wnba_stats_shot_quality()</a></code>,
 <code><a href="load_wnba_stats_team_strength.html">load_wnba_stats_team_strength()</a></code></p></div>
     </div>
 
@@ -211,7 +212,7 @@ from <code>field_goals_made</code> through <code>plus_minus_points</code>, <code
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_wnba_stats_player_boxscores</span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ──────────────────────────────────────────────────────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 8,539 × 34</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 8,566 × 34</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     team_id team_name team_tricode side  person_id first_name family_name name_i</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   1.61<span style="color: #949494;">e</span>9 Liberty   NYL          home     <span style="text-decoration: underline;">204</span>335 Betnijah   Laney-Hami… B. La…</span>
@@ -224,7 +225,7 @@ from <code>field_goals_made</code> through <code>plus_minus_points</code>, <code
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   1.61<span style="color: #949494;">e</span>9 Liberty   NYL          home    1<span style="text-decoration: underline;">642</span>210 Julie      Vanloo      J. Va…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   1.61<span style="color: #949494;">e</span>9 Liberty   NYL          home    1<span style="text-decoration: underline;">642</span>826 Aubrey     Griffin     A. Gr…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   1.61<span style="color: #949494;">e</span>9 Liberty   NYL          home     <span style="text-decoration: underline;">204</span>296 Rebecca    Allen       R. Al…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 8,529 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 8,556 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 26 more variables: player_slug &lt;chr&gt;, position &lt;chr&gt;, comment &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   jersey_num &lt;chr&gt;, minutes &lt;chr&gt;, field_goals_made &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   field_goals_attempted &lt;int&gt;, field_goals_percentage &lt;dbl&gt;,</span></span>
@@ -233,7 +234,7 @@ from <code>field_goals_made</code> through <code>plus_minus_points</code>, <code
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   free_throws_attempted &lt;int&gt;, free_throws_percentage &lt;dbl&gt;, …</span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_wnba_stats_team_boxscores</span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ──────────────────────────────────────────────────────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 704 × 26</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 706 × 26</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       team_id team_name team_tricode side  minutes field_goals_made</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> <span style="text-decoration: underline;">1</span>611<span style="text-decoration: underline;">661</span>313 Liberty   NYL          home  200:00                35</span>
@@ -246,7 +247,7 @@ from <code>field_goals_made</code> through <code>plus_minus_points</code>, <code
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> <span style="text-decoration: underline;">1</span>611<span style="text-decoration: underline;">661</span>321 Wings     DAL          away  200:00                39</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> <span style="text-decoration: underline;">1</span>611<span style="text-decoration: underline;">661</span>319 Aces      LVA          home  200:00                29</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> <span style="text-decoration: underline;">1</span>611<span style="text-decoration: underline;">661</span>317 Mercury   PHX          away  200:00                38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 694 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 696 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 20 more variables: field_goals_attempted &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   field_goals_percentage &lt;dbl&gt;, three_pointers_made &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   three_pointers_attempted &lt;int&gt;, three_pointers_percentage &lt;dbl&gt;,</span></span>

@@ -41,7 +41,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wnba_teams())
 #> ── ESPN WNBA Teams Information from ESPN.com ─────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 03:28:12 UTC
+#> ℹ Data updated: 2026-12-23 18:10:55 UTC
 #> # A tibble: 15 × 10
 #>    team_id team         mascot    display_name     short_name abbreviation color
 #>      <int> <chr>        <chr>     <chr>            <chr>      <chr>        <chr>

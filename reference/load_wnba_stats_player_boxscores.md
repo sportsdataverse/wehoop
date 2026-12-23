@@ -114,6 +114,7 @@ Other WNBA Stats loader functions:
 [`load_wnba_stats_metric_curves()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_metric_curves.md),
 [`load_wnba_stats_rolling_windows()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_rolling_windows.md),
 [`load_wnba_stats_rosters()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md),
+[`load_wnba_stats_shot_quality()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_shot_quality.md),
 [`load_wnba_stats_team_strength()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_team_strength.md)
 
 ## Examples
@@ -122,7 +123,7 @@ Other WNBA Stats loader functions:
 # \donttest{
   try(load_wnba_stats_player_boxscores(seasons = 2026))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 8,539 × 34
+#> # A tibble: 8,566 × 34
 #>     team_id team_name team_tricode side  person_id first_name family_name name_i
 #>       <int> <chr>     <chr>        <chr>     <int> <chr>      <chr>       <chr> 
 #>  1   1.61e9 Liberty   NYL          home     204335 Betnijah   Laney-Hami… B. La…
@@ -135,7 +136,7 @@ Other WNBA Stats loader functions:
 #>  8   1.61e9 Liberty   NYL          home    1642210 Julie      Vanloo      J. Va…
 #>  9   1.61e9 Liberty   NYL          home    1642826 Aubrey     Griffin     A. Gr…
 #> 10   1.61e9 Liberty   NYL          home     204296 Rebecca    Allen       R. Al…
-#> # ℹ 8,529 more rows
+#> # ℹ 8,556 more rows
 #> # ℹ 26 more variables: player_slug <chr>, position <chr>, comment <chr>,
 #> #   jersey_num <chr>, minutes <chr>, field_goals_made <int>,
 #> #   field_goals_attempted <int>, field_goals_percentage <dbl>,
@@ -144,7 +145,7 @@ Other WNBA Stats loader functions:
 #> #   free_throws_attempted <int>, free_throws_percentage <dbl>, …
   try(load_wnba_stats_team_boxscores(seasons = 2026))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 704 × 26
+#> # A tibble: 706 × 26
 #>       team_id team_name team_tricode side  minutes field_goals_made
 #>         <int> <chr>     <chr>        <chr> <chr>              <int>
 #>  1 1611661313 Liberty   NYL          home  200:00                35
@@ -157,7 +158,7 @@ Other WNBA Stats loader functions:
 #>  8 1611661321 Wings     DAL          away  200:00                39
 #>  9 1611661319 Aces      LVA          home  200:00                29
 #> 10 1611661317 Mercury   PHX          away  200:00                38
-#> # ℹ 694 more rows
+#> # ℹ 696 more rows
 #> # ℹ 20 more variables: field_goals_attempted <int>,
 #> #   field_goals_percentage <dbl>, three_pointers_made <int>,
 #> #   three_pointers_attempted <int>, three_pointers_percentage <dbl>,

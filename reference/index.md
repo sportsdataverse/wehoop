@@ -296,6 +296,11 @@ API artifacts
 
   **Load wehoop WNBA Stats team strength**
 
+- [`load_wnba_stats_shot_quality()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_shot_quality.md)
+  :
+
+  **Load wehoop WNBA Stats shot quality**
+
 - [`update_wnba_stats_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_stats_db.md)
   :
 
@@ -366,6 +371,11 @@ model-output datasets
 
   **Load WNBA matchup defensive RAPM (play-type impact) from the data
   repo**
+
+- [`load_wnba_team_power_index()`](https://wehoop.sportsdataverse.org/reference/load_wnba_team_power_index.md)
+  :
+
+  **Load WNBA team power index**
 
 - [`load_wbb_team_adjustment_ledger()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.md)
   :

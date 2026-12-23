@@ -432,20 +432,20 @@ Other WNBA loader functions:
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wnba_pbp())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 144,409 × 170
+#> # A tibble: 144,783 × 170
 #>    game_play_number id        sequence_number type_id type_text text  away_score
 #>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
-#>  1                1 40191831…               4     615 Jumpball  Kiah…          0
-#>  2                2 40191831…               7     144 Driving … Jord…          0
-#>  3                3 40191831…               8     155 Defensiv… Kiah…          0
-#>  4                4 40191831…               9     132 Step Bac… Vero…          2
-#>  5                5 40191831…              10      92 Jump Shot Alli…          2
-#>  6                6 40191831…              12      45 Personal… Ange…          2
-#>  7                7 40191831…              14     144 Driving … Rhyn…          2
-#>  8                8 40191831…              16     155 Defensiv… Rhyn…          2
-#>  9                9 40191831…              17      92 Jump Shot Naz …          2
-#> 10               10 40191831…              19     144 Driving … Tiff…          4
-#> # ℹ 144,399 more rows
+#>  1                1 40191831…               4     615 "Jumpbal… "Ang…          0
+#>  2                2 40191831…               7      62 "Bad Pas… "Jor…          0
+#>  3                3 40191831…              10      63 "Lost Ba… "Tif…          0
+#>  4                4 40191831…              12     144 "Driving… "Ver…          0
+#>  5                5 40191831…              14     155 "Defensi… "Kai…          0
+#>  6                6 40191831…              15     121 "Fade Aw… "Ver…          0
+#>  7                7 40191831…              16     110 "Driving… "Gab…          0
+#>  8                8 40191831…              18     156 "Offensi… "Dre…          0
+#>  9                9 40191831…              20      92 "Jump Sh… "Rhy…          0
+#> 10               10 40191831…              21     155 "Defensi… "Gab…          0
+#> # ℹ 144,773 more rows
 #> # ℹ 163 more variables: home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, team_id <int>, athlete_id_1 <int>, athlete_id_2 <int>,
@@ -457,20 +457,20 @@ Other WNBA loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_team_box())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 708 × 88
+#> # A tibble: 710 × 88
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
-#>  1 401918310   2026           3 2026-10-29 2026-10-29 12:30:00  129689 s:40~l:5…
-#>  2 401918310   2026           3 2026-10-29 2026-10-29 12:30:00      20 s:40~l:5…
-#>  3 401918309   2026           3 2026-10-26 2026-10-26 20:00:00      20 s:40~l:5…
-#>  4 401918309   2026           3 2026-10-26 2026-10-26 20:00:00  129689 s:40~l:5…
-#>  5 401918308   2026           3 2026-10-24 2026-10-24 13:00:00  129689 s:40~l:5…
-#>  6 401918308   2026           3 2026-10-24 2026-10-24 13:00:00      20 s:40~l:5…
-#>  7 401918307   2026           3 2026-10-21 2026-10-21 20:00:00  129689 s:40~l:5…
-#>  8 401918307   2026           3 2026-10-21 2026-10-21 20:00:00      20 s:40~l:5…
-#>  9 401918306   2026           3 2026-10-19 2026-10-19 20:00:00      20 s:40~l:5…
-#> 10 401918306   2026           3 2026-10-19 2026-10-19 20:00:00  129689 s:40~l:5…
-#> # ℹ 698 more rows
+#>  1 401918311   2026           3 2026-10-31 2026-10-31 20:00:00      20 s:40~l:5…
+#>  2 401918311   2026           3 2026-10-31 2026-10-31 20:00:00  129689 s:40~l:5…
+#>  3 401918310   2026           3 2026-10-29 2026-10-29 12:30:00  129689 s:40~l:5…
+#>  4 401918310   2026           3 2026-10-29 2026-10-29 12:30:00      20 s:40~l:5…
+#>  5 401918309   2026           3 2026-10-26 2026-10-26 20:00:00      20 s:40~l:5…
+#>  6 401918309   2026           3 2026-10-26 2026-10-26 20:00:00  129689 s:40~l:5…
+#>  7 401918308   2026           3 2026-10-24 2026-10-24 13:00:00  129689 s:40~l:5…
+#>  8 401918308   2026           3 2026-10-24 2026-10-24 13:00:00      20 s:40~l:5…
+#>  9 401918307   2026           3 2026-10-21 2026-10-21 20:00:00  129689 s:40~l:5…
+#> 10 401918307   2026           3 2026-10-21 2026-10-21 20:00:00      20 s:40~l:5…
+#> # ℹ 700 more rows
 #> # ℹ 81 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
 #> #   team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_color <chr>,
@@ -482,20 +482,20 @@ Other WNBA loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_player_box())
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 8,593 × 68
+#> # A tibble: 8,620 × 68
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
-#>  1 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    3142328
-#>  2 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    2590093
-#>  3 401918310   2026           3 2026-10-29 2026-10-29 12:30:00       1054
-#>  4 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4065780
-#>  5 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4398935
-#>  6 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    2529622
-#>  7 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4257500
-#>  8 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4432834
-#>  9 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4899328
-#> 10 401918310   2026           3 2026-10-29 2026-10-29 12:30:00    4790264
-#> # ℹ 8,583 more rows
+#>  1 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    4398915
+#>  2 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    4433402
+#>  3 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    3058901
+#>  4 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    3142250
+#>  5 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    4398674
+#>  6 401918311   2026           3 2026-10-31 2026-10-31 20:00:00        869
+#>  7 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    5208983
+#>  8 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    5017721
+#>  9 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    5108587
+#> 10 401918311   2026           3 2026-10-31 2026-10-31 20:00:00    3058893
+#> # ℹ 8,610 more rows
 #> # ℹ 62 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
@@ -510,7 +510,7 @@ Other WNBA loader functions:
 #> # A tibble: 356 × 79
 #>         id uid   date  attendance time_valid neutral_site play_by_play_available
 #>      <int> <chr> <chr>      <dbl> <lgl>      <lgl>        <lgl>                 
-#>  1  4.02e8 s:40… 2026…          0 TRUE       FALSE        FALSE                 
+#>  1  4.02e8 s:40… 2026…      18064 TRUE       FALSE        TRUE                  
 #>  2  4.02e8 s:40… 2026…      17099 TRUE       FALSE        TRUE                  
 #>  3  4.02e8 s:40… 2026…      18064 TRUE       FALSE        TRUE                  
 #>  4  4.02e8 s:40… 2026…      17099 TRUE       FALSE        TRUE                  
@@ -532,7 +532,7 @@ Other WNBA loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_rosters(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 221 × 36
+#> # A tibble: 221 × 37
 #>    season team_id team_slug team_abbreviation team_display_name
 #>     <int>   <int> <chr>     <chr>             <chr>            
 #>  1   2026      11 NA        PHX               Phoenix Mercury  
@@ -546,7 +546,7 @@ Other WNBA loader functions:
 #>  9   2026      11 NA        PHX               Phoenix Mercury  
 #> 10   2026      11 NA        PHX               Phoenix Mercury  
 #> # ℹ 211 more rows
-#> # ℹ 31 more variables: team_short_display_name <chr>, team_color <chr>,
+#> # ℹ 32 more variables: team_short_display_name <chr>, team_color <chr>,
 #> #   team_alternate_color <chr>, team_logo <chr>, athlete_id <int>, uid <chr>,
 #> #   guid <chr>, full_name <chr>, display_name <chr>, short_name <chr>,
 #> #   first_name <chr>, last_name <chr>, jersey <chr>,
@@ -627,18 +627,18 @@ Other WNBA loader functions:
   try(load_wnba_draft(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
 #> # A tibble: 45 × 35
-#>    season round round_display_name  pick overall_pick pick_traded pick_notes
-#>     <int> <int> <chr>              <int>        <int> <chr>       <chr>     
-#>  1   2026     1 NA                     1            1 FALSE       NA        
-#>  2   2026     1 NA                     2            2 TRUE        NA        
-#>  3   2026     1 NA                     3            3 TRUE        NA        
-#>  4   2026     1 NA                     4            4 FALSE       NA        
-#>  5   2026     1 NA                     5            5 TRUE        NA        
-#>  6   2026     1 NA                     6            6 FALSE       NA        
-#>  7   2026     1 NA                     7            7 FALSE       NA        
-#>  8   2026     1 NA                     8            8 TRUE        NA        
-#>  9   2026     1 NA                     9            9 TRUE        NA        
-#> 10   2026     1 NA                    10           10 FALSE       NA        
+#>    season round round_display_name  pick overall_pick pick_traded pick_notes    
+#>     <int> <int> <chr>              <int>        <int> <chr>       <chr>         
+#>  1   2026     1 NA                     1            1 FALSE       NA            
+#>  2   2026     1 NA                     2            2 TRUE        Pick acquired…
+#>  3   2026     1 NA                     3            3 TRUE        Pick acquired…
+#>  4   2026     1 NA                     4            4 FALSE       NA            
+#>  5   2026     1 NA                     5            5 TRUE        Pick acquired…
+#>  6   2026     1 NA                     6            6 FALSE       NA            
+#>  7   2026     1 NA                     7            7 FALSE       NA            
+#>  8   2026     1 NA                     8            8 TRUE        Player rights…
+#>  9   2026     1 NA                     9            9 TRUE        Pick acquired…
+#> 10   2026     1 NA                    10           10 FALSE       NA            
 #> # ℹ 35 more rows
 #> # ℹ 28 more variables: athlete_id <int>, athlete_uid <chr>, athlete_guid <chr>,
 #> #   athlete_first_name <chr>, athlete_last_name <chr>, athlete_full_name <chr>,
@@ -651,20 +651,20 @@ Other WNBA loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_shots(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 63,285 × 20
+#> # A tibble: 63,449 × 20
 #>      game_id season period_number clock_display_value team_id athlete_id_1
 #>        <int>  <int>         <int> <chr>                 <int>        <int>
-#>  1 401918310   2026             1 9:42                     20      3142250
-#>  2 401918310   2026             1 9:19                 129689      4398935
-#>  3 401918310   2026             1 9:04                     20      3058901
-#>  4 401918310   2026             1 8:32                 129689      3142328
-#>  5 401918310   2026             1 8:20                     20      4398915
-#>  6 401918310   2026             1 7:56                 129689         1054
-#>  7 401918310   2026             1 7:47                     20      4433402
-#>  8 401918310   2026             1 7:31                 129689      3142328
-#>  9 401918310   2026             1 7:21                 129689      4065780
-#> 10 401918310   2026             1 7:20                 129689      2590093
-#> # ℹ 63,275 more rows
+#>  1 401918311   2026             1 9:44                     20      3058901
+#>  2 401918311   2026             1 9:18                 129689      4398935
+#>  3 401918311   2026             1 9:04                     20      4433402
+#>  4 401918311   2026             1 8:53                     20      4398674
+#>  5 401918311   2026             1 8:27                 129689      2590093
+#>  6 401918311   2026             1 7:45                 129689      3142328
+#>  7 401918311   2026             1 7:22                     20      3142250
+#>  8 401918311   2026             1 7:18                     20      4398674
+#>  9 401918311   2026             1 7:01                 129689      4065780
+#> 10 401918311   2026             1 6:47                     20      3142250
+#> # ℹ 63,439 more rows
 #> # ℹ 14 more variables: athlete_id_2 <int>, type_id <int>, type_text <chr>,
 #> #   scoring_play <lgl>, score_value <int>, coordinate_x <dbl>,
 #> #   coordinate_y <dbl>, coordinate_x_raw <dbl>, coordinate_y_raw <dbl>,
@@ -675,7 +675,7 @@ Other WNBA loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_game_rosters(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 8,593 × 22
+#> # A tibble: 8,620 × 22
 #>    season   game_id team_id team_slug       team_abbreviation team_display_name
 #>     <int>     <int>   <int> <chr>           <chr>             <chr>            
 #>  1   2026 401856890      18 connecticut-sun CON               Connecticut Sun  
@@ -688,7 +688,7 @@ Other WNBA loader functions:
 #>  8   2026 401856890      18 connecticut-sun CON               Connecticut Sun  
 #>  9   2026 401856890      18 connecticut-sun CON               Connecticut Sun  
 #> 10   2026 401856890      18 connecticut-sun CON               Connecticut Sun  
-#> # ℹ 8,583 more rows
+#> # ℹ 8,610 more rows
 #> # ℹ 16 more variables: home_away <chr>, athlete_id <int>, athlete_uid <chr>,
 #> #   athlete_guid <chr>, athlete_display_name <chr>, athlete_short_name <chr>,
 #> #   athlete_first_name <chr>, athlete_last_name <chr>, athlete_jersey <chr>,
@@ -699,7 +699,7 @@ Other WNBA loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_officials(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 1,078 × 11
+#> # A tibble: 1,082 × 11
 #>    season   game_id official_id official_uid official_full_name    
 #>     <int>     <int>       <int> <chr>        <chr>                 
 #>  1   2026 401856890       52042 NA           Roy Gulbeyan          
@@ -712,7 +712,7 @@ Other WNBA loader functions:
 #>  8   2026 401856892     5113092 NA           Sarah Williams        
 #>  9   2026 401856892     5184398 NA           Josh Reed             
 #> 10   2026 401856893        1183 NA           Tim Greene            
-#> # ℹ 1,068 more rows
+#> # ℹ 1,072 more rows
 #> # ℹ 6 more variables: official_display_name <chr>, official_first_name <chr>,
 #> #   official_last_name <chr>, official_order <int>, position_name <chr>,
 #> #   position_display_name <chr>

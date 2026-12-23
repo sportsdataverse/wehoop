@@ -76,6 +76,7 @@ Other WNBA Stats loader functions:
 [`load_wnba_stats_player_boxscores()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_player_boxscores.md),
 [`load_wnba_stats_rolling_windows()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_rolling_windows.md),
 [`load_wnba_stats_rosters()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md),
+[`load_wnba_stats_shot_quality()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_shot_quality.md),
 [`load_wnba_stats_team_strength()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_team_strength.md)
 
 ## Examples
@@ -85,7 +86,7 @@ Other WNBA Stats loader functions:
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_wnba_stats_game_lineups(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 149,921 × 15
+#> # A tibble: 150,317 × 15
 #>    game_id    action_number order_index period home_player_1 home_player_2
 #>    <chr>              <int>       <int>  <int>         <int>         <int>
 #>  1 1022600001             2           0      1        204335       1627668
@@ -98,7 +99,7 @@ Other WNBA Stats loader functions:
 #>  8 1022600001            15           7      1        204335       1627668
 #>  9 1022600001            16           8      1        204335       1627668
 #> 10 1022600001            17           9      1        204335       1627668
-#> # ℹ 149,911 more rows
+#> # ℹ 150,307 more rows
 #> # ℹ 9 more variables: home_player_3 <int>, home_player_4 <int>,
 #> #   home_player_5 <int>, away_player_1 <int>, away_player_2 <int>,
 #> #   away_player_3 <int>, away_player_4 <int>, away_player_5 <int>, season <int>

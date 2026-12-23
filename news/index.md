@@ -926,6 +926,14 @@
   game’s `boxscorematchupsv3` matchups, since stats.wnba.com serves no
   playoff season table; there are no 2026 playoffs, and the 2026 regular
   season lacks 111 of its 330 games upstream.
+- Two loaders for published releases that only sportsdataverse-py could
+  read, named as there:
+  [`load_wnba_stats_shot_quality()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_shot_quality.md)
+  (wnba.com’s average shot quality per qualified shooter per season
+  type, 2025 onward) and
+  [`load_wnba_team_power_index()`](https://wehoop.sportsdataverse.org/reference/load_wnba_team_power_index.md)
+  (ESPN’s Basketball Power Index, 2023 onward; one row per team per day
+  from 2026, so keep the latest `as_of_date`; needs `arrow`).
 - Four WNBA model releases published by sportsdataverse-py have loaders,
   named as there:
   [`load_wnba_current_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.md)
