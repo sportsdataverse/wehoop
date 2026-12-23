@@ -49,6 +49,8 @@ full list of changes is in NEWS.md. The main additions:
   integer.
 * `load_wbb_team_adjustment_ledger()` (needs arrow) breaks the women's
   college team ratings down by game.
+* `load_wnba_stats_shot_quality()` and `load_wnba_team_power_index()` (needs
+  arrow) load two more published WNBA releases.
 * The release loaders accept exactly the seasons the data releases
   publish, fall back to the newest published season when the current one
   is not out yet, retry slow downloads, and return ESPN and WNBA Stats join
@@ -60,7 +62,7 @@ full list of changes is in NEWS.md. The main additions:
   backfill, the WBB and WNBA loaders no longer skip seasons that used to be
   missing, every published season of these loaders is available as `.rds`,
   so they do not need arrow for an older season (the team adjustment
-  ledger is parquet only), and `load_wbb_player_stats()` starts in
+  ledger and the team power index are parquet only), and `load_wbb_player_stats()` starts in
   2010 (the withdrawn 2006-2009 files held multi-season totals),
   `load_wbb_standings()` in 2001, `load_wbb_player_crosswalk()` in 2007
   (the WBB schedule and player crosswalks also gain integer stats.ncaa.org
@@ -155,9 +157,9 @@ R-hub does not run `\donttest{}` examples). The local R 4.6.0 check gave
   link to the return table of the function they wrap instead of repeating
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
-  exports 778 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), documented on 567 help pages
-  (`man/*.Rd` files), 410 of which carry a table of the columns the
+  exports 790 functions (up from 452 in 3.0.0; 289 of them belong to the new
+  international league families), documented on 579 help pages
+  (`man/*.Rd` files), 422 of which carry a table of the columns the
   function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 

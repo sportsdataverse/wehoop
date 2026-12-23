@@ -77,7 +77,8 @@ Other Model Dataset loader functions:
 \code{\link[=load_wnba_current_impact]{load_wnba_current_impact()}},
 \code{\link[=load_wnba_player_impact]{load_wnba_player_impact()}},
 \code{\link[=load_wnba_playtype_impact]{load_wnba_playtype_impact()}},
-\code{\link[=load_wnba_shot_value_teams]{load_wnba_shot_value_teams()}}
+\code{\link[=load_wnba_shot_value_teams]{load_wnba_shot_value_teams()}},
+\code{\link[=load_wnba_team_power_index]{load_wnba_team_power_index()}}
 }
 \author{
 Saiem Gilani

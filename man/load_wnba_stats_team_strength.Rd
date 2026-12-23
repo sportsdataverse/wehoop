@@ -132,6 +132,7 @@ Other WNBA Stats loader functions:
 \code{\link[=load_wnba_stats_metric_curves]{load_wnba_stats_metric_curves()}},
 \code{\link[=load_wnba_stats_player_boxscores]{load_wnba_stats_player_boxscores()}},
 \code{\link[=load_wnba_stats_rolling_windows]{load_wnba_stats_rolling_windows()}},
-\code{\link[=load_wnba_stats_rosters]{load_wnba_stats_rosters()}}
+\code{\link[=load_wnba_stats_rosters]{load_wnba_stats_rosters()}},
+\code{\link[=load_wnba_stats_shot_quality]{load_wnba_stats_shot_quality()}}
 }
 \concept{WNBA Stats loader functions}
