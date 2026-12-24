@@ -104,3 +104,20 @@ test_that("no official final keeps ESPN's scores", {
   expect_identical(.changed(got, espn), 0L)
   expect_identical(.last(got), c(61L, 69L))
 })
+
+test_that("a made free throw ESPN ships with scoreValue 0 carries score_value 1", {
+  plays <- data.frame(
+    scoring_play = c(TRUE, TRUE, FALSE, TRUE, TRUE, NA),
+    score_value = c(0L, 2L, 0L, NA, 0L, 0L),
+    type_text = c("Free Throw - 1 of 2", "Jump Shot", "Free Throw - 2 of 2", "MadeFreeThrow", "Layup Shot", "Free Throw - 1 of 1")
+  )
+  expect_identical(.fill_free_throw_value(plays)$score_value, c(1L, 2L, 0L, 1L, 0L, 0L))
+  zeroed <- helper_espn_wnba_pbp(.mutated("wnba_240618004", function(payload) {
+    payload$plays <- lapply(payload$plays, function(p) {
+      if (isTRUE(p$scoringPlay) && grepl("Free Throw", p$type$text)) p$scoreValue <- 0L
+      p
+    })
+    payload
+  }))
+  expect_equal(zeroed$score_value, helper_espn_wnba_pbp(.fixture("wnba_240618004"))$score_value)
+})

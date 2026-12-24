@@ -158,6 +158,8 @@
 
 ### **Behavior changes and bug fixes**
 
+* `score_value` is 1 on every made free throw in `espn_wnba_pbp()`. ESPN ships 0 on all of them from 2013 to 2019 and on some in 2012,
+  so summing the column missed those points.
 * `espn_wnba_injuries()` and `espn_wbb_injuries()` return a row per injured player. They
   returned one row of `NA` per team, because ESPN nests the players under the team.
   `athlete_id` comes from the player's page link, and `season` is the season of ESPN's
