@@ -109,7 +109,7 @@ test_that("a made free throw ESPN ships with scoreValue 0 carries score_value 1"
   plays <- data.frame(
     scoring_play = c(TRUE, TRUE, FALSE, TRUE, TRUE, NA),
     score_value = c(0L, 2L, 0L, NA, 0L, 0L),
-    type_text = c("Free Throw - 1 of 2", "Jump Shot", "Free Throw - 2 of 2", "MadeFreeThrow", "Layup Shot", "Free Throw - 1 of 1")
+    type_text = c("Free Throw - 1 of 2", "Jump Shot", "Free Throw - 2 of 2", "Free_Throw_Clear_Path_1_of_2", "Layup Shot", "Free Throw - 1 of 1")
   )
   expect_identical(.fill_free_throw_value(plays)$score_value, c(1L, 2L, 0L, 1L, 0L, 0L))
   zeroed <- helper_espn_wnba_pbp(.mutated("wnba_240618004", function(payload) {
@@ -120,4 +120,17 @@ test_that("a made free throw ESPN ships with scoreValue 0 carries score_value 1"
     payload
   }))
   expect_equal(zeroed$score_value, helper_espn_wnba_pbp(.fixture("wnba_240618004"))$score_value)
+})
+
+test_that("a game whose plays all list no players parses", {
+  none <- function(payload) {
+    payload$plays <- lapply(payload$plays, function(p) {
+      p$participants <- list()
+      p
+    })
+    payload
+  }
+  wnba <- helper_espn_wnba_pbp(.mutated("wnba_240618004", none))
+  expect_identical(names(wnba), names(helper_espn_wnba_pbp(.fixture("wnba_240618004"))))
+  expect_true(nrow(wnba) > 0 && all(is.na(wnba$athlete_id_1)))
 })
