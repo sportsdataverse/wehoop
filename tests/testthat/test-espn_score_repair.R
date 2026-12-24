@@ -133,4 +133,7 @@ test_that("a game whose plays all list no players parses", {
   wnba <- helper_espn_wnba_pbp(.mutated("wnba_240618004", none))
   expect_identical(names(wnba), names(helper_espn_wnba_pbp(.fixture("wnba_240618004"))))
   expect_true(nrow(wnba) > 0 && all(is.na(wnba$athlete_id_1)))
+  wbb <- helper_espn_wbb_pbp(.mutated("wbb_400550784", none))
+  expect_identical(names(wbb), names(helper_espn_wbb_pbp(.fixture("wbb_400550784"))))
+  expect_true(nrow(wbb) > 0 && all(is.na(wbb$athlete_id_1)))
 })
