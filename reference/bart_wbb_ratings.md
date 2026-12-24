@@ -34,7 +34,7 @@ Other Bart Torvik Functions:
 ``` r
 # \donttest{
   try(bart_wbb_ratings(year = 2024))
-#> ✖ 2026-12-23 18:09:37.018534: No women's T-Rank ratings available for 2024!
+#> ✖ 2026-12-24 12:25:44.148741: No women's T-Rank ratings available for 2024!
 #> ✖ Args: year = 2024
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/ncaaw/2024_team_results.csv
 #> data frame with 0 columns and 0 rows

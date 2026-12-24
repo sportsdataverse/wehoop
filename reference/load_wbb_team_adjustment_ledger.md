@@ -122,7 +122,7 @@ Other Model Dataset loader functions:
 # \donttest{
   try(load_wbb_team_adjustment_ledger(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 5,158 × 29
+#> # A tibble: 5,232 × 29
 #>    season   game_id date       team_id opp_team_id is_home neutral_site  poss
 #>     <int>     <int> <date>       <int>       <int> <lgl>   <lgl>        <dbl>
 #>  1   2027 401906081 2026-11-21       1          97 TRUE    FALSE         71.0
@@ -135,7 +135,7 @@ Other Model Dataset loader functions:
 #>  8   2027 401906034 2026-11-14     103        2507 TRUE    FALSE         69.4
 #>  9   2027 401906035 2026-11-17     103        2771 TRUE    FALSE         68.8
 #> 10   2027 401906036 2026-11-20     103         113 TRUE    FALSE         81.5
-#> # ℹ 5,148 more rows
+#> # ℹ 5,222 more rows
 #> # ℹ 21 more variables: off_eff <dbl>, def_eff <dbl>, league_avg <dbl>,
 #> #   home_term <dbl>, opp_adj_o <dbl>, opp_adj_d <dbl>, opp_adj_em <dbl>,
 #> #   game_adj_o <dbl>, game_adj_d <dbl>, game_adj_em <dbl>, games <int>,

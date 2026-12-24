@@ -173,12 +173,12 @@ head(wbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
 #>   headline                                                             published
 #>   <chr>                                                                <chr>    
-#> 1 Women's college basketball Power Rankings: Texas jumps following st… 2026-12-…
-#> 2 Southern Illinois Salukis vs. Northern Iowa Panthers: Game Highligh… 2026-12-…
-#> 3 Butler Bulldogs vs. Creighton Bluejays: Game Highlights              2026-12-…
-#> 4 Southern Indiana Screaming Eagles vs. Arkansas State Red Wolves: Ga… 2026-12-…
-#> 5 Texas A&M-Corpus Christi Islanders vs. Pacific Tigers: Game Highlig… 2026-12-…
-#> 6 NCAA says PCSA clears disputed athletes to play fifth year           2026-12-…
+#> 1 Who are the winningest NCAA basketball coaches of all time?          2026-12-…
+#> 2 Women's college basketball Power Rankings: Texas jumps following st… 2026-12-…
+#> 3 Sarah Strong scores 41 in near triple-double and No. 11 UConn women… 2026-12-…
+#> 4 Incarnate Word Cardinals vs. SMU Mustangs: Game Highlights           2026-12-…
+#> 5 Colorado State Rams vs. Loyola Chicago Ramblers: Game Highlights     2026-12-…
+#> 6 Xavier Musketeers vs. Seton Hall Pirates: Game Highlights            2026-12-…
 
 # 2025 WBB season calendar
 wbb_cal <- espn_wbb_calendar(season = 2025)
@@ -311,11 +311,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "South Bend"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-23 18:17:12"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-24 12:33:42"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : wehop_dt [1 × 1] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/167?l"| __truncated__
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-23 18:17:12"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-24 12:33:42"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: wehop_dt [1 × 5] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -323,22 +323,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-23 18:17:12"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-24 12:33:42"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : wehop_dt [1 × 4] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "1"
 #>   ..$ name        : chr "Active"
 #>   ..$ type        : chr "active"
 #>   ..$ abbreviation: chr "Active"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-23 18:17:12"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-24 12:33:42"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-23 18:17:12"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-24 12:33:42"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-23 18:17:12"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-24 12:33:42"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)

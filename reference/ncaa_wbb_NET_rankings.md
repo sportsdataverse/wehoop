@@ -42,7 +42,7 @@ Saiem Gilani
 #>   package.  Please report the issue at
 #>   <https://github.com/sportsdataverse/wehoop/issues>.
 #> ── NCAA WBB NET Rankings Information from NCAA.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:13:46 UTC
+#> ℹ Data updated: 2026-12-24 12:29:53 UTC
 #> # A tibble: 363 × 13
 #>     rank school  record conference road  neutral home  non_div_i previous quad_1
 #>    <int> <chr>   <chr>  <chr>      <chr> <chr>   <chr> <chr>        <int> <chr> 
@@ -51,11 +51,11 @@ Saiem Gilani
 #>  3     3 LSU     14-0   SEC        2-0   4-0     8-0   0-0              3 3-0   
 #>  4     4 Texas   15-0   SEC        2-0   4-0     9-0   0-0              4 6-0   
 #>  5     5 Southe… 13-1   Big Ten    1-0   7-1     5-0   0-0              5 5-1   
-#>  6     6 UConn   9-5    Big East   1-3   2-2     6-0   0-0              6 5-5   
+#>  6     6 UConn   10-5   Big East   2-3   2-2     6-0   0-0              6 5-5   
 #>  7     7 Kentuc… 13-0   SEC        1-0   4-0     8-0   0-0              7 2-0   
-#>  8     8 Illino… 13-0   Big Ten    2-0   2-0     9-0   0-0             11 1-0   
-#>  9     9 Duke    7-5    ACC        3-0   1-3     3-2   0-0              8 1-5   
-#> 10    10 Louisv… 14-2   ACC        2-2   1-0     11-0  1-0              9 2-2   
+#>  8     8 Duke    7-5    ACC        3-0   1-3     3-2   0-0              9 1-5   
+#>  9     9 Illino… 13-0   Big Ten    2-0   2-0     9-0   0-0              8 1-0   
+#> 10    10 Louisv… 14-2   ACC        2-2   1-0     11-0  1-0             10 2-2   
 #> # ℹ 353 more rows
 #> # ℹ 3 more variables: quad_2 <chr>, quad_3 <chr>, quad_4 <chr>
 # }

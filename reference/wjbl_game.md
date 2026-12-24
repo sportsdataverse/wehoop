@@ -82,7 +82,7 @@ lists every function in this family.
 # \donttest{
   try(wjbl_game(play_schedule_id = 7987))
 #> ── W League Game from api.wjbl.01core.app ────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:47 UTC
+#> ℹ Data updated: 2026-12-24 12:30:55 UTC
 #> # A tibble: 1 × 36
 #>   play_schedule_id game_status home_team_id home_season_team_name      
 #>              <int> <chr>              <int> <chr>                      

@@ -126,7 +126,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_team_stats(team_id = 279569))
 #> ── FIBA gdap_team_stats from fiba.basketball ─────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:11:24 UTC
+#> ℹ Data updated: 2026-12-24 12:27:32 UTC
 #> # A tibble: 1 × 75
 #>   team_id competition_id points_per_game rebounds_per_game
 #>     <int>          <int>           <dbl>             <dbl>

@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:10:03 UTC
+#> ℹ Data updated: 2026-12-24 12:26:10 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… Washing… Washington… 2026-12-… FALSE   NA     https:/… 54       
+#> 1  4.25e7 Story Who are… UConn's Ge… 2026-12-… FALSE   Keith… https:/… 54       
 #> 2  5.09e7 Story Women's… Following … 2026-12-… FALSE   Micha… https:/… 54       
-#> 3  5.09e7 Media Souther… Southern I… 2026-12-… FALSE   NA     https:/… 54       
-#> 4  5.09e7 Media Butler … Butler Bul… 2026-12-… FALSE   NA     https:/… 54       
-#> 5  5.09e7 Media Souther… Southern I… 2026-12-… FALSE   NA     https:/… 54       
+#> 3  5.09e7 Recap Sarah S… — Sarah St… 2026-12-… FALSE   NA     http://… 54       
+#> 4  5.09e7 Media Incarna… Incarnate … 2026-12-… FALSE   NA     https:/… 54       
+#> 5  5.09e7 Media Colorad… Colorado S… 2026-12-… FALSE   NA     https:/… 54       
 # }
 ```

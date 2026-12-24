@@ -671,20 +671,20 @@ Saiem Gilani
 #>   call filters the cube's lineups_{base,advanced} assets down to group_quantity
 #>   == 5 to match the old contract.
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 4,600 × 98
+#> # A tibble: 9,108 × 98
 #>    group_set group_id     group_name team_id team_abbreviation    gp     w     l
 #>    <chr>     <chr>        <chr>        <int> <chr>             <int> <int> <int>
-#>  1 Lineups   -1628277-16… A. Gray -…  1.61e9 ATL                  40    30    10
-#>  2 Lineups   -203825-203… K. McBrid…  1.61e9 MIN                  30    23     7
-#>  3 Lineups   -203014-204… N. Ogwumi…  1.61e9 LAS                  32    11    21
-#>  4 Lineups   -203866-204… K. Thornt…  1.61e9 GSV                  33    24     9
-#>  5 Lineups   -203833-203… C. Gray -…  1.61e9 LVA                  35    24    11
-#>  6 Lineups   -1630446-16… M. Onyenw…  1.61e9 WAS                  33    21    12
-#>  7 Lineups   -203833-204… C. Gray -…  1.61e9 LVA                  32    21    11
-#>  8 Lineups   -1629484-16… M. DiLeo …  1.61e9 PDX                  18     7    11
-#>  9 Lineups   -1629481-16… A. Ogunbo…  1.61e9 DAL                  21    15     6
-#> 10 Lineups   -1629567-16… N. Hiedem…  1.61e9 SEA                  22     3    19
-#> # ℹ 4,590 more rows
+#>  1 Lineups   -204296-162… R. Allen …  1.61e9 NYL                  15     9     6
+#>  2 Lineups   -1627668-16… B. Stewar…  1.61e9 NYL                  11     8     3
+#>  3 Lineups   -1627668-16… B. Stewar…  1.61e9 NYL                  14    10     4
+#>  4 Lineups   -204335-162… B. Laney-…  1.61e9 NYL                   5     4     1
+#>  5 Lineups   -204296-162… R. Allen …  1.61e9 NYL                   7     3     4
+#>  6 Lineups   -1627668-16… B. Stewar…  1.61e9 NYL                   6     4     2
+#>  7 Lineups   -203822-162… R. Gardne…  1.61e9 NYL                   8     4     4
+#>  8 Lineups   -204296-162… R. Allen …  1.61e9 NYL                   9     7     2
+#>  9 Lineups   -203822-162… R. Gardne…  1.61e9 NYL                   6     5     1
+#> 10 Lineups   -1627668-16… B. Stewar…  1.61e9 NYL                   4     2     2
+#> # ℹ 9,098 more rows
 #> # ℹ 90 more variables: w_pct <dbl>, min <dbl>, fgm <int>, fga <int>,
 #> #   fg_pct <dbl>, fg3_m <int>, fg3_a <int>, fg3_pct <dbl>, ftm <int>,
 #> #   fta <int>, ft_pct <dbl>, oreb <int>, dreb <int>, reb <int>, ast <int>,

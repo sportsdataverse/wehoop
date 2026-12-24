@@ -50,7 +50,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_season_types(season = 2025)
 #> ── ESPN WNBA Season Types Index ──────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:10:49 UTC
+#> ℹ Data updated: 2026-12-24 12:26:55 UTC
 #> # A tibble: 4 × 4
 #>   league season season_type ref                                                 
 #>   <chr>   <int>       <int> <chr>                                               

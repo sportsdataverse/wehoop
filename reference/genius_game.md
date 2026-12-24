@@ -123,7 +123,7 @@ Other Genius Functions:
 # \donttest{
   try(genius_game(match_id = 2902690))
 #> ── Genius LiveStats game ─────────────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:11:34 UTC
+#> ℹ Data updated: 2026-12-24 12:27:42 UTC
 #> # A tibble: 1 × 21
 #>   match_id period period_type in_ot clock periods_max period_length_regular
 #>      <int>  <int> <chr>       <int> <chr>       <int>                 <int>

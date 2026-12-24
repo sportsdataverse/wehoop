@@ -94,7 +94,7 @@ lists every function in this family.
 # \donttest{
   try(wjbl_leagues())
 #> ── W League Leagues from api.wjbl.01core.app ─────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:51 UTC
+#> ℹ Data updated: 2026-12-24 12:30:59 UTC
 #> # A tibble: 37 × 3
 #>    league_id league_title               season
 #>        <int> <chr>                       <int>

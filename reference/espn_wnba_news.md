@@ -45,14 +45,14 @@ Saiem Gilani
 # \donttest{
   espn_wnba_news(limit = 5)
 #> ── ESPN WNBA News from ESPN.com ──────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-23 18:10:41 UTC
+#> ℹ Data updated: 2026-12-24 12:26:47 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… Diana T… Former No.… 2026-12-… FALSE   NA     https:/… 59       
-#> 2  5.09e7 Head… Sources… Tom Hovass… 2026-12-… FALSE   Alexa… https:/… 59       
-#> 3  5.09e7 Head… Chicago… The Chicag… 2026-12-… FALSE   Karee… https:/… 59       
-#> 4  5.09e7 Head… Liberty… The Libert… 2026-12-… FALSE   Karee… https:/… 59       
-#> 5  5.08e7 Story A'ja Wi… The sports… 2026-12-… FALSE   Kalan… https:/… 46       
+#> 1  5.09e7 Head… Liberty… Jonathan K… 2026-12-… FALSE   Alexa… https:/… 59       
+#> 2  5.09e7 Head… Diana T… Former No.… 2026-12-… FALSE   NA     https:/… 59       
+#> 3  5.09e7 Head… Sources… Tom Hovass… 2026-12-… FALSE   Alexa… https:/… 59       
+#> 4  5.09e7 Head… Chicago… The Chicag… 2026-12-… FALSE   Karee… https:/… 59       
+#> 5  5.09e7 Head… Liberty… The Libert… 2026-12-… FALSE   Karee… https:/… 59       
 # }
 ```

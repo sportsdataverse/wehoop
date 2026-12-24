@@ -199,6 +199,18 @@
 
 #### **Behavior changes and bug fixes**
 
+- `score_value` is 1 on a play ESPN labels a made free throw in
+  [`espn_wnba_pbp()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_game_all.md).
+  ESPN ships 0 on them from 2013 to 2019 and on some in 2012, so summing
+  the column missed those points. Clear-path free throws
+  (`Free_Throw_Clear_Path_1_of_2`) now count in the rebuilt running
+  score too.
+
+- [`espn_wnba_pbp()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_game_all.md)
+  and
+  [`espn_wbb_pbp()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_game_all.md)
+  no longer fail on a game whose plays list no players.
+
 - [`espn_wnba_injuries()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_injuries.md)
   and
   [`espn_wbb_injuries()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_injuries.md)
