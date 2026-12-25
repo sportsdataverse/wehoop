@@ -34,6 +34,12 @@ with nothing in it raises \code{wehoop_no_data}, as in sportsdataverse-py.\tabul
 }
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+Deprecated in wehoop 3.1.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+(checked 2026-12-15), wehoop does not solve bot checks, and the federation publishes no other API. A call warns
+and then fails with \code{wehoop_asset_fetch}. The \verb{tbf_*()} functions will be removed in a later release.
+
 Coaching and club staff of one team-season.
 
 Endpoint: \verb{GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-team-staff-by-season-and-league}
