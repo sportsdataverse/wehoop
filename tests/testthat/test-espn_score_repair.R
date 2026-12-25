@@ -36,7 +36,7 @@ fx <- testthat::test_path("fixtures", "score_repair")
 test_that("home_score / away_score / score_source equal sportsdataverse-py row for row", {
   cases <- list(
     list(helper_espn_wnba_pbp, c("wnba_240618004", "summary_wnba")),
-    list(helper_espn_wbb_pbp, c("wbb_400550784", "summary_wbb"))
+    list(helper_espn_wbb_pbp, c("wbb_400550784", "wbb_401588218", "summary_wbb"))
   )
   for (case in cases) {
     for (name in case[[2]]) {
@@ -74,6 +74,20 @@ test_that("WBB halves era: the last two rows are re-based (400550784, 2013-14)",
   expect_identical(.last(got), c(54L, 56L)) # official 54-56
   expect_identical(.changed(got, espn), 2L)
   expect_true(.never_falls(got))
+})
+
+test_that("a feed missing scoring plays is patched where ESPN's score dips (WBB 401588218)", {
+  # ESPN shows two free throws at 3rd 2:11 as 50 then 49; the plays sum to 80-55 against an official 82-55
+  got <- helper_espn_wbb_pbp(.fixture("wbb_401588218"))
+  espn <- .espn_scores(.fixture("wbb_401588218"))
+  expect_identical(unique(got$score_source), "patched")
+  expect_identical(.last(got), c(82L, 55L)) # official 82-55
+  expect_true(.never_falls(got))
+  expect_false(all(diff(espn$home) >= 0))
+  moved <- which(got$home_score != espn$home)
+  expect_identical(espn$home[moved], c(50L, 49L))
+  expect_identical(got$home_score[moved], c(49L, 50L))
+  expect_identical(got$away_score, espn$away)
 })
 
 test_that("clean feeds rebuild to ESPN's values exactly (WNBA quarters + OT, WBB quarters)", {

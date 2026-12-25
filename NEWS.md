@@ -324,8 +324,10 @@
   `espn_wbb_game_all()`, and `helper_espn_wnba_pbp()` / `helper_espn_wbb_pbp()` now
   rebuild `home_score` / `away_score` from the scoring plays (in ESPN's order, a made
   free throw shipped with `scoreValue` 0 counting 1) and keep the rebuild only when its
-  last row equals the official final; otherwise ESPN's per-play scores are kept. A new
-  last column, `score_source` (`"rebuilt"` / `"espn"`), says which. This repairs plays
+  last row equals the official final. When the feed is missing scoring plays and ESPN's
+  score falls somewhere on its way to the final, the missing points are added where ESPN's
+  scores show them; otherwise ESPN's per-play scores are kept. A new last column,
+  `score_source` (`"rebuilt"` / `"patched"` / `"espn"`), says which. This repairs plays
   keyed late (ESPN's score ran backwards and could end short of the final), WNBA
   2013-2019 free throws, and college neutral-site games whose scores were stored on the
   wrong side. Mirrors sportsdataverse/sportsdataverse-py#830 and sportsdataverse/hoopR#237;
