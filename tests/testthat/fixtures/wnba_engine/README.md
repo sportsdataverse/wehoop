@@ -15,6 +15,10 @@ without network access via `readRDS()`.
 | `pbp_1022400003.rds` | 1022400003 (PHO @ LVA, 2024) | `wnba_pbp(on_court=TRUE, version="v3")` | 405 rows × 73 cols |
 | `box_1022400003.rds` | 1022400003 | `wnba_boxscoretraditionalv3()` | list of 8 data frames |
 
+`rapm_sdvpy.csv` is sportsdataverse-py's `nba_rapm()` (commit `62bc7df8`, 2026-12-25) on the
+possessions of game 1022400003, as `.attach_possession_lineups()` builds them, at two
+penalties: its WNBA one and 100. `data-raw/parity_rapm_oracle.py` writes it.
+
 ## Capture details
 
 - **Capture date:** 2026-06-30

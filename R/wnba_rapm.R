@@ -24,6 +24,20 @@
     make_wehoop_data("WNBA RAPM", Sys.time())
 }
 
+# Ridge coefficients of y on X at one penalty, solved exactly: minimizes
+# sum((y - b0 - X b)^2) + alpha * sum(b^2) with b0 unpenalized (the X'X is
+# centred instead). The same solve, on the same penalty scale, as
+# sportsdataverse-py's ridge_rapm_coef(); glmnet's lambda is on another scale
+# (it divides by n and by the sd of y).
+.ridge_rapm_coef <- function(X, y, alpha) {
+  n    <- nrow(X)
+  mu   <- Matrix::colSums(X) / n
+  gram <- as.matrix(Matrix::crossprod(X)) - n * tcrossprod(mu)
+  diag(gram) <- diag(gram) + alpha
+  rhs  <- as.numeric(Matrix::crossprod(X, y)) - n * mu * mean(y)
+  unname(solve(gram, rhs))
+}
+
 #' **Fit a Ridge-Regression RAPM Model from WNBA Possession Data**
 #' @name wnba_rapm
 NULL
@@ -36,6 +50,11 @@ NULL
 #'   \code{off_player_5}, \code{def_player_1} through \code{def_player_5}
 #'   (integer WNBA Stats person IDs), and \code{points} (numeric, points scored
 #'   on that possession).
+#' @param alpha Ridge penalty to fit at, a single positive number. `NULL` (the
+#'   default) picks one for these possessions by cross-validation, so the scale
+#'   of the ratings changes from one set of possessions to the next.
+#'   sportsdataverse-py uses one fixed penalty for every season, about `1930.7`
+#'   for the WNBA: pass it to compare seasons, or to match its ratings.
 #' @param ... Reserved for future keyword arguments (currently ignored).
 #' @return Returns a \code{data.frame} with one row per player:
 #'
@@ -66,14 +85,26 @@ NULL
 #'   fit. What the data identify are differences between players, to the
 #'   extent the lineups separate them.
 #'
+#'   sportsdataverse-py fits the same model with a different default penalty:
+#'   this function chooses one by cross-validation, sportsdataverse-py uses a
+#'   fixed one. At the same `alpha` the two return the same ratings.
+#'
 #'   Results are **deterministic**: the cross-validation uses fixed,
 #'   construction-based folds (not random), so repeated calls on the same
 #'   possessions return identical output with no need to set a seed.
 #' @keywords WNBA Lineup Functions
 #' @family WNBA Lineup Functions
 #' @export
-wnba_rapm <- function(possessions, ...) {
-  rlang::check_installed(c("glmnet", "Matrix"), reason = "to fit RAPM")
+wnba_rapm <- function(possessions, alpha = NULL, ...) {
+  if (!is.null(alpha) &&
+      !(is.numeric(alpha) && length(alpha) == 1L && is.finite(alpha) && alpha > 0)) {
+    cli::cli_abort("{.arg alpha} must be `NULL` or a single positive number.")
+  }
+  # A fixed penalty is solved directly; only the cross-validated fit needs glmnet.
+  rlang::check_installed(
+    c(if (is.null(alpha)) "glmnet", "Matrix"),
+    reason = "to fit RAPM"
+  )
   # Build sparse design (handles empty / all-NA → 0-player sentinel)
   des <- .build_rapm_design(possessions)
 
@@ -121,7 +152,9 @@ wnba_rapm <- function(possessions, ...) {
     !any(tr) || .rapm_no_signal(X[tr, , drop = FALSE], y[tr])
   }, logical(1))
 
-  if (.rapm_no_signal(X, y)) {
+  if (!is.null(alpha)) {
+    coef <- .ridge_rapm_coef(X, y, alpha)
+  } else if (.rapm_no_signal(X, y)) {
     coef <- numeric(2L * P)
   } else if (n < 3L || any(no_signal_fold)) {
     # cv.glmnet requires at least 3 rows (one per fold minimum) and

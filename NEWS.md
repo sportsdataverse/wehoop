@@ -314,6 +314,9 @@
   player column correlates with the points (including constant points) every rating is 0, a
   cross-validation fold with constant points uses a fixed-lambda fit, and possessions with
   missing or non-finite points are dropped.
+* `wnba_rapm()` takes `alpha`, a ridge penalty to fit at instead of the one cross-validation
+  picks. At the same `alpha` it returns the same ratings as sportsdataverse-py, whose default
+  is one fixed penalty for every WNBA season, about 1930.7.
 
 * `wnba_live_pbp()` and `wnba_live_boxscore()` got cdn.wnba.com's "Access Denied" page on every
   call in 3.0.0 because they sent no browser headers; they now send the WNBA CDN header set.
