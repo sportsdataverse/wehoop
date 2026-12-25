@@ -45,8 +45,8 @@ Saiem Gilani
 # \donttest{
   espn_wbb_franchises()
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Franchises Index ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:19:33 UTC
-#> # A tibble: 200 × 3
+#> ℹ Data updated: 2026-12-25 08:37:41 UTC
+#> # A tibble: 1,525 × 3
 #>    franchise_id ref                                                       league
 #>    <chr>        <chr>                                                     <chr> 
 #>  1 1            http://sports.core.api.espn.com/v2/sports/basketball/lea… women…
@@ -59,6 +59,6 @@ Saiem Gilani
 #>  8 8            http://sports.core.api.espn.com/v2/sports/basketball/lea… women…
 #>  9 9            http://sports.core.api.espn.com/v2/sports/basketball/lea… women…
 #> 10 11           http://sports.core.api.espn.com/v2/sports/basketball/lea… women…
-#> # ℹ 190 more rows
+#> # ℹ 1,515 more rows
 # }
 ```

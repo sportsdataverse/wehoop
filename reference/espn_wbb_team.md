@@ -140,7 +140,7 @@ Saiem Gilani
   espn_wbb_team(team_id = "2509", season = 2025)
 #> $Info
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Info from ESPN.com ────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:19:48 UTC
+#> ℹ Data updated: 2026-12-25 08:37:58 UTC
 #> # A tibble: 1 × 13
 #>   id    uid    slug  abbreviation display_name short_display_name name  nickname
 #>   <chr> <chr>  <chr> <chr>        <chr>        <chr>              <chr> <chr>   
@@ -150,7 +150,7 @@ Saiem Gilani
 #> 
 #> $Record
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Record from ESPN.com ──── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:19:48 UTC
+#> ℹ Data updated: 2026-12-25 08:37:58 UTC
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
@@ -161,7 +161,7 @@ Saiem Gilani
 #> 
 #> $StandingSummary
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Standing Summary from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-25 06:19:48 UTC
+#> ℹ Data updated: 2026-12-25 08:37:58 UTC
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
@@ -174,7 +174,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_team_roster(team_id = "2509", season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Roster from ESPN.com player box scores ──
-#> ℹ Data updated: 2026-12-25 06:19:50 UTC
+#> ℹ Data updated: 2026-12-25 08:38:00 UTC
 #> # A tibble: 14 × 15
 #>    athlete_id full_name jersey position_abbrev position_name height weight age  
 #>    <chr>      <chr>     <chr>  <chr>           <chr>         <chr>  <chr>  <chr>
@@ -197,12 +197,27 @@ Saiem Gilani
 # }
 # \donttest{
   espn_wbb_team_leaders(team_id = "2509", season = 2025)
-#> # A tibble: 0 × 0
+#> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Leaders from ESPN.com ─── wehoop 3.1.0 ──
+#> ℹ Data updated: 2026-12-25 08:38:00 UTC
+#> # A tibble: 130 × 8
+#>    team_id season category      display_name athlete_id athlete_name value  rank
+#>    <chr>    <int> <chr>         <chr>        <chr>      <chr>        <dbl> <int>
+#>  1 2509      2025 pointsPerGame Points Per … 4899611    Reagan Bass  15.5      1
+#>  2 2509      2025 pointsPerGame Points Per … 4597501    Destini Lom… 13        2
+#>  3 2509      2025 pointsPerGame Points Per … 5175725    Sophie Swan… 10.5      3
+#>  4 2509      2025 pointsPerGame Points Per … 5240041    Lana McCart…  9.5      4
+#>  5 2509      2025 pointsPerGame Points Per … 5175721    Rashunda Jo…  8.5      5
+#>  6 2509      2025 pointsPerGame Points Per … 5240039    Ella Collier  5.5      6
+#>  7 2509      2025 pointsPerGame Points Per … 5240040    Kendall Pur…  5.5      7
+#>  8 2509      2025 pointsPerGame Points Per … 4595572    Mahri Petree  4.75     8
+#>  9 2509      2025 pointsPerGame Points Per … 4899061    Jayla Smith   3.5      9
+#> 10 2509      2025 pointsPerGame Points Per … 5175720    Amiyah Reyn…  2       10
+#> # ℹ 120 more rows
 # }
 # \donttest{
   espn_wbb_team_season_profile(team_id = "2509", season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Season Profile from ESPN.com ────────────
-#> ℹ Data updated: 2026-12-25 06:19:50 UTC
+#> ℹ Data updated: 2026-12-25 08:38:00 UTC
 #> # A tibble: 1 × 35
 #>   id    guid       uid   slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>      <chr> <chr> <chr>    <chr> <chr>    <chr>        <chr>       

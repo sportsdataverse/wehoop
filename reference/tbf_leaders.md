@@ -82,7 +82,7 @@ tibble keeps them and their types); an answer with nothing in it raises
 | team_process_id | integer | Team-season id (takimKodu, sent as a string; key space: TBF team registrations; despite the name NOT the club id). |
 | team_name | character | Team name as registered for that season, uppercase with Turkish letters (sponsor name: 'PIZZABULLS BORDO BANDIRMA'). |
 | games | integer | Games played (macSayisi, sent as a string). |
-| value | double | The ranked statistic: the season total for kind total, the per-game average for kind average (the API names the field grup and sends it as a string). |
+| value | double | The ranked statistic: the season total for kind total, the per-game average for kind average (the API names the field grup and sends it as a string). `tbf_leaders_minutes()` gives decimal minutes: the API's clock '01:51:58' is 111.97. |
 
 ## Details
 

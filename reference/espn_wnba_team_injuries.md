@@ -47,5 +47,13 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_wnba_team_injuries(team_id = "17")
+#> ── ESPN WNBA Team Injury Information from ESPN.com ───────────── wehoop 3.1.0 ──
+#> ℹ Data updated: 2026-12-25 08:38:26 UTC
+#> # A tibble: 2 × 11
+#>   team_id athlete_id athlete_name  position status date   type  side  returns_at
+#>   <chr>   <chr>      <chr>         <chr>    <chr>  <chr>  <chr> <chr> <chr>     
+#> 1 17      3149391    A'ja Wilson   C        Out    2026-… Not … NA    2027-09-02
+#> 2 17      4398776    NaLyssa Smith F        Out    2026-… Leg   Left  2027-05-01
+#> # ℹ 2 more variables: short_comment <chr>, long_comment <chr>
 # }
 ```

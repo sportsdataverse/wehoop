@@ -14,7 +14,7 @@ Columns shared verbatim across: espn_wbb_injuries, espn_wnba_injuries.
 | status | character | Status label. |
 | date | character | Date in YYYY-MM-DD format. |
 | type | character | Record type / category. |
-| side | character | Side label (e.g. 'home', 'away', or 'overUnder'). |
+| side | character | Side of the body, such as Left or Right. |
 | returns_at | character | Returns at. |
 | short_comment | character | Short comment. |
 | long_comment | character | Long-form play / event comment. |

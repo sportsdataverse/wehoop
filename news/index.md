@@ -196,8 +196,54 @@
   ([\#100](https://github.com/sportsdataverse/wehoop/issues/100),
   [\#101](https://github.com/sportsdataverse/wehoop/issues/101),
   [\#103](https://github.com/sportsdataverse/wehoop/issues/103))
+- [`tbf_leaders_minutes()`](https://wehoop.sportsdataverse.org/reference/tbf_leaders.md)
+  returns `value` in minutes. It was `NA` on every row, because the
+  league sends a clock (`01:51:58` is 111.97).
 
 #### **Behavior changes and bug fixes**
+
+- The ESPN player functions return the player’s statistics. They came
+  back empty or `NA`, because the parsers expected another layout than
+  ESPN sends:
+
+  - [`espn_wnba_player_gamelog()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_player_eventlog.md)
+    and
+    [`espn_wbb_player_gamelog()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_player_eventlog.md)
+    have one row per game, with the game, the opponent and one numeric
+    column per statistic (`points`, `total_rebounds`,
+    `field_goals_made`, …).
+  - `espn_*_player_splits()` has one row per split (month, opponent,
+    arena, …), and `espn_*_player_overview()` fills its statistics, last
+    games and fantasy outlook.
+  - In `espn_*_player_stats_v3()` a made-attempted pair, such as field
+    goals, is two numeric columns. It was one column of `NA`.
+  - `espn_*_player_statisticslog()` has a row per season total and per
+    team, `espn_*_player_eventlog()` adds `team_id` and `played`, and
+    `espn_*_player_awards()` fills `name` and `description`.
+
+- `espn_*_team_leaders()` ranks the players of the team and `season`
+  asked for. `category` is ESPN’s key for the statistic, such as
+  `pointsPerGame`. `rank` is ESPN’s order, which puts players with
+  enough games first.
+
+- `espn_*_team_injuries()` reads the league’s injury report, because
+  ESPN’s page for one team is always empty.
+
+- [`espn_wnba_conferences()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_conferences.md)
+  lists the conferences, with the league’s group id in
+  `parent_group_id`; the ESPN list it read is empty for the WNBA.
+
+- [`espn_wbb_franchises()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_franchises.md)
+  returns every franchise (1,525 in December 2026). It stopped at the
+  first 200.
+
+- [`espn_wnba_transactions()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_transactions.md)
+  returns the transactions of the year asked for (by default the current
+  calendar year). ESPN sends the date, the team and a description, so
+  the other columns are `NA`.
+
+- [`espn_wnba_scoreboard()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_scoreboard.md)
+  returns `NULL` without an error message for a date with no games.
 
 - `score_value` is 1 on a play ESPN labels a made free throw in
   [`espn_wnba_pbp()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_game_all.md).

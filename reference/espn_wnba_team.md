@@ -137,7 +137,7 @@ Saiem Gilani
   espn_wnba_team(team_id = "17", season = 2025)
 #> $Info
 #> ── ESPN WNBA Team Info from ESPN.com ─────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:13 UTC
+#> ℹ Data updated: 2026-12-25 08:38:25 UTC
 #> # A tibble: 1 × 12
 #>   id    uid    slug  abbreviation display_name short_display_name name  location
 #>   <chr> <chr>  <chr> <chr>        <chr>        <chr>              <chr> <chr>   
@@ -147,7 +147,7 @@ Saiem Gilani
 #> 
 #> $Record
 #> ── ESPN WNBA Team Record from ESPN.com ───────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:13 UTC
+#> ℹ Data updated: 2026-12-25 08:38:25 UTC
 #> # A tibble: 3 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
@@ -160,7 +160,7 @@ Saiem Gilani
 #> 
 #> $StandingSummary
 #> ── ESPN WNBA Team Standing Summary from ESPN.com ─────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:13 UTC
+#> ℹ Data updated: 2026-12-25 08:38:25 UTC
 #> # A tibble: 1 × 1
 #>   standing_summary                  
 #>   <chr>                             
@@ -173,7 +173,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_team_roster(team_id = "17", season = 2025)
 #> ── ESPN WNBA Team Roster from ESPN.com player box scores ─────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:13 UTC
+#> ℹ Data updated: 2026-12-25 08:38:25 UTC
 #> # A tibble: 15 × 15
 #>    athlete_id full_name jersey position_abbrev position_name height weight age  
 #>    <chr>      <chr>     <chr>  <chr>           <chr>         <chr>  <chr>  <chr>
@@ -197,12 +197,27 @@ Saiem Gilani
 # }
 # \donttest{
   espn_wnba_team_leaders(team_id = "17", season = 2025)
-#> # A tibble: 0 × 0
+#> ── ESPN WNBA Team Leaders from ESPN.com ──────────────────────── wehoop 3.1.0 ──
+#> ℹ Data updated: 2026-12-25 08:38:25 UTC
+#> # A tibble: 225 × 8
+#>    team_id season category      display_name athlete_id athlete_name value  rank
+#>    <chr>    <int> <chr>         <chr>        <chr>      <chr>        <dbl> <int>
+#>  1 17        2025 pointsPerGame Points Per … 3149391    A'ja Wilson  23.4      1
+#>  2 17        2025 pointsPerGame Points Per … 4065870    Jackie Young 16.5      2
+#>  3 17        2025 pointsPerGame Points Per … 2529122    Chelsea Gray 11.2      3
+#>  4 17        2025 pointsPerGame Points Per … 2987869    Jewell Loyd  11.2      4
+#>  5 17        2025 pointsPerGame Points Per … 4281190    Dana Evans    6.61     5
+#>  6 17        2025 pointsPerGame Points Per … 4433633    Kierstan Be…  4.17     6
+#>  7 17        2025 pointsPerGame Points Per … 4597509    Aaliyah Nye   3.84     7
+#>  8 17        2025 pointsPerGame Points Per … 2590093    Kiah Stokes   1.10     8
+#>  9 17        2025 pointsPerGame Points Per … 4398776    NaLyssa Smi…  8.19     9
+#> 10 17        2025 pointsPerGame Points Per … 2529458    Cheyenne Pa…  8       10
+#> # ℹ 215 more rows
 # }
 # \donttest{
   espn_wnba_team_season_profile(team_id = "17", season = 2025)
 #> ── ESPN WNBA Team Season Profile from ESPN.com ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:13 UTC
+#> ℹ Data updated: 2026-12-25 08:38:25 UTC
 #> # A tibble: 1 × 35
 #>   id    guid       uid   slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>      <chr> <chr> <chr>    <chr> <lgl>    <chr>        <chr>       

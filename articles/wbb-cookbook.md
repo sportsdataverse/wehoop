@@ -152,7 +152,7 @@ sport, and you want a marquee guard’s numbers.
 
 College rosters turn over fast – this year’s star is next year’s pro –
 so the reliable move is to pull the current roster first and lift an
-`athlete_id` straight off it, then walk the `athlete_` family:
+`athlete_id` straight off it, then walk the `player_` family:
 
 ``` r
 
@@ -193,7 +193,7 @@ espn_wbb_player_info(athlete_id = athlete_id)            # bio
 #> $Draft
 #> # A tibble: 0 × 0
 espn_wbb_player_gamelog(athlete_id = athlete_id, season = most_recent_wbb_season())
-#> # A tibble: 13 × 29
+#> # A tibble: 13 × 47
 #>    athlete_id season id    week  at_vs game_date score home_team_id away_team_id
 #>    <chr>       <int> <chr> <chr> <chr> <chr>     <chr> <chr>        <chr>       
 #>  1 5239976      2027 4019… 8     vs    2026-12-… 77-67 2509         2711        
@@ -209,13 +209,13 @@ espn_wbb_player_gamelog(athlete_id = athlete_id, season = most_recent_wbb_season
 #> 11 5239976      2027 4019… 2     vs    2026-11-… 73-50 2509         2546        
 #> 12 5239976      2027 4019… 1     vs    2026-11-… 83-73 2509         2199        
 #> 13 5239976      2027 4019… 1     vs    2026-11-… 81-73 2509         85          
-#> # ℹ 20 more variables: home_team_score <chr>, away_team_score <chr>,
+#> # ℹ 38 more variables: home_team_score <chr>, away_team_score <chr>,
 #> #   game_result <chr>, league_name <chr>, league_abbreviation <chr>,
 #> #   league_short_name <chr>, team_id <chr>, team_uid <chr>,
 #> #   team_abbreviation <chr>, team_logo <chr>, team_is_all_star <chr>,
 #> #   opponent_id <chr>, opponent_uid <chr>, opponent_display_name <chr>,
 #> #   opponent_abbreviation <chr>, opponent_logo <chr>, opponent_logo_dark <chr>,
-#> #   event_id <chr>, opponent_rank <chr>, event_note <chr>
+#> #   event_id <chr>, opponent_rank <chr>, event_note <chr>, …
 espn_wbb_player_career_stats(athlete_id = athlete_id)    # career rollup, long format
 #> # A tibble: 87 × 17
 #>    league   athlete_id stat_type_id split_id split_name split_type category_name
@@ -238,10 +238,9 @@ espn_wbb_player_career_stats(athlete_id = athlete_id)    # career rollup, long f
 ```
 
 That “pull the index, lift an ID, drill down” move is the single most
-useful habit in the whole package. `athlete_gamelog` in particular only
-has data for players *currently* on a roster – last year’s star has
-moved on – so feeding it an ID you just lifted off `team_roster` is how
-you guarantee it returns something.
+useful habit in the whole package. The game log has a row for each game
+the player appeared in that `season`, so a player who has since left
+needs one of the seasons they played.
 
 Margin note: `athlete_info`, `athlete_gamelog`, `athlete_career_stats`
 all share the `athlete_` stem. A repeated stem is a *namespace* – a

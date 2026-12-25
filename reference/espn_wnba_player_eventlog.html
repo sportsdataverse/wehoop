@@ -180,23 +180,27 @@ Get ESPN WNBA Athlete Statisticslog"><meta property="og:image" content="https://
 <p><strong>NextGame</strong></p>
 <p>Columns as documented in the shared <a href="espn_basketball_player_overview_next_game_schema.html">espn_basketball_player_overview_next_game_schema</a> table.</p>
 <p><strong>Last5Games</strong></p>
-<p>Columns as documented in the shared <a href="espn_basketball_player_overview_statistics_schema.html">espn_basketball_player_overview_statistics_schema</a> table.</p>
-<p><strong>Headlines</strong></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>headline</td><td>character</td><td>News headline.</td></tr><tr><td>description</td><td>character</td><td>Long-form description text.</td></tr><tr><td>published</td><td>character</td><td>Publication timestamp (ISO 8601).</td></tr></table><p><strong>FantasyOutlook</strong></p>
-<p>Columns as documented in the shared <a href="espn_basketball_player_overview_statistics_schema.html">espn_basketball_player_overview_statistics_schema</a> table.</p>
-<p>A wide <code>wehoop_data</code> tibble, one row per athlete-season-team, with
+<p>The game, team and opponent columns of <code>espn_wnba_player_gamelog()</code>, and one
+numeric column per statistic ESPN lists, such as <code>minutes</code> and <code>points</code>.</p>
+<p><strong>Headlines</strong></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>headline</td><td>character</td><td>News headline.</td></tr><tr><td>description</td><td>character</td><td>Long-form description text.</td></tr><tr><td>published</td><td>character</td><td>Publication timestamp (ISO 8601).</td></tr><tr><td>byline</td><td>character</td><td>Author of the story.</td></tr><tr><td>type</td><td>character</td><td>Kind of story, such as Story.</td></tr></table><p><strong>FantasyOutlook</strong></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>outlook</td><td>character</td><td>ESPN fantasy outlook for the season, as text.</td></tr><tr><td>draft_rank</td><td>numeric</td><td>ESPN fantasy draft rank.</td></tr><tr><td>position_rank</td><td>numeric</td><td>ESPN fantasy rank at the position.</td></tr><tr><td>percent_owned</td><td>numeric</td><td>Percent of fantasy leagues rostering the player.</td></tr><tr><td>last7_days</td><td>numeric</td><td>Change in <code>percent_owned</code> over seven days.</td></tr></table><p>A wide <code>wehoop_data</code> tibble, one row per athlete-season-team, with
 the ESPN stat categories spread across prefixed columns:</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>athlete_id</td><td>character</td><td>ESPN athlete identifier (echoed input).</td></tr><tr><td>season</td><td>integer</td><td>Season year for the stat line.</td></tr><tr><td>team_id</td><td>character</td><td>ESPN team identifier for that season.</td></tr><tr><td>team_slug</td><td>character</td><td>Team slug (e.g. 'phoenix-mercury').</td></tr><tr><td>avg_*</td><td>numeric</td><td>Per-game season-average stats (e.g. <code>avg_avg_points</code>).</td></tr><tr><td>tot_*</td><td>numeric</td><td>Season-total stats (e.g. <code>tot_points</code>).</td></tr><tr><td>misc_*</td><td>numeric</td><td>Miscellaneous season totals.</td></tr></table><p>Stat column names come from ESPN's positional <code>names</code> array per category,
 cleaned via <code><a href="https://sfirke.github.io/janitor/reference/make_clean_names.html" class="external-link">janitor::make_clean_names()</a></code>; the exact set varies by season.</p>
-<p>A single tibble with one row per game. Column names reflect the
-stat labels returned by ESPN and will vary by season and player.</p>
-<p>A single long-format tibble. When data are present, columns include
-at minimum <code>category</code> and <code>split_name</code>, plus per-stat columns driven by
-ESPN labels.</p>
+<p>A single tibble with one row per game, newest first as ESPN lists
+them: <code>athlete_id</code>, <code>season</code>, the game (<code>event_id</code>, <code>game_date</code>, <code>score</code>, <code>game_result</code>), the
+player's team (<code>team_*</code>), the opponent (<code>opponent_*</code>), the part of the
+season (<code>season_type_name</code>), and one numeric column per statistic, such as
+<code>minutes</code>, <code>points</code> and <code>field_goals_made</code>. A made-attempted pair is two
+columns. The statistics are the ones ESPN lists for the season.</p>
+<p>A single tibble with one row per split: <code>athlete_id</code>, <code>season</code>,
+<code>category</code> (the kind of split, such as Month or Opponent), <code>split_name</code>, <code>split_abbreviation</code>, and one
+numeric column per statistic, such as <code>avg_points</code>. A made-attempted pair is
+two columns.</p>
 <p>A single tibble. Per-event <code>statistics.$ref</code> URLs from the ESPN
 core-v2 API are returned as the character column <code>statistics_ref</code> and
 are NOT resolved. Similarly, <code>event_ref</code>, <code>competition_ref</code>, and
-<code>team_ref</code> are returned as character columns.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>event_ref</td><td>character</td><td>Reference link to the originating event.</td></tr><tr><td>competition_ref</td><td>character</td><td>Competition ref.</td></tr><tr><td>team_ref</td><td>character</td><td>Team ref.</td></tr><tr><td>statistics_ref</td><td>character</td><td>Statistics ref.</td></tr></table><p>A single tibble. When resolved, each row corresponds to one
-statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
-<code>statistics_ref</code> character columns pointing to resolvable ESPN endpoints.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>event_ref</td><td>character</td><td>Reference link to the originating event.</td></tr><tr><td>statistics_ref</td><td>character</td><td>Statistics ref.</td></tr></table></div>
+<code>team_ref</code> are returned as character columns.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>athlete_id</td><td>character</td><td>ESPN athlete identifier (echoed input).</td></tr><tr><td>season</td><td>integer</td><td>Season year (echoed input).</td></tr><tr><td>event_ref</td><td>character</td><td>Link to the game.</td></tr><tr><td>competition_ref</td><td>character</td><td>Link to the competition.</td></tr><tr><td>team_ref</td><td>character</td><td>Link to the team played for.</td></tr><tr><td>statistics_ref</td><td>character</td><td>Link to the statistics in the game.</td></tr><tr><td>team_id</td><td>character</td><td>ESPN team identifier.</td></tr><tr><td>played</td><td>logical</td><td>Whether the player played.</td></tr></table><p>A single tibble with the player's whole career, whatever the
+<code>season</code>: each season has a <code>total</code> row and one row per team played for.
+The statistics behind <code>statistics_ref</code> are not fetched.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>athlete_id</td><td>character</td><td>ESPN athlete identifier (echoed input).</td></tr><tr><td>season</td><td>integer</td><td>Season year (4 digits).</td></tr><tr><td>type</td><td>character</td><td><code>total</code> for the season, <code>team</code> for the part with one team.</td></tr><tr><td>team_id</td><td>character</td><td>ESPN team identifier; <code>NA</code> on a <code>total</code> row.</td></tr><tr><td>statistics_ref</td><td>character</td><td>Link to the statistics.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="family_espn_wnba.html">family_espn_wnba</a> lists every function in this family.</p></div>
@@ -212,12 +216,20 @@ statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
 <span class="r-in"><span>  <span class="fu">espn_wnba_player_overview</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"3149391"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Statistics</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Overview Statistics from ESPN.com ───────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:05 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:16 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 13</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   split_name     games_played avg_minutes avg_points avg_rebounds avg_assists</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Regular Season           41        32         26.2          9.4         3.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Postseason                6        36.7       27.5          9.3         1.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Career                  308        31.3       22.1          9.3         2.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7 more variables: avg_steals &lt;dbl&gt;, avg_blocks &lt;dbl&gt;, avg_turnovers &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   field_goal_pct &lt;dbl&gt;, three_point_pct &lt;dbl&gt;, free_throw_pct &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_fouls &lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $NextGame</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Overview NextGame from ESPN.com ─────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:05 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:16 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   id        date                          name                        short_name</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span>
@@ -225,12 +237,26 @@ statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Last5Games</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Overview Last5Games from ESPN.com ───────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:05 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:16 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 36</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   id        at_vs game_date      score home_team_id away_team_id home_team_score</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 401918300 vs    2026-10-10T01… 87-7… 17           129689       77             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 401918298 @     2026-10-08T01… 83-81 129689       17           83             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 401918296 @     2026-10-04T20… 71-60 129689       17           71             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 401918022 vs    2026-10-02T01… 94-83 17           5            94             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 401918018 @     2026-09-29T22… 99-89 5            17           99             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 29 more variables: away_team_score &lt;chr&gt;, game_result &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   league_name &lt;chr&gt;, league_abbreviation &lt;chr&gt;, league_short_name &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   event_note &lt;chr&gt;, team_id &lt;chr&gt;, team_uid &lt;chr&gt;, team_abbreviation &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   team_logo &lt;chr&gt;, team_is_all_star &lt;chr&gt;, opponent_id &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   opponent_uid &lt;chr&gt;, opponent_display_name &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   opponent_abbreviation &lt;chr&gt;, opponent_logo &lt;chr&gt;, opponent_logo_dark &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   event_id &lt;chr&gt;, minutes &lt;dbl&gt;, points &lt;dbl&gt;, total_rebounds &lt;dbl&gt;, …</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Headlines</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Overview Headlines from ESPN.com ────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:05 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:16 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 13 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    headline                                   description published byline type </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
@@ -250,18 +276,18 @@ statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $FantasyOutlook</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Overview FantasyOutlook from ESPN.com ───── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:05 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 1</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   outlook</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> <span style="color: #BB0000;">NA</span>     </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:16 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   outlook                      draft_rank position_rank percent_owned last7_days</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Following another outstandi…          1             1         100.0       0.01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_wnba_player_stats_v3</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"4068159"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Stats from ESPN.com ─────────────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:06 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 9 × 47</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:17 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 9 × 53</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   athlete_id season team_id team_slug         avg_games_played avg_games_started</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 4068159      <span style="text-decoration: underline;">2</span>020 16      washington-mysti…               12                 0</span>
@@ -273,19 +299,19 @@ statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> 4068159      <span style="text-decoration: underline;">2</span>026 132052  portland-fire                    3                 2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">8</span> 4068159      <span style="text-decoration: underline;">2</span>026 3       dallas-wings                    22                 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">9</span> 4068159      <span style="text-decoration: underline;">2</span>026 <span style="color: #BB0000;">NA</span>      2026 Totals                     25                 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 41 more variables: avg_avg_minutes &lt;dbl&gt;, avg_avg_points &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 47 more variables: avg_avg_minutes &lt;dbl&gt;, avg_avg_points &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_avg_offensive_rebounds &lt;dbl&gt;, avg_avg_defensive_rebounds &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_avg_rebounds &lt;dbl&gt;, avg_avg_assists &lt;dbl&gt;, avg_avg_steals &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_avg_blocks &lt;dbl&gt;, avg_avg_turnovers &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_avg_field_goals_made_avg_field_goals_attempted &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_field_goal_pct &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_avg_three_point_field_goals_made_avg_three_point_field_goals_attempted &lt;dbl&gt;, …</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_avg_field_goals_made &lt;dbl&gt;, avg_avg_field_goals_attempted &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_field_goal_pct &lt;dbl&gt;, avg_avg_three_point_field_goals_made &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_avg_three_point_field_goals_attempted &lt;dbl&gt;, …</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_wnba_player_gamelog</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"3149391"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Gamelog from ESPN.com ───────────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:06 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 46 × 27</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:17 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 46 × 45</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    athlete_id season id        at_vs game_date   score home_team_id away_team_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 3149391      <span style="text-decoration: underline;">2</span>024 401724941 vs    2024-10-06… 76-62 17           9           </span>
@@ -299,7 +325,7 @@ statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 3149391      <span style="text-decoration: underline;">2</span>024 401620437 @     2024-09-13… 78-74 5            17          </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 3149391      <span style="text-decoration: underline;">2</span>024 401620432 @     2024-09-11… 86-75 5            17          </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 36 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 19 more variables: home_team_score &lt;chr&gt;, away_team_score &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 37 more variables: home_team_score &lt;chr&gt;, away_team_score &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   game_result &lt;chr&gt;, league_name &lt;chr&gt;, league_abbreviation &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   league_short_name &lt;chr&gt;, event_note &lt;chr&gt;, team_id &lt;chr&gt;, team_uid &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   team_abbreviation &lt;chr&gt;, team_logo &lt;chr&gt;, team_is_all_star &lt;chr&gt;,</span></span>
@@ -309,54 +335,73 @@ statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_wnba_player_splits</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"3149391"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Splits from ESPN.com ────────────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:06 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   athlete_id season name       display_name splits       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 3149391      <span style="text-decoration: underline;">2</span>024 split      split        <span style="color: #949494;">&lt;df [1 × 3]&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 3149391      <span style="text-decoration: underline;">2</span>024 byMonth    Month        <span style="color: #949494;">&lt;NULL&gt;</span>       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 3149391      <span style="text-decoration: underline;">2</span>024 byResult   Result       <span style="color: #949494;">&lt;NULL&gt;</span>       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 3149391      <span style="text-decoration: underline;">2</span>024 byPosition Position     <span style="color: #949494;">&lt;NULL&gt;</span>       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 3149391      <span style="text-decoration: underline;">2</span>024 byDay      Day          <span style="color: #949494;">&lt;NULL&gt;</span>       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> 3149391      <span style="text-decoration: underline;">2</span>024 byOpponent Opponent     <span style="color: #949494;">&lt;df [19 × 3]&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> 3149391      <span style="text-decoration: underline;">2</span>024 byArena    Arena        <span style="color: #949494;">&lt;df [31 × 3]&gt;</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:17 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 51 × 25</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    athlete_id season category split_name split_abbreviation games_played</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 3149391      <span style="text-decoration: underline;">2</span>024 split    All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 3149391      <span style="text-decoration: underline;">2</span>024 Opponent All Splits Total                        38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 41 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 19 more variables: avg_minutes &lt;dbl&gt;, avg_field_goals_made &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_field_goals_attempted &lt;dbl&gt;, field_goal_pct &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_three_point_field_goals_made &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_three_point_field_goals_attempted &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   three_point_field_goal_pct &lt;dbl&gt;, avg_free_throws_made &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   avg_free_throws_attempted &lt;dbl&gt;, free_throw_pct &lt;dbl&gt;, …</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_wnba_player_eventlog</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"3149391"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Eventlog from ESPN.com ──────────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:06 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 25 × 8</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:18 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 40 × 8</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    athlete_id season event_ref   competition_ref team_ref statistics_ref team_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… <span style="color: #BB0000;">NA</span>       http://sports… 17     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 15 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 3149391      <span style="text-decoration: underline;">2</span>024 http://spo… http://sports.… http://… http://sports… 17     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 30 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: played &lt;lgl&gt;</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_wnba_player_statisticslog</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"3149391"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN WNBA Athlete Statisticslog from ESPN.com ─────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:20:06 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 9 × 3</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   athlete_id season$`$ref`                                            statistics</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                    <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">8</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">9</span> 3149391    http://sports.core.api.espn.com/v2/sports/basketball/le… <span style="color: #949494;">&lt;df&gt;</span>      </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 08:38:18 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 18 × 5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    athlete_id season type  team_id statistics_ref                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 3149391      <span style="text-decoration: underline;">2</span>026 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 3149391      <span style="text-decoration: underline;">2</span>026 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 3149391      <span style="text-decoration: underline;">2</span>025 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 3149391      <span style="text-decoration: underline;">2</span>025 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 3149391      <span style="text-decoration: underline;">2</span>024 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 3149391      <span style="text-decoration: underline;">2</span>024 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 3149391      <span style="text-decoration: underline;">2</span>023 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 3149391      <span style="text-decoration: underline;">2</span>023 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 3149391      <span style="text-decoration: underline;">2</span>022 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 3149391      <span style="text-decoration: underline;">2</span>022 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> 3149391      <span style="text-decoration: underline;">2</span>021 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> 3149391      <span style="text-decoration: underline;">2</span>021 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> 3149391      <span style="text-decoration: underline;">2</span>020 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span> 3149391      <span style="text-decoration: underline;">2</span>020 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span> 3149391      <span style="text-decoration: underline;">2</span>019 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">16</span> 3149391      <span style="text-decoration: underline;">2</span>019 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">17</span> 3149391      <span style="text-decoration: underline;">2</span>018 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/sports/ba…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">18</span> 3149391      <span style="text-decoration: underline;">2</span>018 team  17      http://sports.core.api.espn.com/v2/sports/ba…</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

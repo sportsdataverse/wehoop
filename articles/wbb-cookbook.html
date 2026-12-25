@@ -332,7 +332,7 @@ star-driven sport, and you want a marquee guard’s numbers.</p>
 <p>College rosters turn over fast – this year’s star is next year’s pro
 – so the reliable move is to pull the current roster first and lift an
 <code>athlete_id</code> straight off it, then walk the
-<code>athlete_</code> family:</p>
+<code>player_</code> family:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roster</span>     <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_wbb_team.html">espn_wbb_team_roster</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fl">2509</span>, season <span class="op">=</span> <span class="fu"><a href="../reference/most_recent_wbb_season.html">most_recent_wbb_season</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">athlete_id</span> <span class="op">&lt;-</span> <span class="va">roster</span><span class="op">$</span><span class="va">athlete_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>   <span class="co"># whoever is first on the roster</span></span>
@@ -371,7 +371,7 @@ star-driven sport, and you want a marquee guard’s numbers.</p>
 <span><span class="co">#&gt; $Draft</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 0 × 0</span></span></span>
 <span><span class="fu"><a href="../reference/espn_wbb_player_eventlog.html">espn_wbb_player_gamelog</a></span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="va">athlete_id</span>, season <span class="op">=</span> <span class="fu"><a href="../reference/most_recent_wbb_season.html">most_recent_wbb_season</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 13 × 29</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 13 × 47</span></span></span>
 <span><span class="co">#&gt;    athlete_id season id    week  at_vs game_date score home_team_id away_team_id</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 5239976      <span style="text-decoration: underline;">2</span>027 4019… 8     vs    2026-12-… 77-67 2509         2711        </span></span>
@@ -387,13 +387,13 @@ star-driven sport, and you want a marquee guard’s numbers.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> 5239976      <span style="text-decoration: underline;">2</span>027 4019… 2     vs    2026-11-… 73-50 2509         2546        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> 5239976      <span style="text-decoration: underline;">2</span>027 4019… 1     vs    2026-11-… 83-73 2509         2199        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> 5239976      <span style="text-decoration: underline;">2</span>027 4019… 1     vs    2026-11-… 81-73 2509         85          </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 20 more variables: home_team_score &lt;chr&gt;, away_team_score &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 38 more variables: home_team_score &lt;chr&gt;, away_team_score &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   game_result &lt;chr&gt;, league_name &lt;chr&gt;, league_abbreviation &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   league_short_name &lt;chr&gt;, team_id &lt;chr&gt;, team_uid &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   team_abbreviation &lt;chr&gt;, team_logo &lt;chr&gt;, team_is_all_star &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   opponent_id &lt;chr&gt;, opponent_uid &lt;chr&gt;, opponent_display_name &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   opponent_abbreviation &lt;chr&gt;, opponent_logo &lt;chr&gt;, opponent_logo_dark &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   event_id &lt;chr&gt;, opponent_rank &lt;chr&gt;, event_note &lt;chr&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   event_id &lt;chr&gt;, opponent_rank &lt;chr&gt;, event_note &lt;chr&gt;, …</span></span></span>
 <span><span class="fu"><a href="../reference/espn_wbb_player_career_stats.html">espn_wbb_player_career_stats</a></span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="va">athlete_id</span><span class="op">)</span>    <span class="co"># career rollup, long format</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 87 × 17</span></span></span>
 <span><span class="co">#&gt;    league   athlete_id stat_type_id split_id split_name split_type category_name</span></span>
@@ -414,10 +414,9 @@ star-driven sport, and you want a marquee guard’s numbers.</p>
 <span><span class="co">#&gt; <span style="color: #949494;">#   stat_display &lt;chr&gt;, stat_short &lt;chr&gt;, description &lt;chr&gt;, value &lt;dbl&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   display_value &lt;chr&gt;</span></span></span></code></pre></div>
 <p>That “pull the index, lift an ID, drill down” move is the single most
-useful habit in the whole package. <code>athlete_gamelog</code> in
-particular only has data for players <em>currently</em> on a roster –
-last year’s star has moved on – so feeding it an ID you just lifted off
-<code>team_roster</code> is how you guarantee it returns something.</p>
+useful habit in the whole package. The game log has a row for each game
+the player appeared in that <code>season</code>, so a player who has
+since left needs one of the seasons they played.</p>
 <p>Margin note: <code>athlete_info</code>, <code>athlete_gamelog</code>,
 <code>athlete_career_stats</code> all share the <code>athlete_</code>
 stem. A repeated stem is a <em>namespace</em> – a promise that

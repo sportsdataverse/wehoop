@@ -241,16 +241,25 @@ head(uconn_sched[, c("name", "date", "home_away", "score")])
 # Statistical leaders for the team
 uconn_ldrs <- espn_wbb_team_leaders(team_id = 2509, season = 2025)
 head(uconn_ldrs)
-#> # A tibble: 0 × 0
+#> # A tibble: 6 × 8
+#>   team_id season category      display_name  athlete_id athlete_name value  rank
+#>   <chr>    <int> <chr>         <chr>         <chr>      <chr>        <dbl> <int>
+#> 1 2509      2025 pointsPerGame Points Per G… 4899611    Reagan Bass   15.5     1
+#> 2 2509      2025 pointsPerGame Points Per G… 4597501    Destini Lom…  13       2
+#> 3 2509      2025 pointsPerGame Points Per G… 5175725    Sophie Swan…  10.5     3
+#> 4 2509      2025 pointsPerGame Points Per G… 5240041    Lana McCart…   9.5     4
+#> 5 2509      2025 pointsPerGame Points Per G… 5175721    Rashunda Jo…   8.5     5
+#> 6 2509      2025 pointsPerGame Points Per G… 5240039    Ella Collier   5.5     6
 ```
 
 The same shape applies to WNBA teams – `espn_wnba_team(17, 2025)` for
 the Aces, plus `_team_roster()`, `_team_schedule()`, and so on.
 
-A small caveat on the roster and leaders endpoints: ESPN serves only the
-*current* roster and leaders for each team, regardless of any `season`
-you pass. The argument is preserved in the function signature for API
-symmetry, but it doesn’t change the request URL.
+ESPN serves only the *current* roster, so for a past `season` the roster
+is built from that season’s player box scores. The leaders are the
+regular season’s, for the `season` you pass: `category` is ESPN’s key
+for the statistic (`"pointsPerGame"`) and `rank` the player’s place on
+the team.
 
 #### Tracking injuries
 
@@ -311,11 +320,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "South Bend"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 07:03:04"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 08:44:13"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : wehop_dt [1 × 1] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/167?l"| __truncated__
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 07:03:04"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 08:44:13"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: wehop_dt [1 × 5] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -323,22 +332,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 07:03:04"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 08:44:13"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : wehop_dt [1 × 4] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "1"
 #>   ..$ name        : chr "Active"
 #>   ..$ type        : chr "active"
 #>   ..$ abbreviation: chr "Active"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 07:03:04"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 08:44:13"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 07:03:04"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 08:44:13"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 07:03:04"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-25 08:44:13"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -353,21 +362,18 @@ names(overview)
 gamelog <- espn_wbb_player_gamelog(
   athlete_id = athlete_id, season = 2025
 )
-head(gamelog[, c("game_date", "opponent", "points", "rebounds", "assists")])
-#> Error in `gamelog[, c("game_date", "opponent", "points", "rebounds", "assists")]`:
+head(gamelog[, c("game_date", "opponent_display_name", "points", "total_rebounds", "assists")])
+#> Error in `gamelog[, c("game_date", "opponent_display_name", "points", "total_rebounds",
+#>     "assists")]`:
 #> ! Can't subset columns that don't exist.
-#> ✖ Columns `game_date`, `opponent`, `points`, `rebounds`, and `assists` don't exist.
+#> ✖ Columns `game_date`, `opponent_display_name`, `points`, `total_rebounds`, and `assists` don't exist.
 
 # Situational splits (home/away, by month, vs ranked, ...)
 splits <- espn_wbb_player_splits(
   athlete_id = athlete_id, season = 2025
 )
 head(splits)
-#> # A tibble: 2 × 4
-#>   athlete_id season name       display_name
-#>   <chr>       <dbl> <chr>      <chr>       
-#> 1 4565530      2025 split      split       
-#> 2 4565530      2025 byOpponent Opponent
+#> # A tibble: 0 × 0
 ```
 
 Everything above works the same on the WNBA side – swap `espn_wbb_*` for
@@ -375,15 +381,15 @@ Everything above works the same on the WNBA side – swap `espn_wbb_*` for
 
 A few things to know about the athlete endpoints:
 
-- `espn_*_athlete_eventlog()` returns `$ref` URL columns rather than
-  parsed game stats. Reach for `espn_*_athlete_gamelog()` if you want
+- `espn_*_player_eventlog()` returns `$ref` URL columns rather than
+  parsed game stats. Reach for `espn_*_player_gamelog()` if you want
   per-game numbers in tibble form.
-- `espn_*_athlete_awards()` is sparse. Many athletes have no
+- `espn_*_player_awards()` is sparse. Many athletes have no
   ESPN-recorded awards, so an empty tibble is normal.
-- The web-common-v3 endpoints (`_athlete_overview`, `_athlete_stats`,
-  `_athlete_gamelog`, `_athlete_splits`) are less stable than the rest
-  of the surface. Some seasons before roughly 2018 return HTTP 404, and
-  not every athlete is in the index.
+- The web-common-v3 endpoints (`_player_overview`, `_player_stats_v3`,
+  `_player_gamelog`, `_player_splits`) are less stable than the rest of
+  the surface. Some seasons before roughly 2018 return HTTP 404, and not
+  every athlete is in the index.
 
 #### Charting win probability
 
@@ -464,12 +470,18 @@ head(draft_2025[, c("pick", "round", "team_name", "athlete_display_name")])
 #> ! Can't subset columns that don't exist.
 #> ✖ Columns `team_name` and `athlete_display_name` don't exist.
 
-# Recent transactions (waivers, trades, signings)
+# Transactions of one calendar year (waivers, trades, signings)
 txn <- espn_wnba_transactions(season = 2025, limit = 100)
-head(txn[, c("date", "type", "athlete_display_name", "team_name")])
-#> Error in `txn[, c("date", "type", "athlete_display_name", "team_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `athlete_display_name` and `team_name` don't exist.
+head(txn[, c("date", "team_id", "description")])
+#> # A tibble: 6 × 3
+#>   date              team_id description                                         
+#>   <chr>             <chr>   <chr>                                               
+#> 1 2025-09-18T07:00Z 9       Released head coach Sandy Brondello.                
+#> 2 2025-09-06T07:00Z 129689  Signed G Veronica Burton and F Kayla Thornton to co…
+#> 3 2025-09-06T07:00Z 11      Signed F/C Natasha Mack to a contract amendment.    
+#> 4 2025-09-06T07:00Z 9       Signed C Jonquel Jones, G Sabrina Ionescu, and F Br…
+#> 5 2025-09-06T07:00Z 6       Signed F Emma Cannon and G/F Rae Burrell to contrac…
+#> 6 2025-09-05T07:00Z 3       Released G Christyn Williams. Signed G Christyn Wil…
 
 # Free agents -- empty outside the FA window, which is roughly
 # January through April each year
@@ -478,8 +490,9 @@ nrow(fa)
 #> [1] 0
 ```
 
-If you’re stitching together a roster history, the natural sequence is
-draft -\> free agents -\> transactions, joined on `athlete_id`.
+A transaction names its players only in `description`, as text: ESPN
+sends no player id, so `athlete_id` is always `NA` there. The draft and
+free-agent frames do carry one.
 
 #### Browsing league-wide catalogs
 
@@ -1244,9 +1257,9 @@ And a handful of endpoints we do wrap that have known data quirks:
   – always empty; ESPN doesn’t carry NCAA lines.
 - **[`espn_wnba_freeagents()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_freeagents.md)**
   – empty outside the FA window.
-- **`espn_*_athlete_awards()`** – sparse for most athletes.
-- **`espn_*_athlete_eventlog()`** – returns `$ref` URLs, not parsed
-  stats. Use `_athlete_gamelog()` instead.
+- **`espn_*_player_awards()`** – sparse for most athletes.
+- **`espn_*_player_eventlog()`** – returns `$ref` URLs, not parsed
+  stats. Use `_player_gamelog()` instead.
 - **`espn_*_season_info()`** – mostly `$ref` URLs.
 - **web-common-v3 endpoints** – some legacy seasons return HTTP 404.
 

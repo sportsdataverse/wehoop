@@ -5,12 +5,13 @@ espn_wnba_player_awards.
 
 ## Details
 
-|  |  |  |
-|----|----|----|
-| col_name | types | description |
-| season | character | Season identifier (4-digit year or 'YYYY-YY' string). |
-| award_id | character | Unique identifier for award. |
-| name | character | Display name. |
-| description | character | Long-form description text. |
-| date | character | Date in YYYY-MM-DD format. |
-| type | character | Record type / category. |
+|             |           |                                      |
+|-------------|-----------|--------------------------------------|
+| col_name    | types     | description                          |
+| season      | character | Season year of the award (4 digits). |
+| award_id    | character | ESPN award identifier.               |
+| name        | character | Award name.                          |
+| description | character | Award description.                   |
+| date        | character | Always `NA`: ESPN gives no date.     |
+| type        | character | Always `NA`: ESPN gives no type.     |
+| ref_url     | character | Link to the award.                   |

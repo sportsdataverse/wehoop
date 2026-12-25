@@ -7,15 +7,19 @@
 ## Usage
 
 ``` r
-espn_wnba_transactions(season = most_recent_wnba_season(), limit = 100, ...)
+espn_wnba_transactions(
+  season = as.integer(format(Sys.Date(), "%Y")),
+  limit = 100,
+  ...
+)
 ```
 
 ## Arguments
 
 - season:
 
-  Season year (numeric, e.g. 2025). Defaults to the most recent WNBA
-  season.
+  Calendar year of the transactions (numeric, e.g. 2025). Defaults to
+  the current year.
 
 - limit:
 
@@ -66,7 +70,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_transactions(season = 2025, limit = 10)
 #> ── ESPN WNBA Transactions from ESPN.com ──────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:17 UTC
+#> ℹ Data updated: 2026-12-25 08:38:29 UTC
 #> # A tibble: 10 × 9
 #>    transaction_id date         type  description team_id athlete_id athlete_name
 #>    <chr>          <chr>        <chr> <chr>       <chr>   <chr>      <chr>       

@@ -62,13 +62,8 @@ lists every function in this family.
 # \donttest{
   try(scb_season_players(season = 2026))
 #> Error in scb_season_players(season = 2026) : 
-#>   www.easycredit-bbl.de/: fetch failed after 3 attempts: Failed to perform
-#> HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was
-#> reached [www.easycredit-bbl.de]: Connection timed out after 60001 milliseconds
-#> Caused by error in `httr2::req_perform()` at wehoop/R/intl_basketball_runtime.R:234:3:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [www.easycredit-bbl.de]:
-#> Connection timed out after 60001 milliseconds
+#>   api-1.dbbl.scb.world/seasons/2025 refused the derived x-api-secret (HTTP
+#> 403) after a re-derive: the page key may have rotated, or the host blocks this
+#> address.
 # }
 ```
