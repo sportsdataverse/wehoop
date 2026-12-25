@@ -690,3 +690,48 @@ test_that("wnba_possession_lineups + wnba_rapm work live", {
   expect_true(all(is.finite(out$rapm)))
   Sys.sleep(3)
 })
+
+# ===========================================================================
+# Parity with sportsdataverse-py at a fixed penalty (offline)
+# ===========================================================================
+
+test_that("wnba_rapm matches sportsdataverse-py at the same alpha", {
+  skip_if_not_installed("Matrix")
+  skip_on_cran()
+  skip_if_no_fixtures("wnba_engine")
+  # rapm_sdvpy.csv: sportsdataverse-py's fit of these possessions, at its WNBA
+  # penalty and at a light one (data-raw/parity_rapm_oracle.py).
+  gold <- utils::read.csv(test_path("fixtures", "wnba_engine", "rapm_sdvpy.csv"))
+  poss <- do.call(rbind, lapply("1022400003", function(g) {
+    pbp <- readRDS(test_path("fixtures", "wnba_engine", paste0("pbp_", g, ".rds")))
+    .attach_possession_lineups(.build_possessions(pbp), pbp)
+  }))
+  expect_length(unique(gold$alpha), 2L)
+
+  for (alpha in unique(gold$alpha)) {
+    want <- gold[gold$alpha == alpha, ]
+    out  <- wnba_rapm(poss, alpha = alpha)
+    expect_equal(out$player_id, want$player_id)
+    expect_equal(out$off_poss, want$off_poss)
+    expect_equal(out$def_poss, want$def_poss)
+    for (col in c("o_rapm", "d_rapm", "rapm")) {
+      expect_lt(max(abs(out[[col]] - want[[col]])), 1e-8)
+    }
+  }
+})
+
+test_that("wnba_rapm takes alpha as NULL or one positive number", {
+  skip_if_not_installed("Matrix")
+  for (bad in list(0, -1, NA_real_, Inf, c(1, 2), "100")) {
+    expect_error(wnba_rapm(data.frame(), alpha = bad), "single positive number")
+  }
+})
+
+test_that("wnba_rapm says when alpha is too small to matter", {
+  skip_if_not_installed("Matrix")
+  # two possessions, the same ten players with the sides swapped: singular unless the penalty counts
+  poss <- as.data.frame(rbind(c(1:10, 2), c(6:10, 1:5, 0)))
+  names(poss) <- c(paste0("off_player_", 1:5), paste0("def_player_", 1:5), "points")
+  expect_error(wnba_rapm(poss, alpha = 1e-20), "too small")
+  expect_equal(nrow(wnba_rapm(poss, alpha = 100)), 10L)
+})

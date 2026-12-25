@@ -4,7 +4,7 @@
 \alias{wnba_rapm}
 \title{\strong{Fit a Ridge-Regression RAPM Model from WNBA Possession Data}}
 \usage{
-wnba_rapm(possessions, ...)
+wnba_rapm(possessions, alpha = NULL, ...)
 }
 \arguments{
 \item{possessions}{A possession-level stint matrix as produced by
@@ -12,6 +12,12 @@ wnba_rapm(possessions, ...)
 \code{off_player_5}, \code{def_player_1} through \code{def_player_5}
 (integer WNBA Stats person IDs), and \code{points} (numeric, points scored
 on that possession).}
+
+\item{alpha}{Ridge penalty to fit at, a single positive number. \code{NULL} (the
+default) picks one for these possessions by cross-validation, so the scale
+of the ratings changes from one set of possessions to the next.
+sportsdataverse-py uses one fixed penalty for every season, about \code{1930.7}
+for the WNBA: pass it to compare seasons, or to match its ratings.}
 
 \item{...}{Reserved for future keyword arguments (currently ignored).}
 }
@@ -44,6 +50,10 @@ defensive players, so the data do not pin down the absolute level of
 \code{o_rapm}, \code{d_rapm} or \code{rapm}; that level is a convention of the ridge
 fit. What the data identify are differences between players, to the
 extent the lineups separate them.
+
+sportsdataverse-py fits the same model with a different default penalty:
+this function chooses one by cross-validation, sportsdataverse-py uses a
+fixed one. At the same \code{alpha} the two return the same ratings.
 
 Results are \strong{deterministic}: the cross-validation uses fixed,
 construction-based folds (not random), so repeated calls on the same
