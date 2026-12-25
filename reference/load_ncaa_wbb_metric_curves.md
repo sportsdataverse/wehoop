@@ -86,7 +86,7 @@ Other NCAA WBB loader functions:
 # \donttest{
   try(load_ncaa_wbb_metric_curves(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 83,908 × 14
+#> # A tibble: 83,972 × 14
 #>    season entity_type entity_id entity_name team_id id_source metric  down  x_lo
 #>     <int> <chr>           <int> <chr>         <int> <chr>     <chr>  <int> <dbl>
 #>  1   2027 league             NA NA               NA ncaa      fg_pc…    NA     0
@@ -99,7 +99,7 @@ Other NCAA WBB loader functions:
 #>  8   2027 league             NA NA               NA ncaa      fg_pc…    NA     7
 #>  9   2027 league             NA NA               NA ncaa      fg_pc…    NA     8
 #> 10   2027 league             NA NA               NA ncaa      fg_pc…    NA     9
-#> # ℹ 83,898 more rows
+#> # ℹ 83,962 more rows
 #> # ℹ 5 more variables: x_hi <dbl>, attempts <int>, successes <int>, rate <dbl>,
 #> #   epa_per_att <dbl>
 # }

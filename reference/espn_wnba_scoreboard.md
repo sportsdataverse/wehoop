@@ -38,7 +38,7 @@ Saiem Gilani.
 # \donttest{
   try(espn_wnba_scoreboard (season = "20220831"))
 #> ── ESPN WNBA Scoreboard Information from ESPN.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-24 12:26:51 UTC
+#> ℹ Data updated: 2026-12-25 03:47:52 UTC
 #> # A tibble: 2 × 37
 #>   matchup          matchup_short season season_type season_slug game_id game_uid
 #>   <chr>            <chr>          <int>       <int> <chr>         <int> <chr>   

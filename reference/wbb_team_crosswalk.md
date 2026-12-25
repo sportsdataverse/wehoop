@@ -107,10 +107,26 @@ Other WBB Crosswalk Functions:
 # \donttest{
   # fox = data.frame() skips the per-conference Fox calls; drop it to fill the Fox columns.
   try(wbb_team_crosswalk(season = 2025, fox = data.frame()))
-#> ✖ 2026-12-24 12:30:52.998933: No women's T-Rank ratings available for 2025!
-#> ✖ Args: year = 2025L
-#> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/ncaaw/2025_team_results.csv
-#> Error in .bb_source_error(sprintf("Torvik %d: no team rows (%d rows, columns %s); a blocked or empty response must not ship as NA bart_* columns",  : 
-#>   Torvik 2025: no team rows (0 rows, columns ); a blocked or empty response must not ship as NA bart_* columns
+#> ── WBB team crosswalk (ESPN / Fox / Torvik) ──────────────────── wehoop 3.1.0 ──
+#> ℹ Data updated: 2026-12-25 03:53:09 UTC
+#> # A tibble: 362 × 18
+#>    season espn_team_id espn_abbreviation espn_display_name       espn_short_name
+#>     <int>        <int> <chr>             <chr>                   <chr>          
+#>  1   2025         2579 SC                South Carolina Gamecoc… South Carolina 
+#>  2   2025         2084 BUF               Buffalo Bulls           Buffalo        
+#>  3   2025           26 UCLA              UCLA Bruins             UCLA           
+#>  4   2025         2287 ILST              Illinois State Redbirds Illinois St    
+#>  5   2025          135 MINN              Minnesota Golden Gophe… Minnesota      
+#>  6   2025           30 USC               USC Trojans             USC            
+#>  7   2025         2449 NDSU              North Dakota State Bis… N Dakota St    
+#>  8   2025          251 TEX               Texas Longhorns         Texas          
+#>  9   2025         2870 PFW               Purdue Fort Wayne Mast… Purdue FW      
+#> 10   2025         2057 BEL               Belmont Bruins          Belmont        
+#> # ℹ 352 more rows
+#> # ℹ 13 more variables: espn_location <chr>, espn_mascot <chr>,
+#> #   espn_conference <chr>, fox_team_id <chr>, fox_team_name <chr>,
+#> #   fox_section <chr>, bart_team <chr>, bart_conf <chr>, yahoo_team_id <chr>,
+#> #   yahoo_team_name <chr>, fox_match_confidence <dbl>,
+#> #   bart_match_confidence <dbl>, match_method <chr>
 # }
 ```

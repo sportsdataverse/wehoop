@@ -288,6 +288,12 @@
   [`wnba_teamestimatedmetrics()`](https://wehoop.sportsdataverse.org/reference/wnba_teamestimatedmetrics.md)
   call it in place of their own copies. Ported from hoopR.
 
+- [`wnba_leaguedashplayershotlocations()`](https://wehoop.sportsdataverse.org/reference/wnba_leaguedashplayershotlocations.md)
+  and
+  [`wnba_leaguedashteamshotlocations()`](https://wehoop.sportsdataverse.org/reference/wnba_leaguedashteamshotlocations.md)
+  keep their columns on an empty result too, instead of returning a 0x0
+  tibble.
+
 - The `SeasonHighs` and `CareerHighs` sets of
   [`wnba_playerprofilev2()`](https://wehoop.sportsdataverse.org/reference/wnba_playerprofilev2.md)
   and
