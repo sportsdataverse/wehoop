@@ -155,6 +155,8 @@
   every cell and the request sent). Python-only arguments (`return_parsed`, `return_as_pandas`) are not
   ported, and a whole-number double is accepted wherever sportsdataverse-py takes an integer. Live tests
   run only with `WEHOOP_INTL_LIVE_TESTS=1`; Genius needs `GENIUS_PROXY`. (#100, #101, #103)
+* `tbf_leaders_minutes()` returns `value` in minutes. It was `NA` on every row, because the league sends a clock
+  (`01:51:58` is 111.97).
 
 ### **Behavior changes and bug fixes**
 
