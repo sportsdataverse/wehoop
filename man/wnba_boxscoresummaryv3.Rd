@@ -55,7 +55,7 @@ officials, line_score, inactive_players, last_five_meetings, other_stats, availa
       pts_qtr2 \tab integer \tab Pts qtr2. \cr
       pts_qtr3 \tab integer \tab Pts qtr3. \cr
       pts_qtr4 \tab integer \tab Pts qtr4. \cr
-      pts_ot1 \tab integer \tab Pts ot1. \cr
+      pts_ot1 \tab integer \tab Points scored in overtime 1. \cr
       pts \tab integer \tab Points scored. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}

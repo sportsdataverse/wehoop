@@ -9,8 +9,8 @@ Columns shared verbatim across: wnba_teamdashlineups, wnba_teamplayeronoffdetail
 \details{
 \if{html}{\tabular{lll}{
    col_name \tab types \tab description \cr
-   GROUP_SET \tab character \tab  \cr
-   GROUP_VALUE \tab character \tab  \cr
+   GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+   GROUP_VALUE \tab character \tab Season the row covers, such as "2023". \cr
    TEAM_ID \tab character \tab Unique team identifier. \cr
    TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
    TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
@@ -35,37 +35,37 @@ Columns shared verbatim across: wnba_teamdashlineups, wnba_teamplayeronoffdetail
    TOV \tab character \tab Turnovers. \cr
    STL \tab character \tab Steals. \cr
    BLK \tab character \tab Blocks. \cr
-   BLKA \tab character \tab  \cr
+   BLKA \tab character \tab Shots by the team that opponents blocked. \cr
    PF \tab character \tab Personal fouls. \cr
-   PFD \tab character \tab  \cr
+   PFD \tab character \tab Personal fouls drawn. \cr
    PTS \tab character \tab Points scored. \cr
    PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-   GP_RANK \tab character \tab  \cr
-   W_RANK \tab character \tab  \cr
-   L_RANK \tab character \tab  \cr
-   W_PCT_RANK \tab character \tab  \cr
-   MIN_RANK \tab character \tab  \cr
-   FGM_RANK \tab character \tab  \cr
-   FGA_RANK \tab character \tab  \cr
-   FG_PCT_RANK \tab character \tab  \cr
-   FG3M_RANK \tab character \tab  \cr
-   FG3A_RANK \tab character \tab  \cr
-   FG3_PCT_RANK \tab character \tab  \cr
-   FTM_RANK \tab character \tab  \cr
-   FTA_RANK \tab character \tab  \cr
-   FT_PCT_RANK \tab character \tab  \cr
-   OREB_RANK \tab character \tab  \cr
-   DREB_RANK \tab character \tab  \cr
-   REB_RANK \tab character \tab  \cr
-   AST_RANK \tab character \tab  \cr
-   TOV_RANK \tab character \tab  \cr
-   STL_RANK \tab character \tab  \cr
-   BLK_RANK \tab character \tab  \cr
-   BLKA_RANK \tab character \tab  \cr
-   PF_RANK \tab character \tab  \cr
-   PFD_RANK \tab character \tab  \cr
-   PTS_RANK \tab character \tab  \cr
-   PLUS_MINUS_RANK \tab character \tab  \cr
+   GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+   W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+   L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+   W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+   MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+   FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+   FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+   FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+   FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+   FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+   FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+   FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+   FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+   FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+   OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+   DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+   REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+   AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+   TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+   STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+   BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+   BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+   PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+   PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+   PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+   PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

@@ -1816,7 +1816,7 @@ NULL
 #'       pts_qtr2 \tab integer \tab Pts qtr2. \cr
 #'       pts_qtr3 \tab integer \tab Pts qtr3. \cr
 #'       pts_qtr4 \tab integer \tab Pts qtr4. \cr
-#'       pts_ot1 \tab integer \tab Pts ot1. \cr
+#'       pts_ot1 \tab integer \tab Points scored in overtime 1. \cr
 #'       pts \tab integer \tab Points scored. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
@@ -2063,12 +2063,12 @@ NULL
 #'       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
 #'       PERSON_ID \tab character \tab Unique player identifier (V3 endpoints). \cr
-#'       PLAYER_FIRST \tab character \tab  \cr
-#'       PLAYER_LAST \tab character \tab  \cr
-#'       IN_TIME_REAL \tab character \tab  \cr
-#'       OUT_TIME_REAL \tab character \tab  \cr
-#'       PLAYER_PTS \tab character \tab  \cr
-#'       PT_DIFF \tab character \tab  \cr
+#'       PLAYER_FIRST \tab character \tab Player's first name. \cr
+#'       PLAYER_LAST \tab character \tab Player's last name. \cr
+#'       IN_TIME_REAL \tab character \tab Game time elapsed when the player came on, in tenths of a second. \cr
+#'       OUT_TIME_REAL \tab character \tab Game time elapsed when the player went off, in tenths of a second. \cr
+#'       PLAYER_PTS \tab character \tab Points the player scored during the stint. \cr
+#'       PT_DIFF \tab character \tab Team's point differential during the stint. \cr
 #'       USG_PCT \tab character \tab Usage percentage (0-1). \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}

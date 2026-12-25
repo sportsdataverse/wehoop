@@ -97,7 +97,7 @@ Return a tibble with the following scoreboard data:
       away_periods \tab list \tab Away team's periods. \cr
       league_id \tab character \tab League identifier ('10' = WNBA). \cr
       league \tab character \tab League. \cr
-      broadcasters \tab data.frame \tab  \cr
+      broadcasters \tab data.frame \tab Nested list of the game's television and radio broadcasters. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

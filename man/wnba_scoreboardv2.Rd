@@ -44,7 +44,7 @@ TicketLinks, WestConfStandingsByDay, WinProbability
    LIVE_PERIOD_TIME_BCAST \tab character \tab Live period time bcast. \cr
    ARENA_NAME \tab character \tab Arena name. \cr
    WH_STATUS \tab character \tab Wh status. \cr
-   WNBA_COMMISSIONER_FLAG \tab character \tab  \cr
+   WNBA_COMMISSIONER_FLAG \tab character \tab 1 when the API flags the game as a WNBA Commissioner's Cup game, otherwise 0. \cr
 }
 
 
@@ -62,16 +62,16 @@ TicketLinks, WestConfStandingsByDay, WinProbability
    PTS_QTR2 \tab character \tab Pts qtr2. \cr
    PTS_QTR3 \tab character \tab Pts qtr3. \cr
    PTS_QTR4 \tab character \tab Pts qtr4. \cr
-   PTS_OT1 \tab character \tab Pts ot1. \cr
-   PTS_OT2 \tab character \tab  \cr
-   PTS_OT3 \tab character \tab  \cr
-   PTS_OT4 \tab character \tab  \cr
-   PTS_OT5 \tab character \tab  \cr
-   PTS_OT6 \tab character \tab  \cr
-   PTS_OT7 \tab character \tab  \cr
-   PTS_OT8 \tab character \tab  \cr
-   PTS_OT9 \tab character \tab  \cr
-   PTS_OT10 \tab character \tab  \cr
+   PTS_OT1 \tab character \tab Points scored in overtime 1. \cr
+   PTS_OT2 \tab character \tab Points scored in overtime 2. \cr
+   PTS_OT3 \tab character \tab Points scored in overtime 3. \cr
+   PTS_OT4 \tab character \tab Points scored in overtime 4. \cr
+   PTS_OT5 \tab character \tab Points scored in overtime 5. \cr
+   PTS_OT6 \tab character \tab Points scored in overtime 6. \cr
+   PTS_OT7 \tab character \tab Points scored in overtime 7. \cr
+   PTS_OT8 \tab character \tab Points scored in overtime 8. \cr
+   PTS_OT9 \tab character \tab Points scored in overtime 9. \cr
+   PTS_OT10 \tab character \tab Points scored in overtime 10. \cr
    PTS \tab character \tab Points scored. \cr
    FG_PCT \tab character \tab Field goal percentage (0-1). \cr
    FT_PCT \tab character \tab Free throw percentage (0-1). \cr
@@ -101,7 +101,7 @@ Columns as documented in the shared \link{wnba_scoreboard_east_conf_standings_by
 \strong{Available}\tabular{lll}{
    col_name \tab types \tab description \cr
    GAME_ID \tab character \tab Unique game identifier. \cr
-   PT_AVAILABLE \tab character \tab  \cr
+   PT_AVAILABLE \tab character \tab 1 when player tracking data is available for the game, otherwise 0. \cr
 }
 
 
@@ -112,14 +112,14 @@ Columns as documented in the shared \link{wnba_scoreboard_east_conf_standings_by
    TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
    TEAM_NICKNAME \tab character \tab Team nickname. \cr
    TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-   PTS_PLAYER_ID \tab character \tab  \cr
-   PTS_PLAYER_NAME \tab character \tab  \cr
+   PTS_PLAYER_ID \tab character \tab Player id of the team's leading scorer. \cr
+   PTS_PLAYER_NAME \tab character \tab Name of the team's leading scorer. \cr
    PTS \tab character \tab Points scored. \cr
-   REB_PLAYER_ID \tab character \tab  \cr
-   REB_PLAYER_NAME \tab character \tab  \cr
+   REB_PLAYER_ID \tab character \tab Player id of the team's leading rebounder. \cr
+   REB_PLAYER_NAME \tab character \tab Name of the team's leading rebounder. \cr
    REB \tab character \tab Total rebounds. \cr
-   AST_PLAYER_ID \tab character \tab  \cr
-   AST_PLAYER_NAME \tab character \tab  \cr
+   AST_PLAYER_ID \tab character \tab Player id of the team's assists leader. \cr
+   AST_PLAYER_NAME \tab character \tab Name of the team's assists leader. \cr
    AST \tab character \tab Assists. \cr
 }
 

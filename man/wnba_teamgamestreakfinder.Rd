@@ -584,13 +584,13 @@ Return a named list of data frames: TeamGameStreakFinderParametersResults
       col_name \tab types \tab description \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
-      GAMESTREAK \tab character \tab  \cr
-      STARTDATE \tab character \tab  \cr
-      ENDDATE \tab character \tab  \cr
-      ACTIVESTREAK \tab character \tab  \cr
-      NUMSEASONS \tab character \tab  \cr
-      LASTSEASON \tab character \tab  \cr
-      FIRSTSEASON \tab character \tab  \cr
+      GAMESTREAK \tab character \tab Length of the streak, in games. \cr
+      STARTDATE \tab character \tab Date the streak began. \cr
+      ENDDATE \tab character \tab Date of the last game in the streak. \cr
+      ACTIVESTREAK \tab character \tab 1 when the streak is still active, otherwise 0. \cr
+      NUMSEASONS \tab character \tab Number of seasons the streak spans. \cr
+      LASTSEASON \tab character \tab Season of the last game in the streak. \cr
+      FIRSTSEASON \tab character \tab Season the streak began. \cr
       ABBREVIATION \tab character \tab Short abbreviation. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}

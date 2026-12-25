@@ -90,7 +90,7 @@ Return a named list of data frames: Individual, OverallCompare
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "OVERALL". \cr
       DESCRIPTION \tab character \tab Long-form description text. \cr
       MIN \tab character \tab Minutes played. \cr
       FGM \tab character \tab Field goals made. \cr
@@ -109,9 +109,9 @@ Return a named list of data frames: Individual, OverallCompare
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
    }}

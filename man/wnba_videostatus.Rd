@@ -23,17 +23,17 @@ Return a list of tibbles: VideoStatus
       GAME_ID \tab character \tab Unique game identifier. \cr
       GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
       VISITOR_TEAM_ID \tab character \tab Unique identifier for visitor team. \cr
-      VISITOR_TEAM_CITY \tab character \tab  \cr
-      VISITOR_TEAM_NAME \tab character \tab  \cr
-      VISITOR_TEAM_ABBREVIATION \tab character \tab  \cr
+      VISITOR_TEAM_CITY \tab character \tab City or region of the visiting team. \cr
+      VISITOR_TEAM_NAME \tab character \tab Nickname of the visiting team. \cr
+      VISITOR_TEAM_ABBREVIATION \tab character \tab Abbreviation of the visiting team. \cr
       HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
       HOME_TEAM_CITY \tab character \tab Home team city / location. \cr
       HOME_TEAM_NAME \tab character \tab Home team name. \cr
-      HOME_TEAM_ABBREVIATION \tab character \tab  \cr
+      HOME_TEAM_ABBREVIATION \tab character \tab Abbreviation of the home team. \cr
       GAME_STATUS \tab character \tab Game status label. \cr
       GAME_STATUS_TEXT \tab character \tab Game status display text (e.g. 'Final', '4:32 - 4th'). \cr
-      IS_AVAILABLE \tab character \tab  \cr
-      PT_XYZ_AVAILABLE \tab character \tab  \cr
+      IS_AVAILABLE \tab character \tab 1 when video is available for the game, otherwise 0. \cr
+      PT_XYZ_AVAILABLE \tab character \tab 1 when player tracking coordinates are available for the game, otherwise 0. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

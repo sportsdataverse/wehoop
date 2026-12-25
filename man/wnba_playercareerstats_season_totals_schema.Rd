@@ -14,7 +14,7 @@ Columns shared verbatim across: wnba_playercareerstats, wnba_playerprofilev2.
    LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
    TEAM_ID \tab character \tab Unique team identifier. \cr
    TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-   PLAYER_AGE \tab character \tab  \cr
+   PLAYER_AGE \tab character \tab Player's age in the season. \cr
    GP \tab character \tab Games played. \cr
    GS \tab character \tab Games started. \cr
    MIN \tab character \tab Minutes played. \cr

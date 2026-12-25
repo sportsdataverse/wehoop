@@ -27,22 +27,22 @@ Return a named list of data frames: Coaches, CommonTeamRoster
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      TeamID \tab character \tab  \cr
+      TeamID \tab character \tab Unique team identifier. \cr
       SEASON \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-      LeagueID \tab character \tab  \cr
-      PLAYER \tab character \tab  \cr
+      LeagueID \tab character \tab League identifier. \cr
+      PLAYER \tab character \tab Player name. \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       PLAYER_SLUG \tab character \tab URL-safe player identifier. \cr
-      NUM \tab character \tab  \cr
+      NUM \tab character \tab Jersey number, as text. \cr
       POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
       HEIGHT \tab character \tab Player height (string e.g. '6-2' or inches). \cr
       WEIGHT \tab character \tab Player weight in pounds. \cr
       BIRTH_DATE \tab character \tab Date of birth (YYYY-MM-DD). \cr
       AGE \tab character \tab Player age (in years). \cr
-      EXP \tab character \tab  \cr
+      EXP \tab character \tab Seasons of experience, as text. \cr
       SCHOOL \tab character \tab Player's school / college (when distinct from 'college'). \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
-      HOW_ACQUIRED \tab character \tab  \cr
+      HOW_ACQUIRED \tab character \tab How the team got the player, such as "Signed on 02/02/21". \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -55,11 +55,11 @@ Return a named list of data frames: Coaches, CommonTeamRoster
       COACH_ID \tab character \tab Unique identifier for coach. \cr
       FIRST_NAME \tab character \tab Player's first name. \cr
       LAST_NAME \tab character \tab Player's last name. \cr
-      COACH_NAME \tab character \tab  \cr
-      IS_ASSISTANT \tab character \tab  \cr
-      COACH_TYPE \tab character \tab  \cr
-      SORT_SEQUENCE \tab character \tab  \cr
-      SUB_SORT_SEQUENCE \tab character \tab  \cr
+      COACH_NAME \tab character \tab Coach name. \cr
+      IS_ASSISTANT \tab character \tab Code for the kind of coach (1 = head coach, 3 = trainer); not a yes or no flag. \cr
+      COACH_TYPE \tab character \tab Kind of coach, such as "Head Coach" or "Trainer". \cr
+      SORT_SEQUENCE \tab character \tab Order in which the site lists the coach. \cr
+      SUB_SORT_SEQUENCE \tab character \tab Order within coaches of the same kind. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

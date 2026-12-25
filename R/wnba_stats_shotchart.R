@@ -34,7 +34,7 @@ NULL
 #'
 #'    |col_name            |types     |description                                                           |
 #'    |:-------------------|:---------|:---------------------------------------------------------------------|
-#'    |GRID_TYPE           |character |                                                                      |
+#'    |GRID_TYPE           |character |Kind of row, as the API labels it.                                    |
 #'    |GAME_ID             |character |Unique game identifier.                                               |
 #'    |GAME_EVENT_ID       |character |Unique identifier for game event.                                     |
 #'    |PLAYER_ID           |character |Unique player identifier.                                             |
@@ -56,8 +56,8 @@ NULL
 #'    |SHOT_ATTEMPTED_FLAG |character |1 if a shot was attempted on this event.                              |
 #'    |SHOT_MADE_FLAG      |character |1 if the shot was made; 0 if missed.                                  |
 #'    |GAME_DATE           |character |Game date (YYYY-MM-DD).                                               |
-#'    |HTM                 |character |                                                                      |
-#'    |VTM                 |character |                                                                      |
+#'    |HTM                 |character |Abbreviation of the home team.                                        |
+#'    |VTM                 |character |Abbreviation of the visiting team.                                    |
 #'
 #'    **LeagueAverages**
 #'
@@ -283,7 +283,7 @@ NULL
 #'
 #'    |col_name            |types     |description                                                           |
 #'    |:-------------------|:---------|:---------------------------------------------------------------------|
-#'    |GRID_TYPE           |character |                                                                      |
+#'    |GRID_TYPE           |character |Kind of row, as the API labels it.                                    |
 #'    |GAME_ID             |character |Unique game identifier.                                               |
 #'    |GAME_EVENT_ID       |character |Unique identifier for game event.                                     |
 #'    |GROUP_ID            |character |Group identifier (e.g. conference group_id).                          |
@@ -307,8 +307,8 @@ NULL
 #'    |SHOT_ATTEMPTED_FLAG |character |1 if a shot was attempted on this event.                              |
 #'    |SHOT_MADE_FLAG      |character |1 if the shot was made; 0 if missed.                                  |
 #'    |GAME_DATE           |character |Game date (YYYY-MM-DD).                                               |
-#'    |HTM                 |character |                                                                      |
-#'    |VTM                 |character |                                                                      |
+#'    |HTM                 |character |Abbreviation of the home team.                                        |
+#'    |VTM                 |character |Abbreviation of the visiting team.                                    |
 #'
 #'    **ShotChartLineupLeagueAverage**
 #'

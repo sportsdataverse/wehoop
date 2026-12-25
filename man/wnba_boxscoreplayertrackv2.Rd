@@ -32,15 +32,15 @@ Columns as documented in the shared \link{wnba_boxscoresummaryv2_game_summary_sc
    TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
    TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
    PTS_PAINT \tab character \tab Points scored in the paint. \cr
-   PTS_2ND_CHANCE \tab character \tab  \cr
-   PTS_FB \tab character \tab  \cr
+   PTS_2ND_CHANCE \tab character \tab Second-chance points. \cr
+   PTS_FB \tab character \tab Fast-break points. \cr
    LARGEST_LEAD \tab character \tab Largest lead during the game. \cr
    LEAD_CHANGES \tab character \tab Lead changes. \cr
    TIMES_TIED \tab character \tab Times tied. \cr
    TEAM_TURNOVERS \tab character \tab Team turnovers (turnovers credited to the team rather than a player). \cr
    TOTAL_TURNOVERS \tab character \tab Total turnovers (player + team). \cr
    TEAM_REBOUNDS \tab character \tab Team rebounds (rebounds credited to the team rather than a player). \cr
-   PTS_OFF_TO \tab character \tab  \cr
+   PTS_OFF_TO \tab character \tab Points scored off turnovers. \cr
 }
 
 
@@ -88,16 +88,16 @@ Columns as documented in the shared \link{wnba_boxscoresummaryv2_game_summary_sc
    PTS_QTR2 \tab character \tab Pts qtr2. \cr
    PTS_QTR3 \tab character \tab Pts qtr3. \cr
    PTS_QTR4 \tab character \tab Pts qtr4. \cr
-   PTS_OT1 \tab character \tab Pts ot1. \cr
-   PTS_OT2 \tab character \tab  \cr
-   PTS_OT3 \tab character \tab  \cr
-   PTS_OT4 \tab character \tab  \cr
-   PTS_OT5 \tab character \tab  \cr
-   PTS_OT6 \tab character \tab  \cr
-   PTS_OT7 \tab character \tab  \cr
-   PTS_OT8 \tab character \tab  \cr
-   PTS_OT9 \tab character \tab  \cr
-   PTS_OT10 \tab character \tab  \cr
+   PTS_OT1 \tab character \tab Points scored in overtime 1. \cr
+   PTS_OT2 \tab character \tab Points scored in overtime 2. \cr
+   PTS_OT3 \tab character \tab Points scored in overtime 3. \cr
+   PTS_OT4 \tab character \tab Points scored in overtime 4. \cr
+   PTS_OT5 \tab character \tab Points scored in overtime 5. \cr
+   PTS_OT6 \tab character \tab Points scored in overtime 6. \cr
+   PTS_OT7 \tab character \tab Points scored in overtime 7. \cr
+   PTS_OT8 \tab character \tab Points scored in overtime 8. \cr
+   PTS_OT9 \tab character \tab Points scored in overtime 9. \cr
+   PTS_OT10 \tab character \tab Points scored in overtime 10. \cr
    PTS \tab character \tab Points scored. \cr
 }
 
@@ -114,11 +114,11 @@ Columns as documented in the shared \link{wnba_boxscoresummaryv2_season_series_s
    col_name \tab types \tab description \cr
    GAME_ID \tab character \tab Unique game identifier. \cr
    VIDEO_AVAILABLE_FLAG \tab character \tab Video available flag. \cr
-   PT_AVAILABLE \tab character \tab  \cr
-   PT_XYZ_AVAILABLE \tab character \tab  \cr
+   PT_AVAILABLE \tab character \tab 1 when player tracking data is available for the game, otherwise 0. \cr
+   PT_XYZ_AVAILABLE \tab character \tab 1 when player tracking coordinates are available for the game, otherwise 0. \cr
    WH_STATUS \tab character \tab Wh status. \cr
-   HUSTLE_STATUS \tab character \tab  \cr
-   HISTORICAL_STATUS \tab character \tab  \cr
+   HUSTLE_STATUS \tab character \tab 1 when hustle stats are available for the game, otherwise 0. \cr
+   HISTORICAL_STATUS \tab character \tab Historical availability flag for the game (0 or 1), as the API returns it. \cr
 }
 
 Returns a named list of data frames: PlayerStats, TeamStats
@@ -133,29 +133,29 @@ Returns a named list of data frames: PlayerStats, TeamStats
       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      START_POSITION \tab character \tab  \cr
+      START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
       COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
       MIN \tab character \tab Minutes played. \cr
-      SPD \tab character \tab  \cr
-      DIST \tab character \tab  \cr
-      ORBC \tab character \tab  \cr
-      DRBC \tab character \tab  \cr
-      RBC \tab character \tab  \cr
-      TCHS \tab character \tab  \cr
-      SAST \tab character \tab  \cr
-      FTAST \tab character \tab  \cr
-      PASS \tab character \tab  \cr
+      SPD \tab character \tab Average speed on the court, in miles per hour. \cr
+      DIST \tab character \tab Distance covered, in miles. \cr
+      ORBC \tab character \tab Offensive rebound chances. \cr
+      DRBC \tab character \tab Defensive rebound chances. \cr
+      RBC \tab character \tab Rebound chances, offensive and defensive. \cr
+      TCHS \tab character \tab Touches (times in possession of the ball). \cr
+      SAST \tab character \tab Secondary assists. \cr
+      FTAST \tab character \tab Free throw assists. \cr
+      PASS \tab character \tab Passes made. \cr
       AST \tab character \tab Assists. \cr
-      CFGM \tab character \tab  \cr
-      CFGA \tab character \tab  \cr
-      CFG_PCT \tab character \tab  \cr
-      UFGM \tab character \tab  \cr
-      UFGA \tab character \tab  \cr
-      UFG_PCT \tab character \tab  \cr
+      CFGM \tab character \tab Contested field goals made. \cr
+      CFGA \tab character \tab Contested field goal attempts. \cr
+      CFG_PCT \tab character \tab Field goal percentage on contested shots (0-1). \cr
+      UFGM \tab character \tab Uncontested field goals made. \cr
+      UFGA \tab character \tab Uncontested field goal attempts. \cr
+      UFG_PCT \tab character \tab Field goal percentage on uncontested shots (0-1). \cr
       FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-      DFGM \tab character \tab  \cr
-      DFGA \tab character \tab  \cr
-      DFG_PCT \tab character \tab  \cr
+      DFGM \tab character \tab Opponent field goals made at the rim while defended by the player. \cr
+      DFGA \tab character \tab Opponent field goal attempts at the rim while defended by the player. \cr
+      DFG_PCT \tab character \tab Opponent field goal percentage at the rim while defended by the player (0-1). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -169,25 +169,25 @@ Returns a named list of data frames: PlayerStats, TeamStats
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
       MIN \tab character \tab Minutes played. \cr
-      DIST \tab character \tab  \cr
-      ORBC \tab character \tab  \cr
-      DRBC \tab character \tab  \cr
-      RBC \tab character \tab  \cr
-      TCHS \tab character \tab  \cr
-      SAST \tab character \tab  \cr
-      FTAST \tab character \tab  \cr
-      PASS \tab character \tab  \cr
+      DIST \tab character \tab Distance covered, in miles. \cr
+      ORBC \tab character \tab Offensive rebound chances. \cr
+      DRBC \tab character \tab Defensive rebound chances. \cr
+      RBC \tab character \tab Rebound chances, offensive and defensive. \cr
+      TCHS \tab character \tab Touches (times in possession of the ball). \cr
+      SAST \tab character \tab Secondary assists. \cr
+      FTAST \tab character \tab Free throw assists. \cr
+      PASS \tab character \tab Passes made. \cr
       AST \tab character \tab Assists. \cr
-      CFGM \tab character \tab  \cr
-      CFGA \tab character \tab  \cr
-      CFG_PCT \tab character \tab  \cr
-      UFGM \tab character \tab  \cr
-      UFGA \tab character \tab  \cr
-      UFG_PCT \tab character \tab  \cr
+      CFGM \tab character \tab Contested field goals made. \cr
+      CFGA \tab character \tab Contested field goal attempts. \cr
+      CFG_PCT \tab character \tab Field goal percentage on contested shots (0-1). \cr
+      UFGM \tab character \tab Uncontested field goals made. \cr
+      UFGA \tab character \tab Uncontested field goal attempts. \cr
+      UFG_PCT \tab character \tab Field goal percentage on uncontested shots (0-1). \cr
       FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-      DFGM \tab character \tab  \cr
-      DFGA \tab character \tab  \cr
-      DFG_PCT \tab character \tab  \cr
+      DFGM \tab character \tab Opponent field goals made at the rim while defended by the team. \cr
+      DFGA \tab character \tab Opponent field goal attempts at the rim while defended by the team. \cr
+      DFG_PCT \tab character \tab Opponent field goal percentage at the rim while defended by the team (0-1). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -196,7 +196,7 @@ Returns a named list of data frames: HustleStatsAvailable, PlayerStats, TeamStat
 \strong{HustleStatsAvailable}\tabular{lll}{
    col_name \tab types \tab description \cr
    GAME_ID \tab character \tab Unique game identifier. \cr
-   HUSTLE_STATUS \tab character \tab  \cr
+   HUSTLE_STATUS \tab character \tab 1 when hustle stats are available for the game, otherwise 0. \cr
 }
 
 
@@ -210,7 +210,7 @@ Returns a named list of data frames: HustleStatsAvailable, PlayerStats, TeamStat
       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      START_POSITION \tab character \tab  \cr
+      START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
       COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
       MINUTES \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
       PTS \tab character \tab Points scored. \cr
@@ -220,14 +220,14 @@ Returns a named list of data frames: HustleStatsAvailable, PlayerStats, TeamStat
       DEFLECTIONS \tab character \tab Defensive deflections. \cr
       CHARGES_DRAWN \tab character \tab Charges drawn. \cr
       SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-      SCREEN_AST_PTS \tab character \tab  \cr
-      OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-      DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+      SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+      OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+      DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
       LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-      OFF_BOXOUTS \tab character \tab  \cr
-      DEF_BOXOUTS \tab character \tab  \cr
-      BOX_OUT_PLAYER_TEAM_REBS \tab character \tab  \cr
-      BOX_OUT_PLAYER_REBS \tab character \tab  \cr
+      OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+      DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
+      BOX_OUT_PLAYER_TEAM_REBS \tab character \tab Box-outs by the player that ended in a rebound for the team. \cr
+      BOX_OUT_PLAYER_REBS \tab character \tab Box-outs by the player that ended in a rebound for the player boxing out. \cr
       BOX_OUTS \tab character \tab Box-outs executed. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
@@ -249,14 +249,14 @@ Returns a named list of data frames: HustleStatsAvailable, PlayerStats, TeamStat
       DEFLECTIONS \tab character \tab Defensive deflections. \cr
       CHARGES_DRAWN \tab character \tab Charges drawn. \cr
       SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-      SCREEN_AST_PTS \tab character \tab  \cr
-      OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-      DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+      SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+      OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+      DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
       LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-      OFF_BOXOUTS \tab character \tab  \cr
-      DEF_BOXOUTS \tab character \tab  \cr
-      BOX_OUT_PLAYER_TEAM_REBS \tab character \tab  \cr
-      BOX_OUT_PLAYER_REBS \tab character \tab  \cr
+      OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+      DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
+      BOX_OUT_PLAYER_TEAM_REBS \tab character \tab Box-outs by the team that ended in a rebound for the team. \cr
+      BOX_OUT_PLAYER_REBS \tab character \tab Box-outs by the team that ended in a rebound for the player boxing out. \cr
       BOX_OUTS \tab character \tab Box-outs executed. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}

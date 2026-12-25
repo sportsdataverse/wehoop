@@ -9,7 +9,7 @@ Columns shared verbatim across: wnba_playerdashboardbyshootingsplits, wnba_teamd
 \details{
 \if{html}{\tabular{lll}{
    col_name \tab types \tab description \cr
-   GROUP_SET \tab character \tab  \cr
+   GROUP_SET \tab character \tab Name of the split, "Assisted By". \cr
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FGM \tab character \tab Field goals made. \cr
@@ -19,27 +19,27 @@ Columns shared verbatim across: wnba_playerdashboardbyshootingsplits, wnba_teamd
    FG3A \tab character \tab Three-point field goal attempts. \cr
    FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
    EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
-   BLKA \tab character \tab  \cr
-   PCT_AST_2PM \tab character \tab  \cr
-   PCT_UAST_2PM \tab character \tab  \cr
-   PCT_AST_3PM \tab character \tab  \cr
-   PCT_UAST_3PM \tab character \tab  \cr
-   PCT_AST_FGM \tab character \tab  \cr
-   PCT_UAST_FGM \tab character \tab  \cr
-   FGM_RANK \tab character \tab  \cr
-   FGA_RANK \tab character \tab  \cr
-   FG_PCT_RANK \tab character \tab  \cr
-   FG3M_RANK \tab character \tab  \cr
-   FG3A_RANK \tab character \tab  \cr
-   FG3_PCT_RANK \tab character \tab  \cr
-   EFG_PCT_RANK \tab character \tab  \cr
-   BLKA_RANK \tab character \tab  \cr
-   PCT_AST_2PM_RANK \tab character \tab  \cr
-   PCT_UAST_2PM_RANK \tab character \tab  \cr
-   PCT_AST_3PM_RANK \tab character \tab  \cr
-   PCT_UAST_3PM_RANK \tab character \tab  \cr
-   PCT_AST_FGM_RANK \tab character \tab  \cr
-   PCT_UAST_FGM_RANK \tab character \tab  \cr
+   BLKA \tab character \tab Shots that opponents blocked. \cr
+   PCT_AST_2PM \tab character \tab Share of made two-point field goals that were assisted (0-1). \cr
+   PCT_UAST_2PM \tab character \tab Share of made two-point field goals that were unassisted (0-1). \cr
+   PCT_AST_3PM \tab character \tab Share of made three-point field goals that were assisted (0-1). \cr
+   PCT_UAST_3PM \tab character \tab Share of made three-point field goals that were unassisted (0-1). \cr
+   PCT_AST_FGM \tab character \tab Share of made field goals that were assisted (0-1). \cr
+   PCT_UAST_FGM \tab character \tab Share of made field goals that were unassisted (0-1). \cr
+   FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+   FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+   FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+   FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+   FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+   FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+   EFG_PCT_RANK \tab character \tab Rank by effective field goal percentage among the rows of this table (1 = highest). \cr
+   BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+   PCT_AST_2PM_RANK \tab character \tab Rank by share of made two-point field goals that were assisted among the rows of this table (1 = highest). \cr
+   PCT_UAST_2PM_RANK \tab character \tab Rank by share of made two-point field goals that were unassisted among the rows of this table (1 = highest). \cr
+   PCT_AST_3PM_RANK \tab character \tab Rank by share of made three-point field goals that were assisted among the rows of this table (1 = highest). \cr
+   PCT_UAST_3PM_RANK \tab character \tab Rank by share of made three-point field goals that were unassisted among the rows of this table (1 = highest). \cr
+   PCT_AST_FGM_RANK \tab character \tab Rank by share of made field goals that were assisted among the rows of this table (1 = highest). \cr
+   PCT_UAST_FGM_RANK \tab character \tab Rank by share of made field goals that were unassisted among the rows of this table (1 = highest). \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

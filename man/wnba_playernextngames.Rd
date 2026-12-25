@@ -38,14 +38,14 @@ Return a named list of data frames: NextNGames
       HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
       VISITOR_TEAM_ID \tab character \tab Unique identifier for visitor team. \cr
       HOME_TEAM_NAME \tab character \tab Home team name. \cr
-      VISITOR_TEAM_NAME \tab character \tab  \cr
-      HOME_TEAM_ABBREVIATION \tab character \tab  \cr
-      VISITOR_TEAM_ABBREVIATION \tab character \tab  \cr
-      HOME_TEAM_NICKNAME \tab character \tab  \cr
-      VISITOR_TEAM_NICKNAME \tab character \tab  \cr
+      VISITOR_TEAM_NAME \tab character \tab City or region of the visiting team. \cr
+      HOME_TEAM_ABBREVIATION \tab character \tab Abbreviation of the home team. \cr
+      VISITOR_TEAM_ABBREVIATION \tab character \tab Abbreviation of the visiting team. \cr
+      HOME_TEAM_NICKNAME \tab character \tab Nickname of the home team. \cr
+      VISITOR_TEAM_NICKNAME \tab character \tab Nickname of the visiting team. \cr
       GAME_TIME \tab character \tab Game start time. \cr
-      HOME_WL \tab character \tab  \cr
-      VISITOR_WL \tab character \tab  \cr
+      HOME_WL \tab character \tab Home team's win-loss record, such as "14-5". \cr
+      VISITOR_WL \tab character \tab Visiting team's win-loss record, such as "14-5". \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

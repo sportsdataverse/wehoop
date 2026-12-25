@@ -181,47 +181,47 @@ NULL
 #'       LAST_NAME \tab character \tab Player's last name. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
 #'       POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
-#'       HEIGHT_WO_SHOES \tab character \tab  \cr
-#'       HEIGHT_WO_SHOES_FT_IN \tab character \tab  \cr
-#'       HEIGHT_W_SHOES \tab character \tab  \cr
-#'       HEIGHT_W_SHOES_FT_IN \tab character \tab  \cr
+#'       HEIGHT_WO_SHOES \tab character \tab Height without shoes, in inches. \cr
+#'       HEIGHT_WO_SHOES_FT_IN \tab character \tab Height without shoes, written in feet and inches. \cr
+#'       HEIGHT_W_SHOES \tab character \tab Height in shoes, in inches. \cr
+#'       HEIGHT_W_SHOES_FT_IN \tab character \tab Height in shoes, written in feet and inches. \cr
 #'       WEIGHT \tab character \tab Player weight in pounds. \cr
-#'       WINGSPAN \tab character \tab  \cr
-#'       WINGSPAN_FT_IN \tab character \tab  \cr
-#'       STANDING_REACH \tab character \tab  \cr
-#'       STANDING_REACH_FT_IN \tab character \tab  \cr
-#'       BODY_FAT_PCT \tab character \tab  \cr
-#'       HAND_LENGTH \tab character \tab  \cr
-#'       HAND_WIDTH \tab character \tab  \cr
-#'       STANDING_VERTICAL_LEAP \tab character \tab  \cr
-#'       MAX_VERTICAL_LEAP \tab character \tab  \cr
-#'       LANE_AGILITY_TIME \tab character \tab  \cr
-#'       MODIFIED_LANE_AGILITY_TIME \tab character \tab  \cr
-#'       THREE_QUARTER_SPRINT \tab character \tab  \cr
-#'       BENCH_PRESS \tab character \tab  \cr
-#'       SPOT_FIFTEEN_CORNER_LEFT \tab character \tab  \cr
-#'       SPOT_FIFTEEN_BREAK_LEFT \tab character \tab  \cr
-#'       SPOT_FIFTEEN_TOP_KEY \tab character \tab  \cr
-#'       SPOT_FIFTEEN_BREAK_RIGHT \tab character \tab  \cr
-#'       SPOT_FIFTEEN_CORNER_RIGHT \tab character \tab  \cr
-#'       SPOT_COLLEGE_CORNER_LEFT \tab character \tab  \cr
-#'       SPOT_COLLEGE_BREAK_LEFT \tab character \tab  \cr
-#'       SPOT_COLLEGE_TOP_KEY \tab character \tab  \cr
-#'       SPOT_COLLEGE_BREAK_RIGHT \tab character \tab  \cr
-#'       SPOT_COLLEGE_CORNER_RIGHT \tab character \tab  \cr
-#'       SPOT_NBA_CORNER_LEFT \tab character \tab  \cr
-#'       SPOT_NBA_BREAK_LEFT \tab character \tab  \cr
-#'       SPOT_NBA_TOP_KEY \tab character \tab  \cr
-#'       SPOT_NBA_BREAK_RIGHT \tab character \tab  \cr
-#'       SPOT_NBA_CORNER_RIGHT \tab character \tab  \cr
-#'       OFF_DRIB_FIFTEEN_BREAK_LEFT \tab character \tab  \cr
-#'       OFF_DRIB_FIFTEEN_TOP_KEY \tab character \tab  \cr
-#'       OFF_DRIB_FIFTEEN_BREAK_RIGHT \tab character \tab  \cr
-#'       OFF_DRIB_COLLEGE_BREAK_LEFT \tab character \tab  \cr
-#'       OFF_DRIB_COLLEGE_TOP_KEY \tab character \tab  \cr
-#'       OFF_DRIB_COLLEGE_BREAK_RIGHT \tab character \tab  \cr
-#'       ON_MOVE_FIFTEEN \tab character \tab  \cr
-#'       ON_MOVE_COLLEGE \tab character \tab  \cr
+#'       WINGSPAN \tab character \tab Wingspan, in inches. \cr
+#'       WINGSPAN_FT_IN \tab character \tab Wingspan, written in feet and inches. \cr
+#'       STANDING_REACH \tab character \tab Standing reach, in inches. \cr
+#'       STANDING_REACH_FT_IN \tab character \tab Standing reach, written in feet and inches. \cr
+#'       BODY_FAT_PCT \tab character \tab Body fat percentage. \cr
+#'       HAND_LENGTH \tab character \tab Hand length, in inches. \cr
+#'       HAND_WIDTH \tab character \tab Hand width, in inches. \cr
+#'       STANDING_VERTICAL_LEAP \tab character \tab Vertical leap from a standing start, in inches. \cr
+#'       MAX_VERTICAL_LEAP \tab character \tab Vertical leap with a running start, in inches. \cr
+#'       LANE_AGILITY_TIME \tab character \tab Lane agility drill time, in seconds. \cr
+#'       MODIFIED_LANE_AGILITY_TIME \tab character \tab Shuttle run time, in seconds. \cr
+#'       THREE_QUARTER_SPRINT \tab character \tab Three-quarter-court sprint time, in seconds. \cr
+#'       BENCH_PRESS \tab character \tab Bench press repetitions. \cr
+#'       SPOT_FIFTEEN_CORNER_LEFT \tab character \tab Spot-up shooting from 15 feet, left corner, as made-attempted. \cr
+#'       SPOT_FIFTEEN_BREAK_LEFT \tab character \tab Spot-up shooting from 15 feet, left wing, as made-attempted. \cr
+#'       SPOT_FIFTEEN_TOP_KEY \tab character \tab Spot-up shooting from 15 feet, top of the key, as made-attempted. \cr
+#'       SPOT_FIFTEEN_BREAK_RIGHT \tab character \tab Spot-up shooting from 15 feet, right wing, as made-attempted. \cr
+#'       SPOT_FIFTEEN_CORNER_RIGHT \tab character \tab Spot-up shooting from 15 feet, right corner, as made-attempted. \cr
+#'       SPOT_COLLEGE_CORNER_LEFT \tab character \tab Spot-up shooting from the college three-point line, left corner, as made-attempted. \cr
+#'       SPOT_COLLEGE_BREAK_LEFT \tab character \tab Spot-up shooting from the college three-point line, left wing, as made-attempted. \cr
+#'       SPOT_COLLEGE_TOP_KEY \tab character \tab Spot-up shooting from the college three-point line, top of the key, as made-attempted. \cr
+#'       SPOT_COLLEGE_BREAK_RIGHT \tab character \tab Spot-up shooting from the college three-point line, right wing, as made-attempted. \cr
+#'       SPOT_COLLEGE_CORNER_RIGHT \tab character \tab Spot-up shooting from the college three-point line, right corner, as made-attempted. \cr
+#'       SPOT_NBA_CORNER_LEFT \tab character \tab Spot-up shooting from the NBA three-point line, left corner, as made-attempted. \cr
+#'       SPOT_NBA_BREAK_LEFT \tab character \tab Spot-up shooting from the NBA three-point line, left wing, as made-attempted. \cr
+#'       SPOT_NBA_TOP_KEY \tab character \tab Spot-up shooting from the NBA three-point line, top of the key, as made-attempted. \cr
+#'       SPOT_NBA_BREAK_RIGHT \tab character \tab Spot-up shooting from the NBA three-point line, right wing, as made-attempted. \cr
+#'       SPOT_NBA_CORNER_RIGHT \tab character \tab Spot-up shooting from the NBA three-point line, right corner, as made-attempted. \cr
+#'       OFF_DRIB_FIFTEEN_BREAK_LEFT \tab character \tab Shooting off the dribble from 15 feet, left wing, as made-attempted. \cr
+#'       OFF_DRIB_FIFTEEN_TOP_KEY \tab character \tab Shooting off the dribble from 15 feet, top of the key, as made-attempted. \cr
+#'       OFF_DRIB_FIFTEEN_BREAK_RIGHT \tab character \tab Shooting off the dribble from 15 feet, right wing, as made-attempted. \cr
+#'       OFF_DRIB_COLLEGE_BREAK_LEFT \tab character \tab Shooting off the dribble from the college three-point line, left wing, as made-attempted. \cr
+#'       OFF_DRIB_COLLEGE_TOP_KEY \tab character \tab Shooting off the dribble from the college three-point line, top of the key, as made-attempted. \cr
+#'       OFF_DRIB_COLLEGE_BREAK_RIGHT \tab character \tab Shooting off the dribble from the college three-point line, right wing, as made-attempted. \cr
+#'       ON_MOVE_FIFTEEN \tab character \tab Shooting on the move from 15 feet, as made-attempted, such as "9-25". \cr
+#'       ON_MOVE_COLLEGE \tab character \tab Shooting on the move from the college three-point line, as made-attempted, such as "9-25". \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #' 
@@ -539,7 +539,7 @@ wnba_draftcombinespotshooting <- function(
 #'       ROUND_NUMBER \tab character \tab Numeric round. \cr
 #'       ROUND_PICK \tab character \tab Round pick. \cr
 #'       OVERALL_PICK \tab character \tab Overall pick. \cr
-#'       DRAFT_TYPE \tab character \tab  \cr
+#'       DRAFT_TYPE \tab character \tab Kind of draft, such as "Draft". \cr
 #'       TEAM_ID \tab character \tab Unique team identifier. \cr
 #'       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr

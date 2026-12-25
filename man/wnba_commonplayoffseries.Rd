@@ -28,8 +28,8 @@ Return a named list of data frames: PlayoffSeries
    GAME_ID \tab character \tab Unique game identifier. \cr
    HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
    VISITOR_TEAM_ID \tab character \tab Unique identifier for visitor team. \cr
-   SERIES_ID \tab character \tab  \cr
-   GAME_NUM \tab character \tab  \cr
+   SERIES_ID \tab character \tab Unique playoff series identifier; the game id without its last digit. \cr
+   GAME_NUM \tab character \tab Number of the game within the series. \cr
 }
 }
 \description{

@@ -17,8 +17,8 @@ NULL
 #'       event_num \tab integer \tab Sequential event number within the game (V2 PBP). \cr
 #'       clock \tab character \tab Game clock value. \cr
 #'       description \tab character \tab Long-form description text. \cr
-#'       locX \tab integer \tab  \cr
-#'       locY \tab integer \tab  \cr
+#'       locX \tab integer \tab Horizontal position of the shot on the court. \cr
+#'       locY \tab integer \tab Vertical position of the shot on the court. \cr
 #'       opt1 \tab integer \tab Opt1. \cr
 #'       opt2 \tab integer \tab Opt2. \cr
 #'       event_action_type \tab integer \tab Numeric event-action-type code (V2 PBP). \cr

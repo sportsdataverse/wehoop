@@ -179,16 +179,16 @@ NULL
 #'    |PTS_QTR2          |character |Pts qtr2.                                |
 #'    |PTS_QTR3          |character |Pts qtr3.                                |
 #'    |PTS_QTR4          |character |Pts qtr4.                                |
-#'    |PTS_OT1           |character |Pts ot1.                                 |
-#'    |PTS_OT2           |character |                                         |
-#'    |PTS_OT3           |character |                                         |
-#'    |PTS_OT4           |character |                                         |
-#'    |PTS_OT5           |character |                                         |
-#'    |PTS_OT6           |character |                                         |
-#'    |PTS_OT7           |character |                                         |
-#'    |PTS_OT8           |character |                                         |
-#'    |PTS_OT9           |character |                                         |
-#'    |PTS_OT10          |character |                                         |
+#'    |PTS_OT1           |character |Points scored in overtime 1.             |
+#'    |PTS_OT2           |character |Points scored in overtime 2.             |
+#'    |PTS_OT3           |character |Points scored in overtime 3.             |
+#'    |PTS_OT4           |character |Points scored in overtime 4.             |
+#'    |PTS_OT5           |character |Points scored in overtime 5.             |
+#'    |PTS_OT6           |character |Points scored in overtime 6.             |
+#'    |PTS_OT7           |character |Points scored in overtime 7.             |
+#'    |PTS_OT8           |character |Points scored in overtime 8.             |
+#'    |PTS_OT9           |character |Points scored in overtime 9.             |
+#'    |PTS_OT10          |character |Points scored in overtime 10.            |
 #'    |PTS               |character |Points scored.                           |
 #'    |FG_PCT            |character |Field goal percentage (0-1).             |
 #'    |FT_PCT            |character |Free throw percentage (0-1).             |
@@ -220,10 +220,10 @@ NULL
 #'    **Available**
 #'
 #'
-#'    |col_name     |types     |description             |
-#'    |:------------|:---------|:-----------------------|
-#'    |GAME_ID      |character |Unique game identifier. |
-#'    |PT_AVAILABLE |character |                        |
+#'    |col_name     |types     |description                                                         |
+#'    |:------------|:---------|:-------------------------------------------------------------------|
+#'    |GAME_ID      |character |Unique game identifier.                                             |
+#'    |PT_AVAILABLE |character |1 when player tracking data is available for the game, otherwise 0. |
 #'
 #' @importFrom jsonlite fromJSON toJSON
 #' @importFrom dplyr filter select rename bind_cols bind_rows as_tibble
@@ -299,26 +299,26 @@ NULL
 #'   **GameHeader**
 #'
 #'
-#'   |col_name                         |types     |description                                            |
-#'   |:--------------------------------|:---------|:------------------------------------------------------|
-#'   |GAME_DATE_EST                    |character |Game date est.                                         |
-#'   |GAME_SEQUENCE                    |character |Game sequence.                                         |
-#'   |GAME_ID                          |character |Unique game identifier.                                |
-#'   |GAME_STATUS_ID                   |character |Numeric game status identifier.                        |
-#'   |GAME_STATUS_TEXT                 |character |Game status display text (e.g. 'Final', '4:32 - 4th'). |
-#'   |GAMECODE                         |character |Gamecode.                                              |
-#'   |HOME_TEAM_ID                     |character |Unique identifier for the home team.                   |
-#'   |VISITOR_TEAM_ID                  |character |Unique identifier for visitor team.                    |
-#'   |SEASON                           |character |Season identifier (4-digit year or 'YYYY-YY' string).  |
-#'   |LIVE_PERIOD                      |character |Live period.                                           |
-#'   |LIVE_PC_TIME                     |character |Time / clock value.                                    |
-#'   |NATL_TV_BROADCASTER_ABBREVIATION |character |Natl tv broadcaster abbreviation.                      |
-#'   |HOME_TV_BROADCASTER_ABBREVIATION |character |Home team's tv broadcaster abbreviation.               |
-#'   |AWAY_TV_BROADCASTER_ABBREVIATION |character |Away team's tv broadcaster abbreviation.               |
-#'   |LIVE_PERIOD_TIME_BCAST           |character |Live period time bcast.                                |
-#'   |ARENA_NAME                       |character |Arena name.                                            |
-#'   |WH_STATUS                        |character |Wh status.                                             |
-#'   |WNBA_COMMISSIONER_FLAG           |character |                                                       |
+#'   |col_name                         |types     |description                                                                   |
+#'   |:--------------------------------|:---------|:-----------------------------------------------------------------------------|
+#'   |GAME_DATE_EST                    |character |Game date est.                                                                |
+#'   |GAME_SEQUENCE                    |character |Game sequence.                                                                |
+#'   |GAME_ID                          |character |Unique game identifier.                                                       |
+#'   |GAME_STATUS_ID                   |character |Numeric game status identifier.                                               |
+#'   |GAME_STATUS_TEXT                 |character |Game status display text (e.g. 'Final', '4:32 - 4th').                        |
+#'   |GAMECODE                         |character |Gamecode.                                                                     |
+#'   |HOME_TEAM_ID                     |character |Unique identifier for the home team.                                          |
+#'   |VISITOR_TEAM_ID                  |character |Unique identifier for visitor team.                                           |
+#'   |SEASON                           |character |Season identifier (4-digit year or 'YYYY-YY' string).                         |
+#'   |LIVE_PERIOD                      |character |Live period.                                                                  |
+#'   |LIVE_PC_TIME                     |character |Time / clock value.                                                           |
+#'   |NATL_TV_BROADCASTER_ABBREVIATION |character |Natl tv broadcaster abbreviation.                                             |
+#'   |HOME_TV_BROADCASTER_ABBREVIATION |character |Home team's tv broadcaster abbreviation.                                      |
+#'   |AWAY_TV_BROADCASTER_ABBREVIATION |character |Away team's tv broadcaster abbreviation.                                      |
+#'   |LIVE_PERIOD_TIME_BCAST           |character |Live period time bcast.                                                       |
+#'   |ARENA_NAME                       |character |Arena name.                                                                   |
+#'   |WH_STATUS                        |character |Wh status.                                                                    |
+#'   |WNBA_COMMISSIONER_FLAG           |character |1 when the API flags the game as a WNBA Commissioner's Cup game, otherwise 0. |
 #'
 #'   **LineScore**
 #'
@@ -337,16 +337,16 @@ NULL
 #'   |PTS_QTR2          |character |Pts qtr2.                                       |
 #'   |PTS_QTR3          |character |Pts qtr3.                                       |
 #'   |PTS_QTR4          |character |Pts qtr4.                                       |
-#'   |PTS_OT1           |character |Pts ot1.                                        |
-#'   |PTS_OT2           |character |                                                |
-#'   |PTS_OT3           |character |                                                |
-#'   |PTS_OT4           |character |                                                |
-#'   |PTS_OT5           |character |                                                |
-#'   |PTS_OT6           |character |                                                |
-#'   |PTS_OT7           |character |                                                |
-#'   |PTS_OT8           |character |                                                |
-#'   |PTS_OT9           |character |                                                |
-#'   |PTS_OT10          |character |                                                |
+#'   |PTS_OT1           |character |Points scored in overtime 1.                    |
+#'   |PTS_OT2           |character |Points scored in overtime 2.                    |
+#'   |PTS_OT3           |character |Points scored in overtime 3.                    |
+#'   |PTS_OT4           |character |Points scored in overtime 4.                    |
+#'   |PTS_OT5           |character |Points scored in overtime 5.                    |
+#'   |PTS_OT6           |character |Points scored in overtime 6.                    |
+#'   |PTS_OT7           |character |Points scored in overtime 7.                    |
+#'   |PTS_OT8           |character |Points scored in overtime 8.                    |
+#'   |PTS_OT9           |character |Points scored in overtime 9.                    |
+#'   |PTS_OT10          |character |Points scored in overtime 10.                   |
 #'   |PTS               |character |Points scored.                                  |
 #'   |FG_PCT            |character |Field goal percentage (0-1).                    |
 #'   |FT_PCT            |character |Free throw percentage (0-1).                    |
@@ -378,30 +378,30 @@ NULL
 #'   **Available**
 #'
 #'
-#'   |col_name     |types     |description             |
-#'   |:------------|:---------|:-----------------------|
-#'   |GAME_ID      |character |Unique game identifier. |
-#'   |PT_AVAILABLE |character |                        |
+#'   |col_name     |types     |description                                                         |
+#'   |:------------|:---------|:-------------------------------------------------------------------|
+#'   |GAME_ID      |character |Unique game identifier.                                             |
+#'   |PT_AVAILABLE |character |1 when player tracking data is available for the game, otherwise 0. |
 #'
 #'   **TeamLeaders**
 #'
 #'
-#'   |col_name          |types     |description                             |
-#'   |:-----------------|:---------|:---------------------------------------|
-#'   |GAME_ID           |character |Unique game identifier.                 |
-#'   |TEAM_ID           |character |Unique team identifier.                 |
-#'   |TEAM_CITY         |character |Team city or region (e.g. 'Las Vegas'). |
-#'   |TEAM_NICKNAME     |character |Team nickname.                          |
-#'   |TEAM_ABBREVIATION |character |Short team abbreviation (e.g. 'LAS').   |
-#'   |PTS_PLAYER_ID     |character |                                        |
-#'   |PTS_PLAYER_NAME   |character |                                        |
-#'   |PTS               |character |Points scored.                          |
-#'   |REB_PLAYER_ID     |character |                                        |
-#'   |REB_PLAYER_NAME   |character |                                        |
-#'   |REB               |character |Total rebounds.                         |
-#'   |AST_PLAYER_ID     |character |                                        |
-#'   |AST_PLAYER_NAME   |character |                                        |
-#'   |AST               |character |Assists.                                |
+#'   |col_name          |types     |description                                |
+#'   |:-----------------|:---------|:------------------------------------------|
+#'   |GAME_ID           |character |Unique game identifier.                    |
+#'   |TEAM_ID           |character |Unique team identifier.                    |
+#'   |TEAM_CITY         |character |Team city or region (e.g. 'Las Vegas').    |
+#'   |TEAM_NICKNAME     |character |Team nickname.                             |
+#'   |TEAM_ABBREVIATION |character |Short team abbreviation (e.g. 'LAS').      |
+#'   |PTS_PLAYER_ID     |character |Player id of the team's leading scorer.    |
+#'   |PTS_PLAYER_NAME   |character |Name of the team's leading scorer.         |
+#'   |PTS               |character |Points scored.                             |
+#'   |REB_PLAYER_ID     |character |Player id of the team's leading rebounder. |
+#'   |REB_PLAYER_NAME   |character |Name of the team's leading rebounder.      |
+#'   |REB               |character |Total rebounds.                            |
+#'   |AST_PLAYER_ID     |character |Player id of the team's assists leader.    |
+#'   |AST_PLAYER_NAME   |character |Name of the team's assists leader.         |
+#'   |AST               |character |Assists.                                   |
 #'
 #'   **TicketLinks**
 #'
@@ -547,7 +547,7 @@ NULL
 #'       away_periods \tab list \tab Away team's periods. \cr
 #'       league_id \tab character \tab League identifier ('10' = WNBA). \cr
 #'       league \tab character \tab League. \cr
-#'       broadcasters \tab data.frame \tab  \cr
+#'       broadcasters \tab data.frame \tab Nested list of the game's television and radio broadcasters. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'

@@ -15,13 +15,13 @@ bref_wnba_team_stats(season = most_recent_wnba_season(), table = "per_game")
 }
 \value{
 A \code{wehoop_data} tibble with one row per team, carrying \code{season} and
-\code{table} columns.\tabular{ll}{
-   col_name \tab types \cr
-   team \tab character \cr
-   g \tab numeric \cr
-   pts_per_g \tab numeric \cr
-   season \tab integer \cr
-   table \tab character \cr
+\code{table} columns.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   team \tab character \tab Team name. \cr
+   g \tab numeric \tab Games played. \cr
+   pts_per_g \tab numeric \tab Points per game; in the \code{"per_game"} table. \cr
+   season \tab integer \tab Season asked for. \cr
+   table \tab character \tab Stats table asked for (the \code{table} argument). \cr
 }
 }
 \description{

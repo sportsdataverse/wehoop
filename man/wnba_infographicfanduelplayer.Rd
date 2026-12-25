@@ -24,10 +24,10 @@ Return a named list of data frames: FanDuelPlayer
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       JERSEY_NUM \tab character \tab Jersey number worn by the player. \cr
-      PLAYER_POSITION \tab character \tab  \cr
+      PLAYER_POSITION \tab character \tab Player position, such as "G", "F" or "F-G". \cr
       LOCATION \tab character \tab Filter results by game location. \cr
-      FAN_DUEL_PTS \tab character \tab  \cr
-      WNBA_FANTASY_PTS \tab character \tab  \cr
+      FAN_DUEL_PTS \tab character \tab FanDuel fantasy points. \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
       USG_PCT \tab character \tab Usage percentage (0-1). \cr
       MIN \tab character \tab Minutes played. \cr
       FGM \tab character \tab Field goals made. \cr
@@ -46,9 +46,9 @@ Return a named list of data frames: FanDuelPlayer
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
    }}

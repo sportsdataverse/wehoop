@@ -36,17 +36,17 @@ TeamSeasonRanks
       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-      TEAM_CONFERENCE \tab character \tab  \cr
-      TEAM_DIVISION \tab character \tab  \cr
-      TEAM_CODE \tab character \tab  \cr
+      TEAM_CONFERENCE \tab character \tab Conference the team plays in, such as "West". \cr
+      TEAM_DIVISION \tab character \tab Division the team plays in; empty when the league has none. \cr
+      TEAM_CODE \tab character \tab Team code the site uses, such as "lynx". \cr
       TEAM_SLUG \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
       W \tab character \tab Wins. \cr
       L \tab character \tab Losses. \cr
-      PCT \tab character \tab  \cr
-      CONF_RANK \tab character \tab  \cr
-      DIV_RANK \tab character \tab  \cr
-      MIN_YEAR \tab character \tab  \cr
-      MAX_YEAR \tab character \tab  \cr
+      PCT \tab character \tab Winning percentage (0-1). \cr
+      CONF_RANK \tab character \tab Team's standing in its conference. \cr
+      DIV_RANK \tab character \tab Team's standing in its division. \cr
+      MIN_YEAR \tab character \tab First season of the team. \cr
+      MAX_YEAR \tab character \tab Latest season of the team. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -57,14 +57,14 @@ TeamSeasonRanks
       LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
       SEASON_ID \tab character \tab Unique season identifier. \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
-      PTS_RANK \tab character \tab  \cr
-      PTS_PG \tab character \tab  \cr
-      REB_RANK \tab character \tab  \cr
-      REB_PG \tab character \tab  \cr
-      AST_RANK \tab character \tab  \cr
-      AST_PG \tab character \tab  \cr
-      OPP_PTS_RANK \tab character \tab  \cr
-      OPP_PTS_PG \tab character \tab  \cr
+      PTS_RANK \tab character \tab Team's league rank by points scored per game. \cr
+      PTS_PG \tab character \tab Points scored per game. \cr
+      REB_RANK \tab character \tab Team's league rank by rebounds per game. \cr
+      REB_PG \tab character \tab Rebounds per game. \cr
+      AST_RANK \tab character \tab Team's league rank by assists per game. \cr
+      AST_PG \tab character \tab Assists per game. \cr
+      OPP_PTS_RANK \tab character \tab Team's league rank by points allowed per game. \cr
+      OPP_PTS_PG \tab character \tab Points allowed per game. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 

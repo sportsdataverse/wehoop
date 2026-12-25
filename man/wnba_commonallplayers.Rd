@@ -28,22 +28,22 @@ Return a named list of data frames: CommonAllPlayers
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
       PERSON_ID \tab character \tab Unique player identifier (V3 endpoints). \cr
-      DISPLAY_LAST_COMMA_FIRST \tab character \tab  \cr
-      DISPLAY_FIRST_LAST \tab character \tab  \cr
-      ROSTERSTATUS \tab character \tab  \cr
-      FROM_YEAR \tab character \tab  \cr
-      TO_YEAR \tab character \tab  \cr
-      PLAYERCODE \tab character \tab  \cr
+      DISPLAY_LAST_COMMA_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
+      DISPLAY_FIRST_LAST \tab character \tab Player name, such as "Alyssa Thomas". \cr
+      ROSTERSTATUS \tab character \tab 1 when the player is on a roster, otherwise 0. \cr
+      FROM_YEAR \tab character \tab First season the player appeared in. \cr
+      TO_YEAR \tab character \tab Most recent season the player appeared in. \cr
+      PLAYERCODE \tab character \tab Player code the site uses, such as "farhiya_abdi". \cr
       PLAYER_SLUG \tab character \tab URL-safe player identifier. \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-      TEAM_CODE \tab character \tab  \cr
+      TEAM_CODE \tab character \tab Team code the site uses, such as "lynx"; blank for a player without a team. \cr
       TEAM_SLUG \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
-      IS_NBA_ASSIGNED \tab character \tab  \cr
-      NBA_ASSIGNED_TEAM_ID \tab character \tab  \cr
-      GAMES_PLAYED_FLAG \tab character \tab  \cr
+      IS_NBA_ASSIGNED \tab character \tab 1 when an NBA team has assigned the player to the G League, otherwise 0. \cr
+      NBA_ASSIGNED_TEAM_ID \tab character \tab Id of the NBA team that assigned the player; 0 when none. \cr
+      GAMES_PLAYED_FLAG \tab character \tab "Y" when the player has appeared in a game, otherwise "N". \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

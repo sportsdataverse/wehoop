@@ -102,14 +102,14 @@ older layout of this set and of \strong{CareerHighs} with no \code{GAME_ID} colu
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    GAME_ID \tab character \tab Unique game identifier. \cr
    GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
-   VS_TEAM_ID \tab character \tab  \cr
-   VS_TEAM_CITY \tab character \tab  \cr
-   VS_TEAM_NAME \tab character \tab  \cr
-   VS_TEAM_ABBREVIATION \tab character \tab  \cr
-   STAT \tab character \tab  \cr
+   VS_TEAM_ID \tab character \tab Id of the opponent in the game the high was set. \cr
+   VS_TEAM_CITY \tab character \tab City or region of the opponent in that game. \cr
+   VS_TEAM_NAME \tab character \tab Nickname of the opponent in that game. \cr
+   VS_TEAM_ABBREVIATION \tab character \tab Abbreviation of the opponent in that game. \cr
+   STAT \tab character \tab Stat the high is for, such as "PTS" or "REB". \cr
    STAT_VALUE \tab character \tab Stat value. \cr
-   STAT_ORDER \tab character \tab  \cr
-   DATE_EST \tab character \tab  \cr
+   STAT_ORDER \tab character \tab Position of the stat in the API's display order (1 = PTS). \cr
+   DATE_EST \tab character \tab Date of the game the high was set (Eastern time). \cr
 }
 
 
@@ -123,14 +123,14 @@ Same columns as the \strong{SeasonHighs} table above.
    GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
    GAME_TIME \tab character \tab Game start time. \cr
    LOCATION \tab character \tab Filter results by game location. \cr
-   PLAYER_TEAM_ID \tab character \tab  \cr
-   PLAYER_TEAM_CITY \tab character \tab  \cr
-   PLAYER_TEAM_NICKNAME \tab character \tab  \cr
-   PLAYER_TEAM_ABBREVIATION \tab character \tab  \cr
-   VS_TEAM_ID \tab character \tab  \cr
-   VS_TEAM_CITY \tab character \tab  \cr
-   VS_TEAM_NICKNAME \tab character \tab  \cr
-   VS_TEAM_ABBREVIATION \tab character \tab  \cr
+   PLAYER_TEAM_ID \tab character \tab Id of the player's team. \cr
+   PLAYER_TEAM_CITY \tab character \tab City or region of the player's team. \cr
+   PLAYER_TEAM_NICKNAME \tab character \tab Nickname of the player's team. \cr
+   PLAYER_TEAM_ABBREVIATION \tab character \tab Abbreviation of the player's team. \cr
+   VS_TEAM_ID \tab character \tab Id of the opponent in the next game. \cr
+   VS_TEAM_CITY \tab character \tab City or region of the opponent in the next game. \cr
+   VS_TEAM_NICKNAME \tab character \tab Nickname of the opponent in the next game. \cr
+   VS_TEAM_ABBREVIATION \tab character \tab Abbreviation of the opponent in the next game. \cr
 }
 }
 \description{

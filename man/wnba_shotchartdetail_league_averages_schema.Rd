@@ -9,7 +9,7 @@ Columns shared verbatim across: wnba_shotchartdetail, wnba_shotchartleaguewide, 
 \details{
 \tabular{lll}{
    col_name \tab types \tab description \cr
-   GRID_TYPE \tab character \tab  \cr
+   GRID_TYPE \tab character \tab Kind of row; "League Averages" in this table. \cr
    SHOT_ZONE_BASIC \tab character \tab Shot zone (e.g. 'Restricted Area', 'Mid-Range', 'Above the Break 3'). \cr
    SHOT_ZONE_AREA \tab character \tab Shot zone area ('Left Side', 'Right Side', 'Center'). \cr
    SHOT_ZONE_RANGE \tab character \tab Shot zone range ('Less Than 8 ft.', '8-16 ft.', '16-24 ft.', etc.). \cr

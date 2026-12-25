@@ -421,8 +421,8 @@ Columns as documented in the shared \link{wnba_player_dashboard_schema} table.
 
 \strong{ConferencePlayerDashboard}\tabular{lll}{
    col_name \tab types \tab description \cr
-   GROUP_SET \tab character \tab  \cr
-   GROUP_VALUE \tab character \tab  \cr
+   GROUP_SET \tab character \tab Name of the split, "vs. Conference". \cr
+   GROUP_VALUE \tab character \tab Opponent conference, "East" or "West". \cr
    GP \tab character \tab Games played. \cr
    W \tab character \tab Wins. \cr
    L \tab character \tab Losses. \cr
@@ -444,45 +444,45 @@ Columns as documented in the shared \link{wnba_player_dashboard_schema} table.
    TOV \tab character \tab Turnovers. \cr
    STL \tab character \tab Steals. \cr
    BLK \tab character \tab Blocks. \cr
-   BLKA \tab character \tab  \cr
+   BLKA \tab character \tab Shots by the player that opponents blocked. \cr
    PF \tab character \tab Personal fouls. \cr
-   PFD \tab character \tab  \cr
+   PFD \tab character \tab Personal fouls drawn. \cr
    PTS \tab character \tab Points scored. \cr
    PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-   NBA_FANTASY_PTS \tab character \tab  \cr
-   DD2 \tab character \tab  \cr
-   TD3 \tab character \tab  \cr
-   WNBA_FANTASY_PTS \tab character \tab  \cr
-   GP_RANK \tab character \tab  \cr
-   W_RANK \tab character \tab  \cr
-   L_RANK \tab character \tab  \cr
-   W_PCT_RANK \tab character \tab  \cr
-   MIN_RANK \tab character \tab  \cr
-   FGM_RANK \tab character \tab  \cr
-   FGA_RANK \tab character \tab  \cr
-   FG_PCT_RANK \tab character \tab  \cr
-   FG3M_RANK \tab character \tab  \cr
-   FG3A_RANK \tab character \tab  \cr
-   FG3_PCT_RANK \tab character \tab  \cr
-   FTM_RANK \tab character \tab  \cr
-   FTA_RANK \tab character \tab  \cr
-   FT_PCT_RANK \tab character \tab  \cr
-   OREB_RANK \tab character \tab  \cr
-   DREB_RANK \tab character \tab  \cr
-   REB_RANK \tab character \tab  \cr
-   AST_RANK \tab character \tab  \cr
-   TOV_RANK \tab character \tab  \cr
-   STL_RANK \tab character \tab  \cr
-   BLK_RANK \tab character \tab  \cr
-   BLKA_RANK \tab character \tab  \cr
-   PF_RANK \tab character \tab  \cr
-   PFD_RANK \tab character \tab  \cr
-   PTS_RANK \tab character \tab  \cr
-   PLUS_MINUS_RANK \tab character \tab  \cr
-   WBA_FANTASY_PTS_RANK \tab character \tab  \cr
-   DD2_RANK \tab character \tab  \cr
-   TD3_RANK \tab character \tab  \cr
-   WNBA_FANTASY_PTS_RANK \tab character \tab  \cr
+   NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
+   DD2 \tab character \tab Number of double-doubles. \cr
+   TD3 \tab character \tab Number of triple-doubles. \cr
+   WNBA_FANTASY_PTS \tab character \tab Fantasy points under the WNBA's fantasy scoring. \cr
+   GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+   W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+   L_RANK \tab character \tab Rank by losses among the rows of this table (1 = most). \cr
+   W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+   MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+   FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+   FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+   FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+   FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+   FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+   FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+   FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+   FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+   FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+   OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+   DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+   REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+   AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+   TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = most). \cr
+   STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+   BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+   BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = most). \cr
+   PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = most). \cr
+   PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+   PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+   PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
+   WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
+   DD2_RANK \tab character \tab Rank by double-doubles among the rows of this table (1 = most). \cr
+   TD3_RANK \tab character \tab Rank by triple-doubles among the rows of this table (1 = most). \cr
+   WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
 }
 
 
@@ -520,8 +520,8 @@ Columns as documented in the shared \link{wnba_shooting_splits_schema} table.
 
 \strong{ShotTypeSummaryPlayerDashboard}\tabular{lll}{
    col_name \tab types \tab description \cr
-   GROUP_SET \tab character \tab  \cr
-   GROUP_VALUE \tab character \tab  \cr
+   GROUP_SET \tab character \tab Name of the split, "Shot Type Summary". \cr
+   GROUP_VALUE \tab character \tab Shot type, such as "Alley Oop" or "Bank Shot". \cr
    FGM \tab character \tab Field goals made. \cr
    FGA \tab character \tab Field goal attempts. \cr
    FG_PCT \tab character \tab Field goal percentage (0-1). \cr
@@ -529,13 +529,13 @@ Columns as documented in the shared \link{wnba_shooting_splits_schema} table.
    FG3A \tab character \tab Three-point field goal attempts. \cr
    FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
    EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
-   BLKA \tab character \tab  \cr
-   PCT_AST_2PM \tab character \tab  \cr
-   PCT_UAST_2PM \tab character \tab  \cr
-   PCT_AST_3PM \tab character \tab  \cr
-   PCT_UAST_3PM \tab character \tab  \cr
-   PCT_AST_FGM \tab character \tab  \cr
-   PCT_UAST_FGM \tab character \tab  \cr
+   BLKA \tab character \tab Shots by the player that opponents blocked. \cr
+   PCT_AST_2PM \tab character \tab Share of made two-point field goals that were assisted (0-1). \cr
+   PCT_UAST_2PM \tab character \tab Share of made two-point field goals that were unassisted (0-1). \cr
+   PCT_AST_3PM \tab character \tab Share of made three-point field goals that were assisted (0-1). \cr
+   PCT_UAST_3PM \tab character \tab Share of made three-point field goals that were unassisted (0-1). \cr
+   PCT_AST_FGM \tab character \tab Share of made field goals that were assisted (0-1). \cr
+   PCT_UAST_FGM \tab character \tab Share of made field goals that were unassisted (0-1). \cr
 }
 
 
@@ -557,10 +557,10 @@ Columns as documented in the shared \link{wnba_player_dashboard_schema} table.
 
 \strong{ScoreDifferentialPlayerDashboard}\tabular{lll}{
    col_name \tab types \tab description \cr
-   GROUP_SET \tab character \tab  \cr
-   GROUP_VALUE_ORDER \tab character \tab  \cr
-   GROUP_VALUE \tab character \tab  \cr
-   GROUP_VALUE_2 \tab character \tab  \cr
+   GROUP_SET \tab character \tab Name of the split, "Score Differential". \cr
+   GROUP_VALUE_ORDER \tab character \tab Sort order the API gives the row; filled on the "All" rows, otherwise null. \cr
+   GROUP_VALUE \tab character \tab Game result the row covers, "W" or "L". \cr
+   GROUP_VALUE_2 \tab character \tab Final margin range, such as "6-10 Points", or "All" for every margin. \cr
    GP \tab character \tab Games played. \cr
    W \tab character \tab Wins. \cr
    L \tab character \tab Losses. \cr
@@ -582,45 +582,45 @@ Columns as documented in the shared \link{wnba_player_dashboard_schema} table.
    TOV \tab character \tab Turnovers. \cr
    STL \tab character \tab Steals. \cr
    BLK \tab character \tab Blocks. \cr
-   BLKA \tab character \tab  \cr
+   BLKA \tab character \tab Shots by the player that opponents blocked. \cr
    PF \tab character \tab Personal fouls. \cr
-   PFD \tab character \tab  \cr
+   PFD \tab character \tab Personal fouls drawn. \cr
    PTS \tab character \tab Points scored. \cr
    PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-   NBA_FANTASY_PTS \tab character \tab  \cr
-   DD2 \tab character \tab  \cr
-   TD3 \tab character \tab  \cr
-   WNBA_FANTASY_PTS \tab character \tab  \cr
-   GP_RANK \tab character \tab  \cr
-   W_RANK \tab character \tab  \cr
-   L_RANK \tab character \tab  \cr
-   W_PCT_RANK \tab character \tab  \cr
-   MIN_RANK \tab character \tab  \cr
-   FGM_RANK \tab character \tab  \cr
-   FGA_RANK \tab character \tab  \cr
-   FG_PCT_RANK \tab character \tab  \cr
-   FG3M_RANK \tab character \tab  \cr
-   FG3A_RANK \tab character \tab  \cr
-   FG3_PCT_RANK \tab character \tab  \cr
-   FTM_RANK \tab character \tab  \cr
-   FTA_RANK \tab character \tab  \cr
-   FT_PCT_RANK \tab character \tab  \cr
-   OREB_RANK \tab character \tab  \cr
-   DREB_RANK \tab character \tab  \cr
-   REB_RANK \tab character \tab  \cr
-   AST_RANK \tab character \tab  \cr
-   TOV_RANK \tab character \tab  \cr
-   STL_RANK \tab character \tab  \cr
-   BLK_RANK \tab character \tab  \cr
-   BLKA_RANK \tab character \tab  \cr
-   PF_RANK \tab character \tab  \cr
-   PFD_RANK \tab character \tab  \cr
-   PTS_RANK \tab character \tab  \cr
-   PLUS_MINUS_RANK \tab character \tab  \cr
-   NBA_FANTASY_PTS_RANK \tab character \tab  \cr
-   DD2_RANK \tab character \tab  \cr
-   TD3_RANK \tab character \tab  \cr
-   WNBA_FANTASY_PTS_RANK \tab character \tab  \cr
+   NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
+   DD2 \tab character \tab Number of double-doubles. \cr
+   TD3 \tab character \tab Number of triple-doubles. \cr
+   WNBA_FANTASY_PTS \tab character \tab Fantasy points under the WNBA's fantasy scoring. \cr
+   GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+   W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+   L_RANK \tab character \tab Rank by losses among the rows of this table (1 = most). \cr
+   W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+   MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+   FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+   FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+   FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+   FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+   FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+   FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+   FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+   FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+   FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+   OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+   DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+   REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+   AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+   TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = most). \cr
+   STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+   BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+   BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = most). \cr
+   PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = most). \cr
+   PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+   PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+   PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
+   NBA_FANTASY_PTS_RANK \tab character \tab Rank by NBA fantasy points among the rows of this table (1 = most). \cr
+   DD2_RANK \tab character \tab Rank by double-doubles among the rows of this table (1 = most). \cr
+   TD3_RANK \tab character \tab Rank by triple-doubles among the rows of this table (1 = most). \cr
+   WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
 }
 
 
@@ -638,11 +638,11 @@ Return a named list of data frames: ByYearPlayerDashboard, OverallPlayerDashboar
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
-      GROUP_VALUE \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+      GROUP_VALUE \tab character \tab Season the row covers, such as "2023". \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-      MAX_GAME_DATE \tab character \tab  \cr
+      MAX_GAME_DATE \tab character \tab Date of the latest game counted in the row. \cr
       GP \tab character \tab Games played. \cr
       W \tab character \tab Wins. \cr
       L \tab character \tab Losses. \cr
@@ -664,45 +664,45 @@ Return a named list of data frames: ByYearPlayerDashboard, OverallPlayerDashboar
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-      NBA_FANTASY_PTS \tab character \tab  \cr
-      DD2 \tab character \tab  \cr
-      TD3 \tab character \tab  \cr
-      WNBA_FANTASY_PTS \tab character \tab  \cr
-      GP_RANK \tab character \tab  \cr
-      W_RANK \tab character \tab  \cr
-      L_RANK \tab character \tab  \cr
-      W_PCT_RANK \tab character \tab  \cr
-      MIN_RANK \tab character \tab  \cr
-      FGM_RANK \tab character \tab  \cr
-      FGA_RANK \tab character \tab  \cr
-      FG_PCT_RANK \tab character \tab  \cr
-      FG3M_RANK \tab character \tab  \cr
-      FG3A_RANK \tab character \tab  \cr
-      FG3_PCT_RANK \tab character \tab  \cr
-      FTM_RANK \tab character \tab  \cr
-      FTA_RANK \tab character \tab  \cr
-      FT_PCT_RANK \tab character \tab  \cr
-      OREB_RANK \tab character \tab  \cr
-      DREB_RANK \tab character \tab  \cr
-      REB_RANK \tab character \tab  \cr
-      AST_RANK \tab character \tab  \cr
-      TOV_RANK \tab character \tab  \cr
-      STL_RANK \tab character \tab  \cr
-      BLK_RANK \tab character \tab  \cr
-      BLKA_RANK \tab character \tab  \cr
-      PF_RANK \tab character \tab  \cr
-      PFD_RANK \tab character \tab  \cr
-      PTS_RANK \tab character \tab  \cr
-      PLUS_MINUS_RANK \tab character \tab  \cr
-      NBA_FANTASY_PTS_RANK \tab character \tab  \cr
-      DD2_RANK \tab character \tab  \cr
-      TD3_RANK \tab character \tab  \cr
-      WNBA_FANTASY_PTS_RANK \tab character \tab  \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
+      DD2 \tab character \tab Number of double-doubles. \cr
+      TD3 \tab character \tab Number of triple-doubles. \cr
+      WNBA_FANTASY_PTS \tab character \tab Fantasy points under the WNBA's fantasy scoring. \cr
+      GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+      W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+      L_RANK \tab character \tab Rank by losses among the rows of this table (1 = most). \cr
+      W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+      MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+      FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+      FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+      FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+      FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+      FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+      FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+      FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+      FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+      FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+      OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+      DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+      REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+      AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+      TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = most). \cr
+      STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+      BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+      BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = most). \cr
+      PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = most). \cr
+      PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+      PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+      PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
+      NBA_FANTASY_PTS_RANK \tab character \tab Rank by NBA fantasy points among the rows of this table (1 = most). \cr
+      DD2_RANK \tab character \tab Rank by double-doubles among the rows of this table (1 = most). \cr
+      TD3_RANK \tab character \tab Rank by triple-doubles among the rows of this table (1 = most). \cr
+      WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 

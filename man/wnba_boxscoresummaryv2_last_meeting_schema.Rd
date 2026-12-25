@@ -10,18 +10,18 @@ Columns shared verbatim across: wnba_boxscoresummaryv2, wnba_scoreboard, wnba_sc
 \if{html}{\tabular{lll}{
    col_name \tab types \tab description \cr
    GAME_ID \tab character \tab Unique game identifier. \cr
-   LAST_GAME_ID \tab character \tab  \cr
-   LAST_GAME_DATE_EST \tab character \tab  \cr
-   LAST_GAME_HOME_TEAM_ID \tab character \tab  \cr
-   LAST_GAME_HOME_TEAM_CITY \tab character \tab  \cr
-   LAST_GAME_HOME_TEAM_NAME \tab character \tab  \cr
-   LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab  \cr
-   LAST_GAME_HOME_TEAM_POINTS \tab character \tab  \cr
-   LAST_GAME_VISITOR_TEAM_ID \tab character \tab  \cr
-   LAST_GAME_VISITOR_TEAM_CITY \tab character \tab  \cr
-   LAST_GAME_VISITOR_TEAM_NAME \tab character \tab  \cr
-   LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab  \cr
-   LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab  \cr
+   LAST_GAME_ID \tab character \tab Id of the last game the two teams played. \cr
+   LAST_GAME_DATE_EST \tab character \tab Date of that game (Eastern time). \cr
+   LAST_GAME_HOME_TEAM_ID \tab character \tab Id of the home team in the last meeting. \cr
+   LAST_GAME_HOME_TEAM_CITY \tab character \tab City or region of the home team in the last meeting. \cr
+   LAST_GAME_HOME_TEAM_NAME \tab character \tab Nickname of the home team in the last meeting. \cr
+   LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab Abbreviation of the home team in the last meeting. \cr
+   LAST_GAME_HOME_TEAM_POINTS \tab character \tab Points the home team scored in the last meeting. \cr
+   LAST_GAME_VISITOR_TEAM_ID \tab character \tab Id of the visiting team in the last meeting. \cr
+   LAST_GAME_VISITOR_TEAM_CITY \tab character \tab City or region of the visiting team in the last meeting. \cr
+   LAST_GAME_VISITOR_TEAM_NAME \tab character \tab Nickname of the visiting team in the last meeting. \cr
+   LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab Abbreviation of the visiting team in the last meeting, under the name the API gives the column. \cr
+   LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab Points the visiting team scored in the last meeting. \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

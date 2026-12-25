@@ -34,9 +34,9 @@ Returns a named list of data frames: FranchisePlayers
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM \tab character \tab Team-side label or team identifier. \cr
       PERSON_ID \tab character \tab Unique player identifier (V3 endpoints). \cr
-      PLAYER \tab character \tab  \cr
+      PLAYER \tab character \tab Player name. \cr
       SEASON_TYPE \tab character \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
-      ACTIVE_WITH_TEAM \tab character \tab  \cr
+      ACTIVE_WITH_TEAM \tab character \tab 1 when the player is active with the team, otherwise 0. \cr
       GP \tab character \tab Games played. \cr
       FGM \tab character \tab Field goals made. \cr
       FGA \tab character \tab Field goal attempts. \cr

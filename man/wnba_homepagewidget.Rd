@@ -233,7 +233,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       PLAYER_NAME \tab character \tab Player name. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-      FANTASY_POINTS \tab numeric \tab  \cr
+      FANTASY_POINTS \tab numeric \tab Fantasy points. \cr
       FIRST_NAME \tab character \tab Player's first name. \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       LAST_NAME \tab character \tab Player's last name. \cr
@@ -255,7 +255,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -277,7 +277,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -299,7 +299,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -321,8 +321,8 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
-      TD3 \tab integer \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
+      TD3 \tab integer \tab Number of triple-doubles. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -339,10 +339,10 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
-      TD3 \tab integer \tab  \cr
+      TD3 \tab integer \tab Number of triple-doubles. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -359,7 +359,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -382,7 +382,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -405,7 +405,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -428,7 +428,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -451,7 +451,7 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -474,12 +474,12 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-      PCT_PTS_3PT \tab numeric \tab  \cr
+      PCT_PTS_3PT \tab numeric \tab Share of the player's points scored on three-pointers. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -496,12 +496,12 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-      PCT_PTS_2PT \tab numeric \tab  \cr
+      PCT_PTS_2PT \tab numeric \tab Share of the player's points scored on two-pointers. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -518,12 +518,12 @@ PCT_PTS_2PT, PCT_PTS_2PT_MR
       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
       PLAYER_ID \tab integer \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+      PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
       TEAM_ID \tab integer \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-      PCT_PTS_2PT_MR \tab numeric \tab  \cr
+      PCT_PTS_2PT_MR \tab numeric \tab Share of the player's points scored on mid-range two-pointers. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

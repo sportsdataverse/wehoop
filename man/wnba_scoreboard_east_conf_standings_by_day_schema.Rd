@@ -12,7 +12,7 @@ Columns shared verbatim across: wnba_scoreboard, wnba_scoreboardv2.
    TEAM_ID \tab character \tab Unique team identifier. \cr
    LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
    SEASON_ID \tab character \tab Unique season identifier. \cr
-   STANDINGSDATE \tab character \tab  \cr
+   STANDINGSDATE \tab character \tab Date the standings are for. \cr
    CONFERENCE \tab character \tab Filter players or teams by conference. \cr
    TEAM \tab character \tab Team-side label or team identifier. \cr
    G \tab character \tab Games played. \cr

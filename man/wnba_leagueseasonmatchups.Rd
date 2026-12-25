@@ -43,32 +43,32 @@ Returns a named list of data frames: SeasonMatchups
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
       SEASON_ID \tab character \tab Unique season identifier. \cr
-      OFF_PLAYER_ID \tab character \tab  \cr
-      OFF_PLAYER_NAME \tab character \tab  \cr
-      DEF_PLAYER_ID \tab character \tab  \cr
-      DEF_PLAYER_NAME \tab character \tab  \cr
+      OFF_PLAYER_ID \tab character \tab Id of the offensive player. \cr
+      OFF_PLAYER_NAME \tab character \tab Name of the offensive player. \cr
+      DEF_PLAYER_ID \tab character \tab Id of the defender. \cr
+      DEF_PLAYER_NAME \tab character \tab Name of the defender. \cr
       GP \tab character \tab Games played. \cr
-      MATCHUP_MIN \tab character \tab  \cr
-      PARTIAL_POSS \tab character \tab  \cr
-      PLAYER_PTS \tab character \tab  \cr
-      TEAM_PTS \tab character \tab  \cr
-      MATCHUP_AST \tab character \tab  \cr
-      MATCHUP_TOV \tab character \tab  \cr
-      MATCHUP_BLK \tab character \tab  \cr
-      MATCHUP_FGM \tab character \tab  \cr
-      MATCHUP_FGA \tab character \tab  \cr
-      MATCHUP_FG_PCT \tab character \tab  \cr
-      MATCHUP_FG3M \tab character \tab  \cr
-      MATCHUP_FG3A \tab character \tab  \cr
-      MATCHUP_FG3_PCT \tab character \tab  \cr
-      HELP_BLK \tab character \tab  \cr
-      HELP_FGM \tab character \tab  \cr
-      HELP_FGA \tab character \tab  \cr
-      HELP_FG_PERC \tab character \tab  \cr
-      MATCHUP_FTM \tab character \tab  \cr
-      MATCHUP_FTA \tab character \tab  \cr
-      SFL \tab character \tab  \cr
-      MATCHUP_TIME_SEC \tab character \tab  \cr
+      MATCHUP_MIN \tab character \tab Time the two players were matched up. \cr
+      PARTIAL_POSS \tab character \tab Possessions matched up, counting the matched-up share of each possession. \cr
+      PLAYER_PTS \tab character \tab Points the offensive player scored while matched up. \cr
+      TEAM_PTS \tab character \tab Points the offensive player's team scored while the two were matched up. \cr
+      MATCHUP_AST \tab character \tab Assists by the offensive player while matched up. \cr
+      MATCHUP_TOV \tab character \tab Turnovers by the offensive player while matched up. \cr
+      MATCHUP_BLK \tab character \tab Shots by the offensive player that were blocked while matched up. \cr
+      MATCHUP_FGM \tab character \tab Field goals the offensive player made while matched up. \cr
+      MATCHUP_FGA \tab character \tab Field goals the offensive player attempted while matched up. \cr
+      MATCHUP_FG_PCT \tab character \tab Offensive player's field goal percentage while matched up (0-1). \cr
+      MATCHUP_FG3M \tab character \tab Three-pointers the offensive player made while matched up. \cr
+      MATCHUP_FG3A \tab character \tab Three-pointers the offensive player attempted while matched up. \cr
+      MATCHUP_FG3_PCT \tab character \tab Offensive player's three-point percentage while matched up (0-1). \cr
+      HELP_BLK \tab character \tab Blocks by help defenders. \cr
+      HELP_FGM \tab character \tab Field goals the offensive player made against help defense. \cr
+      HELP_FGA \tab character \tab Field goals the offensive player attempted against help defense. \cr
+      HELP_FG_PERC \tab character \tab Offensive player's field goal percentage against help defense (0-1). \cr
+      MATCHUP_FTM \tab character \tab Free throws the offensive player made while matched up. \cr
+      MATCHUP_FTA \tab character \tab Free throws the offensive player attempted while matched up. \cr
+      SFL \tab character \tab Shooting fouls the defender committed on the offensive player. \cr
+      MATCHUP_TIME_SEC \tab character \tab Time matched up, in seconds; returned for totals only. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

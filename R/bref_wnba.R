@@ -14,15 +14,15 @@
 #' @return A `wehoop_data` tibble with one row per player, carrying `season` and
 #'   `table` columns.
 #'
-#'    |col_name |types     |
-#'    |:--------|:---------|
-#'    |player   |character |
-#'    |team_id  |character |
-#'    |pos      |character |
-#'    |g        |numeric   |
-#'    |pts_per_g|numeric   |
-#'    |season   |integer   |
-#'    |table    |character |
+#'    |col_name |types     |description                                           |
+#'    |:--------|:---------|:-----------------------------------------------------|
+#'    |player   |character |Player name.                                          |
+#'    |team_id  |character |Team abbreviation, as Basketball-Reference writes it. |
+#'    |pos      |character |Position.                                             |
+#'    |g        |numeric   |Games played.                                         |
+#'    |pts_per_g|numeric   |Points per game; in the `"per_game"` table.           |
+#'    |season   |integer   |Season asked for.                                     |
+#'    |table    |character |Stats table asked for (the `table` argument).         |
 #'
 #' @importFrom janitor clean_names
 #' @importFrom dplyr as_tibble rename any_of
@@ -75,13 +75,13 @@ bref_wnba_player_stats <- function(season = most_recent_wnba_season(), table = "
 #' @return A `wehoop_data` tibble with one row per team, carrying `season` and
 #'   `table` columns.
 #'
-#'    |col_name |types     |
-#'    |:--------|:---------|
-#'    |team     |character |
-#'    |g        |numeric   |
-#'    |pts_per_g|numeric   |
-#'    |season   |integer   |
-#'    |table    |character |
+#'    |col_name |types     |description                                   |
+#'    |:--------|:---------|:---------------------------------------------|
+#'    |team     |character |Team name.                                    |
+#'    |g        |numeric   |Games played.                                 |
+#'    |pts_per_g|numeric   |Points per game; in the `"per_game"` table.   |
+#'    |season   |integer   |Season asked for.                             |
+#'    |table    |character |Stats table asked for (the `table` argument). |
 #'
 #' @importFrom janitor clean_names
 #' @importFrom dplyr as_tibble rename any_of
@@ -132,14 +132,14 @@ bref_wnba_team_stats <- function(season = most_recent_wnba_season(), table = "pe
 #'   `most_recent_wnba_season()`.
 #' @return A `wehoop_data` tibble with one row per team:
 #'
-#'    |col_name     |types     |
-#'    |:------------|:---------|
-#'    |team         |character |
-#'    |wins         |numeric   |
-#'    |losses       |numeric   |
-#'    |win_loss_pct |numeric   |
-#'    |conference   |character |
-#'    |season       |integer   |
+#'    |col_name     |types     |description                             |
+#'    |:------------|:---------|:---------------------------------------|
+#'    |team         |character |Team name.                              |
+#'    |wins         |numeric   |Regular-season wins.                    |
+#'    |losses       |numeric   |Regular-season losses.                  |
+#'    |win_loss_pct |numeric   |Winning percentage (0-1).               |
+#'    |conference   |character |Conference, `"Eastern"` or `"Western"`. |
+#'    |season       |integer   |Season asked for.                       |
 #'
 #' @importFrom janitor clean_names
 #' @importFrom dplyr as_tibble bind_rows rename any_of

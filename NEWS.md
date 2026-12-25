@@ -707,6 +707,9 @@ the `httr2` and `testthat` floors (see Dependencies). (#84)
 * The README has a data status table for the release-data producers (#88), a companion-package
   section, and one line per function family. The README, vignettes and contributor guides give the
   current counts (180 ESPN wrappers, 782 exports, 116 `load_*()` loaders).
+* Every column listed on a help page now has a description; about 1,850 had none. The rank columns
+  of the WNBA Stats API tables say which end is rank 1, which differs between tables, and the help
+  of six functions now gives the column names the API returns (such as `NBA_FANTASY_PTS`).
 * `load_ncaa_wbb_rapm_within_team()` documented `rapm_net` as `rapm_off + rapm_def`. The data
   has `rapm_net = rapm_off - rapm_def`, because `rapm_def` is on a points-allowed scale (lower
   is better). The docs now say so.
