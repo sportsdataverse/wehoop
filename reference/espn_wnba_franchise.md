@@ -58,7 +58,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_franchise(franchise_id = 17)
 #> ── ESPN WNBA Franchise from ESPN.com ─────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:07 UTC
+#> ℹ Data updated: 2026-12-25 10:27:39 UTC
 #> # A tibble: 1 × 16
 #>   id    uid            slug    location name  nickname abbreviation display_name
 #>   <chr> <chr>          <chr>   <chr>    <chr> <lgl>    <chr>        <chr>       

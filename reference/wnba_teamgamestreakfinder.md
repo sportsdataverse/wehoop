@@ -970,13 +970,13 @@ TeamGameStreakFinderParametersResults
 | col_name     | types     | description                                     |
 | TEAM_NAME    | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | TEAM_ID      | character | Unique team identifier.                         |
-| GAMESTREAK   | character |                                                 |
-| STARTDATE    | character |                                                 |
-| ENDDATE      | character |                                                 |
-| ACTIVESTREAK | character |                                                 |
-| NUMSEASONS   | character |                                                 |
-| LASTSEASON   | character |                                                 |
-| FIRSTSEASON  | character |                                                 |
+| GAMESTREAK   | character | Length of the streak, in games.                 |
+| STARTDATE    | character | Date the streak began.                          |
+| ENDDATE      | character | Date of the last game in the streak.            |
+| ACTIVESTREAK | character | 1 when the streak is still active, otherwise 0. |
+| NUMSEASONS   | character | Number of seasons the streak spans.             |
+| LASTSEASON   | character | Season of the last game in the streak.          |
+| FIRSTSEASON  | character | Season the streak began.                        |
 | ABBREVIATION | character | Short abbreviation.                             |
 
 ## Details

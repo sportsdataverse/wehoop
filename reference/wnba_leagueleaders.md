@@ -65,7 +65,7 @@ Returns a named list of data frames: LeagueLeaders
 | col_name | types | description |
 | PLAYER_ID | character | Unique player identifier. |
 | RANK | character | Whether to include statistical ranks in the returned table. |
-| PLAYER | character |  |
+| PLAYER | character | Player name. |
 | TEAM_ID | character | Unique team identifier. |
 | TEAM | character | Team-side label or team identifier. |
 | GP | character | Games played. |
@@ -88,9 +88,9 @@ Returns a named list of data frames: LeagueLeaders
 | TOV | character | Turnovers. |
 | PF | character | Personal fouls. |
 | PTS | character | Points scored. |
-| EFF | character |  |
-| AST_TOV | character |  |
-| STL_TOV | character |  |
+| EFF | character | Efficiency, the box-score sum of positive stats minus missed shots and turnovers. |
+| AST_TOV | character | Assists per turnover. |
+| STL_TOV | character | Steals per turnover. |
 
 ## Details
 

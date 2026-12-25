@@ -66,8 +66,8 @@ LeagueMax
 |----|----|----|
 | col_name | types | description |
 | RANK | character | Whether to include statistical ranks in the returned table. |
-| PLAYERID | character |  |
-| PLAYER | character |  |
+| PLAYERID | character | Unique player identifier. |
+| PLAYER | character | Player name. |
 | TEAM_ID | character | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
@@ -77,7 +77,7 @@ LeagueMax
 | FT_PCT | character | Free throw percentage (0-1). |
 | EFG_PCT | character | Effective field goal percentage (0-1). |
 | TS_PCT | character | True shooting percentage (0-1). |
-| PTS_PER48 | character |  |
+| PTS_PER48 | character | Points per 48 minutes. |
 
 **LeagueAverage**
 
@@ -90,7 +90,7 @@ LeagueMax
 | FT_PCT    | numeric | Free throw percentage (0-1).             |
 | EFG_PCT   | numeric | Effective field goal percentage (0-1).   |
 | TS_PCT    | numeric | True shooting percentage (0-1).          |
-| PTS_PER48 | numeric |                                          |
+| PTS_PER48 | numeric | Points per 48 minutes.                   |
 
 **LeagueMax**
 

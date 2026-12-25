@@ -119,29 +119,29 @@ Returns a named list of data frames: FantasyWidgetResult
 
 **FantasyWidgetResult**
 
-|                   |           |                                       |
-|-------------------|-----------|---------------------------------------|
-| col_name          | types     | description                           |
-| PLAYER_ID         | character | Unique player identifier.             |
-| PLAYER_NAME       | character | Player name.                          |
-| PLAYER_POSITION   | character |                                       |
-| TEAM_ID           | character | Unique team identifier.               |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| PLAYER_ID | character | Unique player identifier. |
+| PLAYER_NAME | character | Player name. |
+| PLAYER_POSITION | character | Player position, such as "G", "F" or "F-G". |
+| TEAM_ID | character | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| GP                | character | Games played.                         |
-| MIN               | character | Minutes played.                       |
-| FAN_DUEL_PTS      | character |                                       |
-| NBA_FANTASY_PTS   | character |                                       |
-| PTS               | character | Points scored.                        |
-| REB               | character | Total rebounds.                       |
-| AST               | character | Assists.                              |
-| BLK               | character | Blocks.                               |
-| STL               | character | Steals.                               |
-| TOV               | character | Turnovers.                            |
-| FG3M              | character | Three-point field goals made.         |
-| FGA               | character | Field goal attempts.                  |
-| FG_PCT            | character | Field goal percentage (0-1).          |
-| FTA               | character | Free throw attempts.                  |
-| FT_PCT            | character | Free throw percentage (0-1).          |
+| GP | character | Games played. |
+| MIN | character | Minutes played. |
+| FAN_DUEL_PTS | character | FanDuel fantasy points. |
+| NBA_FANTASY_PTS | character | Fantasy points under the NBA's fantasy scoring. |
+| PTS | character | Points scored. |
+| REB | character | Total rebounds. |
+| AST | character | Assists. |
+| BLK | character | Blocks. |
+| STL | character | Steals. |
+| TOV | character | Turnovers. |
+| FG3M | character | Three-point field goals made. |
+| FGA | character | Field goal attempts. |
+| FG_PCT | character | Field goal percentage (0-1). |
+| FTA | character | Free throw attempts. |
+| FT_PCT | character | Free throw percentage (0-1). |
 
 ## Details
 

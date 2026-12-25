@@ -58,7 +58,7 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_wnba_season_week(week = 5, season = 2025)
-#> ✖ 2026-12-25 08:38:23.937656: Failed to retrieve ESPN wnba week 5 for season=2025, season_type=2
+#> ✖ 2026-12-25 10:28:01.604863: Failed to retrieve ESPN wnba week 5 for season=2025, season_type=2
 #> ✖ Args: league = "wnba", season = 2025, season_type = 2L, week = 5
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2025/types/2/weeks/5
 #> NULL

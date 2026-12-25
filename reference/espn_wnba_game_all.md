@@ -169,7 +169,7 @@ Saiem Gilani
   try(espn_wnba_game_all(game_id = 401244185))
 #> $Plays
 #> ── ESPN WNBA Play-by-Play Information from ESPN.com ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:08 UTC
+#> ℹ Data updated: 2026-12-25 10:27:41 UTC
 #> # A tibble: 388 × 55
 #>    id       sequence_number text  away_score home_score scoring_play score_value
 #>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
@@ -193,7 +193,7 @@ Saiem Gilani
 #> 
 #> $Team
 #> ── ESPN WNBA Team Box Information from ESPN.com ──────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:08 UTC
+#> ℹ Data updated: 2026-12-25 10:27:42 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -209,7 +209,7 @@ Saiem Gilani
 #> 
 #> $Player
 #> ── ESPN WNBA Player Box Information from ESPN.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:09 UTC
+#> ℹ Data updated: 2026-12-25 10:27:42 UTC
 #> # A tibble: 25 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -236,7 +236,7 @@ Saiem Gilani
 # \donttest{
    try(espn_wnba_pbp(game_id = 401455681))
 #> ── ESPN WNBA Play-by-Play Information from ESPN.com ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:09 UTC
+#> ℹ Data updated: 2026-12-25 10:27:43 UTC
 #> # A tibble: 343 × 55
 #>    id       sequence_number text  away_score home_score scoring_play score_value
 #>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
@@ -262,7 +262,7 @@ Saiem Gilani
   # Interactive only: espn_wnba_game_all() returns this table too.
    try(espn_wnba_team_box(game_id = 401244185))
 #> ── ESPN WNBA Team Box Information from ESPN.com ──────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:10 UTC
+#> ℹ Data updated: 2026-12-25 10:27:43 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -280,7 +280,7 @@ Saiem Gilani
   # Interactive only: espn_wnba_game_all() returns this table too.
   try(espn_wnba_player_box(game_id = 401244185))
 #> ── ESPN WNBA Player Box Information from ESPN.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:10 UTC
+#> ℹ Data updated: 2026-12-25 10:27:43 UTC
 #> # A tibble: 25 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -306,22 +306,22 @@ Saiem Gilani
   # Interactive only: it follows the game request with one request per team (about 4 s).
   try(espn_wnba_game_rosters(game_id = 401244185))
 #> ── ESPN WNBA Game Roster Information from ESPN.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 08:38:11 UTC
-#> # A tibble: 24 × 157
+#> ℹ Data updated: 2026-12-25 10:27:45 UTC
+#> # A tibble: 24 × 156
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
 #>  1        924 s:40~l:59~a… 09609790-79… basketball   2.24e6 Alysha     Clark    
 #>  2    2998928 s:40~l:59~a… 4d83d500-2f… basketball   3.00e6 Breanna    Stewart  
-#>  3    2987869 s:40~l:59~a… 6268520f-7d… basketball   2.99e6 Jewell     Loyd     
-#>  4         91 s:40~l:59~a… e28a886c-1b… basketball   2.09e6 Sue        Bird     
-#>  5    4420318 s:40~l:59~a… 1a2b36a5-ad… basketball   4.42e6 Ezi        Magbegor 
-#>  6    3056672 s:40~l:59~a… fc7acd4e-21… basketball   3.06e6 Mercedes   Russell  
-#>  7    3142250 s:40~l:59~a… 6e517eae-e6… basketball   3.14e6 Jordin     Canada   
-#>  8        805 s:40~l:59~a… 54d95e90-71… basketball   2.17e6 Crystal    Langhorne
+#>  3         91 s:40~l:59~a… e28a886c-1b… basketball   2.09e6 Sue        Bird     
+#>  4    2987869 s:40~l:59~a… 6268520f-7d… basketball   2.99e6 Jewell     Loyd     
+#>  5        805 s:40~l:59~a… 54d95e90-71… basketball   2.17e6 Crystal    Langhorne
+#>  6    2998929 s:40~l:59~a… 2d61e8fa-19… basketball   3.00e6 Morgan     Tuck     
+#>  7    4420318 s:40~l:59~a… 1a2b36a5-ad… basketball   4.42e6 Ezi        Magbegor 
+#>  8    3056672 s:40~l:59~a… fc7acd4e-21… basketball   3.06e6 Mercedes   Russell  
 #>  9        882 s:40~l:59~a… 0230e8a4-7b… basketball   2.28e6 Epiphanny  Prince   
-#> 10    2998929 s:40~l:59~a… 2d61e8fa-19… basketball   3.00e6 Morgan     Tuck     
+#> 10    3142250 s:40~l:59~a… 6e517eae-e6… basketball   3.14e6 Jordin     Canada   
 #> # ℹ 14 more rows
-#> # ℹ 150 more variables: full_name <chr>, athlete_display_name <chr>,
+#> # ℹ 149 more variables: full_name <chr>, athlete_display_name <chr>,
 #> #   short_name <chr>, weight <dbl>, display_weight <chr>, height <dbl>,
 #> #   display_height <chr>, age <int>, date_of_birth <chr>, slug <chr>,
 #> #   headshot_href <chr>, headshot_alt <chr>, jersey_x <chr>, position_id <int>,

@@ -71,7 +71,7 @@ Returns a named list of data frames: DraftHistory
 | ROUND_NUMBER | character | Numeric round. |
 | ROUND_PICK | character | Round pick. |
 | OVERALL_PICK | character | Overall pick. |
-| DRAFT_TYPE | character |  |
+| DRAFT_TYPE | character | Kind of draft, such as "Draft". |
 | TEAM_ID | character | Unique team identifier. |
 | TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |

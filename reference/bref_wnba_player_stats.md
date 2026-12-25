@@ -31,16 +31,16 @@ bref_wnba_player_stats(season = most_recent_wnba_season(), table = "per_game")
 A `wehoop_data` tibble with one row per player, carrying `season` and
 `table` columns.
 
-|           |           |
-|-----------|-----------|
-| col_name  | types     |
-| player    | character |
-| team_id   | character |
-| pos       | character |
-| g         | numeric   |
-| pts_per_g | numeric   |
-| season    | integer   |
-| table     | character |
+|           |           |                                                       |
+|-----------|-----------|-------------------------------------------------------|
+| col_name  | types     | description                                           |
+| player    | character | Player name.                                          |
+| team_id   | character | Team abbreviation, as Basketball-Reference writes it. |
+| pos       | character | Position.                                             |
+| g         | numeric   | Games played.                                         |
+| pts_per_g | numeric   | Points per game; in the `"per_game"` table.           |
+| season    | integer   | Season asked for.                                     |
+| table     | character | Stats table asked for (the `table` argument).         |
 
 ## See also
 

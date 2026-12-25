@@ -66,7 +66,7 @@ other_stats, available_video
 | pts_qtr2 | integer | Pts qtr2. |
 | pts_qtr3 | integer | Pts qtr3. |
 | pts_qtr4 | integer | Pts qtr4. |
-| pts_ot1 | integer | Pts ot1. |
+| pts_ot1 | integer | Points scored in overtime 1. |
 | pts | integer | Points scored. |
 
 ## Details

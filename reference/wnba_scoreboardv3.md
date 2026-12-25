@@ -111,7 +111,7 @@ Return a tibble with the following scoreboard data:
 | away_periods | list | Away team's periods. |
 | league_id | character | League identifier ('10' = WNBA). |
 | league | character | League. |
-| broadcasters | data.frame |  |
+| broadcasters | data.frame | Nested list of the game's television and radio broadcasters. |
 
 ## Details
 

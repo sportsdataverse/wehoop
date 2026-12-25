@@ -10,7 +10,7 @@ Columns shared verbatim across: wnba_scoreboard, wnba_scoreboardv2.
 | TEAM_ID       | character | Unique team identifier.                |
 | LEAGUE_ID     | character | League identifier ('10' = WNBA).       |
 | SEASON_ID     | character | Unique season identifier.              |
-| STANDINGSDATE | character |                                        |
+| STANDINGSDATE | character | Date the standings are for.            |
 | CONFERENCE    | character | Filter players or teams by conference. |
 | TEAM          | character | Team-side label or team identifier.    |
 | G             | character | Games played.                          |

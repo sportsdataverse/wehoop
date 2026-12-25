@@ -39,14 +39,14 @@ Return a named list of data frames: PlayoffSeries
 
 **PlayoffSeries**
 
-|                 |           |                                      |
-|-----------------|-----------|--------------------------------------|
-| col_name        | types     | description                          |
-| GAME_ID         | character | Unique game identifier.              |
-| HOME_TEAM_ID    | character | Unique identifier for the home team. |
-| VISITOR_TEAM_ID | character | Unique identifier for visitor team.  |
-| SERIES_ID       | character |                                      |
-| GAME_NUM        | character |                                      |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| HOME_TEAM_ID | character | Unique identifier for the home team. |
+| VISITOR_TEAM_ID | character | Unique identifier for visitor team. |
+| SERIES_ID | character | Unique playoff series identifier; the game id without its last digit. |
+| GAME_NUM | character | Number of the game within the series. |
 
 ## Details
 

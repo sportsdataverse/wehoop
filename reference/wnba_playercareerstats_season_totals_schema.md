@@ -13,7 +13,7 @@ wnba_playerprofilev2.
 | LEAGUE_ID         | character | League identifier ('10' = WNBA).         |
 | TEAM_ID           | character | Unique team identifier.                  |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS').    |
-| PLAYER_AGE        | character |                                          |
+| PLAYER_AGE        | character | Player's age in the season.              |
 | GP                | character | Games played.                            |
 | GS                | character | Games started.                           |
 | MIN               | character | Minutes played.                          |

@@ -132,20 +132,20 @@ For some players (e.g. one with no current-season games) the API sends
 an older layout of this set and of **CareerHighs** with no `GAME_ID`
 column.
 
-|                      |           |                           |
-|----------------------|-----------|---------------------------|
-| col_name             | types     | description               |
-| PLAYER_ID            | character | Unique player identifier. |
-| GAME_ID              | character | Unique game identifier.   |
-| GAME_DATE            | character | Game date (YYYY-MM-DD).   |
-| VS_TEAM_ID           | character |                           |
-| VS_TEAM_CITY         | character |                           |
-| VS_TEAM_NAME         | character |                           |
-| VS_TEAM_ABBREVIATION | character |                           |
-| STAT                 | character |                           |
-| STAT_VALUE           | character | Stat value.               |
-| STAT_ORDER           | character |                           |
-| DATE_EST             | character |                           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| PLAYER_ID | character | Unique player identifier. |
+| GAME_ID | character | Unique game identifier. |
+| GAME_DATE | character | Game date (YYYY-MM-DD). |
+| VS_TEAM_ID | character | Id of the opponent in the game the high was set. |
+| VS_TEAM_CITY | character | City or region of the opponent in that game. |
+| VS_TEAM_NAME | character | Nickname of the opponent in that game. |
+| VS_TEAM_ABBREVIATION | character | Abbreviation of the opponent in that game. |
+| STAT | character | Stat the high is for, such as "PTS" or "REB". |
+| STAT_VALUE | character | Stat value. |
+| STAT_ORDER | character | Position of the stat in the API's display order (1 = PTS). |
+| DATE_EST | character | Date of the game the high was set (Eastern time). |
 
 **CareerHighs**
 
@@ -153,21 +153,21 @@ Same columns as the **SeasonHighs** table above.
 
 **NextGame**
 
-|                          |           |                                  |
-|--------------------------|-----------|----------------------------------|
-| col_name                 | types     | description                      |
-| GAME_ID                  | character | Unique game identifier.          |
-| GAME_DATE                | character | Game date (YYYY-MM-DD).          |
-| GAME_TIME                | character | Game start time.                 |
-| LOCATION                 | character | Filter results by game location. |
-| PLAYER_TEAM_ID           | character |                                  |
-| PLAYER_TEAM_CITY         | character |                                  |
-| PLAYER_TEAM_NICKNAME     | character |                                  |
-| PLAYER_TEAM_ABBREVIATION | character |                                  |
-| VS_TEAM_ID               | character |                                  |
-| VS_TEAM_CITY             | character |                                  |
-| VS_TEAM_NICKNAME         | character |                                  |
-| VS_TEAM_ABBREVIATION     | character |                                  |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| GAME_DATE | character | Game date (YYYY-MM-DD). |
+| GAME_TIME | character | Game start time. |
+| LOCATION | character | Filter results by game location. |
+| PLAYER_TEAM_ID | character | Id of the player's team. |
+| PLAYER_TEAM_CITY | character | City or region of the player's team. |
+| PLAYER_TEAM_NICKNAME | character | Nickname of the player's team. |
+| PLAYER_TEAM_ABBREVIATION | character | Abbreviation of the player's team. |
+| VS_TEAM_ID | character | Id of the opponent in the next game. |
+| VS_TEAM_CITY | character | City or region of the opponent in the next game. |
+| VS_TEAM_NICKNAME | character | Nickname of the opponent in the next game. |
+| VS_TEAM_ABBREVIATION | character | Abbreviation of the opponent in the next game. |
 
 ## Details
 

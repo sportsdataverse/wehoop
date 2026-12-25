@@ -51,9 +51,9 @@ Returns a named list of data frames: FranchisePlayers
 | TEAM_ID | character | Unique team identifier. |
 | TEAM | character | Team-side label or team identifier. |
 | PERSON_ID | character | Unique player identifier (V3 endpoints). |
-| PLAYER | character |  |
+| PLAYER | character | Player name. |
 | SEASON_TYPE | character | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
-| ACTIVE_WITH_TEAM | character |  |
+| ACTIVE_WITH_TEAM | character | 1 when the player is active with the team, otherwise 0. |
 | GP | character | Games played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |

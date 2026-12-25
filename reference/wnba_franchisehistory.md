@@ -33,17 +33,17 @@ Returns a named list of data frames: DefunctTeams, FranchiseHistory
 | TEAM_ID        | character | Unique team identifier.                         |
 | TEAM_CITY      | character | Team city or region (e.g. 'Las Vegas').         |
 | TEAM_NAME      | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| START_YEAR     | character |                                                 |
-| END_YEAR       | character |                                                 |
+| START_YEAR     | character | First year the row covers.                      |
+| END_YEAR       | character | Last year the row covers.                       |
 | YEARS          | character | Years.                                          |
-| GAMES          | character |                                                 |
+| GAMES          | character | Games played.                                   |
 | WINS           | character | Total wins.                                     |
 | LOSSES         | character | Total losses.                                   |
 | WIN_PCT        | character | Win percentage (0-1 decimal).                   |
-| PO_APPEARANCES | character |                                                 |
-| DIV_TITLES     | character |                                                 |
-| CONF_TITLES    | character |                                                 |
-| LEAGUE_TITLES  | character |                                                 |
+| PO_APPEARANCES | character | Number of playoff appearances.                  |
+| DIV_TITLES     | character | Number of division titles.                      |
+| CONF_TITLES    | character | Number of conference titles.                    |
+| LEAGUE_TITLES  | character | Number of league championships.                 |
 
 **DefunctTeams**
 

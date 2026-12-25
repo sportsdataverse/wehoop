@@ -474,7 +474,7 @@ Return a named list of data frames: LeagueGameFinderResults
 | GAME_ID | character | Unique game identifier. |
 | GAME_DATE | character | Game date (YYYY-MM-DD). |
 | MATCHUP | character | Matchup. |
-| WL | character |  |
+| WL | character | Result of the game, "W" or "L". |
 | MIN | character | Minutes played. |
 | PTS | character | Points scored. |
 | FGM | character | Field goals made. |

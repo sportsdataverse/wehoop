@@ -54,34 +54,34 @@ TeamSeasonRanks
 | TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CONFERENCE | character |  |
-| TEAM_DIVISION | character |  |
-| TEAM_CODE | character |  |
+| TEAM_CONFERENCE | character | Conference the team plays in, such as "West". |
+| TEAM_DIVISION | character | Division the team plays in; empty when the league has none. |
+| TEAM_CODE | character | Team code the site uses, such as "lynx". |
 | TEAM_SLUG | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
 | W | character | Wins. |
 | L | character | Losses. |
-| PCT | character |  |
-| CONF_RANK | character |  |
-| DIV_RANK | character |  |
-| MIN_YEAR | character |  |
-| MAX_YEAR | character |  |
+| PCT | character | Winning percentage (0-1). |
+| CONF_RANK | character | Team's standing in its conference. |
+| DIV_RANK | character | Team's standing in its division. |
+| MIN_YEAR | character | First season of the team. |
+| MAX_YEAR | character | Latest season of the team. |
 
 **TeamSeasonRanks**
 
-|              |           |                                  |
-|--------------|-----------|----------------------------------|
-| col_name     | types     | description                      |
-| LEAGUE_ID    | character | League identifier ('10' = WNBA). |
-| SEASON_ID    | character | Unique season identifier.        |
-| TEAM_ID      | character | Unique team identifier.          |
-| PTS_RANK     | character |                                  |
-| PTS_PG       | character |                                  |
-| REB_RANK     | character |                                  |
-| REB_PG       | character |                                  |
-| AST_RANK     | character |                                  |
-| AST_PG       | character |                                  |
-| OPP_PTS_RANK | character |                                  |
-| OPP_PTS_PG   | character |                                  |
+|              |           |                                                |
+|--------------|-----------|------------------------------------------------|
+| col_name     | types     | description                                    |
+| LEAGUE_ID    | character | League identifier ('10' = WNBA).               |
+| SEASON_ID    | character | Unique season identifier.                      |
+| TEAM_ID      | character | Unique team identifier.                        |
+| PTS_RANK     | character | Team's league rank by points scored per game.  |
+| PTS_PG       | character | Points scored per game.                        |
+| REB_RANK     | character | Team's league rank by rebounds per game.       |
+| REB_PG       | character | Rebounds per game.                             |
+| AST_RANK     | character | Team's league rank by assists per game.        |
+| AST_PG       | character | Assists per game.                              |
+| OPP_PTS_RANK | character | Team's league rank by points allowed per game. |
+| OPP_PTS_PG   | character | Points allowed per game.                       |
 
 **AvailableSeasons**
 

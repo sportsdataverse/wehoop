@@ -30,25 +30,25 @@ Returns a named list of data frames: FranchiseLeaders
 
 **FranchiseLeaders**
 
-|               |           |                         |
-|---------------|-----------|-------------------------|
-| col_name      | types     | description             |
-| TEAM_ID       | character | Unique team identifier. |
-| PTS           | character | Points scored.          |
-| PTS_PERSON_ID | character |                         |
-| PTS_PLAYER    | character |                         |
-| AST           | character | Assists.                |
-| AST_PERSON_ID | character |                         |
-| AST_PLAYER    | character |                         |
-| REB           | character | Total rebounds.         |
-| REB_PERSON_ID | character |                         |
-| REB_PLAYER    | character |                         |
-| BLK           | character | Blocks.                 |
-| BLK_PERSON_ID | character |                         |
-| BLK_PLAYER    | character |                         |
-| STL           | character | Steals.                 |
-| STL_PERSON_ID | character |                         |
-| STL_PLAYER    | character |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| TEAM_ID | character | Unique team identifier. |
+| PTS | character | Points scored. |
+| PTS_PERSON_ID | character | Player id of the franchise's career leader in points. |
+| PTS_PLAYER | character | Name of the franchise's career leader in points. |
+| AST | character | Assists. |
+| AST_PERSON_ID | character | Player id of the franchise's career leader in assists. |
+| AST_PLAYER | character | Name of the franchise's career leader in assists. |
+| REB | character | Total rebounds. |
+| REB_PERSON_ID | character | Player id of the franchise's career leader in rebounds. |
+| REB_PLAYER | character | Name of the franchise's career leader in rebounds. |
+| BLK | character | Blocks. |
+| BLK_PERSON_ID | character | Player id of the franchise's career leader in blocks. |
+| BLK_PLAYER | character | Name of the franchise's career leader in blocks. |
+| STL | character | Steals. |
+| STL_PERSON_ID | character | Player id of the franchise's career leader in steals. |
+| STL_PLAYER | character | Name of the franchise's career leader in steals. |
 
 ## Details
 

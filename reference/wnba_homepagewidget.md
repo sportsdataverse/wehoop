@@ -235,7 +235,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | PLAYER_NAME | character | Player name. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| FANTASY_POINTS | numeric |  |
+| FANTASY_POINTS | numeric | Fantasy points. |
 | FIRST_NAME | character | Player's first name. |
 | NICKNAME | character | Team or athlete nickname. |
 | LAST_NAME | character | Player's last name. |
@@ -256,7 +256,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -277,7 +277,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -298,7 +298,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -319,8 +319,8 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
-| TD3 | integer |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
+| TD3 | integer | Number of triple-doubles. |
 
 **TD3**
 
@@ -336,10 +336,10 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
 | SEASON_YEAR | character | Season year string ('YYYY-YY' format). |
-| TD3 | integer |  |
+| TD3 | integer | Number of triple-doubles. |
 
 **GAME_FG3M**
 
@@ -355,7 +355,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -377,7 +377,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -399,7 +399,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -421,7 +421,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -443,7 +443,7 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
@@ -465,12 +465,12 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| PCT_PTS_3PT | numeric |  |
+| PCT_PTS_3PT | numeric | Share of the player's points scored on three-pointers. |
 
 **PCT_PTS_2PT**
 
@@ -486,12 +486,12 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| PCT_PTS_2PT | numeric |  |
+| PCT_PTS_2PT | numeric | Share of the player's points scored on two-pointers. |
 
 **PCT_PTS_2PT_MR**
 
@@ -507,12 +507,12 @@ GAME_BLK, PCT_PTS_3PT, PCT_PTS_2PT, PCT_PTS_2PT_MR
 | seasontype | character | Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). |
 | PLAYER_ID | integer | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| PLAYER_NAME_LAST_FIRST | character |  |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
 | NICKNAME | character | Team or athlete nickname. |
 | TEAM_ID | integer | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| PCT_PTS_2PT_MR | numeric |  |
+| PCT_PTS_2PT_MR | numeric | Share of the player's points scored on mid-range two-pointers. |
 
 ## Details
 

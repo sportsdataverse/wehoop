@@ -62,7 +62,7 @@ Return a named list of data frames: TeamGameLog
 | Game_ID   | character | Unique game identifier.                  |
 | GAME_DATE | character | Game date (YYYY-MM-DD).                  |
 | MATCHUP   | character | Matchup.                                 |
-| WL        | character |                                          |
+| WL        | character | Result of the game, "W" or "L".          |
 | W         | character | Wins.                                    |
 | L         | character | Losses.                                  |
 | W_PCT     | character | Wins percentage (0-1 decimal).           |

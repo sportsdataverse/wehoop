@@ -56,13 +56,13 @@ Return a named list of data frames: TeamStats
 | WINS | character | Total wins. |
 | LOSSES | character | Total losses. |
 | WIN_PCT | character | Win percentage (0-1 decimal). |
-| CONF_RANK | character |  |
-| DIV_RANK | character |  |
-| PO_WINS | character |  |
-| PO_LOSSES | character |  |
-| CONF_COUNT | character |  |
-| DIV_COUNT | character |  |
-| NBA_FINALS_APPEARANCE | character |  |
+| CONF_RANK | character | Team's standing in its conference that season. |
+| DIV_RANK | character | Team's standing in its division that season. |
+| PO_WINS | character | Playoff wins. |
+| PO_LOSSES | character | Playoff losses. |
+| CONF_COUNT | character | Number of teams in the conference that season. |
+| DIV_COUNT | character | Number of teams in the division that season. |
+| NBA_FINALS_APPEARANCE | character | League finals result: "LEAGUE CHAMPION", "FINALS APPEARANCE" or "N/A". |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
 | FG_PCT | character | Field goal percentage (0-1). |
@@ -81,7 +81,7 @@ Return a named list of data frames: TeamStats
 | TOV | character | Turnovers. |
 | BLK | character | Blocks. |
 | PTS | character | Points scored. |
-| PTS_RANK | character |  |
+| PTS_RANK | character | Team's league rank by points that season (1 = most). |
 
 ## Details
 

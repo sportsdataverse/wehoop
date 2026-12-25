@@ -308,6 +308,7 @@
 <code>citation("wehoop")</code> now gives the release year and the CRAN DOI (<code>10.32614/CRAN.package.wehoop</code>).</li>
 <li>The help page of every release loader now has a Source section that links the sportsdataverse-data release tag each loader reads, 60 tags in all.</li>
 <li>The README has a data status table for the release-data producers (<a href="https://github.com/sportsdataverse/wehoop/issues/88" class="external-link">#88</a>), a companion-package section, and one line per function family. The README, vignettes and contributor guides give the current counts (180 ESPN wrappers, 782 exports, 116 <code>load_*()</code> loaders).</li>
+<li>Every column listed on a help page now has a description; about 1,850 had none. The rank columns of the WNBA Stats API tables say which end is rank 1, which differs between tables, and the help of six functions now gives the column names the API returns (such as <code>NBA_FANTASY_PTS</code>).</li>
 <li>
 <code><a href="../reference/load_ncaa_wbb_lineups.html">load_ncaa_wbb_rapm_within_team()</a></code> documented <code>rapm_net</code> as <code>rapm_off + rapm_def</code>. The data has <code>rapm_net = rapm_off - rapm_def</code>, because <code>rapm_def</code> is on a points-allowed scale (lower is better). The docs now say so.</li>
 <li>

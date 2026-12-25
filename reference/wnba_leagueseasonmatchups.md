@@ -64,36 +64,36 @@ Returns a named list of data frames: SeasonMatchups
 
 **SeasonMatchups**
 
-|                  |           |                           |
-|------------------|-----------|---------------------------|
-| col_name         | types     | description               |
-| SEASON_ID        | character | Unique season identifier. |
-| OFF_PLAYER_ID    | character |                           |
-| OFF_PLAYER_NAME  | character |                           |
-| DEF_PLAYER_ID    | character |                           |
-| DEF_PLAYER_NAME  | character |                           |
-| GP               | character | Games played.             |
-| MATCHUP_MIN      | character |                           |
-| PARTIAL_POSS     | character |                           |
-| PLAYER_PTS       | character |                           |
-| TEAM_PTS         | character |                           |
-| MATCHUP_AST      | character |                           |
-| MATCHUP_TOV      | character |                           |
-| MATCHUP_BLK      | character |                           |
-| MATCHUP_FGM      | character |                           |
-| MATCHUP_FGA      | character |                           |
-| MATCHUP_FG_PCT   | character |                           |
-| MATCHUP_FG3M     | character |                           |
-| MATCHUP_FG3A     | character |                           |
-| MATCHUP_FG3_PCT  | character |                           |
-| HELP_BLK         | character |                           |
-| HELP_FGM         | character |                           |
-| HELP_FGA         | character |                           |
-| HELP_FG_PERC     | character |                           |
-| MATCHUP_FTM      | character |                           |
-| MATCHUP_FTA      | character |                           |
-| SFL              | character |                           |
-| MATCHUP_TIME_SEC | character |                           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| SEASON_ID | character | Unique season identifier. |
+| OFF_PLAYER_ID | character | Id of the offensive player. |
+| OFF_PLAYER_NAME | character | Name of the offensive player. |
+| DEF_PLAYER_ID | character | Id of the defender. |
+| DEF_PLAYER_NAME | character | Name of the defender. |
+| GP | character | Games played. |
+| MATCHUP_MIN | character | Time the two players were matched up. |
+| PARTIAL_POSS | character | Possessions matched up, counting the matched-up share of each possession. |
+| PLAYER_PTS | character | Points the offensive player scored while matched up. |
+| TEAM_PTS | character | Points the offensive player's team scored while the two were matched up. |
+| MATCHUP_AST | character | Assists by the offensive player while matched up. |
+| MATCHUP_TOV | character | Turnovers by the offensive player while matched up. |
+| MATCHUP_BLK | character | Shots by the offensive player that were blocked while matched up. |
+| MATCHUP_FGM | character | Field goals the offensive player made while matched up. |
+| MATCHUP_FGA | character | Field goals the offensive player attempted while matched up. |
+| MATCHUP_FG_PCT | character | Offensive player's field goal percentage while matched up (0-1). |
+| MATCHUP_FG3M | character | Three-pointers the offensive player made while matched up. |
+| MATCHUP_FG3A | character | Three-pointers the offensive player attempted while matched up. |
+| MATCHUP_FG3_PCT | character | Offensive player's three-point percentage while matched up (0-1). |
+| HELP_BLK | character | Blocks by help defenders. |
+| HELP_FGM | character | Field goals the offensive player made against help defense. |
+| HELP_FGA | character | Field goals the offensive player attempted against help defense. |
+| HELP_FG_PERC | character | Offensive player's field goal percentage against help defense (0-1). |
+| MATCHUP_FTM | character | Free throws the offensive player made while matched up. |
+| MATCHUP_FTA | character | Free throws the offensive player attempted while matched up. |
+| SFL | character | Shooting fouls the defender committed on the offensive player. |
+| MATCHUP_TIME_SEC | character | Time matched up, in seconds; returned for totals only. |
 
 ## Details
 

@@ -138,7 +138,7 @@ Return a named list of data frames: PlayerGameLogs
 | GAME_ID | character | Unique game identifier. |
 | GAME_DATE | character | Game date (YYYY-MM-DD). |
 | MATCHUP | character | Matchup. |
-| WL | character |  |
+| WL | character | Result of the game, "W" or "L". |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -156,46 +156,46 @@ Return a named list of data frames: PlayerGameLogs
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the player that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| WNBA_FANTASY_PTS | character |  |
-| DD2 | character |  |
-| TD3 | character |  |
-| WWNBA_FANTASY_PTS | character |  |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
-| WNBA_FANTASY_PTS_RANK | character |  |
-| DD2_RANK | character |  |
-| TD3_RANK | character |  |
-| WWNBA_FANTASY_PTS_RANK | character |  |
-| VIDEO_AVAILABLE_FLAG | character | Video available flag. |
+| NBA_FANTASY_PTS | character | Fantasy points under the NBA's fantasy scoring. |
+| DD2 | character | Number of double-doubles. |
+| TD3 | character | Number of triple-doubles. |
+| WNBA_FANTASY_PTS | character | Fantasy points under the WNBA's fantasy scoring. |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = most). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = most). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = most). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = most). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
+| NBA_FANTASY_PTS_RANK | character | Rank by NBA fantasy points among the rows of this table (1 = most). |
+| DD2_RANK | character | Rank by double-doubles among the rows of this table (1 = most). |
+| TD3_RANK | character | Rank by triple-doubles among the rows of this table (1 = most). |
+| WNBA_FANTASY_PTS_RANK | character | Rank by WNBA fantasy points among the rows of this table (1 = most). |
+| AVAILABLE_FLAG | character | 1 when video is available for the game, otherwise 0; empty when not reported. |
 
 ## Details
 

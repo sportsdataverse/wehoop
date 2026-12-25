@@ -263,21 +263,21 @@ Returns a named list of data frames: HustleStatsPlayer
 | DEFLECTIONS | character | Defensive deflections. |
 | CHARGES_DRAWN | character | Charges drawn. |
 | SCREEN_ASSISTS | character | Screen assists (resulting in a basket). |
-| SCREEN_AST_PTS | character |  |
-| OFF_LOOSE_BALLS_RECOVERED | character |  |
-| DEF_LOOSE_BALLS_RECOVERED | character |  |
+| SCREEN_AST_PTS | character | Points teammates scored off screen assists. |
+| OFF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on offense. |
+| DEF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on defense. |
 | LOOSE_BALLS_RECOVERED | character | Loose balls recovered. |
-| PCT_LOOSE_BALLS_RECOVERED_OFF | character |  |
-| PCT_LOOSE_BALLS_RECOVERED_DEF | character |  |
-| OFF_BOXOUTS | character |  |
-| DEF_BOXOUTS | character |  |
-| BOX_OUT_PLAYER_TEAM_REBS | character |  |
-| BOX_OUT_PLAYER_REBS | character |  |
+| PCT_LOOSE_BALLS_RECOVERED_OFF | character | Share of loose balls recovered that came on offense (0-1). |
+| PCT_LOOSE_BALLS_RECOVERED_DEF | character | Share of loose balls recovered that came on defense (0-1). |
+| OFF_BOXOUTS | character | Box-outs on offense. |
+| DEF_BOXOUTS | character | Box-outs on defense. |
+| BOX_OUT_PLAYER_TEAM_REBS | character | Box-outs by the player that ended in a rebound for the team. |
+| BOX_OUT_PLAYER_REBS | character | Box-outs by the player that ended in a rebound for the player boxing out. |
 | BOX_OUTS | character | Box-outs executed. |
-| PCT_BOX_OUTS_OFF | character |  |
-| PCT_BOX_OUTS_DEF | character |  |
-| PCT_BOX_OUTS_TEAM_REB | character |  |
-| PCT_BOX_OUTS_REB | character |  |
+| PCT_BOX_OUTS_OFF | character | Share of box-outs that came on offense (0-1). |
+| PCT_BOX_OUTS_DEF | character | Share of box-outs that came on defense (0-1). |
+| PCT_BOX_OUTS_TEAM_REB | character | Share of box-outs that ended in a rebound for the team (0-1). |
+| PCT_BOX_OUTS_REB | character | Share of box-outs that ended in a rebound for the player (0-1). |
 
 Returns a named list of data frames: PlayerChargesDrawnLeaders,
 PlayerContestedShotsLeaders, PlayerDeflectionsLeaders,
@@ -377,17 +377,17 @@ Returns a named list of data frames: HustleStatsTeam
 | DEFLECTIONS | character | Defensive deflections. |
 | CHARGES_DRAWN | character | Charges drawn. |
 | SCREEN_ASSISTS | character | Screen assists (resulting in a basket). |
-| SCREEN_AST_PTS | character |  |
-| OFF_LOOSE_BALLS_RECOVERED | character |  |
-| DEF_LOOSE_BALLS_RECOVERED | character |  |
+| SCREEN_AST_PTS | character | Points teammates scored off screen assists. |
+| OFF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on offense. |
+| DEF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on defense. |
 | LOOSE_BALLS_RECOVERED | character | Loose balls recovered. |
-| PCT_LOOSE_BALLS_RECOVERED_OFF | character |  |
-| PCT_LOOSE_BALLS_RECOVERED_DEF | character |  |
-| OFF_BOXOUTS | character |  |
-| DEF_BOXOUTS | character |  |
+| PCT_LOOSE_BALLS_RECOVERED_OFF | character | Share of loose balls recovered that came on offense (0-1). |
+| PCT_LOOSE_BALLS_RECOVERED_DEF | character | Share of loose balls recovered that came on defense (0-1). |
+| OFF_BOXOUTS | character | Box-outs on offense. |
+| DEF_BOXOUTS | character | Box-outs on defense. |
 | BOX_OUTS | character | Box-outs executed. |
-| PCT_BOX_OUTS_OFF | character |  |
-| PCT_BOX_OUTS_DEF | character |  |
+| PCT_BOX_OUTS_OFF | character | Share of box-outs that came on offense (0-1). |
+| PCT_BOX_OUTS_DEF | character | Share of box-outs that came on defense (0-1). |
 
 Returns a named list of data frames: Table5, Table6,
 TeamChargesDrawnLeaders, TeamContestedShotsLeaders,

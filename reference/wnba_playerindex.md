@@ -89,16 +89,16 @@ Return a named list of data frames: PlayerIndex
 |----|----|----|
 | col_name | types | description |
 | PERSON_ID | character | Unique player identifier (V3 endpoints). |
-| PLAYER_LAST_NAME | character |  |
-| PLAYER_FIRST_NAME | character |  |
+| PLAYER_LAST_NAME | character | Player's last name. |
+| PLAYER_FIRST_NAME | character | Player's first name. |
 | PLAYER_SLUG | character | URL-safe player identifier. |
 | TEAM_ID | character | Unique team identifier. |
 | TEAM_SLUG | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
-| IS_DEFUNCT | character |  |
+| IS_DEFUNCT | character | 1 when the player's team no longer exists, otherwise 0. |
 | TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| JERSEY_NUMBER | character |  |
+| JERSEY_NUMBER | character | Jersey number, as text. |
 | POSITION | character | Listed roster position (G, F, C, etc.). |
 | HEIGHT | character | Player height (string e.g. '6-2' or inches). |
 | WEIGHT | character | Player weight in pounds. |
@@ -106,14 +106,14 @@ Return a named list of data frames: PlayerIndex
 | COUNTRY | character | Country (full name or code). |
 | DRAFT_YEAR | character | Draft year (4-digit). |
 | DRAFT_ROUND | character | Round of the draft selection. |
-| DRAFT_NUMBER | character |  |
-| ROSTER_STATUS | character |  |
+| DRAFT_NUMBER | character | Overall pick at which the player was drafted. |
+| ROSTER_STATUS | character | 1 when the player is on a current roster, otherwise empty. |
 | PTS | character | Points scored. |
 | REB | character | Total rebounds. |
 | AST | character | Assists. |
-| STATS_TIMEFRAME | character |  |
-| FROM_YEAR | character |  |
-| TO_YEAR | character |  |
+| STATS_TIMEFRAME | character | Period the stats in the row cover, such as "Season". |
+| FROM_YEAR | character | First season the player appeared in. |
+| TO_YEAR | character | Most recent season the player appeared in. |
 
 ## Details
 

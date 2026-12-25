@@ -34,15 +34,15 @@ Return a named list of data frames: PlayerAwards
 | LAST_NAME | character | Player's last name. |
 | TEAM | character | Team-side label or team identifier. |
 | DESCRIPTION | character | Long-form description text. |
-| ALL_WNBA_TEAM_NUMBER | character |  |
+| ALL_NBA_TEAM_NUMBER | character | Team the player was named to (1 = first team, 2 = second team), for all-league style awards. |
 | SEASON | character | Season identifier (4-digit year or 'YYYY-YY' string). |
 | MONTH | character | Month number. |
 | WEEK | character | Week number within the season. |
 | CONFERENCE | character | Filter players or teams by conference. |
 | TYPE | character | Record type / category. |
-| SUBTYPE1 | character |  |
-| SUBTYPE2 | character |  |
-| SUBTYPE3 | character |  |
+| SUBTYPE1 | character | First code or label the API gives for the kind of award; often blank. |
+| SUBTYPE2 | character | Second code or label for the kind of award; often blank. |
+| SUBTYPE3 | character | Third code or label for the kind of award; often blank. |
 
 ## Details
 

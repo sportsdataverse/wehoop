@@ -173,19 +173,19 @@ Returns a named list of data frames: LeagueLineupViz
 | PACE | character | Possessions per 48 minutes. |
 | TS_PCT | character | True shooting percentage (0-1). |
 | FTA_RATE | character | Free throw attempt rate (FTA / FGA). |
-| TM_AST_PCT | character |  |
-| PCT_FGA_2PT | character |  |
-| PCT_FGA_3PT | character |  |
-| PCT_PTS_2PT_MR | character |  |
-| PCT_PTS_FB | character |  |
-| PCT_PTS_FT | character |  |
-| PCT_PTS_PAINT | character |  |
-| PCT_AST_FGM | character |  |
-| PCT_UAST_FGM | character |  |
-| OPP_FG3_PCT | character |  |
-| OPP_EFG_PCT | character |  |
-| OPP_FTA_RATE | character |  |
-| OPP_TOV_PCT | character |  |
+| TM_AST_PCT | character | Share of the lineup's made field goals that were assisted (0-1). |
+| PCT_FGA_2PT | character | Share of field goal attempts that were two-pointers (0-1). |
+| PCT_FGA_3PT | character | Share of field goal attempts that were three-pointers (0-1). |
+| PCT_PTS_2PT_MR | character | Share of points scored on mid-range two-pointers (0-1). |
+| PCT_PTS_FB | character | Share of points scored on fast breaks (0-1). |
+| PCT_PTS_FT | character | Share of points scored on free throws (0-1). |
+| PCT_PTS_PAINT | character | Share of points scored in the paint (0-1). |
+| PCT_AST_FGM | character | Share of made field goals that were assisted (0-1). |
+| PCT_UAST_FGM | character | Share of made field goals that were unassisted (0-1). |
+| OPP_FG3_PCT | character | Opponents' three-point percentage (0-1). |
+| OPP_EFG_PCT | character | Opponents' effective field goal percentage (0-1). |
+| OPP_FTA_RATE | character | Opponents' free throw attempts per field goal attempt. |
+| OPP_TOV_PCT | character | Opponents' turnovers as a share of their possessions (0-1). |
 
 ## Details
 

@@ -23,15 +23,15 @@ bref_wnba_standings(season = most_recent_wnba_season())
 
 A `wehoop_data` tibble with one row per team:
 
-|              |           |
-|--------------|-----------|
-| col_name     | types     |
-| team         | character |
-| wins         | numeric   |
-| losses       | numeric   |
-| win_loss_pct | numeric   |
-| conference   | character |
-| season       | integer   |
+|              |           |                                         |
+|--------------|-----------|-----------------------------------------|
+| col_name     | types     | description                             |
+| team         | character | Team name.                              |
+| wins         | numeric   | Regular-season wins.                    |
+| losses       | numeric   | Regular-season losses.                  |
+| win_loss_pct | numeric   | Winning percentage (0-1).               |
+| conference   | character | Conference, `"Eastern"` or `"Western"`. |
+| season       | integer   | Season asked for.                       |
 
 ## See also
 

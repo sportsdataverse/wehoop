@@ -148,7 +148,7 @@ Return a named list of data frames: Individual, OverallCompare
 |             |           |                                               |
 |-------------|-----------|-----------------------------------------------|
 | col_name    | types     | description                                   |
-| GROUP_SET   | character |                                               |
+| GROUP_SET   | character | Name of the split, "OVERALL".                 |
 | DESCRIPTION | character | Long-form description text.                   |
 | MIN         | character | Minutes played.                               |
 | FGM         | character | Field goals made.                             |
@@ -167,9 +167,9 @@ Return a named list of data frames: Individual, OverallCompare
 | TOV         | character | Turnovers.                                    |
 | STL         | character | Steals.                                       |
 | BLK         | character | Blocks.                                       |
-| BLKA        | character |                                               |
+| BLKA        | character | Shots by the player that opponents blocked.   |
 | PF          | character | Personal fouls.                               |
-| PFD         | character |                                               |
+| PFD         | character | Personal fouls drawn.                         |
 | PTS         | character | Points scored.                                |
 | PLUS_MINUS  | character | Plus/minus point differential while on court. |
 

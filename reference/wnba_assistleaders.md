@@ -55,12 +55,12 @@ Returns a named list of data frames: AssistLeaders
 | col_name | types | description |
 | RANK | character | Whether to include statistical ranks in the returned table. |
 | PLAYER_ID | character | Unique player identifier. |
-| PLAYER | character |  |
+| PLAYER | character | Player name. |
 | TEAM_ID | character | Unique team identifier. |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | JERSEY_NUM | character | Jersey number worn by the player. |
-| PLAYER_POSITION | character |  |
+| PLAYER_POSITION | character | Player position, such as "G", "F" or "F-G". |
 | AST | character | Assists. |
 
 ## Details

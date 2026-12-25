@@ -535,7 +535,7 @@ Other WBB loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wbb_player_stats(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 434,439 × 16
+#> # A tibble: 441,858 × 17
 #>    season athlete_id athlete_display_name athlete_first_name athlete_last_name
 #>     <int>      <int> <chr>                <chr>              <chr>            
 #>  1   2027    4433418 Kateri Poole         Kateri             Poole            
@@ -548,11 +548,11 @@ Other WBB loader functions:
 #>  8   2027    4433418 Kateri Poole         Kateri             Poole            
 #>  9   2027    4433418 Kateri Poole         Kateri             Poole            
 #> 10   2027    4433418 Kateri Poole         Kateri             Poole            
-#> # ℹ 434,429 more rows
-#> # ℹ 11 more variables: athlete_position_abbreviation <chr>,
+#> # ℹ 441,848 more rows
+#> # ℹ 12 more variables: athlete_position_abbreviation <chr>,
 #> #   athlete_jersey <chr>, team_id <int>, team_display_name <chr>,
 #> #   category <chr>, stat_label <chr>, stat_name <chr>, stat_display_name <chr>,
-#> #   stat_description <chr>, display_value <chr>, value <dbl>
+#> #   stat_description <chr>, display_value <chr>, value <dbl>, stat_source <chr>
 # }
 # \donttest{
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.

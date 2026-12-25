@@ -51,7 +51,7 @@ Return a named list of data frames: East, Midwest, South, West
 | REGION   | character | Region label.                            |
 | SEED     | character | Tournament seed.                         |
 | COLLEGE  | character | College or school attended.              |
-| PLAYERS  | character |                                          |
+| PLAYERS  | character | Number of players from the college.      |
 | GP       | character | Games played.                            |
 | MIN      | character | Minutes played.                          |
 | FGM      | character | Field goals made.                        |

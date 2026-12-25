@@ -43,22 +43,22 @@ Return a named list of data frames: CommonAllPlayers
 |----|----|----|
 | col_name | types | description |
 | PERSON_ID | character | Unique player identifier (V3 endpoints). |
-| DISPLAY_LAST_COMMA_FIRST | character |  |
-| DISPLAY_FIRST_LAST | character |  |
-| ROSTERSTATUS | character |  |
-| FROM_YEAR | character |  |
-| TO_YEAR | character |  |
-| PLAYERCODE | character |  |
+| DISPLAY_LAST_COMMA_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
+| DISPLAY_FIRST_LAST | character | Player name, such as "Alyssa Thomas". |
+| ROSTERSTATUS | character | 1 when the player is on a roster, otherwise 0. |
+| FROM_YEAR | character | First season the player appeared in. |
+| TO_YEAR | character | Most recent season the player appeared in. |
+| PLAYERCODE | character | Player code the site uses, such as "farhiya_abdi". |
 | PLAYER_SLUG | character | URL-safe player identifier. |
 | TEAM_ID | character | Unique team identifier. |
 | TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CODE | character |  |
+| TEAM_CODE | character | Team code the site uses, such as "lynx"; blank for a player without a team. |
 | TEAM_SLUG | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
-| IS_NBA_ASSIGNED | character |  |
-| NBA_ASSIGNED_TEAM_ID | character |  |
-| GAMES_PLAYED_FLAG | character |  |
+| IS_NBA_ASSIGNED | character | 1 when an NBA team has assigned the player to the G League, otherwise 0. |
+| NBA_ASSIGNED_TEAM_ID | character | Id of the NBA team that assigned the player; 0 when none. |
+| GAMES_PLAYED_FLAG | character | "Y" when the player has appeared in a game, otherwise "N". |
 
 ## Details
 

@@ -35,10 +35,10 @@ Return a named list of data frames: FanDuelPlayer
 | TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
 | JERSEY_NUM | character | Jersey number worn by the player. |
-| PLAYER_POSITION | character |  |
+| PLAYER_POSITION | character | Player position, such as "G", "F" or "F-G". |
 | LOCATION | character | Filter results by game location. |
-| FAN_DUEL_PTS | character |  |
-| WNBA_FANTASY_PTS | character |  |
+| FAN_DUEL_PTS | character | FanDuel fantasy points. |
+| NBA_FANTASY_PTS | character | Fantasy points under the NBA's fantasy scoring. |
 | USG_PCT | character | Usage percentage (0-1). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
@@ -57,9 +57,9 @@ Return a named list of data frames: FanDuelPlayer
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the player that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
 

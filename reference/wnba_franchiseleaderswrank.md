@@ -51,9 +51,9 @@ Returns a named list of data frames: FranchiseLeaderswRank
 | TEAM_ID | character | Unique team identifier. |
 | TEAM | character | Team-side label or team identifier. |
 | PERSON_ID | character | Unique player identifier (V3 endpoints). |
-| PLAYER | character |  |
+| PLAYER | character | Player name. |
 | SEASON_TYPE | character | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
-| ACTIVE_WITH_TEAM | character |  |
+| ACTIVE_WITH_TEAM | character | 1 when the player is active with the team, otherwise 0. |
 | GP | character | Games played. |
 | MINUTES | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | FGM | character | Field goals made. |
@@ -74,26 +74,26 @@ Returns a named list of data frames: FranchiseLeaderswRank
 | TOV | character | Turnovers. |
 | BLK | character | Blocks. |
 | PTS | character | Points scored. |
-| F_RANK_GP | character |  |
-| F_RANK_MINUTES | character |  |
-| F_RANK_FGM | character |  |
-| F_RANK_FGA | character |  |
-| F_RANK_FG_PCT | character |  |
-| F_RANK_FG3M | character |  |
-| F_RANK_FG3A | character |  |
-| F_RANK_FG3_PCT | character |  |
-| F_RANK_FTM | character |  |
-| F_RANK_FTA | character |  |
-| F_RANK_FT_PCT | character |  |
-| F_RANK_OREB | character |  |
-| F_RANK_DREB | character |  |
-| F_RANK_REB | character |  |
-| F_RANK_AST | character |  |
-| F_RANK_PF | character |  |
-| F_RANK_STL | character |  |
-| F_RANK_TOV | character |  |
-| F_RANK_BLK | character |  |
-| F_RANK_PTS | character |  |
+| F_RANK_GP | character | Player's rank in franchise history by games played (1 = most). |
+| F_RANK_MINUTES | character | Player's rank in franchise history by minutes (1 = most). |
+| F_RANK_FGM | character | Player's rank in franchise history by field goals made (1 = most). |
+| F_RANK_FGA | character | Player's rank in franchise history by field goal attempts (1 = most). |
+| F_RANK_FG_PCT | character | Player's rank in franchise history by field goal percentage (1 = highest); empty for a player below the minimum attempts. |
+| F_RANK_FG3M | character | Player's rank in franchise history by three-point field goals made (1 = most). |
+| F_RANK_FG3A | character | Player's rank in franchise history by three-point field goal attempts (1 = most). |
+| F_RANK_FG3_PCT | character | Player's rank in franchise history by three-point percentage (1 = highest); empty for a player below the minimum attempts. |
+| F_RANK_FTM | character | Player's rank in franchise history by free throws made (1 = most). |
+| F_RANK_FTA | character | Player's rank in franchise history by free throw attempts (1 = most). |
+| F_RANK_FT_PCT | character | Player's rank in franchise history by free throw percentage (1 = highest); empty for a player below the minimum attempts. |
+| F_RANK_OREB | character | Player's rank in franchise history by offensive rebounds (1 = most). |
+| F_RANK_DREB | character | Player's rank in franchise history by defensive rebounds (1 = most). |
+| F_RANK_REB | character | Player's rank in franchise history by total rebounds (1 = most). |
+| F_RANK_AST | character | Player's rank in franchise history by assists (1 = most). |
+| F_RANK_PF | character | Player's rank in franchise history by personal fouls committed (1 = most). |
+| F_RANK_STL | character | Player's rank in franchise history by steals (1 = most). |
+| F_RANK_TOV | character | Player's rank in franchise history by turnovers (1 = most). |
+| F_RANK_BLK | character | Player's rank in franchise history by blocks (1 = most). |
+| F_RANK_PTS | character | Player's rank in franchise history by points (1 = most). |
 
 ## Details
 

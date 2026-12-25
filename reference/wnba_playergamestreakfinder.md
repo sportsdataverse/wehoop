@@ -469,18 +469,18 @@ Return a named list of data frames: PlayerGameStreakFinderResults
 
 **PlayerGameStreakFinderResults**
 
-|                        |           |                           |
-|------------------------|-----------|---------------------------|
-| col_name               | types     | description               |
-| PLAYER_NAME_LAST_FIRST | character |                           |
-| PLAYER_ID              | character | Unique player identifier. |
-| GAMESTREAK             | character |                           |
-| STARTDATE              | character |                           |
-| ENDDATE                | character |                           |
-| ACTIVESTREAK           | character |                           |
-| NUMSEASONS             | character |                           |
-| LASTSEASON             | character |                           |
-| FIRSTSEASON            | character |                           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| PLAYER_NAME_LAST_FIRST | character | Player name, last name first, such as "Thomas, Alyssa". |
+| PLAYER_ID | character | Unique player identifier. |
+| GAMESTREAK | character | Length of the streak, in games. |
+| STARTDATE | character | Date the streak began. |
+| ENDDATE | character | Date of the last game in the streak. |
+| ACTIVESTREAK | character | 1 when the streak is still active, otherwise 0. |
+| NUMSEASONS | character | Number of seasons the streak spans. |
+| LASTSEASON | character | Season of the last game in the streak. |
+| FIRSTSEASON | character | Season the streak began. |
 
 ## Details
 

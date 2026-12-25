@@ -62,16 +62,16 @@ table.
 | PTS_QTR2          | character | Pts qtr2.                                |
 | PTS_QTR3          | character | Pts qtr3.                                |
 | PTS_QTR4          | character | Pts qtr4.                                |
-| PTS_OT1           | character | Pts ot1.                                 |
-| PTS_OT2           | character |                                          |
-| PTS_OT3           | character |                                          |
-| PTS_OT4           | character |                                          |
-| PTS_OT5           | character |                                          |
-| PTS_OT6           | character |                                          |
-| PTS_OT7           | character |                                          |
-| PTS_OT8           | character |                                          |
-| PTS_OT9           | character |                                          |
-| PTS_OT10          | character |                                          |
+| PTS_OT1           | character | Points scored in overtime 1.             |
+| PTS_OT2           | character | Points scored in overtime 2.             |
+| PTS_OT3           | character | Points scored in overtime 3.             |
+| PTS_OT4           | character | Points scored in overtime 4.             |
+| PTS_OT5           | character | Points scored in overtime 5.             |
+| PTS_OT6           | character | Points scored in overtime 6.             |
+| PTS_OT7           | character | Points scored in overtime 7.             |
+| PTS_OT8           | character | Points scored in overtime 8.             |
+| PTS_OT9           | character | Points scored in overtime 9.             |
+| PTS_OT10          | character | Points scored in overtime 10.            |
 | PTS               | character | Points scored.                           |
 | FG_PCT            | character | Field goal percentage (0-1).             |
 | FT_PCT            | character | Free throw percentage (0-1).             |
@@ -106,11 +106,11 @@ table.
 
 **Available**
 
-|              |           |                         |
-|--------------|-----------|-------------------------|
-| col_name     | types     | description             |
-| GAME_ID      | character | Unique game identifier. |
-| PT_AVAILABLE | character |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| PT_AVAILABLE | character | 1 when player tracking data is available for the game, otherwise 0. |
 
 ## Details
 
