@@ -60,6 +60,19 @@ gp_net <- function(gdap = list(), pages = list(), env = parent.frame()) {
   log
 }
 
+# Every cell of `df` against sdv-py's saved frame, numbers to 1e-9.
+gp_expect_cells <- function(df, ref, label) {
+  mis <- vapply(names(ref), function(col) {
+    x <- df[[col]]
+    y <- ref[[col]]
+    both <- !is.na(x) & !is.na(y)
+    vals <- if (is.numeric(x)) abs(x[both] - as.numeric(y[both])) > 1e-9
+            else if (is.logical(x)) tolower(as.character(x[both])) != y[both] else x[both] != y[both]
+    sum(is.na(x) != is.na(y)) + sum(vals)
+  }, numeric(1))
+  expect_true(all(mis == 0), label = paste(label, paste(names(mis)[mis > 0], collapse = ",")))
+}
+
 test_that("the live RSC payload extracts to exactly sdv-py's page fixture objects", {
   expect_identical(names(GP_PAGE), c("game", "playByPlay", "gameDetails", "playersTeamA", "playersTeamB"))
   expect_identical(GP_PAGE$gameDetails$id, 100720L)
@@ -83,15 +96,22 @@ test_that("every fiba_gamepage route matches sdv-py's frame on the same page (co
     want <- rtype[d$dtype]
     want[d$column == "wall_time_ms"] <- "double"
     expect_identical(vapply(df, typeof, "")[d$column], stats::setNames(unname(want), d$column), label = cs$csv)
-    mis <- vapply(names(ref), function(col) {
-      x <- df[[col]]
-      y <- ref[[col]]
-      both <- !is.na(x) & !is.na(y)
-      vals <- if (is.numeric(x)) abs(x[both] - as.numeric(y[both])) > 1e-9
-              else if (is.logical(x)) tolower(as.character(x[both])) != y[both] else x[both] != y[both]
-      sum(is.na(x) != is.na(y)) + sum(vals)
-    }, numeric(1))
-    expect_true(all(mis == 0), label = paste(cs$csv, paste(names(mis)[mis > 0], collapse = ",")))
+    gp_expect_cells(df, ref, cs$csv)
+  }
+})
+
+test_that("each exported game-page function returns sdv-py's frame for the World Cup 2023 final", {
+  gp_net(pages = list("*" = gp_ok()))
+  routes <- list(box_players = fiba_gamepage_box_players, box_teams = fiba_gamepage_box_teams,
+                 lineup = fiba_gamepage_lineup, pbp = fiba_gamepage_pbp,
+                 period_scores = fiba_gamepage_period_scores, shots = fiba_gamepage_shots)
+  for (route in names(routes)) {
+    df <- routes[[route]](game_id = 100720, comp = 208182)
+    ref <- intl_read_oracle(gp_fx("fiba_gamepage", "parity", paste0(route, ".csv")))
+    expect_s3_class(df, "wehoop_data")
+    expect_identical(names(df), names(ref), label = route)
+    expect_equal(nrow(df), nrow(ref), label = route)
+    gp_expect_cells(df, ref, route)
   }
 })
 
