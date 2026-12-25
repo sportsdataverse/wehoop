@@ -46,19 +46,27 @@ Columns as documented in the shared \link{espn_basketball_player_overview_next_g
 
 \strong{Last5Games}
 
-Columns as documented in the shared \link{espn_basketball_player_overview_statistics_schema} table.
+The game, team and opponent columns of \code{\link[=espn_wbb_player_gamelog]{espn_wbb_player_gamelog()}}, and one
+numeric column per statistic ESPN lists, such as \code{minutes} and \code{points}.
 
 \strong{Headlines}\tabular{lll}{
    col_name \tab types \tab description \cr
    headline \tab character \tab News headline. \cr
    description \tab character \tab Long-form description text. \cr
    published \tab character \tab Publication timestamp (ISO 8601). \cr
+   byline \tab character \tab Author of the story. \cr
+   type \tab character \tab Kind of story, such as Story. \cr
 }
 
 
-\strong{FantasyOutlook}
-
-Columns as documented in the shared \link{espn_basketball_player_overview_statistics_schema} table.
+\strong{FantasyOutlook}\tabular{lll}{
+   col_name \tab types \tab description \cr
+   outlook \tab character \tab ESPN fantasy outlook for the season, as text. \cr
+   draft_rank \tab numeric \tab ESPN fantasy draft rank. \cr
+   position_rank \tab numeric \tab ESPN fantasy rank at the position. \cr
+   percent_owned \tab numeric \tab Percent of fantasy leagues rostering the player. \cr
+   last7_days \tab numeric \tab Change in \code{percent_owned} over seven days. \cr
+}
 
 A wide \code{wehoop_data} tibble, one row per athlete-season-team, with
 the ESPN stat categories spread across prefixed columns:\tabular{lll}{
@@ -77,30 +85,42 @@ Stat column names come from ESPN's positional \code{names} array per category,
 cleaned via \code{\link[janitor:make_clean_names]{janitor::make_clean_names()}}; the exact set varies by league
 and season.
 
-A single tibble with one row per game. Column names reflect the
-stat labels returned by ESPN and will vary by season and player.
+A single tibble with one row per game, newest first as ESPN lists
+them: \code{athlete_id}, \code{season}, the game (\code{event_id}, \code{game_date}, \code{score}, \code{game_result}), the
+player's team (\verb{team_*}), the opponent (\verb{opponent_*}), the part of the
+season (\code{season_type_name}), and one numeric column per statistic, such as
+\code{minutes}, \code{points} and \code{field_goals_made}. A made-attempted pair is two
+columns. The statistics are the ones ESPN lists for the season.
 
-A single long-format tibble. When data are present, columns include
-at minimum \code{category} and \code{split_name}, plus per-stat columns driven by
-ESPN labels.
+A single tibble with one row per split: \code{athlete_id}, \code{season},
+\code{category} (the kind of split, such as Month or Opponent), \code{split_name}, \code{split_abbreviation}, and one
+numeric column per statistic, such as \code{avg_points}. A made-attempted pair is
+two columns.
 
 A single tibble. Per-event \code{statistics.$ref} URLs from the ESPN
 core-v2 API are returned as the character column \code{statistics_ref} and
 are NOT resolved. Similarly, \code{event_ref}, \code{competition_ref}, and
 \code{team_ref} are returned as character columns.\tabular{lll}{
    col_name \tab types \tab description \cr
-   event_ref \tab character \tab Reference link to the originating event. \cr
-   competition_ref \tab character \tab Competition ref. \cr
-   team_ref \tab character \tab Team ref. \cr
-   statistics_ref \tab character \tab Statistics ref. \cr
+   athlete_id \tab character \tab ESPN athlete identifier (echoed input). \cr
+   season \tab integer \tab Season year (echoed input). \cr
+   event_ref \tab character \tab Link to the game. \cr
+   competition_ref \tab character \tab Link to the competition. \cr
+   team_ref \tab character \tab Link to the team played for. \cr
+   statistics_ref \tab character \tab Link to the statistics in the game. \cr
+   team_id \tab character \tab ESPN team identifier. \cr
+   played \tab logical \tab Whether the player played. \cr
 }
 
-A single tibble. When resolved, each row corresponds to one
-statistical entry in the core-v2 statistics log, with \code{event_ref} and
-\code{statistics_ref} character columns pointing to resolvable ESPN endpoints.\tabular{lll}{
+A single tibble with the player's whole career, whatever the
+\code{season}: each season has a \code{total} row and one row per team played for.
+The statistics behind \code{statistics_ref} are not fetched.\tabular{lll}{
    col_name \tab types \tab description \cr
-   event_ref \tab character \tab Reference link to the originating event. \cr
-   statistics_ref \tab character \tab Statistics ref. \cr
+   athlete_id \tab character \tab ESPN athlete identifier (echoed input). \cr
+   season \tab integer \tab Season year (4 digits). \cr
+   type \tab character \tab \code{total} for the season, \code{team} for the part with one team. \cr
+   team_id \tab character \tab ESPN team identifier; \code{NA} on a \code{total} row. \cr
+   statistics_ref \tab character \tab Link to the statistics. \cr
 }
 }
 \description{

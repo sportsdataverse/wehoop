@@ -814,6 +814,9 @@ espn_wnba_scoreboard <- function(season){
         .resp_text() %>%
         jsonlite::fromJSON(simplifyDataFrame = FALSE, simplifyVector = FALSE, simplifyMatrix = FALSE)
       
+      # a date with no games is an answer, not a failure
+      if (!length(raw_sched[["events"]])) return(NULL)
+
       wnba_data <- raw_sched[["events"]] %>%
         tibble::tibble(data = .data$.) %>%
         tidyr::unnest_wider("data") %>%

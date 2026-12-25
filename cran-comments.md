@@ -31,7 +31,9 @@ full list of changes is in NEWS.md. The main additions:
 * `wnba_shot_zones()` uses a corner-three rule that fits the WNBA line, so it
   relabels some threes and close twos.
 * `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_game_odds()`,
-  `espn_*_seasons()` and other ESPN functions fill columns that were `NA`.
+  `espn_*_seasons()` and other ESPN functions fill columns that were `NA`,
+  and the ESPN player game log, splits and overview return the statistics,
+  which came back empty.
 * `wnba_pbp()` returns the right players on court when a play and a
   substitution share a clock time, and with `version = "v2"` computes
   `minute_game` and `time_remaining` correctly.

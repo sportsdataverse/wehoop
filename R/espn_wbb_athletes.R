@@ -107,7 +107,8 @@ espn_wbb_player_info <- function(athlete_id, ...) {
 #'
 #'    **Last5Games**
 #'
-#'    Columns as documented in the shared [espn_basketball_player_overview_statistics_schema] table.
+#'    The game, team and opponent columns of [espn_wbb_player_gamelog()], and one
+#'    numeric column per statistic ESPN lists, such as `minutes` and `points`.
 #'
 #'    **Headlines**
 #'
@@ -116,10 +117,18 @@ espn_wbb_player_info <- function(athlete_id, ...) {
 #'    |headline    |character |News headline.                    |
 #'    |description |character |Long-form description text.       |
 #'    |published   |character |Publication timestamp (ISO 8601). |
+#'    |byline      |character |Author of the story.              |
+#'    |type        |character |Kind of story, such as Story.     |
 #'
 #'    **FantasyOutlook**
 #'
-#'    Columns as documented in the shared [espn_basketball_player_overview_statistics_schema] table.
+#'    |col_name      |types     |description                                     |
+#'    |:-------------|:---------|:-----------------------------------------------|
+#'    |outlook       |character |ESPN fantasy outlook for the season, as text.   |
+#'    |draft_rank    |numeric   |ESPN fantasy draft rank.                        |
+#'    |position_rank |numeric   |ESPN fantasy rank at the position.              |
+#'    |percent_owned |numeric   |Percent of fantasy leagues rostering the player. |
+#'    |last7_days    |numeric   |Change in `percent_owned` over seven days.      |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble select any_of
@@ -202,8 +211,12 @@ espn_wbb_player_stats_v3 <- function(athlete_id,
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent WBB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble with one row per game. Column names reflect the
-#'   stat labels returned by ESPN and will vary by season and player.
+#' @return A single tibble with one row per game, newest first as ESPN lists
+#'   them: `athlete_id`, `season`, the game (`event_id`, `game_date`, `score`, `game_result`), the
+#'   player's team (`team_*`), the opponent (`opponent_*`), the part of the
+#'   season (`season_type_name`), and one numeric column per statistic, such as
+#'   `minutes`, `points` and `field_goals_made`. A made-attempted pair is two
+#'   columns. The statistics are the ones ESPN lists for the season.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -237,9 +250,10 @@ espn_wbb_player_gamelog <- function(athlete_id,
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent WBB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A single long-format tibble. When data are present, columns include
-#'   at minimum `category` and `split_name`, plus per-stat columns driven by
-#'   ESPN labels.
+#' @return A single tibble with one row per split: `athlete_id`, `season`,
+#'   `category` (the kind of split, such as Month or Opponent), `split_name`, `split_abbreviation`, and one
+#'   numeric column per statistic, such as `avg_points`. A made-attempted pair is
+#'   two columns.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows select any_of
@@ -283,10 +297,14 @@ NULL
 #'
 #'    |col_name        |types     |description                              |
 #'    |:---------------|:---------|:----------------------------------------|
-#'    |event_ref       |character |Reference link to the originating event. |
-#'    |competition_ref |character |Competition ref.                         |
-#'    |team_ref        |character |Team ref.                                |
-#'    |statistics_ref  |character |Statistics ref.                          |
+#'    |athlete_id      |character |ESPN athlete identifier (echoed input).  |
+#'    |season          |integer   |Season year (echoed input).              |
+#'    |event_ref       |character |Link to the game.                        |
+#'    |competition_ref |character |Link to the competition.                 |
+#'    |team_ref        |character |Link to the team played for.             |
+#'    |statistics_ref  |character |Link to the statistics in the game.      |
+#'    |team_id         |character |ESPN team identifier.                    |
+#'    |played          |logical   |Whether the player played.               |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -322,9 +340,9 @@ NULL
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble. This endpoint is sparse; many athletes have no
-#'   award data, in which case an empty tibble with canonical columns is
-#'   returned.
+#' @return A single tibble with one row per award. An athlete with no awards
+#'   gives an empty tibble with the same columns. `name` and `description` take
+#'   one more request per distinct award.
 #'
 #'    Columns as documented in the shared [espn_basketball_player_awards_schema] table.
 #'
@@ -357,14 +375,17 @@ espn_wbb_player_awards <- function(athlete_id, ...) {
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent WBB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble. When resolved, each row corresponds to one
-#'   statistical entry in the core-v2 statistics log, with `event_ref` and
-#'   `statistics_ref` character columns pointing to resolvable ESPN endpoints.
+#' @return A single tibble with the player's whole career, whatever the
+#'   `season`: each season has a `total` row and one row per team played for.
+#'   The statistics behind `statistics_ref` are not fetched.
 #'
-#'    |col_name       |types     |description                              |
-#'    |:--------------|:---------|:----------------------------------------|
-#'    |event_ref      |character |Reference link to the originating event. |
-#'    |statistics_ref |character |Statistics ref.                          |
+#'    |col_name       |types     |description                                            |
+#'    |:--------------|:---------|:------------------------------------------------------|
+#'    |athlete_id     |character |ESPN athlete identifier (echoed input).                |
+#'    |season         |integer   |Season year (4 digits).                                |
+#'    |type           |character |`total` for the season, `team` for the part with one team. |
+#'    |team_id        |character |ESPN team identifier; `NA` on a `total` row.           |
+#'    |statistics_ref |character |Link to the statistics.                                |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of

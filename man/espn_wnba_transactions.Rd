@@ -4,11 +4,15 @@
 \alias{espn_wnba_transactions}
 \title{\strong{Get ESPN WNBA Transactions}}
 \usage{
-espn_wnba_transactions(season = most_recent_wnba_season(), limit = 100, ...)
+espn_wnba_transactions(
+  season = as.integer(format(Sys.Date(), "\%Y")),
+  limit = 100,
+  ...
+)
 }
 \arguments{
-\item{season}{Season year (numeric, e.g. 2025). Defaults to the most
-recent WNBA season.}
+\item{season}{Calendar year of the transactions (numeric, e.g. 2025).
+Defaults to the current year.}
 
 \item{limit}{Maximum number of transactions to return (integer). Default
 \code{100}.}

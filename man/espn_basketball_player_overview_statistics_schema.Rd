@@ -9,7 +9,8 @@ Columns shared verbatim across: espn_wbb_player_overview, espn_wnba_player_overv
 \details{
 \tabular{lll}{
    col_name \tab types \tab description \cr
-   (varies) \tab character \tab  \cr
+   split_name \tab character \tab What the row covers, such as Regular Season or Career. \cr
+   (statistics) \tab numeric \tab One column per statistic ESPN lists, such as \code{games_played} and \code{avg_points}. \cr
 }
 }
 \keyword{internal}

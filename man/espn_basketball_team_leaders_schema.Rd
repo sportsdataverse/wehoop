@@ -11,12 +11,12 @@ Columns shared verbatim across: espn_wbb_team_leaders, espn_wnba_team_leaders.
    col_name \tab types \tab description \cr
    team_id \tab character \tab Unique team identifier. \cr
    season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-   category \tab character \tab Category label. \cr
-   display_name \tab character \tab Display name. \cr
+   category \tab character \tab ESPN key of the statistic, such as pointsPerGame. \cr
+   display_name \tab character \tab Name of the statistic, such as Points Per Game. \cr
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
    athlete_name \tab character \tab Athlete display name (ESPN). \cr
-   value \tab numeric \tab Numeric or string value field. \cr
-   rank \tab integer \tab Whether to include statistical ranks in the returned table. \cr
+   value \tab numeric \tab Value of the statistic. \cr
+   rank \tab integer \tab Rank on the team in the category. \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

@@ -328,8 +328,8 @@ NULL
 #' **Get ESPN WNBA Transactions**
 #' @rdname espn_wnba_transactions
 #' @author Saiem Gilani
-#' @param season Season year (numeric, e.g. 2025). Defaults to the most
-#'   recent WNBA season.
+#' @param season Calendar year of the transactions (numeric, e.g. 2025).
+#'   Defaults to the current year.
 #' @param limit Maximum number of transactions to return (integer). Default
 #'   `100`.
 #' @param ... Additional arguments; currently unused but retained for
@@ -369,7 +369,7 @@ NULL
 #'   espn_wnba_transactions(season = 2025, limit = 10)
 #' }
 espn_wnba_transactions <- function(
-    season = most_recent_wnba_season(),
+    season = as.integer(format(Sys.Date(), "%Y")),
     limit  = 100,
     ...) {
   .args <- mget(setdiff(names(formals()), "..."))
