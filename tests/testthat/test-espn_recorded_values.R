@@ -124,7 +124,10 @@ test_that("awards carry their names", {
                                 "awards/237?lang=en&region=us"))
   expect_identical(c(x$name[1], x$description[1]), c(first$name, first$description))
   expect_false(anyNA(x$name))
-  expect_false(anyNA(suppressMessages(espn_wbb_player_awards(athlete_id = "5239592"))$name))
+  x <- suppressMessages(espn_wbb_player_awards(athlete_id = "4433404"))
+  expect_identical(x$name, c("1st Team AP All-American", "Lisa Leslie Award"))
+  # ESPN describes some awards only
+  expect_identical(x$description, c(NA, "Best center"))
 })
 
 test_that("the statistics log says which team each link is for", {
@@ -169,6 +172,10 @@ test_that("team leaders name every category and every player", {
   expect_equal(x$value[1], 26.86842, tolerance = 1e-6)
   # ranks restart with each category
   expect_true(all(tapply(x$rank, x$category, min) == 1L))
+  # ESPN lists players with enough games first: 8.6 points in 27 games is behind 1.4 in 39
+  points <- x[x$category == "pointsPerGame", ]
+  expect_identical(points$rank[points$athlete_id == "2590093"], 9L)
+  expect_identical(points$rank[points$athlete_id == "2529122"], 10L)
   expect_false(anyNA(x))
   x <- suppressMessages(espn_wbb_team_leaders(team_id = "2579", season = 2025))
   expect_identical(x$athlete_name[1], "Chloe Kitts")
@@ -196,6 +203,7 @@ test_that("espn_wnba_conferences() lists the two conferences", {
   x <- suppressMessages(espn_wnba_conferences())
   expect_identical(x$group_id, c(1L, 2L))
   expect_setequal(x$conference_name, c("Eastern Conference", "Western Conference"))
+  expect_identical(x$parent_group_id, c(3L, 3L))
   expect_false(anyNA(x$conference_short_name))
 })
 

@@ -44,6 +44,11 @@ full list of changes is in NEWS.md. The main additions:
   requested season instead of today's teams, and
   `espn_wbb_season_group_teams()` / `espn_wnba_season_group_teams()` read
   every page instead of stopping at 200 teams.
+* `espn_*_team_leaders()`, `espn_*_team_injuries()`, `espn_wnba_conferences()`
+  and `espn_wnba_transactions()` return the data asked for (by default the
+  current calendar year of transactions), `espn_wbb_franchises()` returns
+  every franchise instead of the first 200, and `espn_wnba_scoreboard()`
+  gives no error message for a date with no games.
 * Three stats.ncaa.org to ESPN crosswalk loaders
   (`load_wbb_ncaa_espn_team_crosswalk()`, `load_wbb_ncaa_espn_schools()`,
   `load_wbb_ncaa_espn_school_seasons()`), and the `load_ncaa_wbb_*()`

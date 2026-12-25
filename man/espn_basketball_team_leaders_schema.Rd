@@ -16,7 +16,7 @@ Columns shared verbatim across: espn_wbb_team_leaders, espn_wnba_team_leaders.
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
    athlete_name \tab character \tab Athlete display name (ESPN). \cr
    value \tab numeric \tab Value of the statistic. \cr
-   rank \tab integer \tab Rank on the team in the category. \cr
+   rank \tab integer \tab Place in ESPN's list for the category: players with enough games to qualify come first, so it does not always follow `value`. \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

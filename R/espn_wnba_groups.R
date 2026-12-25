@@ -12,8 +12,8 @@ NULL
 #' @return A `wehoop_data` tibble with one row per conference:
 #'
 #'    Columns as documented in the shared [espn_basketball_conferences_schema] table.
-#'    `conference_logo` and `parent_group_id` are always `NA`: ESPN gives
-#'    neither for the WNBA.
+#'    `conference_logo` is always `NA`: ESPN gives none for the WNBA.
+#'    `parent_group_id` is the group both conferences belong to (the league).
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names
