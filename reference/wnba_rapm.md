@@ -7,7 +7,7 @@
 ## Usage
 
 ``` r
-wnba_rapm(possessions, ...)
+wnba_rapm(possessions, alpha = NULL, ...)
 ```
 
 ## Arguments
@@ -19,6 +19,15 @@ wnba_rapm(possessions, ...)
   with columns `off_player_1` through `off_player_5`, `def_player_1`
   through `def_player_5` (integer WNBA Stats person IDs), and `points`
   (numeric, points scored on that possession).
+
+- alpha:
+
+  Ridge penalty to fit at, a single positive number. `NULL` (the
+  default) picks one for these possessions by cross-validation, so the
+  scale of the ratings changes from one set of possessions to the next.
+  sportsdataverse-py uses one fixed penalty for every season, about
+  `1930.7` for the WNBA: pass it to compare seasons, or to match its
+  ratings.
 
 - ...:
 
@@ -56,6 +65,10 @@ five defensive players, so the data do not pin down the absolute level
 of `o_rapm`, `d_rapm` or `rapm`; that level is a convention of the ridge
 fit. What the data identify are differences between players, to the
 extent the lineups separate them.
+
+sportsdataverse-py fits the same model with a different default penalty:
+this function chooses one by cross-validation, sportsdataverse-py uses a
+fixed one. At the same `alpha` the two return the same ratings.
 
 Results are **deterministic**: the cross-validation uses fixed,
 construction-based folds (not random), so repeated calls on the same

@@ -106,7 +106,7 @@ Other Model Dataset loader functions:
 # \donttest{
   try(load_wnba_team_power_index(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 45 × 26
+#> # A tibble: 60 × 26
 #>    as_of_date league season last_updated        team_id team_uid      
 #>    <date>     <chr>   <int> <dttm>                <int> <chr>         
 #>  1 2026-12-22 wnba     2026 2026-10-31 07:07:00       3 s:40~l:59~t:3 
@@ -119,7 +119,7 @@ Other Model Dataset loader functions:
 #>  8 2026-12-22 wnba     2026 2026-10-31 07:07:00      16 s:40~l:59~t:16
 #>  9 2026-12-22 wnba     2026 2026-10-31 07:07:00      17 s:40~l:59~t:17
 #> 10 2026-12-22 wnba     2026 2026-10-31 07:07:00      18 s:40~l:59~t:18
-#> # ℹ 35 more rows
+#> # ℹ 50 more rows
 #> # ℹ 20 more variables: team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_nickname <chr>, bpi <dbl>,
 #> #   bpirank <dbl>, bpioffense <dbl>, bpidefense <dbl>, numwins <dbl>,

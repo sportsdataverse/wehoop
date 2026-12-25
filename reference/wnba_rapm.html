@@ -123,7 +123,7 @@ Fit a Ridge-Regression RAPM Model from WNBA Possession Data"><meta property="og:
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">wnba_rapm</span><span class="op">(</span><span class="va">possessions</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">wnba_rapm</span><span class="op">(</span><span class="va">possessions</span>, alpha <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -136,6 +136,14 @@ Fit a Ridge-Regression RAPM Model from WNBA Possession Data"><meta property="og:
 <code>off_player_5</code>, <code>def_player_1</code> through <code>def_player_5</code>
 (integer WNBA Stats person IDs), and <code>points</code> (numeric, points scored
 on that possession).</p></dd>
+
+
+<dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
+<dd><p>Ridge penalty to fit at, a single positive number. <code>NULL</code> (the
+default) picks one for these possessions by cross-validation, so the scale
+of the ratings changes from one set of possessions to the next.
+sportsdataverse-py uses one fixed penalty for every season, about <code>1930.7</code>
+for the WNBA: pass it to compare seasons, or to match its ratings.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -159,6 +167,9 @@ defensive players, so the data do not pin down the absolute level of
 <code>o_rapm</code>, <code>d_rapm</code> or <code>rapm</code>; that level is a convention of the ridge
 fit. What the data identify are differences between players, to the
 extent the lineups separate them.</p>
+<p>sportsdataverse-py fits the same model with a different default penalty:
+this function chooses one by cross-validation, sportsdataverse-py uses a
+fixed one. At the same <code>alpha</code> the two return the same ratings.</p>
 <p>Results are <strong>deterministic</strong>: the cross-validation uses fixed,
 construction-based folds (not random), so repeated calls on the same
 possessions return identical output with no need to set a seed.</p>

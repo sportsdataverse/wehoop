@@ -64,7 +64,7 @@ Other WBB Crosswalk Functions:
   # Reads every team roster from ESPN and Fox, so it runs interactively only.
   try(wbb_player_crosswalk(season = 2025))
 #> ── WBB player crosswalk (ESPN / Fox) ─────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 04:43:49 UTC
+#> ℹ Data updated: 2026-12-25 07:00:27 UTC
 #> # A tibble: 5,241 × 17
 #>    season espn_team_id team_abbreviation player_name       espn_athlete_id
 #>     <int>        <int> <chr>             <chr>             <chr>          

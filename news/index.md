@@ -463,6 +463,12 @@
   with constant points uses a fixed-lambda fit, and possessions with
   missing or non-finite points are dropped.
 
+- [`wnba_rapm()`](https://wehoop.sportsdataverse.org/reference/wnba_rapm.md)
+  takes `alpha`, a ridge penalty to fit at instead of the one
+  cross-validation picks. At the same `alpha` it returns the same
+  ratings as sportsdataverse-py, whose default is one fixed penalty for
+  every WNBA season, about 1930.7.
+
 - [`wnba_live_pbp()`](https://wehoop.sportsdataverse.org/reference/wnba_live_pbp.md)
   and
   [`wnba_live_boxscore()`](https://wehoop.sportsdataverse.org/reference/wnba_live_boxscore.md)

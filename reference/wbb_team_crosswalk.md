@@ -108,7 +108,7 @@ Other WBB Crosswalk Functions:
   # fox = data.frame() skips the per-conference Fox calls; drop it to fill the Fox columns.
   try(wbb_team_crosswalk(season = 2025, fox = data.frame()))
 #> ── WBB team crosswalk (ESPN / Fox / Torvik) ──────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 04:44:34 UTC
+#> ℹ Data updated: 2026-12-25 07:00:53 UTC
 #> # A tibble: 362 × 18
 #>    season espn_team_id espn_abbreviation espn_display_name       espn_short_name
 #>     <int>        <int> <chr>             <chr>                   <chr>          

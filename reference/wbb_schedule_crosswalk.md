@@ -59,7 +59,7 @@ Other WBB Crosswalk Functions:
   # Reads a full season of ESPN and Torvik games, so it runs interactively only.
   try(wbb_schedule_crosswalk(season = 2025))
 #> ── WBB schedule crosswalk (ESPN / Torvik) ────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 04:44:33 UTC
+#> ℹ Data updated: 2026-12-25 07:00:53 UTC
 #> # A tibble: 6,420 × 13
 #>    season game_date  home_espn_team_id away_espn_team_id espn_game_id bart_muid 
 #>     <int> <date>                 <int>             <int> <chr>        <chr>     

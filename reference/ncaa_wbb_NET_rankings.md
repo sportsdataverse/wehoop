@@ -42,7 +42,7 @@ Saiem Gilani
 #>   package.  Please report the issue at
 #>   <https://github.com/sportsdataverse/wehoop/issues>.
 #> ── NCAA WBB NET Rankings Information from NCAA.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 04:42:08 UTC
+#> ℹ Data updated: 2026-12-25 06:22:23 UTC
 #> # A tibble: 363 × 13
 #>     rank school  record conference road  neutral home  non_div_i previous quad_1
 #>    <int> <chr>   <chr>  <chr>      <chr> <chr>   <chr> <chr>        <int> <chr> 
