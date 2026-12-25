@@ -29,20 +29,20 @@ Return a named list of data frames: CareerLeadersByTeam
       col_name \tab types \tab description \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       PTS \tab character \tab Points scored. \cr
-      PTS_PERSON_ID \tab character \tab  \cr
-      PTS_PLAYER \tab character \tab  \cr
+      PTS_PERSON_ID \tab character \tab Player id of the franchise's career leader in points. \cr
+      PTS_PLAYER \tab character \tab Name of the franchise's career leader in points. \cr
       AST \tab character \tab Assists. \cr
-      AST_PERSON_ID \tab character \tab  \cr
-      AST_PLAYER \tab character \tab  \cr
+      AST_PERSON_ID \tab character \tab Player id of the franchise's career leader in assists. \cr
+      AST_PLAYER \tab character \tab Name of the franchise's career leader in assists. \cr
       REB \tab character \tab Total rebounds. \cr
-      REB_PERSON_ID \tab character \tab  \cr
-      REB_PLAYER \tab character \tab  \cr
+      REB_PERSON_ID \tab character \tab Player id of the franchise's career leader in rebounds. \cr
+      REB_PLAYER \tab character \tab Name of the franchise's career leader in rebounds. \cr
       BLK \tab character \tab Blocks. \cr
-      BLK_PERSON_ID \tab character \tab  \cr
-      BLK_PLAYER \tab character \tab  \cr
+      BLK_PERSON_ID \tab character \tab Player id of the franchise's career leader in blocks. \cr
+      BLK_PLAYER \tab character \tab Name of the franchise's career leader in blocks. \cr
       STL \tab character \tab Steals. \cr
-      STL_PERSON_ID \tab character \tab  \cr
-      STL_PLAYER \tab character \tab  \cr
+      STL_PERSON_ID \tab character \tab Player id of the franchise's career leader in steals. \cr
+      STL_PLAYER \tab character \tab Name of the franchise's career leader in steals. \cr
       SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}

@@ -41,16 +41,16 @@ Columns as documented in the shared \link{wnba_boxscoresummaryv2_game_summary_sc
    PTS_QTR2 \tab character \tab Pts qtr2. \cr
    PTS_QTR3 \tab character \tab Pts qtr3. \cr
    PTS_QTR4 \tab character \tab Pts qtr4. \cr
-   PTS_OT1 \tab character \tab Pts ot1. \cr
-   PTS_OT2 \tab character \tab  \cr
-   PTS_OT3 \tab character \tab  \cr
-   PTS_OT4 \tab character \tab  \cr
-   PTS_OT5 \tab character \tab  \cr
-   PTS_OT6 \tab character \tab  \cr
-   PTS_OT7 \tab character \tab  \cr
-   PTS_OT8 \tab character \tab  \cr
-   PTS_OT9 \tab character \tab  \cr
-   PTS_OT10 \tab character \tab  \cr
+   PTS_OT1 \tab character \tab Points scored in overtime 1. \cr
+   PTS_OT2 \tab character \tab Points scored in overtime 2. \cr
+   PTS_OT3 \tab character \tab Points scored in overtime 3. \cr
+   PTS_OT4 \tab character \tab Points scored in overtime 4. \cr
+   PTS_OT5 \tab character \tab Points scored in overtime 5. \cr
+   PTS_OT6 \tab character \tab Points scored in overtime 6. \cr
+   PTS_OT7 \tab character \tab Points scored in overtime 7. \cr
+   PTS_OT8 \tab character \tab Points scored in overtime 8. \cr
+   PTS_OT9 \tab character \tab Points scored in overtime 9. \cr
+   PTS_OT10 \tab character \tab Points scored in overtime 10. \cr
    PTS \tab character \tab Points scored. \cr
    FG_PCT \tab character \tab Field goal percentage (0-1). \cr
    FT_PCT \tab character \tab Free throw percentage (0-1). \cr
@@ -80,7 +80,7 @@ Columns as documented in the shared \link{wnba_scoreboard_east_conf_standings_by
 \strong{Available}\tabular{lll}{
    col_name \tab types \tab description \cr
    GAME_ID \tab character \tab Unique game identifier. \cr
-   PT_AVAILABLE \tab character \tab  \cr
+   PT_AVAILABLE \tab character \tab 1 when player tracking data is available for the game, otherwise 0. \cr
 }
 }
 \description{

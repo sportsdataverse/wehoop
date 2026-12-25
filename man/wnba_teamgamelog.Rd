@@ -40,7 +40,7 @@ Return a named list of data frames: TeamGameLog
       Game_ID \tab character \tab Unique game identifier. \cr
       GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
       MATCHUP \tab character \tab Matchup. \cr
-      WL \tab character \tab  \cr
+      WL \tab character \tab Result of the game, "W" or "L". \cr
       W \tab character \tab Wins. \cr
       L \tab character \tab Losses. \cr
       W_PCT \tab character \tab Wins percentage (0-1 decimal). \cr

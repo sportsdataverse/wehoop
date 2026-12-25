@@ -15,7 +15,7 @@ Columns shared verbatim across: wnba_boxscoresummaryv2, wnba_scoreboard, wnba_sc
    GAME_DATE_EST \tab character \tab Game date est. \cr
    HOME_TEAM_WINS \tab character \tab Home team's team wins. \cr
    HOME_TEAM_LOSSES \tab character \tab Home team's team losses. \cr
-   SERIES_LEADER \tab character \tab  \cr
+   SERIES_LEADER \tab character \tab Team that leads the season series, or "Tied". \cr
 }
 }
 \keyword{internal}

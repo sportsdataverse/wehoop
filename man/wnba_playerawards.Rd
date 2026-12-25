@@ -23,15 +23,15 @@ Return a named list of data frames: PlayerAwards
       LAST_NAME \tab character \tab Player's last name. \cr
       TEAM \tab character \tab Team-side label or team identifier. \cr
       DESCRIPTION \tab character \tab Long-form description text. \cr
-      ALL_WNBA_TEAM_NUMBER \tab character \tab  \cr
+      ALL_NBA_TEAM_NUMBER \tab character \tab Team the player was named to (1 = first team, 2 = second team), for all-league style awards. \cr
       SEASON \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
       MONTH \tab character \tab Month number. \cr
       WEEK \tab character \tab Week number within the season. \cr
       CONFERENCE \tab character \tab Filter players or teams by conference. \cr
       TYPE \tab character \tab Record type / category. \cr
-      SUBTYPE1 \tab character \tab  \cr
-      SUBTYPE2 \tab character \tab  \cr
-      SUBTYPE3 \tab character \tab  \cr
+      SUBTYPE1 \tab character \tab First code or label the API gives for the kind of award; often blank. \cr
+      SUBTYPE2 \tab character \tab Second code or label for the kind of award; often blank. \cr
+      SUBTYPE3 \tab character \tab Third code or label for the kind of award; often blank. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

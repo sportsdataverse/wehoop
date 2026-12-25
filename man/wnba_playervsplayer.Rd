@@ -86,8 +86,8 @@ ShotDistanceOverall, VsPlayerInfo
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
-      GROUP_VALUE \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+      GROUP_VALUE \tab character \tab Name of the player the row covers. \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
       GP \tab character \tab Games played. \cr
@@ -111,12 +111,12 @@ ShotDistanceOverall, VsPlayerInfo
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-      WNBA_FANTASY_PTS \tab character \tab  \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -124,12 +124,12 @@ ShotDistanceOverall, VsPlayerInfo
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "Vs. Player". \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      VS_PLAYER_ID \tab character \tab  \cr
-      VS_PLAYER_NAME \tab character \tab  \cr
-      COURT_STATUS \tab character \tab  \cr
+      VS_PLAYER_ID \tab character \tab Id of the opposing player the split is measured against. \cr
+      VS_PLAYER_NAME \tab character \tab Name of the opposing player, last name first. \cr
+      COURT_STATUS \tab character \tab Whether the opposing player was on or off the court, "On" or "Off". \cr
       GP \tab character \tab Games played. \cr
       W \tab character \tab Wins. \cr
       L \tab character \tab Losses. \cr
@@ -151,19 +151,19 @@ ShotDistanceOverall, VsPlayerInfo
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-      WNBA_FANTASY_PTS \tab character \tab  \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
 \strong{ShotDistanceOverall}\tabular{lll}{
    col_name \tab types \tab description \cr
-   GROUP_SET \tab character \tab  \cr
-   GROUP_VALUE \tab character \tab  \cr
+   GROUP_SET \tab character \tab Name of the split, "Shot Distance (5ft)". \cr
+   GROUP_VALUE \tab character \tab Shot distance range, such as "Less Than 5 ft." or "5-9 ft.". \cr
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FGM \tab character \tab Field goals made. \cr
@@ -176,13 +176,13 @@ ShotDistanceOverall, VsPlayerInfo
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "Vs. Player". \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      VS_PLAYER_ID \tab character \tab  \cr
-      VS_PLAYER_NAME \tab character \tab  \cr
-      COURT_STATUS \tab character \tab  \cr
-      GROUP_VALUE \tab character \tab  \cr
+      VS_PLAYER_ID \tab character \tab Id of the opposing player the split is measured against. \cr
+      VS_PLAYER_NAME \tab character \tab Name of the opposing player, last name first. \cr
+      COURT_STATUS \tab character \tab Whether the opposing player was on or off the court, "On" or "Off". \cr
+      GROUP_VALUE \tab character \tab Shot distance range, such as "Less Than 5 ft." or "5-9 ft.". \cr
       FGM \tab character \tab Field goals made. \cr
       FGA \tab character \tab Field goal attempts. \cr
       FG_PCT \tab character \tab Field goal percentage (0-1). \cr
@@ -212,13 +212,13 @@ Same columns as the \strong{ShotDistanceOnCourt} table above.
       PERSON_ID \tab character \tab Unique player identifier (V3 endpoints). \cr
       FIRST_NAME \tab character \tab Player's first name. \cr
       LAST_NAME \tab character \tab Player's last name. \cr
-      DISPLAY_FIRST_LAST \tab character \tab  \cr
-      DISPLAY_LAST_COMMA_FIRST \tab character \tab  \cr
-      DISPLAY_FI_LAST \tab character \tab  \cr
-      BIRTHDATE \tab character \tab  \cr
+      DISPLAY_FIRST_LAST \tab character \tab Player name, such as "Alyssa Thomas". \cr
+      DISPLAY_LAST_COMMA_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
+      DISPLAY_FI_LAST \tab character \tab First initial and last name, such as "A. Thomas". \cr
+      BIRTHDATE \tab character \tab Date of birth. \cr
       SCHOOL \tab character \tab Player's school / college (when distinct from 'college'). \cr
       COUNTRY \tab character \tab Country (full name or code). \cr
-      LAST_AFFILIATION \tab character \tab  \cr
+      LAST_AFFILIATION \tab character \tab Last affiliation and country, such as "Maryland/USA". \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 

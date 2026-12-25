@@ -40,8 +40,8 @@ Returns a named list of data frames: HomePageLeaders, LeagueAverage, LeagueMax
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
       RANK \tab character \tab Whether to include statistical ranks in the returned table. \cr
-      PLAYERID \tab character \tab  \cr
-      PLAYER \tab character \tab  \cr
+      PLAYERID \tab character \tab Unique player identifier. \cr
+      PLAYER \tab character \tab Player name. \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
@@ -51,7 +51,7 @@ Returns a named list of data frames: HomePageLeaders, LeagueAverage, LeagueMax
       FT_PCT \tab character \tab Free throw percentage (0-1). \cr
       EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
       TS_PCT \tab character \tab True shooting percentage (0-1). \cr
-      PTS_PER48 \tab character \tab  \cr
+      PTS_PER48 \tab character \tab Points per 48 minutes. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -63,7 +63,7 @@ Returns a named list of data frames: HomePageLeaders, LeagueAverage, LeagueMax
    FT_PCT \tab numeric \tab Free throw percentage (0-1). \cr
    EFG_PCT \tab numeric \tab Effective field goal percentage (0-1). \cr
    TS_PCT \tab numeric \tab True shooting percentage (0-1). \cr
-   PTS_PER48 \tab numeric \tab  \cr
+   PTS_PER48 \tab numeric \tab Points per 48 minutes. \cr
 }
 
 

@@ -38,13 +38,13 @@ Return a named list of data frames: TeamStats
       WINS \tab character \tab Total wins. \cr
       LOSSES \tab character \tab Total losses. \cr
       WIN_PCT \tab character \tab Win percentage (0-1 decimal). \cr
-      CONF_RANK \tab character \tab  \cr
-      DIV_RANK \tab character \tab  \cr
-      PO_WINS \tab character \tab  \cr
-      PO_LOSSES \tab character \tab  \cr
-      CONF_COUNT \tab character \tab  \cr
-      DIV_COUNT \tab character \tab  \cr
-      NBA_FINALS_APPEARANCE \tab character \tab  \cr
+      CONF_RANK \tab character \tab Team's standing in its conference that season. \cr
+      DIV_RANK \tab character \tab Team's standing in its division that season. \cr
+      PO_WINS \tab character \tab Playoff wins. \cr
+      PO_LOSSES \tab character \tab Playoff losses. \cr
+      CONF_COUNT \tab character \tab Number of teams in the conference that season. \cr
+      DIV_COUNT \tab character \tab Number of teams in the division that season. \cr
+      NBA_FINALS_APPEARANCE \tab character \tab League finals result: "LEAGUE CHAMPION", "FINALS APPEARANCE" or "N/A". \cr
       FGM \tab character \tab Field goals made. \cr
       FGA \tab character \tab Field goal attempts. \cr
       FG_PCT \tab character \tab Field goal percentage (0-1). \cr
@@ -63,7 +63,7 @@ Return a named list of data frames: TeamStats
       TOV \tab character \tab Turnovers. \cr
       BLK \tab character \tab Blocks. \cr
       PTS \tab character \tab Points scored. \cr
-      PTS_RANK \tab character \tab  \cr
+      PTS_RANK \tab character \tab Team's league rank by points that season (1 = most). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

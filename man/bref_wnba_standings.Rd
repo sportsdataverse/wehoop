@@ -11,14 +11,14 @@ bref_wnba_standings(season = most_recent_wnba_season())
 \code{most_recent_wnba_season()}.}
 }
 \value{
-A \code{wehoop_data} tibble with one row per team:\tabular{ll}{
-   col_name \tab types \cr
-   team \tab character \cr
-   wins \tab numeric \cr
-   losses \tab numeric \cr
-   win_loss_pct \tab numeric \cr
-   conference \tab character \cr
-   season \tab integer \cr
+A \code{wehoop_data} tibble with one row per team:\tabular{lll}{
+   col_name \tab types \tab description \cr
+   team \tab character \tab Team name. \cr
+   wins \tab numeric \tab Regular-season wins. \cr
+   losses \tab numeric \tab Regular-season losses. \cr
+   win_loss_pct \tab numeric \tab Winning percentage (0-1). \cr
+   conference \tab character \tab Conference, \code{"Eastern"} or \code{"Western"}. \cr
+   season \tab integer \tab Season asked for. \cr
 }
 }
 \description{

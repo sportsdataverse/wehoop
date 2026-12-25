@@ -45,8 +45,8 @@ Return a named list of data frames: DaysRestModified, LastNGames, Location, Oppo
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
-      GROUP_VALUE \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+      GROUP_VALUE \tab character \tab Season the row covers, such as "2023". \cr
       GP \tab character \tab Games played. \cr
       W \tab character \tab Wins. \cr
       L \tab character \tab Losses. \cr
@@ -68,15 +68,15 @@ Return a named list of data frames: DaysRestModified, LastNGames, Location, Oppo
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-      DD2 \tab character \tab  \cr
-      TD3 \tab character \tab  \cr
-      FAN_DUEL_PTS \tab character \tab  \cr
-      WNBA_FANTASY_PTS \tab character \tab  \cr
+      DD2 \tab character \tab Number of double-doubles. \cr
+      TD3 \tab character \tab Number of triple-doubles. \cr
+      FAN_DUEL_PTS \tab character \tab FanDuel fantasy points. \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -92,8 +92,8 @@ Same columns as the \strong{Overall} table above.
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
-      GROUP_VALUE \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "Days Rest". \cr
+      GROUP_VALUE \tab character \tab Days of rest before the game, such as "0 Days Rest". \cr
       SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
       GP \tab character \tab Games played. \cr
       W \tab character \tab Wins. \cr
@@ -116,15 +116,15 @@ Same columns as the \strong{Overall} table above.
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-      DD2 \tab character \tab  \cr
-      TD3 \tab character \tab  \cr
-      FAN_DUEL_PTS \tab character \tab  \cr
-      WNBA_FANTASY_PTS \tab character \tab  \cr
+      DD2 \tab character \tab Number of double-doubles. \cr
+      TD3 \tab character \tab Number of triple-doubles. \cr
+      FAN_DUEL_PTS \tab character \tab FanDuel fantasy points. \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -132,8 +132,8 @@ Same columns as the \strong{Overall} table above.
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      GROUP_SET \tab character \tab  \cr
-      GROUP_VALUE \tab character \tab  \cr
+      GROUP_SET \tab character \tab Name of the split, "vs. Opponent". \cr
+      GROUP_VALUE \tab character \tab Opponent the row covers, such as "Atlanta Dream". \cr
       GP \tab character \tab Games played. \cr
       W \tab character \tab Wins. \cr
       L \tab character \tab Losses. \cr
@@ -155,15 +155,15 @@ Same columns as the \strong{Overall} table above.
       TOV \tab character \tab Turnovers. \cr
       STL \tab character \tab Steals. \cr
       BLK \tab character \tab Blocks. \cr
-      BLKA \tab character \tab  \cr
+      BLKA \tab character \tab Shots by the player that opponents blocked. \cr
       PF \tab character \tab Personal fouls. \cr
-      PFD \tab character \tab  \cr
+      PFD \tab character \tab Personal fouls drawn. \cr
       PTS \tab character \tab Points scored. \cr
       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-      DD2 \tab character \tab  \cr
-      TD3 \tab character \tab  \cr
-      FAN_DUEL_PTS \tab character \tab  \cr
-      NBA_FANTASY_PTS \tab character \tab  \cr
+      DD2 \tab character \tab Number of double-doubles. \cr
+      TD3 \tab character \tab Number of triple-doubles. \cr
+      FAN_DUEL_PTS \tab character \tab FanDuel fantasy points. \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

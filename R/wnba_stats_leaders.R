@@ -18,211 +18,211 @@ NULL
 #'    **GPLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |GP             |character |Games played.             |
-#'    |GP_RANK        |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |GP             |character |Games played.                                    |
+#'    |GP_RANK        |character |All-time rank by games played (1 = highest).     |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **PTSLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |PTS            |character |Points scored.            |
-#'    |PTS_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |PTS            |character |Points scored.                                   |
+#'    |PTS_RANK       |character |All-time rank by points (1 = highest).           |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **ASTLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |AST            |character |Assists.                  |
-#'    |AST_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |AST            |character |Assists.                                         |
+#'    |AST_RANK       |character |All-time rank by assists (1 = highest).          |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **STLLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |STL            |character |Steals.                   |
-#'    |STL_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |STL            |character |Steals.                                          |
+#'    |STL_RANK       |character |All-time rank by steals (1 = highest).           |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **OREBLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |OREB           |character |Offensive rebounds.       |
-#'    |OREB_RANK      |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                        |
+#'    |:--------------|:---------|:--------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                          |
+#'    |PLAYER_NAME    |character |Player name.                                       |
+#'    |OREB           |character |Offensive rebounds.                                |
+#'    |OREB_RANK      |character |All-time rank by offensive rebounds (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.   |
 #'    
 #'    **DREBLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |DREB           |character |Defensive rebounds.       |
-#'    |DREB_RANK      |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                        |
+#'    |:--------------|:---------|:--------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                          |
+#'    |PLAYER_NAME    |character |Player name.                                       |
+#'    |DREB           |character |Defensive rebounds.                                |
+#'    |DREB_RANK      |character |All-time rank by defensive rebounds (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.   |
 #'    
 #'    **REBLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |REB            |character |Total rebounds.           |
-#'    |REB_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |REB            |character |Total rebounds.                                  |
+#'    |REB_RANK       |character |All-time rank by total rebounds (1 = highest).   |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **BLKLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |BLK            |character |Blocks.                   |
-#'    |BLK_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |BLK            |character |Blocks.                                          |
+#'    |BLK_RANK       |character |All-time rank by blocks (1 = highest).           |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **FGMLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |FGM            |character |Field goals made.         |
-#'    |FGM_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |FGM            |character |Field goals made.                                |
+#'    |FGM_RANK       |character |All-time rank by field goals made (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **FGALeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |FGA            |character |Field goal attempts.      |
-#'    |FGA_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                         |
+#'    |:--------------|:---------|:---------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                           |
+#'    |PLAYER_NAME    |character |Player name.                                        |
+#'    |FGA            |character |Field goal attempts.                                |
+#'    |FGA_RANK       |character |All-time rank by field goal attempts (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.    |
 #'    
 #'    **FG_PCTLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description                  |
-#'    |:--------------|:---------|:----------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier.    |
-#'    |PLAYER_NAME    |character |Player name.                 |
-#'    |FG_PCT         |character |Field goal percentage (0-1). |
-#'    |FG_PCT_RANK    |character |                             |
-#'    |IS_ACTIVE_FLAG |character |                             |
+#'    |col_name       |types     |description                                           |
+#'    |:--------------|:---------|:-----------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                             |
+#'    |PLAYER_NAME    |character |Player name.                                          |
+#'    |FG_PCT         |character |Field goal percentage (0-1).                          |
+#'    |FG_PCT_RANK    |character |All-time rank by field goal percentage (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.      |
 #'    
 #'    **TOVLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |TOV            |character |Turnovers.                |
-#'    |TOV_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |TOV            |character |Turnovers.                                       |
+#'    |TOV_RANK       |character |All-time rank by turnovers (1 = highest).        |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **FG3MLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description                   |
-#'    |:--------------|:---------|:-----------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier.     |
-#'    |PLAYER_NAME    |character |Player name.                  |
-#'    |FG3M           |character |Three-point field goals made. |
-#'    |FG3M_RANK      |character |                              |
-#'    |IS_ACTIVE_FLAG |character |                              |
+#'    |col_name       |types     |description                                                  |
+#'    |:--------------|:---------|:------------------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                                    |
+#'    |PLAYER_NAME    |character |Player name.                                                 |
+#'    |FG3M           |character |Three-point field goals made.                                |
+#'    |FG3M_RANK      |character |All-time rank by three-point field goals made (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.             |
 #'    
 #'    **FG3ALeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description                      |
-#'    |:--------------|:---------|:--------------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier.        |
-#'    |PLAYER_NAME    |character |Player name.                     |
-#'    |FG3A           |character |Three-point field goal attempts. |
-#'    |FG3A_RANK      |character |                                 |
-#'    |IS_ACTIVE_FLAG |character |                                 |
+#'    |col_name       |types     |description                                                     |
+#'    |:--------------|:---------|:---------------------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                                       |
+#'    |PLAYER_NAME    |character |Player name.                                                    |
+#'    |FG3A           |character |Three-point field goal attempts.                                |
+#'    |FG3A_RANK      |character |All-time rank by three-point field goal attempts (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.                |
 #'    
 #'    **FG3_PCTLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description                              |
-#'    |:--------------|:---------|:----------------------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier.                |
-#'    |PLAYER_NAME    |character |Player name.                             |
-#'    |FG3_PCT        |character |Three-point field goal percentage (0-1). |
-#'    |FG3_PCT_RANK   |character |                                         |
-#'    |IS_ACTIVE_FLAG |character |                                         |
+#'    |col_name       |types     |description                                            |
+#'    |:--------------|:---------|:------------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                              |
+#'    |PLAYER_NAME    |character |Player name.                                           |
+#'    |FG3_PCT        |character |Three-point field goal percentage (0-1).               |
+#'    |FG3_PCT_RANK   |character |All-time rank by three-point percentage (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.       |
 #'    
 #'    **PFLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |PF             |character |Personal fouls.           |
-#'    |PF_RANK        |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                              |
+#'    |:--------------|:---------|:--------------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                                |
+#'    |PLAYER_NAME    |character |Player name.                                             |
+#'    |PF             |character |Personal fouls.                                          |
+#'    |PF_RANK        |character |All-time rank by personal fouls committed (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.         |
 #'    
 #'    **FTMLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |FTM            |character |Free throws made.         |
-#'    |FTM_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                      |
+#'    |:--------------|:---------|:------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                        |
+#'    |PLAYER_NAME    |character |Player name.                                     |
+#'    |FTM            |character |Free throws made.                                |
+#'    |FTM_RANK       |character |All-time rank by free throws made (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one. |
 #'    
 #'    **FTALeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description               |
-#'    |:--------------|:---------|:-------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier. |
-#'    |PLAYER_NAME    |character |Player name.              |
-#'    |FTA            |character |Free throw attempts.      |
-#'    |FTA_RANK       |character |                          |
-#'    |IS_ACTIVE_FLAG |character |                          |
+#'    |col_name       |types     |description                                         |
+#'    |:--------------|:---------|:---------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                           |
+#'    |PLAYER_NAME    |character |Player name.                                        |
+#'    |FTA            |character |Free throw attempts.                                |
+#'    |FTA_RANK       |character |All-time rank by free throw attempts (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.    |
 #'    
 #'    **FT_PCTLeaders** 
 #'    
 #'    
-#'    |col_name       |types     |description                  |
-#'    |:--------------|:---------|:----------------------------|
-#'    |PLAYER_ID      |character |Unique player identifier.    |
-#'    |PLAYER_NAME    |character |Player name.                 |
-#'    |FT_PCT         |character |Free throw percentage (0-1). |
-#'    |FT_PCT_RANK    |character |                             |
-#'    |IS_ACTIVE_FLAG |character |                             |
+#'    |col_name       |types     |description                                           |
+#'    |:--------------|:---------|:-----------------------------------------------------|
+#'    |PLAYER_ID      |character |Unique player identifier.                             |
+#'    |PLAYER_NAME    |character |Player name.                                          |
+#'    |FT_PCT         |character |Free throw percentage (0-1).                          |
+#'    |FT_PCT_RANK    |character |All-time rank by free throw percentage (1 = highest). |
+#'    |IS_ACTIVE_FLAG |character |"Y" for an active player, "N" for a retired one.      |
 #'   
 #' @importFrom jsonlite fromJSON toJSON
 #' @importFrom dplyr filter select rename bind_cols bind_rows as_tibble
@@ -299,12 +299,12 @@ NULL
 #'       col_name \tab types \tab description \cr
 #'       RANK \tab character \tab Whether to include statistical ranks in the returned table. \cr
 #'       PLAYER_ID \tab character \tab Unique player identifier. \cr
-#'       PLAYER \tab character \tab  \cr
+#'       PLAYER \tab character \tab Player name. \cr
 #'       TEAM_ID \tab character \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
 #'       JERSEY_NUM \tab character \tab Jersey number worn by the player. \cr
-#'       PLAYER_POSITION \tab character \tab  \cr
+#'       PLAYER_POSITION \tab character \tab Player position, such as "G", "F" or "F-G". \cr
 #'       AST \tab character \tab Assists. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
@@ -455,8 +455,8 @@ NULL
 #'    \if{html}{\tabular{lll}{
 #'       col_name \tab types \tab description \cr
 #'       RANK \tab character \tab Whether to include statistical ranks in the returned table. \cr
-#'       PLAYERID \tab character \tab  \cr
-#'       PLAYER \tab character \tab  \cr
+#'       PLAYERID \tab character \tab Unique player identifier. \cr
+#'       PLAYER \tab character \tab Player name. \cr
 #'       TEAM_ID \tab character \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
@@ -466,7 +466,7 @@ NULL
 #'       FT_PCT \tab character \tab Free throw percentage (0-1). \cr
 #'       EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
 #'       TS_PCT \tab character \tab True shooting percentage (0-1). \cr
-#'       PTS_PER48 \tab character \tab  \cr
+#'       PTS_PER48 \tab character \tab Points per 48 minutes. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'    
@@ -481,7 +481,7 @@ NULL
 #'    |FT_PCT    |numeric |Free throw percentage (0-1).             |
 #'    |EFG_PCT   |numeric |Effective field goal percentage (0-1).   |
 #'    |TS_PCT    |numeric |True shooting percentage (0-1).          |
-#'    |PTS_PER48 |numeric |                                         |
+#'    |PTS_PER48 |numeric |Points per 48 minutes.                   |
 #'    
 #'    **LeagueMax** 
 #'    
@@ -961,7 +961,7 @@ NULL
 #'       PLAYER_NAME \tab character \tab Player name. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-#'       FANTASY_POINTS \tab numeric \tab  \cr
+#'       FANTASY_POINTS \tab numeric \tab Fantasy points. \cr
 #'       FIRST_NAME \tab character \tab Player's first name. \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       LAST_NAME \tab character \tab Player's last name. \cr
@@ -984,7 +984,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1007,7 +1007,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1030,7 +1030,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1053,8 +1053,8 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
-#'       TD3 \tab integer \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
+#'       TD3 \tab integer \tab Number of triple-doubles. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'    
@@ -1072,10 +1072,10 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
-#'       TD3 \tab integer \tab  \cr
+#'       TD3 \tab integer \tab Number of triple-doubles. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'    
@@ -1093,7 +1093,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1117,7 +1117,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1141,7 +1141,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1165,7 +1165,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1189,7 +1189,7 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
@@ -1213,12 +1213,12 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-#'       PCT_PTS_3PT \tab numeric \tab  \cr
+#'       PCT_PTS_3PT \tab numeric \tab Share of the player's points scored on three-pointers. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'    
@@ -1236,12 +1236,12 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-#'       PCT_PTS_2PT \tab numeric \tab  \cr
+#'       PCT_PTS_2PT \tab numeric \tab Share of the player's points scored on two-pointers. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'    
@@ -1259,12 +1259,12 @@ NULL
 #'       seasontype \tab character \tab Season type ('Regular Season', 'Playoffs', 'Pre Season', 'All Star'). \cr
 #'       PLAYER_ID \tab integer \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
-#'       PLAYER_NAME_LAST_FIRST \tab character \tab  \cr
+#'       PLAYER_NAME_LAST_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
 #'       TEAM_ID \tab integer \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-#'       PCT_PTS_2PT_MR \tab numeric \tab  \cr
+#'       PCT_PTS_2PT_MR \tab numeric \tab Share of the player's points scored on mid-range two-pointers. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'
@@ -1518,7 +1518,7 @@ NULL
 #'       col_name \tab types \tab description \cr
 #'       PLAYER_ID \tab character \tab Unique player identifier. \cr
 #'       RANK \tab character \tab Whether to include statistical ranks in the returned table. \cr
-#'       PLAYER \tab character \tab  \cr
+#'       PLAYER \tab character \tab Player name. \cr
 #'       TEAM_ID \tab character \tab Unique team identifier. \cr
 #'       TEAM \tab character \tab Team-side label or team identifier. \cr
 #'       GP \tab character \tab Games played. \cr
@@ -1541,9 +1541,9 @@ NULL
 #'       TOV \tab character \tab Turnovers. \cr
 #'       PF \tab character \tab Personal fouls. \cr
 #'       PTS \tab character \tab Points scored. \cr
-#'       EFF \tab character \tab  \cr
-#'       AST_TOV \tab character \tab  \cr
-#'       STL_TOV \tab character \tab  \cr
+#'       EFF \tab character \tab Efficiency, the box-score sum of positive stats minus missed shots and turnovers. \cr
+#'       AST_TOV \tab character \tab Assists per turnover. \cr
+#'       STL_TOV \tab character \tab Steals per turnover. \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'

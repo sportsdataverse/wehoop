@@ -24,36 +24,36 @@ AvailableSeasons
       PERSON_ID \tab character \tab Unique player identifier (V3 endpoints). \cr
       FIRST_NAME \tab character \tab Player's first name. \cr
       LAST_NAME \tab character \tab Player's last name. \cr
-      DISPLAY_FIRST_LAST \tab character \tab  \cr
-      DISPLAY_LAST_COMMA_FIRST \tab character \tab  \cr
-      DISPLAY_FI_LAST \tab character \tab  \cr
+      DISPLAY_FIRST_LAST \tab character \tab Player name, such as "Alyssa Thomas". \cr
+      DISPLAY_LAST_COMMA_FIRST \tab character \tab Player name, last name first, such as "Thomas, Alyssa". \cr
+      DISPLAY_FI_LAST \tab character \tab First initial and last name, such as "A. Thomas". \cr
       PLAYER_SLUG \tab character \tab URL-safe player identifier. \cr
-      BIRTHDATE \tab character \tab  \cr
+      BIRTHDATE \tab character \tab Date of birth. \cr
       SCHOOL \tab character \tab Player's school / college (when distinct from 'college'). \cr
       COUNTRY \tab character \tab Country (full name or code). \cr
-      LAST_AFFILIATION \tab character \tab  \cr
+      LAST_AFFILIATION \tab character \tab Last affiliation and country, such as "Maryland/USA". \cr
       HEIGHT \tab character \tab Player height (string e.g. '6-2' or inches). \cr
       WEIGHT \tab character \tab Player weight in pounds. \cr
-      SEASON_EXP \tab character \tab  \cr
+      SEASON_EXP \tab character \tab Seasons of experience. \cr
       JERSEY \tab character \tab Jersey number worn by the player. \cr
       POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
-      ROSTERSTATUS \tab character \tab  \cr
-      GAMES_PLAYED_CURRENT_SEASON_FLAG \tab character \tab  \cr
+      ROSTERSTATUS \tab character \tab Roster status, such as "Active". \cr
+      GAMES_PLAYED_CURRENT_SEASON_FLAG \tab character \tab "Y" when the player has appeared in a game this season, otherwise "N". \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-      TEAM_CODE \tab character \tab  \cr
+      TEAM_CODE \tab character \tab Team code the site uses, such as "lynx". \cr
       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-      PLAYERCODE \tab character \tab  \cr
-      FROM_YEAR \tab character \tab  \cr
-      TO_YEAR \tab character \tab  \cr
-      DLEAGUE_FLAG \tab character \tab  \cr
-      NBA_FLAG \tab character \tab  \cr
-      GAMES_PLAYED_FLAG \tab character \tab  \cr
+      PLAYERCODE \tab character \tab Player code the site uses, such as "farhiya_abdi". \cr
+      FROM_YEAR \tab character \tab First season the player appeared in. \cr
+      TO_YEAR \tab character \tab Most recent season the player appeared in. \cr
+      DLEAGUE_FLAG \tab character \tab "Y" when the player has played in the G League, otherwise "N". \cr
+      NBA_FLAG \tab character \tab "Y" when the player has played in the NBA, otherwise "N". \cr
+      GAMES_PLAYED_FLAG \tab character \tab "Y" when the player has appeared in a game, otherwise "N". \cr
       DRAFT_YEAR \tab character \tab Draft year (4-digit). \cr
       DRAFT_ROUND \tab character \tab Round of the draft selection. \cr
-      DRAFT_NUMBER \tab character \tab  \cr
-      GREATEST_75_FLAG \tab character \tab  \cr
+      DRAFT_NUMBER \tab character \tab Overall pick at which the player was drafted, or "Undrafted". \cr
+      GREATEST_75_FLAG \tab character \tab "Y" for a member of the NBA 75th Anniversary Team, otherwise "N". \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -61,11 +61,11 @@ AvailableSeasons
    col_name \tab types \tab description \cr
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
-   TimeFrame \tab character \tab  \cr
+   TimeFrame \tab character \tab Season the headline stats cover, such as "2026". \cr
    PTS \tab character \tab Points scored. \cr
    AST \tab character \tab Assists. \cr
    REB \tab character \tab Total rebounds. \cr
-   ALL_STAR_APPEARANCES \tab character \tab  \cr
+   ALL_STAR_APPEARANCES \tab character \tab Number of All-Star Game appearances. \cr
 }
 
 

@@ -79,7 +79,7 @@ Return a named list of data frames: LeagueAverages, Shot_Chart_Detail
 
 \strong{Shot_Chart_Detail}\tabular{lll}{
    col_name \tab types \tab description \cr
-   GRID_TYPE \tab character \tab  \cr
+   GRID_TYPE \tab character \tab Kind of row, as the API labels it. \cr
    GAME_ID \tab character \tab Unique game identifier. \cr
    GAME_EVENT_ID \tab character \tab Unique identifier for game event. \cr
    PLAYER_ID \tab character \tab Unique player identifier. \cr
@@ -101,8 +101,8 @@ Return a named list of data frames: LeagueAverages, Shot_Chart_Detail
    SHOT_ATTEMPTED_FLAG \tab character \tab 1 if a shot was attempted on this event. \cr
    SHOT_MADE_FLAG \tab character \tab 1 if the shot was made; 0 if missed. \cr
    GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
-   HTM \tab character \tab  \cr
-   VTM \tab character \tab  \cr
+   HTM \tab character \tab Abbreviation of the home team. \cr
+   VTM \tab character \tab Abbreviation of the visiting team. \cr
 }
 
 

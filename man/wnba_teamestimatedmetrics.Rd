@@ -34,29 +34,29 @@ Return a named list of data frames: TeamEstimatedMetrics
       L \tab character \tab Losses. \cr
       W_PCT \tab character \tab Wins percentage (0-1 decimal). \cr
       MIN \tab character \tab Minutes played. \cr
-      E_OFF_RATING \tab character \tab  \cr
-      E_DEF_RATING \tab character \tab  \cr
-      E_NET_RATING \tab character \tab  \cr
-      E_PACE \tab character \tab  \cr
-      E_AST_RATIO \tab character \tab  \cr
-      E_OREB_PCT \tab character \tab  \cr
-      E_DREB_PCT \tab character \tab  \cr
-      E_REB_PCT \tab character \tab  \cr
-      E_TM_TOV_PCT \tab character \tab  \cr
-      GP_RANK \tab character \tab  \cr
-      W_RANK \tab character \tab  \cr
-      L_RANK \tab character \tab  \cr
-      W_PCT_RANK \tab character \tab  \cr
-      MIN_RANK \tab character \tab  \cr
-      E_OFF_RATING_RANK \tab character \tab  \cr
-      E_DEF_RATING_RANK \tab character \tab  \cr
-      E_NET_RATING_RANK \tab character \tab  \cr
-      E_AST_RATIO_RANK \tab character \tab  \cr
-      E_OREB_PCT_RANK \tab character \tab  \cr
-      E_DREB_PCT_RANK \tab character \tab  \cr
-      E_REB_PCT_RANK \tab character \tab  \cr
-      E_TM_TOV_PCT_RANK \tab character \tab  \cr
-      E_PACE_RANK \tab character \tab  \cr
+      E_OFF_RATING \tab character \tab Estimated offensive rating: points scored per 100 possessions. \cr
+      E_DEF_RATING \tab character \tab Estimated defensive rating: points allowed per 100 possessions. \cr
+      E_NET_RATING \tab character \tab Estimated net rating: offensive rating minus defensive rating. \cr
+      E_PACE \tab character \tab Estimated pace: possessions per game. \cr
+      E_AST_RATIO \tab character \tab Estimated assists per 100 possessions used. \cr
+      E_OREB_PCT \tab character \tab Estimated share of available offensive rebounds grabbed (0-1). \cr
+      E_DREB_PCT \tab character \tab Estimated share of available defensive rebounds grabbed (0-1). \cr
+      E_REB_PCT \tab character \tab Estimated share of available rebounds grabbed (0-1). \cr
+      E_TM_TOV_PCT \tab character \tab Estimated turnovers as a share of possessions (0-1). \cr
+      GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+      W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+      L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+      W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+      MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+      E_OFF_RATING_RANK \tab character \tab Rank by estimated offensive rating among the rows of this table (1 = highest). \cr
+      E_DEF_RATING_RANK \tab character \tab Rank by estimated defensive rating among the rows of this table (1 = lowest). \cr
+      E_NET_RATING_RANK \tab character \tab Rank by estimated net rating among the rows of this table (1 = highest). \cr
+      E_AST_RATIO_RANK \tab character \tab Rank by estimated assist ratio among the rows of this table (1 = highest). \cr
+      E_OREB_PCT_RANK \tab character \tab Rank by estimated offensive rebound percentage among the rows of this table (1 = highest). \cr
+      E_DREB_PCT_RANK \tab character \tab Rank by estimated defensive rebound percentage among the rows of this table (1 = highest). \cr
+      E_REB_PCT_RANK \tab character \tab Rank by estimated rebound percentage among the rows of this table (1 = highest). \cr
+      E_TM_TOV_PCT_RANK \tab character \tab Rank by estimated turnover percentage among the rows of this table (1 = lowest). \cr
+      E_PACE_RANK \tab character \tab Rank by estimated pace among the rows of this table (1 = highest). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

@@ -202,21 +202,21 @@ Returns a named list of data frames: HustleStatsPlayer
       DEFLECTIONS \tab character \tab Defensive deflections. \cr
       CHARGES_DRAWN \tab character \tab Charges drawn. \cr
       SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-      SCREEN_AST_PTS \tab character \tab  \cr
-      OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-      DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+      SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+      OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+      DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
       LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-      PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab  \cr
-      PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab  \cr
-      OFF_BOXOUTS \tab character \tab  \cr
-      DEF_BOXOUTS \tab character \tab  \cr
-      BOX_OUT_PLAYER_TEAM_REBS \tab character \tab  \cr
-      BOX_OUT_PLAYER_REBS \tab character \tab  \cr
+      PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab Share of loose balls recovered that came on offense (0-1). \cr
+      PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab Share of loose balls recovered that came on defense (0-1). \cr
+      OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+      DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
+      BOX_OUT_PLAYER_TEAM_REBS \tab character \tab Box-outs by the player that ended in a rebound for the team. \cr
+      BOX_OUT_PLAYER_REBS \tab character \tab Box-outs by the player that ended in a rebound for the player boxing out. \cr
       BOX_OUTS \tab character \tab Box-outs executed. \cr
-      PCT_BOX_OUTS_OFF \tab character \tab  \cr
-      PCT_BOX_OUTS_DEF \tab character \tab  \cr
-      PCT_BOX_OUTS_TEAM_REB \tab character \tab  \cr
-      PCT_BOX_OUTS_REB \tab character \tab  \cr
+      PCT_BOX_OUTS_OFF \tab character \tab Share of box-outs that came on offense (0-1). \cr
+      PCT_BOX_OUTS_DEF \tab character \tab Share of box-outs that came on defense (0-1). \cr
+      PCT_BOX_OUTS_TEAM_REB \tab character \tab Share of box-outs that ended in a rebound for the team (0-1). \cr
+      PCT_BOX_OUTS_REB \tab character \tab Share of box-outs that ended in a rebound for the player (0-1). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -310,17 +310,17 @@ Returns a named list of data frames: HustleStatsTeam
       DEFLECTIONS \tab character \tab Defensive deflections. \cr
       CHARGES_DRAWN \tab character \tab Charges drawn. \cr
       SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-      SCREEN_AST_PTS \tab character \tab  \cr
-      OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-      DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+      SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+      OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+      DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
       LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-      PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab  \cr
-      PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab  \cr
-      OFF_BOXOUTS \tab character \tab  \cr
-      DEF_BOXOUTS \tab character \tab  \cr
+      PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab Share of loose balls recovered that came on offense (0-1). \cr
+      PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab Share of loose balls recovered that came on defense (0-1). \cr
+      OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+      DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
       BOX_OUTS \tab character \tab Box-outs executed. \cr
-      PCT_BOX_OUTS_OFF \tab character \tab  \cr
-      PCT_BOX_OUTS_DEF \tab character \tab  \cr
+      PCT_BOX_OUTS_OFF \tab character \tab Share of box-outs that came on offense (0-1). \cr
+      PCT_BOX_OUTS_DEF \tab character \tab Share of box-outs that came on defense (0-1). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 

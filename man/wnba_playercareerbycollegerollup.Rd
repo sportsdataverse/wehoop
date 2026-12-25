@@ -33,7 +33,7 @@ Return a named list of data frames: East, Midwest, South, West
       REGION \tab character \tab Region label. \cr
       SEED \tab character \tab Tournament seed. \cr
       COLLEGE \tab character \tab College or school attended. \cr
-      PLAYERS \tab character \tab  \cr
+      PLAYERS \tab character \tab Number of players from the college. \cr
       GP \tab character \tab Games played. \cr
       MIN \tab character \tab Minutes played. \cr
       FGM \tab character \tab Field goals made. \cr

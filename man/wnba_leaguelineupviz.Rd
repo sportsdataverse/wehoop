@@ -110,19 +110,19 @@ Returns a named list of data frames: LeagueLineupViz
       PACE \tab character \tab Possessions per 48 minutes. \cr
       TS_PCT \tab character \tab True shooting percentage (0-1). \cr
       FTA_RATE \tab character \tab Free throw attempt rate (FTA / FGA). \cr
-      TM_AST_PCT \tab character \tab  \cr
-      PCT_FGA_2PT \tab character \tab  \cr
-      PCT_FGA_3PT \tab character \tab  \cr
-      PCT_PTS_2PT_MR \tab character \tab  \cr
-      PCT_PTS_FB \tab character \tab  \cr
-      PCT_PTS_FT \tab character \tab  \cr
-      PCT_PTS_PAINT \tab character \tab  \cr
-      PCT_AST_FGM \tab character \tab  \cr
-      PCT_UAST_FGM \tab character \tab  \cr
-      OPP_FG3_PCT \tab character \tab  \cr
-      OPP_EFG_PCT \tab character \tab  \cr
-      OPP_FTA_RATE \tab character \tab  \cr
-      OPP_TOV_PCT \tab character \tab  \cr
+      TM_AST_PCT \tab character \tab Share of the lineup's made field goals that were assisted (0-1). \cr
+      PCT_FGA_2PT \tab character \tab Share of field goal attempts that were two-pointers (0-1). \cr
+      PCT_FGA_3PT \tab character \tab Share of field goal attempts that were three-pointers (0-1). \cr
+      PCT_PTS_2PT_MR \tab character \tab Share of points scored on mid-range two-pointers (0-1). \cr
+      PCT_PTS_FB \tab character \tab Share of points scored on fast breaks (0-1). \cr
+      PCT_PTS_FT \tab character \tab Share of points scored on free throws (0-1). \cr
+      PCT_PTS_PAINT \tab character \tab Share of points scored in the paint (0-1). \cr
+      PCT_AST_FGM \tab character \tab Share of made field goals that were assisted (0-1). \cr
+      PCT_UAST_FGM \tab character \tab Share of made field goals that were unassisted (0-1). \cr
+      OPP_FG3_PCT \tab character \tab Opponents' three-point percentage (0-1). \cr
+      OPP_EFG_PCT \tab character \tab Opponents' effective field goal percentage (0-1). \cr
+      OPP_FTA_RATE \tab character \tab Opponents' free throw attempts per field goal attempt. \cr
+      OPP_TOV_PCT \tab character \tab Opponents' turnovers as a share of their possessions (0-1). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

@@ -34,8 +34,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    GP \tab character \tab Games played. \cr
-   GP_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   GP_RANK \tab character \tab All-time rank by games played (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -44,8 +44,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    PTS \tab character \tab Points scored. \cr
-   PTS_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   PTS_RANK \tab character \tab All-time rank by points (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -54,8 +54,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    AST \tab character \tab Assists. \cr
-   AST_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   AST_RANK \tab character \tab All-time rank by assists (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -64,8 +64,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    STL \tab character \tab Steals. \cr
-   STL_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   STL_RANK \tab character \tab All-time rank by steals (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -74,8 +74,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    OREB \tab character \tab Offensive rebounds. \cr
-   OREB_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   OREB_RANK \tab character \tab All-time rank by offensive rebounds (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -84,8 +84,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    DREB \tab character \tab Defensive rebounds. \cr
-   DREB_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   DREB_RANK \tab character \tab All-time rank by defensive rebounds (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -94,8 +94,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    REB \tab character \tab Total rebounds. \cr
-   REB_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   REB_RANK \tab character \tab All-time rank by total rebounds (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -104,8 +104,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    BLK \tab character \tab Blocks. \cr
-   BLK_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   BLK_RANK \tab character \tab All-time rank by blocks (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -114,8 +114,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FGM \tab character \tab Field goals made. \cr
-   FGM_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FGM_RANK \tab character \tab All-time rank by field goals made (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -124,8 +124,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FGA \tab character \tab Field goal attempts. \cr
-   FGA_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FGA_RANK \tab character \tab All-time rank by field goal attempts (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -134,8 +134,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-   FG_PCT_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FG_PCT_RANK \tab character \tab All-time rank by field goal percentage (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -144,8 +144,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    TOV \tab character \tab Turnovers. \cr
-   TOV_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   TOV_RANK \tab character \tab All-time rank by turnovers (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -154,8 +154,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FG3M \tab character \tab Three-point field goals made. \cr
-   FG3M_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FG3M_RANK \tab character \tab All-time rank by three-point field goals made (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -164,8 +164,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FG3A \tab character \tab Three-point field goal attempts. \cr
-   FG3A_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FG3A_RANK \tab character \tab All-time rank by three-point field goal attempts (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -174,8 +174,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
-   FG3_PCT_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FG3_PCT_RANK \tab character \tab All-time rank by three-point percentage (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -184,8 +184,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    PF \tab character \tab Personal fouls. \cr
-   PF_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   PF_RANK \tab character \tab All-time rank by personal fouls committed (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -194,8 +194,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FTM \tab character \tab Free throws made. \cr
-   FTM_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FTM_RANK \tab character \tab All-time rank by free throws made (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -204,8 +204,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FTA \tab character \tab Free throw attempts. \cr
-   FTA_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FTA_RANK \tab character \tab All-time rank by free throw attempts (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 
 
@@ -214,8 +214,8 @@ OREBLeaders, PFLeaders, PTSLeaders, REBLeaders, STLLeaders, TOVLeaders
    PLAYER_ID \tab character \tab Unique player identifier. \cr
    PLAYER_NAME \tab character \tab Player name. \cr
    FT_PCT \tab character \tab Free throw percentage (0-1). \cr
-   FT_PCT_RANK \tab character \tab  \cr
-   IS_ACTIVE_FLAG \tab character \tab  \cr
+   FT_PCT_RANK \tab character \tab All-time rank by free throw percentage (1 = highest). \cr
+   IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }
 }
 \description{

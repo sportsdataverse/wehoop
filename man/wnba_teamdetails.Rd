@@ -23,14 +23,14 @@ TeamHistory, TeamHof, TeamRetired, TeamSocialSites
       TEAM_ID \tab character \tab Unique team identifier. \cr
       ABBREVIATION \tab character \tab Short abbreviation. \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
-      YEARFOUNDED \tab character \tab  \cr
+      YEARFOUNDED \tab character \tab Year the team was founded. \cr
       CITY \tab character \tab City. \cr
-      ARENA \tab character \tab  \cr
-      ARENACAPACITY \tab character \tab  \cr
-      OWNER \tab character \tab  \cr
-      GENERALMANAGER \tab character \tab  \cr
-      HEADCOACH \tab character \tab  \cr
-      DLEAGUEAFFILIATION \tab character \tab  \cr
+      ARENA \tab character \tab Name of the home arena. \cr
+      ARENACAPACITY \tab character \tab Seating capacity of the arena. \cr
+      OWNER \tab character \tab Team owner. \cr
+      GENERALMANAGER \tab character \tab Team general manager. \cr
+      HEADCOACH \tab character \tab Team head coach. \cr
+      DLEAGUEAFFILIATION \tab character \tab Name of the team's G League affiliate; empty when there is none. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
@@ -39,29 +39,29 @@ TeamHistory, TeamHof, TeamRetired, TeamSocialSites
    TEAM_ID \tab character \tab Unique team identifier. \cr
    CITY \tab character \tab City. \cr
    NICKNAME \tab character \tab Team or athlete nickname. \cr
-   YEARFOUNDED \tab character \tab  \cr
-   YEARACTIVETILL \tab character \tab  \cr
+   YEARFOUNDED \tab character \tab First year of the team under this city and nickname. \cr
+   YEARACTIVETILL \tab character \tab Last year of the team under this city and nickname. \cr
 }
 
 
 \strong{TeamSocialSites}\tabular{lll}{
    col_name \tab types \tab description \cr
-   ACCOUNTTYPE \tab character \tab  \cr
-   WEBSITE_LINK \tab character \tab  \cr
+   ACCOUNTTYPE \tab character \tab Social network, such as "Facebook" or "Instagram". \cr
+   WEBSITE_LINK \tab character \tab Address of the team's page on that network. \cr
 }
 
 
 \strong{TeamAwardsChampionships}\tabular{lll}{
    col_name \tab types \tab description \cr
-   YEARAWARDED \tab character \tab  \cr
-   OPPOSITETEAM \tab character \tab  \cr
+   YEARAWARDED \tab character \tab Year the championship was won. \cr
+   OPPOSITETEAM \tab character \tab Team beaten in the finals. \cr
 }
 
 
 \strong{TeamAwardsConf}\tabular{lll}{
    col_name \tab types \tab description \cr
-   YEARAWARDED \tab integer \tab  \cr
-   OPPOSITETEAM \tab integer \tab  \cr
+   YEARAWARDED \tab integer \tab Year the title was won. \cr
+   OPPOSITETEAM \tab integer \tab Opponent; empty for conference and division titles. \cr
 }
 
 
@@ -71,11 +71,11 @@ Same columns as the \strong{TeamAwardsConf} table above.
 
 \strong{TeamHof}\tabular{lll}{
    col_name \tab types \tab description \cr
-   PLAYERID \tab character \tab  \cr
-   PLAYER \tab character \tab  \cr
+   PLAYERID \tab character \tab Unique player identifier. \cr
+   PLAYER \tab character \tab Player name. \cr
    POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
    JERSEY \tab character \tab Jersey number worn by the player. \cr
-   SEASONSWITHTEAM \tab character \tab  \cr
+   SEASONSWITHTEAM \tab character \tab Seasons the player spent with the team, such as "2007-2014". \cr
    YEAR \tab character \tab 4-digit year. \cr
 }
 

@@ -52,14 +52,14 @@ NULL
 #'       TEAM_ID \tab character \tab Unique team identifier. \cr
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       AGE \tab character \tab Player age (in years). \cr
-#'       PLAYER_HEIGHT \tab character \tab  \cr
-#'       PLAYER_HEIGHT_INCHES \tab character \tab  \cr
-#'       PLAYER_WEIGHT \tab character \tab  \cr
+#'       PLAYER_HEIGHT \tab character \tab Height in feet and inches, such as "6-4". \cr
+#'       PLAYER_HEIGHT_INCHES \tab character \tab Height, in inches. \cr
+#'       PLAYER_WEIGHT \tab character \tab Weight, in pounds. \cr
 #'       COLLEGE \tab character \tab College or school attended. \cr
 #'       COUNTRY \tab character \tab Country (full name or code). \cr
 #'       DRAFT_YEAR \tab character \tab Draft year (4-digit). \cr
 #'       DRAFT_ROUND \tab character \tab Round of the draft selection. \cr
-#'       DRAFT_NUMBER \tab character \tab  \cr
+#'       DRAFT_NUMBER \tab character \tab Overall pick at which the player was drafted. \cr
 #'       GP \tab character \tab Games played. \cr
 #'       PTS \tab character \tab Points scored. \cr
 #'       REB \tab character \tab Total rebounds. \cr
@@ -236,7 +236,7 @@ NULL
 #'
 #'    \if{html}{\tabular{lll}{
 #'       col_name \tab types \tab description \cr
-#'       GROUP_SET \tab character \tab  \cr
+#'       GROUP_SET \tab character \tab Name of the split, "Players". \cr
 #'       PLAYER_ID \tab character \tab Unique player identifier. \cr
 #'       PLAYER_NAME \tab character \tab Player name. \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
@@ -264,45 +264,45 @@ NULL
 #'       TOV \tab character \tab Turnovers. \cr
 #'       STL \tab character \tab Steals. \cr
 #'       BLK \tab character \tab Blocks. \cr
-#'       BLKA \tab character \tab  \cr
+#'       BLKA \tab character \tab Shots by the player that opponents blocked. \cr
 #'       PF \tab character \tab Personal fouls. \cr
-#'       PFD \tab character \tab  \cr
+#'       PFD \tab character \tab Personal fouls drawn. \cr
 #'       PTS \tab character \tab Points scored. \cr
 #'       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-#'       NBA_FANTASY_PTS \tab character \tab  \cr
-#'       DD2 \tab character \tab  \cr
-#'       TD3 \tab character \tab  \cr
-#'       WNBA_FANTASY_PTS \tab character \tab  \cr
-#'       GP_RANK \tab character \tab  \cr
-#'       W_RANK \tab character \tab  \cr
-#'       L_RANK \tab character \tab  \cr
-#'       W_PCT_RANK \tab character \tab  \cr
-#'       MIN_RANK \tab character \tab  \cr
-#'       FGM_RANK \tab character \tab  \cr
-#'       FGA_RANK \tab character \tab  \cr
-#'       FG_PCT_RANK \tab character \tab  \cr
-#'       FG3M_RANK \tab character \tab  \cr
-#'       FG3A_RANK \tab character \tab  \cr
-#'       FG3_PCT_RANK \tab character \tab  \cr
-#'       FTM_RANK \tab character \tab  \cr
-#'       FTA_RANK \tab character \tab  \cr
-#'       FT_PCT_RANK \tab character \tab  \cr
-#'       OREB_RANK \tab character \tab  \cr
-#'       DREB_RANK \tab character \tab  \cr
-#'       REB_RANK \tab character \tab  \cr
-#'       AST_RANK \tab character \tab  \cr
-#'       TOV_RANK \tab character \tab  \cr
-#'       STL_RANK \tab character \tab  \cr
-#'       BLK_RANK \tab character \tab  \cr
-#'       BLKA_RANK \tab character \tab  \cr
-#'       PF_RANK \tab character \tab  \cr
-#'       PFD_RANK \tab character \tab  \cr
-#'       PTS_RANK \tab character \tab  \cr
-#'       PLUS_MINUS_RANK \tab character \tab  \cr
-#'       NBA_FANTASY_PTS_RANK \tab character \tab  \cr
-#'       DD2_RANK \tab character \tab  \cr
-#'       TD3_RANK \tab character \tab  \cr
-#'       WNBA_FANTASY_PTS_RANK \tab character \tab  \cr
+#'       NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
+#'       DD2 \tab character \tab Number of double-doubles. \cr
+#'       TD3 \tab character \tab Number of triple-doubles. \cr
+#'       WNBA_FANTASY_PTS \tab character \tab Fantasy points under the WNBA's fantasy scoring. \cr
+#'       GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+#'       W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+#'       L_RANK \tab character \tab Rank by losses among the rows of this table (1 = most). \cr
+#'       W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+#'       MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+#'       FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+#'       FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+#'       FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+#'       FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+#'       FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+#'       FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+#'       FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+#'       FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+#'       FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+#'       OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+#'       DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+#'       REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+#'       AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+#'       TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = most). \cr
+#'       STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+#'       BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+#'       BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = most). \cr
+#'       PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = most). \cr
+#'       PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+#'       PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+#'       PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
+#'       NBA_FANTASY_PTS_RANK \tab character \tab Rank by NBA fantasy points among the rows of this table (1 = most). \cr
+#'       DD2_RANK \tab character \tab Rank by double-doubles among the rows of this table (1 = most). \cr
+#'       TD3_RANK \tab character \tab Rank by triple-doubles among the rows of this table (1 = most). \cr
+#'       WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'    
@@ -510,45 +510,45 @@ NULL
 #'       TOV \tab character \tab Turnovers. \cr
 #'       STL \tab character \tab Steals. \cr
 #'       BLK \tab character \tab Blocks. \cr
-#'       BLKA \tab character \tab  \cr
+#'       BLKA \tab character \tab Shots by the player that opponents blocked. \cr
 #'       PF \tab character \tab Personal fouls. \cr
-#'       PFD \tab character \tab  \cr
+#'       PFD \tab character \tab Personal fouls drawn. \cr
 #'       PTS \tab character \tab Points scored. \cr
 #'       PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-#'       NBA_FANTASY_PTS \tab character \tab  \cr
-#'       DD2 \tab character \tab  \cr
-#'       TD3 \tab character \tab  \cr
-#'       WNBA_FANTASY_PTS \tab character \tab  \cr
-#'       GP_RANK \tab character \tab  \cr
-#'       W_RANK \tab character \tab  \cr
-#'       L_RANK \tab character \tab  \cr
-#'       W_PCT_RANK \tab character \tab  \cr
-#'       MIN_RANK \tab character \tab  \cr
-#'       FGM_RANK \tab character \tab  \cr
-#'       FGA_RANK \tab character \tab  \cr
-#'       FG_PCT_RANK \tab character \tab  \cr
-#'       FG3M_RANK \tab character \tab  \cr
-#'       FG3A_RANK \tab character \tab  \cr
-#'       FG3_PCT_RANK \tab character \tab  \cr
-#'       FTM_RANK \tab character \tab  \cr
-#'       FTA_RANK \tab character \tab  \cr
-#'       FT_PCT_RANK \tab character \tab  \cr
-#'       OREB_RANK \tab character \tab  \cr
-#'       DREB_RANK \tab character \tab  \cr
-#'       REB_RANK \tab character \tab  \cr
-#'       AST_RANK \tab character \tab  \cr
-#'       TOV_RANK \tab character \tab  \cr
-#'       STL_RANK \tab character \tab  \cr
-#'       BLK_RANK \tab character \tab  \cr
-#'       BLKA_RANK \tab character \tab  \cr
-#'       PF_RANK \tab character \tab  \cr
-#'       PFD_RANK \tab character \tab  \cr
-#'       PTS_RANK \tab character \tab  \cr
-#'       PLUS_MINUS_RANK \tab character \tab  \cr
-#'       NBA_FANTASY_PTS_RANK \tab character \tab  \cr
-#'       DD2_RANK \tab character \tab  \cr
-#'       TD3_RANK \tab character \tab  \cr
-#'       WNBA_FANTASY_PTS_RANK \tab character \tab  \cr
+#'       NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
+#'       DD2 \tab character \tab Number of double-doubles. \cr
+#'       TD3 \tab character \tab Number of triple-doubles. \cr
+#'       WNBA_FANTASY_PTS \tab character \tab Fantasy points under the WNBA's fantasy scoring. \cr
+#'       GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+#'       W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+#'       L_RANK \tab character \tab Rank by losses among the rows of this table (1 = most). \cr
+#'       W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+#'       MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+#'       FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+#'       FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+#'       FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+#'       FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+#'       FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+#'       FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+#'       FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+#'       FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+#'       FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+#'       OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+#'       DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+#'       REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+#'       AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+#'       TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = most). \cr
+#'       STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+#'       BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+#'       BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = most). \cr
+#'       PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = most). \cr
+#'       PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+#'       PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+#'       PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
+#'       NBA_FANTASY_PTS_RANK \tab character \tab Rank by NBA fantasy points among the rows of this table (1 = most). \cr
+#'       DD2_RANK \tab character \tab Rank by double-doubles among the rows of this table (1 = most). \cr
+#'       TD3_RANK \tab character \tab Rank by triple-doubles among the rows of this table (1 = most). \cr
+#'       WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'
@@ -728,30 +728,30 @@ NULL
 #'       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
 #'       AGE \tab character \tab Player age (in years). \cr
 #'       NICKNAME \tab character \tab Team or athlete nickname. \cr
-#'       Restricted_Area_FGM \tab character \tab  \cr
-#'       Restricted_Area_FGA \tab character \tab  \cr
-#'       Restricted_Area_FG_PCT \tab character \tab  \cr
-#'       In_The_Paint_Non_RA_FGM \tab character \tab  \cr
-#'       In_The_Paint_Non_RA_FGA \tab character \tab  \cr
-#'       In_The_Paint_Non_RA_FG_PCT \tab character \tab  \cr
-#'       Mid_Range_FGM \tab character \tab  \cr
-#'       Mid_Range_FGA \tab character \tab  \cr
-#'       Mid_Range_FG_PCT \tab character \tab  \cr
-#'       Left_Corner_3_FGM \tab character \tab  \cr
-#'       Left_Corner_3_FGA \tab character \tab  \cr
-#'       Left_Corner_3_FG_PCT \tab character \tab  \cr
-#'       Right_Corner_3_FGM \tab character \tab  \cr
-#'       Right_Corner_3_FGA \tab character \tab  \cr
-#'       Right_Corner_3_FG_PCT \tab character \tab  \cr
-#'       Above_the_Break_3_FGM \tab character \tab  \cr
-#'       Above_the_Break_3_FGA \tab character \tab  \cr
-#'       Above_the_Break_3_FG_PCT \tab character \tab  \cr
-#'       Backcourt_FGM \tab character \tab  \cr
-#'       Backcourt_FGA \tab character \tab  \cr
-#'       Backcourt_FG_PCT \tab character \tab  \cr
-#'       Corner_3_FGM \tab character \tab  \cr
-#'       Corner_3_FGA \tab character \tab  \cr
-#'       Corner_3_FG_PCT \tab character \tab  \cr
+#'       Restricted_Area_FGM \tab character \tab Field goals made in the restricted area. \cr
+#'       Restricted_Area_FGA \tab character \tab Field goal attempts in the restricted area. \cr
+#'       Restricted_Area_FG_PCT \tab character \tab Field goal percentage in the restricted area (0-1). \cr
+#'       In_The_Paint_Non_RA_FGM \tab character \tab Field goals made in the paint outside the restricted area. \cr
+#'       In_The_Paint_Non_RA_FGA \tab character \tab Field goal attempts in the paint outside the restricted area. \cr
+#'       In_The_Paint_Non_RA_FG_PCT \tab character \tab Field goal percentage in the paint outside the restricted area (0-1). \cr
+#'       Mid_Range_FGM \tab character \tab Field goals made from mid-range. \cr
+#'       Mid_Range_FGA \tab character \tab Field goal attempts from mid-range. \cr
+#'       Mid_Range_FG_PCT \tab character \tab Field goal percentage from mid-range (0-1). \cr
+#'       Left_Corner_3_FGM \tab character \tab Field goals made from three in the left corner. \cr
+#'       Left_Corner_3_FGA \tab character \tab Field goal attempts from three in the left corner. \cr
+#'       Left_Corner_3_FG_PCT \tab character \tab Field goal percentage from three in the left corner (0-1). \cr
+#'       Right_Corner_3_FGM \tab character \tab Field goals made from three in the right corner. \cr
+#'       Right_Corner_3_FGA \tab character \tab Field goal attempts from three in the right corner. \cr
+#'       Right_Corner_3_FG_PCT \tab character \tab Field goal percentage from three in the right corner (0-1). \cr
+#'       Above_the_Break_3_FGM \tab character \tab Field goals made from three above the break. \cr
+#'       Above_the_Break_3_FGA \tab character \tab Field goal attempts from three above the break. \cr
+#'       Above_the_Break_3_FG_PCT \tab character \tab Field goal percentage from three above the break (0-1). \cr
+#'       Backcourt_FGM \tab character \tab Field goals made from the backcourt. \cr
+#'       Backcourt_FGA \tab character \tab Field goal attempts from the backcourt. \cr
+#'       Backcourt_FG_PCT \tab character \tab Field goal percentage from the backcourt (0-1). \cr
+#'       Corner_3_FGM \tab character \tab Field goals made from three in either corner. \cr
+#'       Corner_3_FGA \tab character \tab Field goal attempts from three in either corner. \cr
+#'       Corner_3_FG_PCT \tab character \tab Field goal percentage from three in either corner (0-1). \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'
@@ -1241,30 +1241,30 @@ NULL
 #'       col_name \tab types \tab description \cr
 #'       TEAM_ID \tab character \tab Unique team identifier. \cr
 #'       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-#'       Restricted_Area_FGM \tab character \tab  \cr
-#'       Restricted_Area_FGA \tab character \tab  \cr
-#'       Restricted_Area_FG_PCT \tab character \tab  \cr
-#'       In_The_Paint_Non_RA_FGM \tab character \tab  \cr
-#'       In_The_Paint_Non_RA_FGA \tab character \tab  \cr
-#'       In_The_Paint_Non_RA_FG_PCT \tab character \tab  \cr
-#'       Mid_Range_FGM \tab character \tab  \cr
-#'       Mid_Range_FGA \tab character \tab  \cr
-#'       Mid_Range_FG_PCT \tab character \tab  \cr
-#'       Left_Corner_3_FGM \tab character \tab  \cr
-#'       Left_Corner_3_FGA \tab character \tab  \cr
-#'       Left_Corner_3_FG_PCT \tab character \tab  \cr
-#'       Right_Corner_3_FGM \tab character \tab  \cr
-#'       Right_Corner_3_FGA \tab character \tab  \cr
-#'       Right_Corner_3_FG_PCT \tab character \tab  \cr
-#'       Above_the_Break_3_FGM \tab character \tab  \cr
-#'       Above_the_Break_3_FGA \tab character \tab  \cr
-#'       Above_the_Break_3_FG_PCT \tab character \tab  \cr
-#'       Backcourt_FGM \tab character \tab  \cr
-#'       Backcourt_FGA \tab character \tab  \cr
-#'       Backcourt_FG_PCT \tab character \tab  \cr
-#'       Corner_3_FGM \tab character \tab  \cr
-#'       Corner_3_FGA \tab character \tab  \cr
-#'       Corner_3_FG_PCT \tab character \tab  \cr
+#'       Restricted_Area_FGM \tab character \tab Field goals made in the restricted area. \cr
+#'       Restricted_Area_FGA \tab character \tab Field goal attempts in the restricted area. \cr
+#'       Restricted_Area_FG_PCT \tab character \tab Field goal percentage in the restricted area (0-1). \cr
+#'       In_The_Paint_Non_RA_FGM \tab character \tab Field goals made in the paint outside the restricted area. \cr
+#'       In_The_Paint_Non_RA_FGA \tab character \tab Field goal attempts in the paint outside the restricted area. \cr
+#'       In_The_Paint_Non_RA_FG_PCT \tab character \tab Field goal percentage in the paint outside the restricted area (0-1). \cr
+#'       Mid_Range_FGM \tab character \tab Field goals made from mid-range. \cr
+#'       Mid_Range_FGA \tab character \tab Field goal attempts from mid-range. \cr
+#'       Mid_Range_FG_PCT \tab character \tab Field goal percentage from mid-range (0-1). \cr
+#'       Left_Corner_3_FGM \tab character \tab Field goals made from three in the left corner. \cr
+#'       Left_Corner_3_FGA \tab character \tab Field goal attempts from three in the left corner. \cr
+#'       Left_Corner_3_FG_PCT \tab character \tab Field goal percentage from three in the left corner (0-1). \cr
+#'       Right_Corner_3_FGM \tab character \tab Field goals made from three in the right corner. \cr
+#'       Right_Corner_3_FGA \tab character \tab Field goal attempts from three in the right corner. \cr
+#'       Right_Corner_3_FG_PCT \tab character \tab Field goal percentage from three in the right corner (0-1). \cr
+#'       Above_the_Break_3_FGM \tab character \tab Field goals made from three above the break. \cr
+#'       Above_the_Break_3_FGA \tab character \tab Field goal attempts from three above the break. \cr
+#'       Above_the_Break_3_FG_PCT \tab character \tab Field goal percentage from three above the break (0-1). \cr
+#'       Backcourt_FGM \tab character \tab Field goals made from the backcourt. \cr
+#'       Backcourt_FGA \tab character \tab Field goal attempts from the backcourt. \cr
+#'       Backcourt_FG_PCT \tab character \tab Field goal percentage from the backcourt (0-1). \cr
+#'       Corner_3_FGM \tab character \tab Field goals made from three in either corner. \cr
+#'       Corner_3_FGA \tab character \tab Field goal attempts from three in either corner. \cr
+#'       Corner_3_FG_PCT \tab character \tab Field goal percentage from three in either corner (0-1). \cr
 #'    }}
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'

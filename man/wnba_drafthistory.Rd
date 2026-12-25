@@ -48,7 +48,7 @@ Returns a named list of data frames: DraftHistory
       ROUND_NUMBER \tab character \tab Numeric round. \cr
       ROUND_PICK \tab character \tab Round pick. \cr
       OVERALL_PICK \tab character \tab Overall pick. \cr
-      DRAFT_TYPE \tab character \tab  \cr
+      DRAFT_TYPE \tab character \tab Kind of draft, such as "Draft". \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
       TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr

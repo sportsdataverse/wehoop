@@ -41,7 +41,7 @@ Returns a named list of data frames: LeagueLeaders
       col_name \tab types \tab description \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
       RANK \tab character \tab Whether to include statistical ranks in the returned table. \cr
-      PLAYER \tab character \tab  \cr
+      PLAYER \tab character \tab Player name. \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM \tab character \tab Team-side label or team identifier. \cr
       GP \tab character \tab Games played. \cr
@@ -64,9 +64,9 @@ Returns a named list of data frames: LeagueLeaders
       TOV \tab character \tab Turnovers. \cr
       PF \tab character \tab Personal fouls. \cr
       PTS \tab character \tab Points scored. \cr
-      EFF \tab character \tab  \cr
-      AST_TOV \tab character \tab  \cr
-      STL_TOV \tab character \tab  \cr
+      EFF \tab character \tab Efficiency, the box-score sum of positive stats minus missed shots and turnovers. \cr
+      AST_TOV \tab character \tab Assists per turnover. \cr
+      STL_TOV \tab character \tab Steals per turnover. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

@@ -30,94 +30,94 @@ Return a named list of data frames: Standings
 
 \if{html}{\tabular{lll}{
       col_name \tab types \tab description \cr
-      LeagueID \tab character \tab  \cr
-      SeasonID \tab character \tab  \cr
-      TeamID \tab character \tab  \cr
-      TeamCity \tab character \tab  \cr
-      TeamName \tab character \tab  \cr
-      TeamSlug \tab character \tab  \cr
+      LeagueID \tab character \tab League identifier ("10" for the WNBA). \cr
+      SeasonID \tab character \tab Season type digit followed by the year, such as "22023". \cr
+      TeamID \tab character \tab Unique team identifier. \cr
+      TeamCity \tab character \tab Team city or region. \cr
+      TeamName \tab character \tab Team nickname. \cr
+      TeamSlug \tab character \tab Lower-case team name used in site addresses, such as "aces". \cr
       Conference \tab character \tab Filter players or teams by conference. \cr
-      ConferenceRecord \tab character \tab  \cr
-      PlayoffRank \tab character \tab  \cr
-      ClinchIndicator \tab character \tab  \cr
+      ConferenceRecord \tab character \tab Win-loss record against the team's own conference, such as "7-3". \cr
+      PlayoffRank \tab character \tab Playoff seeding position. \cr
+      ClinchIndicator \tab character \tab Letter marking what the team has clinched, such as " - x"; blank when nothing. \cr
       Division \tab character \tab Team division. \cr
-      DivisionRecord \tab character \tab  \cr
-      DivisionRank \tab character \tab  \cr
+      DivisionRecord \tab character \tab Win-loss record against the team's own division, such as "7-3". \cr
+      DivisionRank \tab character \tab Standing in the division; 0 when the league has no divisions. \cr
       WINS \tab character \tab Total wins. \cr
       LOSSES \tab character \tab Total losses. \cr
-      WinPCT \tab character \tab  \cr
-      LeagueRank \tab character \tab  \cr
+      WinPCT \tab character \tab Winning percentage (0-1). \cr
+      LeagueRank \tab character \tab Standing in the whole league. \cr
       Record \tab character \tab Record string (e.g. '12-4'). \cr
       HOME \tab character \tab Home. \cr
       ROAD \tab character \tab Road. \cr
       L10 \tab character \tab L10. \cr
-      Last10Home \tab character \tab  \cr
-      Last10Road \tab character \tab  \cr
-      OT \tab character \tab  \cr
-      ThreePTSOrLess \tab character \tab  \cr
-      TenPTSOrMore \tab character \tab  \cr
-      LongHomeStreak \tab character \tab  \cr
-      strLongHomeStreak \tab character \tab  \cr
-      LongRoadStreak \tab character \tab  \cr
-      strLongRoadStreak \tab character \tab  \cr
-      LongWinStreak \tab character \tab  \cr
-      LongLossStreak \tab character \tab  \cr
-      CurrentHomeStreak \tab character \tab  \cr
-      strCurrentHomeStreak \tab character \tab  \cr
-      CurrentRoadStreak \tab character \tab  \cr
-      strCurrentRoadStreak \tab character \tab  \cr
-      CurrentStreak \tab character \tab  \cr
+      Last10Home \tab character \tab Win-loss record in the last 10 home games, such as "7-3". \cr
+      Last10Road \tab character \tab Win-loss record in the last 10 road games, such as "7-3". \cr
+      OT \tab character \tab Win-loss record in overtime games, such as "7-3". \cr
+      ThreePTSOrLess \tab character \tab Win-loss record in games decided by 3 points or fewer, such as "7-3". \cr
+      TenPTSOrMore \tab character \tab Win-loss record in games decided by 10 points or more, such as "7-3". \cr
+      LongHomeStreak \tab character \tab Longest home streak in games; positive for wins, negative for losses. \cr
+      strLongHomeStreak \tab character \tab Longest home streak as text, such as "W 3" or "L 1". \cr
+      LongRoadStreak \tab character \tab Longest road streak in games; positive for wins, negative for losses. \cr
+      strLongRoadStreak \tab character \tab Longest road streak as text, such as "W 3" or "L 1". \cr
+      LongWinStreak \tab character \tab Longest winning streak, in games. \cr
+      LongLossStreak \tab character \tab Longest losing streak, in games. \cr
+      CurrentHomeStreak \tab character \tab Current home streak in games; positive for wins, negative for losses. \cr
+      strCurrentHomeStreak \tab character \tab Current home streak as text, such as "W 3" or "L 1". \cr
+      CurrentRoadStreak \tab character \tab Current road streak in games; positive for wins, negative for losses. \cr
+      strCurrentRoadStreak \tab character \tab Current road streak as text, such as "W 3" or "L 1". \cr
+      CurrentStreak \tab character \tab Current streak in games; positive for wins, negative for losses. \cr
       strCurrentStreak \tab character \tab Strcurrentstreak. \cr
-      ConferenceGamesBack \tab character \tab  \cr
-      DivisionGamesBack \tab character \tab  \cr
-      ClinchedConferenceTitle \tab character \tab  \cr
-      ClinchedDivisionTitle \tab character \tab  \cr
-      ClinchedPlayoffBirth \tab character \tab  \cr
-      ClinchedPlayIn \tab character \tab  \cr
-      EliminatedConference \tab character \tab  \cr
-      EliminatedDivision \tab character \tab  \cr
-      AheadAtHalf \tab character \tab  \cr
-      BehindAtHalf \tab character \tab  \cr
-      TiedAtHalf \tab character \tab  \cr
-      AheadAtThird \tab character \tab  \cr
-      BehindAtThird \tab character \tab  \cr
-      TiedAtThird \tab character \tab  \cr
-      Score100PTS \tab character \tab  \cr
-      OppScore100PTS \tab character \tab  \cr
-      OppOver500 \tab character \tab  \cr
-      LeadInFGPCT \tab character \tab  \cr
-      LeadInReb \tab character \tab  \cr
-      FewerTurnovers \tab character \tab  \cr
-      PointsPG \tab character \tab  \cr
-      OppPointsPG \tab character \tab  \cr
-      DiffPointsPG \tab character \tab  \cr
-      vsEast \tab character \tab  \cr
-      vsAtlantic \tab character \tab  \cr
-      vsCentral \tab character \tab  \cr
-      vsSoutheast \tab character \tab  \cr
-      vsWest \tab character \tab  \cr
-      vsNorthwest \tab character \tab  \cr
-      vsPacific \tab character \tab  \cr
-      vsSouthwest \tab character \tab  \cr
-      Jan \tab character \tab  \cr
-      Feb \tab character \tab  \cr
-      Mar \tab character \tab  \cr
-      Apr \tab character \tab  \cr
-      May \tab character \tab  \cr
-      Jun \tab character \tab  \cr
-      Jul \tab character \tab  \cr
-      Aug \tab character \tab  \cr
-      Sep \tab character \tab  \cr
-      Oct \tab character \tab  \cr
-      Nov \tab character \tab  \cr
-      Dec \tab character \tab  \cr
-      Score_80_Plus \tab character \tab  \cr
-      Opp_Score_80_Plus \tab character \tab  \cr
-      Score_Below_80 \tab character \tab  \cr
-      Opp_Score_Below_80 \tab character \tab  \cr
-      TotalPoints \tab character \tab  \cr
-      OppTotalPoints \tab character \tab  \cr
-      DiffTotalPoints \tab character \tab  \cr
+      ConferenceGamesBack \tab character \tab Games behind the conference leader. \cr
+      DivisionGamesBack \tab character \tab Games behind the division leader. \cr
+      ClinchedConferenceTitle \tab character \tab 1 when the team has clinched the conference title, otherwise 0. \cr
+      ClinchedDivisionTitle \tab character \tab 1 when the team has clinched the division title, otherwise 0. \cr
+      ClinchedPlayoffBirth \tab character \tab 1 when the team has clinched a playoff berth, otherwise 0 (the API spells it Birth). \cr
+      ClinchedPlayIn \tab character \tab 1 when the team has clinched a play-in place, otherwise 0. \cr
+      EliminatedConference \tab character \tab 1 when the team is out of the conference race, otherwise 0. \cr
+      EliminatedDivision \tab character \tab 1 when the team is out of the division race, otherwise 0. \cr
+      AheadAtHalf \tab character \tab Win-loss record when ahead at halftime, such as "7-3". \cr
+      BehindAtHalf \tab character \tab Win-loss record when behind at halftime, such as "7-3". \cr
+      TiedAtHalf \tab character \tab Win-loss record when tied at halftime, such as "7-3". \cr
+      AheadAtThird \tab character \tab Win-loss record when ahead after three quarters, such as "7-3". \cr
+      BehindAtThird \tab character \tab Win-loss record when behind after three quarters, such as "7-3". \cr
+      TiedAtThird \tab character \tab Win-loss record when tied after three quarters, such as "7-3". \cr
+      Score100PTS \tab character \tab Win-loss record when scoring 100 points or more, such as "7-3". \cr
+      OppScore100PTS \tab character \tab Win-loss record when the opponent scores 100 points or more, such as "7-3". \cr
+      OppOver500 \tab character \tab Win-loss record against teams with a winning record, such as "7-3". \cr
+      LeadInFGPCT \tab character \tab Win-loss record when shooting a better field goal percentage than the opponent, such as "7-3". \cr
+      LeadInReb \tab character \tab Win-loss record when outrebounding the opponent, such as "7-3". \cr
+      FewerTurnovers \tab character \tab Win-loss record when committing fewer turnovers than the opponent, such as "7-3". \cr
+      PointsPG \tab character \tab Points scored per game. \cr
+      OppPointsPG \tab character \tab Points allowed per game. \cr
+      DiffPointsPG \tab character \tab Point differential per game. \cr
+      vsEast \tab character \tab Win-loss record against the Eastern Conference, such as "7-3". \cr
+      vsAtlantic \tab character \tab Win-loss record against the Atlantic Division, such as "7-3". \cr
+      vsCentral \tab character \tab Win-loss record against the Central Division, such as "7-3". \cr
+      vsSoutheast \tab character \tab Win-loss record against the Southeast Division, such as "7-3". \cr
+      vsWest \tab character \tab Win-loss record against the Western Conference, such as "7-3". \cr
+      vsNorthwest \tab character \tab Win-loss record against the Northwest Division, such as "7-3". \cr
+      vsPacific \tab character \tab Win-loss record against the Pacific Division, such as "7-3". \cr
+      vsSouthwest \tab character \tab Win-loss record against the Southwest Division, such as "7-3". \cr
+      Jan \tab character \tab Win-loss record in January; empty when the team played no games that month. \cr
+      Feb \tab character \tab Win-loss record in February; empty when the team played no games that month. \cr
+      Mar \tab character \tab Win-loss record in March; empty when the team played no games that month. \cr
+      Apr \tab character \tab Win-loss record in April; empty when the team played no games that month. \cr
+      May \tab character \tab Win-loss record in May; empty when the team played no games that month. \cr
+      Jun \tab character \tab Win-loss record in June; empty when the team played no games that month. \cr
+      Jul \tab character \tab Win-loss record in July; empty when the team played no games that month. \cr
+      Aug \tab character \tab Win-loss record in August; empty when the team played no games that month. \cr
+      Sep \tab character \tab Win-loss record in September; empty when the team played no games that month. \cr
+      Oct \tab character \tab Win-loss record in October; empty when the team played no games that month. \cr
+      Nov \tab character \tab Win-loss record in November; empty when the team played no games that month. \cr
+      Dec \tab character \tab Win-loss record in December; empty when the team played no games that month. \cr
+      Score_80_Plus \tab character \tab Win-loss record when scoring 80 points or more, such as "7-3". \cr
+      Opp_Score_80_Plus \tab character \tab Win-loss record when the opponent scores 80 points or more, such as "7-3". \cr
+      Score_Below_80 \tab character \tab Win-loss record when scoring fewer than 80 points, such as "7-3". \cr
+      Opp_Score_Below_80 \tab character \tab Win-loss record when the opponent scores fewer than 80 points, such as "7-3". \cr
+      TotalPoints \tab character \tab Total points scored. \cr
+      OppTotalPoints \tab character \tab Total points allowed. \cr
+      DiffTotalPoints \tab character \tab Total point differential. \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

@@ -135,30 +135,30 @@ Returns a named list of data frames: ShotLocations
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       AGE \tab character \tab Player age (in years). \cr
       NICKNAME \tab character \tab Team or athlete nickname. \cr
-      Restricted_Area_FGM \tab character \tab  \cr
-      Restricted_Area_FGA \tab character \tab  \cr
-      Restricted_Area_FG_PCT \tab character \tab  \cr
-      In_The_Paint_Non_RA_FGM \tab character \tab  \cr
-      In_The_Paint_Non_RA_FGA \tab character \tab  \cr
-      In_The_Paint_Non_RA_FG_PCT \tab character \tab  \cr
-      Mid_Range_FGM \tab character \tab  \cr
-      Mid_Range_FGA \tab character \tab  \cr
-      Mid_Range_FG_PCT \tab character \tab  \cr
-      Left_Corner_3_FGM \tab character \tab  \cr
-      Left_Corner_3_FGA \tab character \tab  \cr
-      Left_Corner_3_FG_PCT \tab character \tab  \cr
-      Right_Corner_3_FGM \tab character \tab  \cr
-      Right_Corner_3_FGA \tab character \tab  \cr
-      Right_Corner_3_FG_PCT \tab character \tab  \cr
-      Above_the_Break_3_FGM \tab character \tab  \cr
-      Above_the_Break_3_FGA \tab character \tab  \cr
-      Above_the_Break_3_FG_PCT \tab character \tab  \cr
-      Backcourt_FGM \tab character \tab  \cr
-      Backcourt_FGA \tab character \tab  \cr
-      Backcourt_FG_PCT \tab character \tab  \cr
-      Corner_3_FGM \tab character \tab  \cr
-      Corner_3_FGA \tab character \tab  \cr
-      Corner_3_FG_PCT \tab character \tab  \cr
+      Restricted_Area_FGM \tab character \tab Field goals made in the restricted area. \cr
+      Restricted_Area_FGA \tab character \tab Field goal attempts in the restricted area. \cr
+      Restricted_Area_FG_PCT \tab character \tab Field goal percentage in the restricted area (0-1). \cr
+      In_The_Paint_Non_RA_FGM \tab character \tab Field goals made in the paint outside the restricted area. \cr
+      In_The_Paint_Non_RA_FGA \tab character \tab Field goal attempts in the paint outside the restricted area. \cr
+      In_The_Paint_Non_RA_FG_PCT \tab character \tab Field goal percentage in the paint outside the restricted area (0-1). \cr
+      Mid_Range_FGM \tab character \tab Field goals made from mid-range. \cr
+      Mid_Range_FGA \tab character \tab Field goal attempts from mid-range. \cr
+      Mid_Range_FG_PCT \tab character \tab Field goal percentage from mid-range (0-1). \cr
+      Left_Corner_3_FGM \tab character \tab Field goals made from three in the left corner. \cr
+      Left_Corner_3_FGA \tab character \tab Field goal attempts from three in the left corner. \cr
+      Left_Corner_3_FG_PCT \tab character \tab Field goal percentage from three in the left corner (0-1). \cr
+      Right_Corner_3_FGM \tab character \tab Field goals made from three in the right corner. \cr
+      Right_Corner_3_FGA \tab character \tab Field goal attempts from three in the right corner. \cr
+      Right_Corner_3_FG_PCT \tab character \tab Field goal percentage from three in the right corner (0-1). \cr
+      Above_the_Break_3_FGM \tab character \tab Field goals made from three above the break. \cr
+      Above_the_Break_3_FGA \tab character \tab Field goal attempts from three above the break. \cr
+      Above_the_Break_3_FG_PCT \tab character \tab Field goal percentage from three above the break (0-1). \cr
+      Backcourt_FGM \tab character \tab Field goals made from the backcourt. \cr
+      Backcourt_FGA \tab character \tab Field goal attempts from the backcourt. \cr
+      Backcourt_FG_PCT \tab character \tab Field goal percentage from the backcourt (0-1). \cr
+      Corner_3_FGM \tab character \tab Field goals made from three in either corner. \cr
+      Corner_3_FGA \tab character \tab Field goal attempts from three in either corner. \cr
+      Corner_3_FG_PCT \tab character \tab Field goal percentage from three in either corner (0-1). \cr
    }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

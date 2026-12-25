@@ -41,7 +41,7 @@ Return a named list of data frames: PlayerGameLog
       Game_ID \tab character \tab Unique game identifier. \cr
       GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
       MATCHUP \tab character \tab Matchup. \cr
-      WL \tab character \tab  \cr
+      WL \tab character \tab Result of the game, "W" or "L". \cr
       MIN \tab character \tab Minutes played. \cr
       FGM \tab character \tab Field goals made. \cr
       FGA \tab character \tab Field goal attempts. \cr

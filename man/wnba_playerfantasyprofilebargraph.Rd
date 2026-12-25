@@ -34,8 +34,8 @@ Return a named list of data frames: LastFiveGamesAvg, SeasonAvg
       PLAYER_NAME \tab character \tab Player name. \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-      FAN_DUEL_PTS \tab character \tab  \cr
-      NBA_FANTASY_PTS \tab character \tab  \cr
+      FAN_DUEL_PTS \tab character \tab FanDuel fantasy points. \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
       PTS \tab character \tab Points scored. \cr
       REB \tab character \tab Total rebounds. \cr
       AST \tab character \tab Assists. \cr

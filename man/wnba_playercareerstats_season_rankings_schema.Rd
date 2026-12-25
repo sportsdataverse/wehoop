@@ -14,28 +14,28 @@ Columns shared verbatim across: wnba_playercareerstats, wnba_playerprofilev2.
    LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
    TEAM_ID \tab character \tab Unique team identifier. \cr
    TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-   PLAYER_AGE \tab character \tab  \cr
+   PLAYER_AGE \tab character \tab Player's age in the season. \cr
    GP \tab character \tab Games played. \cr
    GS \tab character \tab Games started. \cr
-   RANK_MIN \tab character \tab  \cr
-   RANK_FGM \tab character \tab  \cr
-   RANK_FGA \tab character \tab  \cr
-   RANK_FG_PCT \tab character \tab  \cr
-   RANK_FG3M \tab character \tab  \cr
-   RANK_FG3A \tab character \tab  \cr
-   RANK_FG3_PCT \tab character \tab  \cr
-   RANK_FTM \tab character \tab  \cr
-   RANK_FTA \tab character \tab  \cr
-   RANK_FT_PCT \tab character \tab  \cr
-   RANK_OREB \tab character \tab  \cr
-   RANK_DREB \tab character \tab  \cr
-   RANK_REB \tab character \tab  \cr
-   RANK_AST \tab character \tab  \cr
-   RANK_STL \tab character \tab  \cr
-   RANK_BLK \tab character \tab  \cr
-   RANK_TOV \tab character \tab  \cr
-   RANK_PTS \tab character \tab  \cr
-   RANK_EFF \tab character \tab  \cr
+   RANK_MIN \tab character \tab Player's league rank by minutes that season. \cr
+   RANK_FGM \tab character \tab Player's league rank by field goals made that season. \cr
+   RANK_FGA \tab character \tab Player's league rank by field goal attempts that season. \cr
+   RANK_FG_PCT \tab character \tab Player's league rank by field goal percentage that season. \cr
+   RANK_FG3M \tab character \tab Player's league rank by three-point field goals made that season. \cr
+   RANK_FG3A \tab character \tab Player's league rank by three-point field goal attempts that season. \cr
+   RANK_FG3_PCT \tab character \tab Player's league rank by three-point percentage that season. \cr
+   RANK_FTM \tab character \tab Player's league rank by free throws made that season. \cr
+   RANK_FTA \tab character \tab Player's league rank by free throw attempts that season. \cr
+   RANK_FT_PCT \tab character \tab Player's league rank by free throw percentage that season. \cr
+   RANK_OREB \tab character \tab Player's league rank by offensive rebounds that season. \cr
+   RANK_DREB \tab character \tab Player's league rank by defensive rebounds that season. \cr
+   RANK_REB \tab character \tab Player's league rank by total rebounds that season. \cr
+   RANK_AST \tab character \tab Player's league rank by assists that season. \cr
+   RANK_STL \tab character \tab Player's league rank by steals that season. \cr
+   RANK_BLK \tab character \tab Player's league rank by blocks that season. \cr
+   RANK_TOV \tab character \tab Player's league rank by turnovers that season. \cr
+   RANK_PTS \tab character \tab Player's league rank by points that season. \cr
+   RANK_EFF \tab character \tab Player's league rank by efficiency that season. \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

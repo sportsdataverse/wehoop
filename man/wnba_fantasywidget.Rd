@@ -77,13 +77,13 @@ Returns a named list of data frames: FantasyWidgetResult
       col_name \tab types \tab description \cr
       PLAYER_ID \tab character \tab Unique player identifier. \cr
       PLAYER_NAME \tab character \tab Player name. \cr
-      PLAYER_POSITION \tab character \tab  \cr
+      PLAYER_POSITION \tab character \tab Player position, such as "G", "F" or "F-G". \cr
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       GP \tab character \tab Games played. \cr
       MIN \tab character \tab Minutes played. \cr
-      FAN_DUEL_PTS \tab character \tab  \cr
-      NBA_FANTASY_PTS \tab character \tab  \cr
+      FAN_DUEL_PTS \tab character \tab FanDuel fantasy points. \cr
+      NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
       PTS \tab character \tab Points scored. \cr
       REB \tab character \tab Total rebounds. \cr
       AST \tab character \tab Assists. \cr

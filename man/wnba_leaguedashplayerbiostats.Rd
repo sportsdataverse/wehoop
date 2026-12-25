@@ -119,14 +119,14 @@ Returns a named list of data frames: LeagueDashPlayerBioStats
       TEAM_ID \tab character \tab Unique team identifier. \cr
       TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
       AGE \tab character \tab Player age (in years). \cr
-      PLAYER_HEIGHT \tab character \tab  \cr
-      PLAYER_HEIGHT_INCHES \tab character \tab  \cr
-      PLAYER_WEIGHT \tab character \tab  \cr
+      PLAYER_HEIGHT \tab character \tab Height in feet and inches, such as "6-4". \cr
+      PLAYER_HEIGHT_INCHES \tab character \tab Height, in inches. \cr
+      PLAYER_WEIGHT \tab character \tab Weight, in pounds. \cr
       COLLEGE \tab character \tab College or school attended. \cr
       COUNTRY \tab character \tab Country (full name or code). \cr
       DRAFT_YEAR \tab character \tab Draft year (4-digit). \cr
       DRAFT_ROUND \tab character \tab Round of the draft selection. \cr
-      DRAFT_NUMBER \tab character \tab  \cr
+      DRAFT_NUMBER \tab character \tab Overall pick at which the player was drafted. \cr
       GP \tab character \tab Games played. \cr
       PTS \tab character \tab Points scored. \cr
       REB \tab character \tab Total rebounds. \cr
