@@ -862,18 +862,19 @@ wnba_leaguedashplayershotlocations <- function(
       
       resp <- request_with_proxy(url = full_url, params = params, ...)
       
-      df_list <- purrr::map(1:length(resp$resultSets$name), function(x){
-        data <- resp$resultSets$rowSet %>%
-          data.frame(stringsAsFactors = F) %>%
-          dplyr::as_tibble()
+      df_list <- purrr::map(seq_along(resp$resultSets$name), function(x){
         columnsToSkip <- resp$resultSets$headers$columnsToSkip[[1]]
         columnSpan <- resp$resultSets$headers$columnSpan[[1]]
         json_names1 <- resp$resultSets$headers$columnNames[[1]]
         json_names_rep <- rep(json_names1, times = 1, each = columnSpan)
         json_names2 <- resp$resultSets$headers$columnNames[[2]]
-        json_names <- c(json_names2[1:columnsToSkip], paste(json_names_rep, json_names2[(columnsToSkip + 1):30]))
-        colnames(data) <- gsub('\\(|\\)|','', gsub(' |-','_',json_names))
-        return(data)
+        json_names <- c(
+          json_names2[seq_len(columnsToSkip)],
+          paste(json_names_rep, json_names2[(columnsToSkip + 1):length(json_names2)])
+        )
+        .wnba_result_set_tibble(
+          resp$resultSets$rowSet, gsub('\\(|\\)|','', gsub(' |-','_',json_names))
+        )
       })
       names(df_list) <- resp$resultSets$name
     }),
@@ -1358,18 +1359,19 @@ wnba_leaguedashteamshotlocations <- function(
       
       resp <- request_with_proxy(url = full_url, params = params, ...)
       
-      df_list <- purrr::map(1:length(resp$resultSets$name), function(x){
-        data <- resp$resultSets$rowSet %>%
-          data.frame(stringsAsFactors = F) %>%
-          dplyr::as_tibble()
+      df_list <- purrr::map(seq_along(resp$resultSets$name), function(x){
         columnsToSkip <- resp$resultSets$headers$columnsToSkip[[1]]
         columnSpan <- resp$resultSets$headers$columnSpan[[1]]
         json_names1 <- resp$resultSets$headers$columnNames[[1]]
         json_names_rep <- rep(json_names1,times = 1, each = columnSpan)
         json_names2 <- resp$resultSets$headers$columnNames[[2]]
-        json_names <- c(json_names2[1:columnsToSkip], paste(json_names_rep, json_names2[(columnsToSkip + 1):30]))
-        colnames(data) <- gsub('\\(|\\)|','', gsub(' |-','_',json_names))
-        return(data)
+        json_names <- c(
+          json_names2[seq_len(columnsToSkip)],
+          paste(json_names_rep, json_names2[(columnsToSkip + 1):length(json_names2)])
+        )
+        .wnba_result_set_tibble(
+          resp$resultSets$rowSet, gsub('\\(|\\)|','', gsub(' |-','_',json_names))
+        )
       })
       names(df_list) <- resp$resultSets$name
     }),

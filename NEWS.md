@@ -206,6 +206,8 @@
   set), so `wnba_leagueleaders()`, `wnba_playerestimatedmetrics()` and
   `wnba_teamestimatedmetrics()` call it in place of their own copies. Ported
   from hoopR.
+* `wnba_leaguedashplayershotlocations()` and `wnba_leaguedashteamshotlocations()` keep
+  their columns on an empty result too, instead of returning a 0x0 tibble.
 * The `SeasonHighs` and `CareerHighs` sets of `wnba_playerprofilev2()` and
   `wnba_playercareerstats()` always name the value column `STAT_VALUE`. The API
   sends `STATS_VALUE` (and no `GAME_ID`) in an older layout it still uses for some
