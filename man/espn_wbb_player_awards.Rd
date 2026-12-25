@@ -12,9 +12,9 @@ espn_wbb_player_awards(athlete_id, ...)
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
-A single tibble. This endpoint is sparse; many athletes have no
-award data, in which case an empty tibble with canonical columns is
-returned.
+A single tibble with one row per award. An athlete with no awards
+gives an empty tibble with the same columns. \code{name} and \code{description} take
+one more request per distinct award.
 
 Columns as documented in the shared \link{espn_basketball_player_awards_schema} table.
 }

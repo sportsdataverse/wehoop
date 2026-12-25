@@ -54,7 +54,7 @@ with nothing in it raises \code{wehoop_no_data}, as in sportsdataverse-py.\tabul
    team_process_id \tab integer \tab Team-season id (takimKodu, sent as a string; key space: TBF team registrations; despite the name NOT the club id). \cr
    team_name \tab character \tab Team name as registered for that season, uppercase with Turkish letters (sponsor name: 'PIZZABULLS BORDO BANDIRMA'). \cr
    games \tab integer \tab Games played (macSayisi, sent as a string). \cr
-   value \tab double \tab The ranked statistic: the season total for kind total, the per-game average for kind average (the API names the field grup and sends it as a string). \cr
+   value \tab double \tab The ranked statistic: the season total for kind total, the per-game average for kind average (the API names the field grup and sends it as a string). \code{tbf_leaders_minutes()} gives decimal minutes: the API's clock '01:51:58' is 111.97. \cr
 }
 }
 \description{

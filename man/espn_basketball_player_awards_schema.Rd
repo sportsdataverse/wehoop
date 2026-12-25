@@ -9,12 +9,13 @@ Columns shared verbatim across: espn_wbb_player_awards, espn_wnba_player_awards.
 \details{
 \tabular{lll}{
    col_name \tab types \tab description \cr
-   season \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-   award_id \tab character \tab Unique identifier for award. \cr
-   name \tab character \tab Display name. \cr
-   description \tab character \tab Long-form description text. \cr
-   date \tab character \tab Date in YYYY-MM-DD format. \cr
-   type \tab character \tab Record type / category. \cr
+   season \tab character \tab Season year of the award (4 digits). \cr
+   award_id \tab character \tab ESPN award identifier. \cr
+   name \tab character \tab Award name. \cr
+   description \tab character \tab Award description. \cr
+   date \tab character \tab Always \code{NA}: ESPN gives no date. \cr
+   type \tab character \tab Always \code{NA}: ESPN gives no type. \cr
+   ref_url \tab character \tab Link to the award. \cr
 }
 }
 \keyword{internal}

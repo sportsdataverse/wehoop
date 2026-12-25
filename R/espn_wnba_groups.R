@@ -1,6 +1,6 @@
 # espn_wnba_groups.R
 # espn_wnba_conferences() -- mirrors espn_wbb_conferences() using the WNBA
-# scoreboard-conferences endpoint.
+# core API's season groups: its scoreboard-conferences list is empty.
 
 #' **Get ESPN WNBA Conferences**
 #' @name espn_wnba_conferences
@@ -12,6 +12,8 @@ NULL
 #' @return A `wehoop_data` tibble with one row per conference:
 #'
 #'    Columns as documented in the shared [espn_basketball_conferences_schema] table.
+#'    `conference_logo` is always `NA`: ESPN gives none for the WNBA.
+#'    `parent_group_id` is the group both conferences belong to (the league).
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names
@@ -48,33 +50,7 @@ espn_wnba_conferences <- function() {
 
   tryCatch(
     expr = .wehoop_with_warnings("espn_wnba_conferences", {
-      play_base_url <- paste0(
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba",
-        "/scoreboard/conferences?seasontype=2"
-      )
-
-      res <- .retry_request(play_base_url)
-
-      check_status(res)
-
-      resp <- res %>%
-        .resp_text()
-
-      conferences <- jsonlite::fromJSON(resp)[["conferences"]] %>%
-        dplyr::select(-dplyr::any_of("subGroups")) %>%
-        janitor::clean_names() %>%
-        dplyr::filter(!(.data$group_id %in% c(0, 50))) %>%
-        dplyr::mutate(
-          group_id        = as.integer(.data$group_id),
-          conference_id   = .data$group_id,
-          parent_group_id = as.integer(.data$parent_group_id)
-        ) %>%
-        dplyr::rename(dplyr::any_of(c(
-          "conference_short_name" = "short_name",
-          "conference_uid"        = "uid",
-          "conference_name"       = "name",
-          "conference_logo"       = "logo"
-        ))) %>%
+      conferences <- .espn_core_conferences("wnba", most_recent_wnba_season()) %>%
         make_wehoop_data(
           "ESPN WNBA Conferences Information from ESPN.com",
           Sys.time()

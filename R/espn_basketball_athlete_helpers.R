@@ -210,6 +210,14 @@
     "/overview?season=",
     season
   )
+  as_part <- function(df, part) {
+    dplyr::as_tibble(df) %>%
+      janitor::clean_names() %>%
+      make_wehoop_data(
+        paste0("ESPN ", toupper(league), " Athlete Overview ", part, " from ESPN.com"),
+        Sys.time()
+      )
+  }
 
   tryCatch(
     expr = .wehoop_with_warnings(".espn_basketball_athlete_overview", {
@@ -217,96 +225,73 @@
       check_status(res)
       raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyDataFrame = TRUE)
 
-      # ---------- Statistics ----------
+      # ---------- Statistics: one row per split (season, career) ----------
       stats_df <- data.frame(stringsAsFactors = FALSE)
-      stat_raw <- raw[["statistics"]] %||% raw[["stats"]]
-      if (!is.null(stat_raw) && is.data.frame(stat_raw) && nrow(stat_raw) > 0) {
-        stats_df <- stat_raw %>%
-          data.frame(stringsAsFactors = FALSE)
-      }
-      result[["Statistics"]] <- stats_df %>%
-        dplyr::as_tibble() %>%
-        janitor::clean_names() %>%
-        make_wehoop_data(
-          paste0("ESPN ", toupper(league), " Athlete Overview Statistics from ESPN.com"),
-          Sys.time()
+      splits <- raw[["statistics"]][["splits"]]
+      if (is.data.frame(splits) && nrow(splits) > 0) {
+        stats_df <- dplyr::bind_cols(
+          dplyr::tibble(split_name = as.character(splits[["displayName"]])),
+          .espn_stat_table(raw[["statistics"]][["names"]], splits[["stats"]])
         )
+      }
+      result[["Statistics"]] <- as_part(stats_df, "Statistics")
 
       # ---------- NextGame ----------
       next_df <- data.frame(stringsAsFactors = FALSE)
-      ng_raw <- raw[["nextOpponent"]] %||% raw[["nextGame"]] %||% raw[["nextEvent"]]
       # the game itself sits under the league it belongs to
-      if (is.list(ng_raw) && is.data.frame(ng_raw[["league"]][["events"]])) ng_raw <- ng_raw[["league"]][["events"]]
-      if (!is.null(ng_raw) && is.data.frame(ng_raw) && nrow(ng_raw) > 0) {
-        ng_keep <- c("id", "date", "name", "shortName")
-        ng_data <- ng_raw[intersect(ng_keep, colnames(ng_raw))]
-        next_df <- data.frame(ng_data, stringsAsFactors = FALSE)
-      } else if (!is.null(ng_raw) && is.list(ng_raw)) {
-        next_df <- data.frame(
-          id         = as.character(ng_raw[["id"]] %||% NA_character_),
-          date       = as.character(ng_raw[["date"]] %||% NA_character_),
-          name       = as.character(ng_raw[["name"]] %||% NA_character_),
-          short_name = as.character(ng_raw[["shortName"]] %||% NA_character_),
-          stringsAsFactors = FALSE
-        )
+      ng_raw <- raw[["nextGame"]][["league"]][["events"]]
+      if (is.data.frame(ng_raw) && nrow(ng_raw) > 0) {
+        next_df <- dplyr::select(ng_raw, dplyr::any_of(c("id", "date", "name", "shortName")))
       }
-      result[["NextGame"]] <- next_df %>%
-        dplyr::as_tibble() %>%
-        janitor::clean_names() %>%
-        make_wehoop_data(
-          paste0("ESPN ", toupper(league), " Athlete Overview NextGame from ESPN.com"),
-          Sys.time()
-        )
+      result[["NextGame"]] <- as_part(next_df, "NextGame")
 
-      # ---------- Last5Games ----------
+      # ---------- Last5Games: the game log of the most recent games ----------
       last5_df <- data.frame(stringsAsFactors = FALSE)
-      l5_raw <- raw[["last5Games"]] %||% raw[["recentGames"]] %||% raw[["gameLog"]]
-      if (!is.null(l5_raw) && is.data.frame(l5_raw) && nrow(l5_raw) > 0) {
-        last5_df <- l5_raw %>% data.frame(stringsAsFactors = FALSE)
+      recent <- raw[["gameLog"]]
+      if (length(recent[["events"]]) > 0) {
+        last5_df <- .espn_gamelog_games(recent[["events"]])
+        lines <- recent[["statistics"]]
+        played <- if (is.data.frame(lines)) lines[["events"]][[1]]
+        if (is.data.frame(played) && nrow(played) > 0) {
+          last5_df <- dplyr::left_join(
+            last5_df,
+            dplyr::bind_cols(
+              dplyr::tibble(event_id = as.character(played[["eventId"]])),
+              .espn_stat_table(lines[["names"]][[1]], played[["stats"]])
+            ),
+            by = "event_id"
+          )
+        }
+        last5_df <- dplyr::arrange(last5_df, dplyr::desc(.data$game_date))
       }
-      result[["Last5Games"]] <- last5_df %>%
-        dplyr::as_tibble() %>%
-        janitor::clean_names() %>%
-        make_wehoop_data(
-          paste0("ESPN ", toupper(league), " Athlete Overview Last5Games from ESPN.com"),
-          Sys.time()
-        )
+      result[["Last5Games"]] <- as_part(last5_df, "Last5Games")
 
       # ---------- Headlines ----------
       hdl_df <- data.frame(stringsAsFactors = FALSE)
-      hdl_raw <- raw[["news"]] %||% raw[["headlines"]] %||% raw[["articles"]]
-      if (!is.null(hdl_raw) && is.data.frame(hdl_raw) && nrow(hdl_raw) > 0) {
+      hdl_raw <- raw[["news"]]
+      if (is.data.frame(hdl_raw) && nrow(hdl_raw) > 0) {
         hdl_keep <- c("headline", "description", "published", "byline", "type")
-        hdl_df <- hdl_raw %>%
-          dplyr::select(dplyr::any_of(hdl_keep)) %>%
-          data.frame(stringsAsFactors = FALSE)
+        hdl_df <- dplyr::select(hdl_raw, dplyr::any_of(hdl_keep))
       }
-      result[["Headlines"]] <- hdl_df %>%
-        dplyr::as_tibble() %>%
-        janitor::clean_names() %>%
-        make_wehoop_data(
-          paste0("ESPN ", toupper(league), " Athlete Overview Headlines from ESPN.com"),
-          Sys.time()
-        )
+      result[["Headlines"]] <- as_part(hdl_df, "Headlines")
 
       # ---------- FantasyOutlook ----------
       fant_df <- data.frame(stringsAsFactors = FALSE)
-      fo_raw <- raw[["fantasyOutlook"]] %||% raw[["fantasy"]]
-      if (!is.null(fo_raw) && is.data.frame(fo_raw) && nrow(fo_raw) > 0) {
-        fant_df <- fo_raw %>% data.frame(stringsAsFactors = FALSE)
-      } else if (!is.null(fo_raw) && is.list(fo_raw)) {
+      fantasy <- raw[["fantasy"]]
+      if (length(fantasy) > 0) {
+        fantasy_number <- function(field) {
+          suppressWarnings(as.numeric(fantasy[[field]] %||% NA_character_))
+        }
         fant_df <- data.frame(
-          outlook = as.character(fo_raw[["outlook"]] %||% NA_character_),
+          outlook       = as.character(fantasy[["projection"]] %||% NA_character_),
+          draft_rank    = fantasy_number("draftRank"),
+          position_rank = fantasy_number("positionRank"),
+          percent_owned = fantasy_number("percentOwned"),
+          last7_days    = fantasy_number("last7Days"),
           stringsAsFactors = FALSE
         )
       }
-      result[["FantasyOutlook"]] <- fant_df %>%
-        dplyr::as_tibble() %>%
-        janitor::clean_names() %>%
-        make_wehoop_data(
-          paste0("ESPN ", toupper(league), " Athlete Overview FantasyOutlook from ESPN.com"),
-          Sys.time()
-        )
+      result[["FantasyOutlook"]] <- as_part(fant_df, "FantasyOutlook")
     }),
     error = function(e) .report_api_error(
       e,
@@ -386,17 +371,12 @@
         st         <- cats[["statistics"]][[i]]
         if (is.null(st) || !is.data.frame(st) || nrow(st) == 0) next
 
-        # `stats` is a list-column: one length-K character vector per row,
-        # positionally aligned with `stat_keys`.
+        # `stats` holds one character vector per row, in the order of `stat_keys`
         vals <- st[["stats"]]
         if (is.null(vals)) next
-        mat <- do.call(rbind, lapply(vals, function(v) {
-          length(v) <- length(stat_keys)
-          suppressWarnings(as.numeric(v))
-        }))
-        if (is.null(mat) || ncol(mat) == 0) next
-        colnames(mat) <- paste0(pfx, "_", janitor::make_clean_names(stat_keys))
-        stat_df <- dplyr::as_tibble(as.data.frame(mat, stringsAsFactors = FALSE))
+        stat_df <- .espn_stat_table(stat_keys, vals)
+        if (ncol(stat_df) == 0) next
+        names(stat_df) <- paste0(pfx, "_", names(stat_df))
 
         # Flatten the row-level meta (season is a nested {year, displayName}).
         season_col <- st[["season"]]
@@ -458,7 +438,8 @@
   .espn_bball_validate_league(league)
   .args <- list(league = league, athlete_id = athlete_id, season = season)
 
-  result <- data.frame()
+  desc <- paste0("ESPN ", toupper(league), " Athlete Gamelog from ESPN.com")
+  result <- dplyr::as_tibble(data.frame())
 
   url <- paste0(
     "https://site.web.api.espn.com/apis/common/v3/sports/basketball/",
@@ -475,95 +456,15 @@
       check_status(res)
       raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyDataFrame = TRUE)
 
-      # The gamelog payload nests stats under events/categories.
-      # Attempt to parse the flat events table first; fall back to
-      # stats[[]] if the response shape differs.
-      events_raw <- raw[["events"]] %||% raw[["games"]] %||% raw[["gameLog"]]
-      labels_raw <- raw[["labels"]] %||% raw[["statNames"]] %||% raw[["names"]]
-
-      if (is.null(events_raw) ||
-          (!is.data.frame(events_raw) && !is.list(events_raw))) {
-        result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-      } else {
-        if (is.data.frame(events_raw) && nrow(events_raw) > 0) {
-          result <- events_raw %>%
-            data.frame(stringsAsFactors = FALSE) %>%
-            dplyr::as_tibble() %>%
-            janitor::clean_names() %>%
-            make_wehoop_data(
-              paste0("ESPN ", toupper(league), " Athlete Gamelog from ESPN.com"),
-              Sys.time()
-            )
-        } else if (is.list(events_raw) && length(events_raw) > 0) {
-          # Each element is keyed by event id; the value is a list with
-          # per-game metadata (gameDate, opponent, score, atVs, gameResult,
-          # eventNote, leagueName, team, week, links, etc.). Stats themselves
-          # live in raw$seasonTypes and are merged separately if present.
-          rows <- lapply(seq_along(events_raw), function(i) {
-            ev <- events_raw[[i]]
-            if (!is.list(ev)) return(NULL)
-
-            event_id <- as.character(
-              ev[["eventId"]] %||% ev[["id"]] %||%
-                names(events_raw)[i] %||% NA_character_
-            )
-
-            # Capture scalar (length-1, non-list) fields verbatim.
-            scalars <- Filter(function(v) length(v) == 1 && !is.list(v), ev)
-            row_df <- if (length(scalars) > 0) {
-              as.data.frame(lapply(scalars, function(v) as.character(v[[1]])),
-                            stringsAsFactors = FALSE)
-            } else {
-              data.frame(stringsAsFactors = FALSE)
-            }
-
-            # Pull common nested 1-row objects (team, opponent) onto the row.
-            for (nm in c("team", "opponent")) {
-              sub <- ev[[nm]]
-              if (is.list(sub) && !is.data.frame(sub)) {
-                sub_scalars <- Filter(function(v) length(v) == 1 && !is.list(v), sub)
-                if (length(sub_scalars) > 0) {
-                  add <- as.data.frame(
-                    lapply(sub_scalars, function(v) as.character(v[[1]])),
-                    stringsAsFactors = FALSE
-                  )
-                  names(add) <- paste0(nm, "_", names(add))
-                  row_df <- if (nrow(row_df) > 0) cbind(row_df, add) else add
-                }
-              }
-            }
-
-            # Optionally append stats vector if it's bundled inline with labels.
-            stats_v <- ev[["stats"]] %||% ev[["values"]]
-            if (!is.null(stats_v) && !is.null(labels_raw) &&
-                length(labels_raw) == length(stats_v)) {
-              stat_cols <- as.list(as.character(stats_v))
-              names(stat_cols) <- as.character(labels_raw)
-              stat_df <- as.data.frame(stat_cols, stringsAsFactors = FALSE)
-              row_df <- if (nrow(row_df) > 0) cbind(row_df, stat_df) else stat_df
-            }
-
-            if (nrow(row_df) == 0) {
-              row_df <- data.frame(stringsAsFactors = FALSE)
-            }
-            row_df[["event_id"]] <- event_id
-            row_df
-          })
-          rows <- Filter(Negate(is.null), rows)
-          if (length(rows) > 0) {
-            result <- dplyr::bind_rows(rows) %>%
-              dplyr::as_tibble() %>%
-              janitor::clean_names() %>%
-              make_wehoop_data(
-                paste0("ESPN ", toupper(league), " Athlete Gamelog from ESPN.com"),
-                Sys.time()
-              )
-          } else {
-            result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-          }
-        } else {
-          result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-        }
+      # `events` describes each game; the player's line in it sits under
+      # `seasonTypes`, in the order of the top-level `names`.
+      if (length(raw[["events"]]) > 0) {
+        result <- .espn_gamelog_games(raw[["events"]]) %>%
+          dplyr::left_join(
+            .espn_gamelog_stats(raw[["seasonTypes"]], raw[["names"]]),
+            by = "event_id"
+          ) %>%
+          make_wehoop_data(desc, Sys.time())
       }
     }),
     error = function(e) .report_api_error(
@@ -601,7 +502,8 @@
   .espn_bball_validate_league(league)
   .args <- list(league = league, athlete_id = athlete_id, season = season)
 
-  result <- data.frame()
+  desc <- paste0("ESPN ", toupper(league), " Athlete Splits from ESPN.com")
+  result <- dplyr::as_tibble(data.frame())
 
   url <- paste0(
     "https://site.web.api.espn.com/apis/common/v3/sports/basketball/",
@@ -618,75 +520,22 @@
       check_status(res)
       raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyDataFrame = TRUE)
 
-      splits_raw <- raw[["splitCategories"]] %||% raw[["splits"]] %||%
-                      raw[["categories"]] %||% raw[["data"]]
-      labels_raw <- raw[["labels"]] %||% raw[["names"]] %||% raw[["statNames"]]
-
-      if (is.null(splits_raw)) {
-        result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-      } else if (is.data.frame(splits_raw) && nrow(splits_raw) > 0) {
-        result <- splits_raw %>%
-          data.frame(stringsAsFactors = FALSE) %>%
-          dplyr::as_tibble() %>%
-          janitor::clean_names() %>%
-          make_wehoop_data(
-            paste0("ESPN ", toupper(league), " Athlete Splits from ESPN.com"),
-            Sys.time()
+      categories <- raw[["splitCategories"]]
+      if (is.data.frame(categories) && nrow(categories) > 0) {
+        rows <- lapply(seq_len(nrow(categories)), function(i) {
+          splits <- categories[["splits"]][[i]]
+          if (!is.data.frame(splits) || nrow(splits) == 0) return(NULL)
+          dplyr::bind_cols(
+            dplyr::tibble(
+              category           = as.character(categories[["displayName"]][i]),
+              split_name         = as.character(splits[["displayName"]]),
+              split_abbreviation = as.character(splits[["abbreviation"]])
+            ),
+            .espn_stat_table(raw[["names"]], splits[["stats"]])
           )
-      } else if (is.list(splits_raw) && length(splits_raw) > 0) {
-        # Flatten each split category into long rows
-        rows <- lapply(splits_raw, function(cat_item) {
-          cat_name   <- as.character(cat_item[["displayName"]] %||%
-                                      cat_item[["name"]] %||% NA_character_)
-          splits_lst <- cat_item[["splits"]] %||% cat_item[["rows"]]
-
-          if (is.null(splits_lst) || length(splits_lst) == 0) {
-            return(data.frame(category = cat_name, stringsAsFactors = FALSE))
-          }
-
-          if (is.data.frame(splits_lst)) {
-            cbind(
-              data.frame(category = rep(cat_name, nrow(splits_lst)),
-                         stringsAsFactors = FALSE),
-              splits_lst
-            )
-          } else if (is.list(splits_lst)) {
-            inner_rows <- lapply(splits_lst, function(sp) {
-              split_name <- as.character(sp[["displayName"]] %||%
-                                          sp[["name"]] %||% NA_character_)
-              stats_v    <- sp[["stats"]] %||% sp[["values"]]
-              if (!is.null(stats_v) && !is.null(labels_raw) &&
-                  length(labels_raw) == length(stats_v)) {
-                row_vals <- as.list(as.character(stats_v))
-                names(row_vals) <- as.character(labels_raw)
-                row_vals[["category"]]   <- cat_name
-                row_vals[["split_name"]] <- split_name
-                data.frame(row_vals, stringsAsFactors = FALSE)
-              } else {
-                data.frame(category   = cat_name,
-                           split_name = split_name,
-                           stringsAsFactors = FALSE)
-              }
-            })
-            dplyr::bind_rows(inner_rows)
-          } else {
-            data.frame(category = cat_name, stringsAsFactors = FALSE)
-          }
         })
-        rows <- Filter(Negate(is.null), rows)
-        if (length(rows) > 0) {
-          result <- dplyr::bind_rows(rows) %>%
-            dplyr::as_tibble() %>%
-            janitor::clean_names() %>%
-            make_wehoop_data(
-              paste0("ESPN ", toupper(league), " Athlete Splits from ESPN.com"),
-              Sys.time()
-            )
-        } else {
-          result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-        }
-      } else {
-        result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
+        result <- dplyr::bind_rows(rows) %>%
+          make_wehoop_data(desc, Sys.time())
       }
     }),
     error = function(e) .report_api_error(
@@ -725,16 +574,18 @@
   .espn_bball_validate_league(league)
   .args <- list(league = league, athlete_id = athlete_id, season = season)
 
-  result <- data.frame()
+  desc <- paste0("ESPN ", toupper(league), " Athlete Eventlog from ESPN.com")
+  result <- dplyr::as_tibble(data.frame())
 
   # Eventlog is scoped under /seasons/{year}/athletes/{id}/eventlog;
-  # the flat /athletes/{id}/eventlog?season= form 404s.
+  # the flat /athletes/{id}/eventlog?season= form 404s. Without `limit` ESPN
+  # sends the first 25 games only.
   url <- paste0(
     "https://sports.core.api.espn.com/v2/sports/basketball/leagues/",
     league,
     "/seasons/", as.integer(season),
     "/athletes/", athlete_id,
-    "/eventlog"
+    "/eventlog?limit=1000"
   )
 
   tryCatch(
@@ -743,103 +594,25 @@
       check_status(res)
       raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyDataFrame = TRUE)
 
-      # core-v2 eventlog returns:
-      #   raw$events = {count, pageIndex, pageSize, pageCount, items[]}
-      # where items is a data frame with cols
-      #   {event, competition, statistics, teamId, played}.
-      # The `event/competition/statistics` cols may be character $ref vectors
-      # (collapsed by simplifyDataFrame) or 1-col data frames named "$ref".
-      events_obj <- raw[["events"]]
-      events_raw <- if (is.list(events_obj) && !is.data.frame(events_obj))
-                      events_obj[["items"]] %||% events_obj
-                    else events_obj
-      events_raw <- events_raw %||% raw[["items"]]
-
-      if (is.null(events_raw) ||
-          (!is.data.frame(events_raw) && !is.list(events_raw)) ||
-          length(events_raw) == 0) {
-        result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-      } else {
-        if (is.data.frame(events_raw) && nrow(events_raw) > 0) {
-          # Flatten $ref columns from nested data frames or scalar URL columns
-          ev <- events_raw
-
-          extract_ref <- function(col_name) {
-            x <- ev[[col_name]]
-            if (is.null(x)) return(rep(NA_character_, nrow(ev)))
-            if (is.character(x)) return(x)
-            if (is.data.frame(x) && "$ref" %in% colnames(x)) {
-              return(as.character(x[["$ref"]]))
-            }
-            if (is.list(x)) {
-              return(vapply(x, function(item) {
-                if (is.list(item) && !is.null(item[["$ref"]])) {
-                  as.character(item[["$ref"]])
-                } else {
-                  NA_character_
-                }
-              }, character(1)))
-            }
-            rep(NA_character_, nrow(ev))
-          }
-
-          flat_df <- data.frame(
-            event_ref       = extract_ref("event"),
-            competition_ref = extract_ref("competition"),
-            team_ref        = extract_ref("team"),
-            statistics_ref  = extract_ref("statistics"),
-            stringsAsFactors = FALSE
-          )
-
-          # Append any plain scalar columns not already in flat_df
-          scalar_cols <- setdiff(
-            names(ev)[vapply(ev, function(x) {
-              !is.data.frame(x) && !is.list(x)
-            }, logical(1))],
-            names(flat_df)
-          )
-          if (length(scalar_cols) > 0) {
-            flat_df <- cbind(
-              flat_df,
-              ev[scalar_cols],
-              stringsAsFactors = FALSE
-            )
-          }
-
-          result <- flat_df %>%
-            dplyr::as_tibble() %>%
-            janitor::clean_names() %>%
-            make_wehoop_data(
-              paste0("ESPN ", toupper(league), " Athlete Eventlog from ESPN.com"),
-              Sys.time()
-            )
-        } else {
-          # list form
-          rows <- lapply(events_raw, function(ev_item) {
-            ev_ref   <- ev_item[["event"]][["$ref"]] %||%
-                        ev_item[["event"]]           %||% NA_character_
-            comp_ref <- ev_item[["competition"]][["$ref"]] %||%
-                        ev_item[["competition"]]      %||% NA_character_
-            team_ref <- ev_item[["team"]][["$ref"]] %||%
-                        ev_item[["team"]]            %||% NA_character_
-            stats_ref <- ev_item[["statistics"]][["$ref"]] %||%
-                         ev_item[["statistics"]]      %||% NA_character_
-            data.frame(
-              event_ref       = as.character(ev_ref),
-              competition_ref = as.character(comp_ref),
-              team_ref        = as.character(team_ref),
-              statistics_ref  = as.character(stats_ref),
-              stringsAsFactors = FALSE
-            )
-          })
-          result <- dplyr::bind_rows(rows) %>%
-            dplyr::as_tibble() %>%
-            janitor::clean_names() %>%
-            make_wehoop_data(
-              paste0("ESPN ", toupper(league), " Athlete Eventlog from ESPN.com"),
-              Sys.time()
-            )
+      games <- raw[["events"]][["items"]]
+      if (is.data.frame(games) && nrow(games) > 0) {
+        ref_of <- function(field) {
+          as.character(games[[field]][["$ref"]] %||% rep(NA_character_, nrow(games)))
         }
+        # a game names its team by id; the links are in a separate object
+        team_refs <- vapply(raw[["teams"]], function(team) {
+          as.character(team[["team"]][["$ref"]] %||% NA_character_)
+        }, character(1))
+
+        result <- dplyr::tibble(
+          event_ref       = ref_of("event"),
+          competition_ref = ref_of("competition"),
+          team_ref        = unname(team_refs[as.character(games[["teamId"]])]),
+          statistics_ref  = ref_of("statistics")
+        ) %>%
+          dplyr::bind_cols(games[vapply(games, is.atomic, logical(1))]) %>%
+          janitor::clean_names() %>%
+          make_wehoop_data(desc, Sys.time())
       }
     }),
     error = function(e) .report_api_error(
@@ -879,29 +652,25 @@
   .espn_bball_validate_league(league)
   .args <- list(league = league, athlete_id = athlete_id)
 
-  empty_awards <- data.frame(
+  desc <- paste0("ESPN ", toupper(league), " Athlete Awards from ESPN.com")
+  result <- dplyr::tibble(
     season      = character(0),
     award_id    = character(0),
     name        = character(0),
     description = character(0),
     date        = character(0),
     type        = character(0),
-    stringsAsFactors = FALSE
+    ref_url     = character(0)
   ) %>%
-    dplyr::as_tibble() %>%
-    make_wehoop_data(
-      paste0("ESPN ", toupper(league), " Athlete Awards from ESPN.com"),
-      Sys.time()
-    )
+    make_wehoop_data(desc, Sys.time())
 
-  result <- empty_awards
-
+  # without `limit` ESPN sends the first 25 awards only
   url <- paste0(
     "https://sports.core.api.espn.com/v2/sports/basketball/leagues/",
     league,
     "/athletes/",
     athlete_id,
-    "/awards"
+    "/awards?limit=1000"
   )
 
   tryCatch(
@@ -910,55 +679,24 @@
       check_status(res)
       raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyDataFrame = TRUE)
 
-      items_raw <- raw[["items"]] %||% raw[["awards"]]
-
-      if (is.null(items_raw) ||
-          (!is.data.frame(items_raw) && !is.list(items_raw)) ||
-          length(items_raw) == 0) {
-        return(result)  # empty tibble
-      }
-
-      if (is.data.frame(items_raw) && nrow(items_raw) > 0) {
-        keep_cols <- c("season", "award_id", "id", "name", "displayName",
-                       "description", "date", "type", "$ref")
-        avail <- intersect(keep_cols, colnames(items_raw))
-        award_df <- items_raw[avail] %>%
-          data.frame(stringsAsFactors = FALSE, check.names = FALSE)
-
-        # Normalize to canonical column names
-        if ("id" %in% colnames(award_df) && !"award_id" %in% colnames(award_df)) {
-          award_df[["award_id"]] <- award_df[["id"]]
-        }
-        if ("displayName" %in% colnames(award_df) && !"name" %in% colnames(award_df)) {
-          award_df[["name"]] <- award_df[["displayName"]]
-        }
-        # Surface $ref URLs (core-v2 often returns ref-only payloads) without
-        # auto-resolving them. NA-fill canonical columns so the output schema
-        # is stable.
-        n <- nrow(award_df)
-        ref_url <- if ("$ref" %in% colnames(items_raw)) {
-          as.character(items_raw[["$ref"]])
-        } else {
-          rep(NA_character_, n)
-        }
-        canonical <- data.frame(
-          season      = if ("season" %in% colnames(award_df)) as.character(award_df[["season"]]) else .espn_ref_id(ref_url, "seasons"),
-          award_id    = if ("award_id" %in% colnames(award_df)) as.character(award_df[["award_id"]]) else .espn_ref_id(ref_url, "awards"),
-          name        = if ("name" %in% colnames(award_df)) as.character(award_df[["name"]]) else rep(NA_character_, n),
-          description = if ("description" %in% colnames(award_df)) as.character(award_df[["description"]]) else rep(NA_character_, n),
-          date        = if ("date" %in% colnames(award_df)) as.character(award_df[["date"]]) else rep(NA_character_, n),
-          type        = if ("type" %in% colnames(award_df)) as.character(award_df[["type"]]) else rep(NA_character_, n),
-          ref_url     = ref_url,
-          stringsAsFactors = FALSE
-        )
-
-        result <- canonical %>%
-          dplyr::as_tibble() %>%
-          janitor::clean_names() %>%
-          make_wehoop_data(
-            paste0("ESPN ", toupper(league), " Athlete Awards from ESPN.com"),
-            Sys.time()
-          )
+      refs <- as.character(raw[["items"]][["$ref"]])
+      if (length(refs) > 0) {
+        # ESPN lists links only. An award keeps its id from season to season,
+        # so one lookup per award, at its most recent season, names them all.
+        award_id <- .espn_ref_id(refs, "awards")
+        latest <- refs[match(award_id, award_id)]
+        found <- .espn_fetch_refs(latest, "award")
+        # ESPN's awards carry no date and no type
+        result <- dplyr::tibble(
+          season      = .espn_ref_id(refs, "seasons"),
+          award_id    = award_id,
+          name        = .espn_ref_field(found, latest, "name"),
+          description = .espn_ref_field(found, latest, "description"),
+          date        = NA_character_,
+          type        = NA_character_,
+          ref_url     = refs
+        ) %>%
+          make_wehoop_data(desc, Sys.time())
       }
     }),
     error = function(e) .report_api_error(
@@ -994,13 +732,12 @@
   .espn_bball_validate_league(league)
   .args <- list(league = league, athlete_id = athlete_id, season = season)
 
-  result <- data.frame()
+  desc <- paste0("ESPN ", toupper(league), " Athlete Statisticslog from ESPN.com")
+  result <- dplyr::as_tibble(data.frame())
 
   # ESPN's core-v2 statisticslog endpoint does NOT accept ?season=YYYY
-  # (returns 404). It returns the full chronological log; the season arg
-  # is retained on the public wrapper signature for API symmetry but only
-  # used to filter the resulting frame downstream.
-  invisible(season)
+  # (returns 404). It returns the player's whole career; the season arg is
+  # kept on the public wrapper signature for API symmetry only.
   url <- paste0(
     "https://sports.core.api.espn.com/v2/sports/basketball/leagues/",
     league,
@@ -1015,59 +752,23 @@
       check_status(res)
       raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyDataFrame = TRUE)
 
-      entries_raw <- raw[["entries"]] %||% raw[["items"]] %||% raw[["statistics"]]
-
-      if (is.null(entries_raw) ||
-          (!is.data.frame(entries_raw) && !is.list(entries_raw)) ||
-          length(entries_raw) == 0) {
-        result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-      } else if (is.data.frame(entries_raw) && nrow(entries_raw) > 0) {
-        result <- entries_raw %>%
-          data.frame(stringsAsFactors = FALSE) %>%
-          dplyr::as_tibble() %>%
-          janitor::clean_names() %>%
-          make_wehoop_data(
-            paste0("ESPN ", toupper(league), " Athlete Statisticslog from ESPN.com"),
-            Sys.time()
+      entries <- raw[["entries"]]
+      if (is.data.frame(entries) && nrow(entries) > 0) {
+        # a season has a "total" line and one line per team played for
+        season_id <- .espn_ref_id(entries[["season"]][["$ref"]], "seasons")
+        rows <- lapply(seq_len(nrow(entries)), function(i) {
+          lines <- entries[["statistics"]][[i]]
+          if (!is.data.frame(lines) || nrow(lines) == 0) return(NULL)
+          team_ref <- lines[["team"]][["$ref"]] %||% rep(NA_character_, nrow(lines))
+          dplyr::tibble(
+            season         = as.integer(season_id[i]),
+            type           = as.character(lines[["type"]]),
+            team_id        = .espn_ref_id(team_ref, "teams"),
+            statistics_ref = as.character(lines[["statistics"]][["$ref"]])
           )
-      } else if (is.list(entries_raw) && length(entries_raw) > 0) {
-        rows <- lapply(entries_raw, function(entry) {
-          event_ref <- NA_character_
-          stats_ref <- NA_character_
-
-          if (!is.null(entry[["event"]]) && is.list(entry[["event"]])) {
-            event_ref <- as.character(entry[["event"]][["$ref"]] %||% NA_character_)
-          }
-          if (!is.null(entry[["statistics"]]) && is.list(entry[["statistics"]])) {
-            stats_ref <- as.character(entry[["statistics"]][["$ref"]] %||% NA_character_)
-          }
-
-          # Collect scalar fields
-          scalars <- Filter(function(x) !is.list(x) && !is.data.frame(x), entry)
-          row_df <- data.frame(
-            event_ref      = event_ref,
-            statistics_ref = stats_ref,
-            stringsAsFactors = FALSE
-          )
-          if (length(scalars) > 0) {
-            sc_df <- data.frame(
-              lapply(scalars, function(v) as.character(v[[1]] %||% NA_character_)),
-              stringsAsFactors = FALSE
-            )
-            names(sc_df) <- names(scalars)
-            row_df <- cbind(row_df, sc_df)
-          }
-          row_df
         })
         result <- dplyr::bind_rows(rows) %>%
-          dplyr::as_tibble() %>%
-          janitor::clean_names() %>%
-          make_wehoop_data(
-            paste0("ESPN ", toupper(league), " Athlete Statisticslog from ESPN.com"),
-            Sys.time()
-          )
-      } else {
-        result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
+          make_wehoop_data(desc, Sys.time())
       }
     }),
     error = function(e) .report_api_error(

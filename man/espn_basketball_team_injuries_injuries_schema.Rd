@@ -16,7 +16,7 @@ Columns shared verbatim across: espn_wbb_team_injuries, espn_wnba_team_injuries.
    status \tab character \tab Status label. \cr
    date \tab character \tab Date in YYYY-MM-DD format. \cr
    type \tab character \tab Record type / category. \cr
-   side \tab character \tab Side label (e.g. 'home', 'away', or 'overUnder'). \cr
+   side \tab character \tab Side of the body, such as Left or Right. \cr
    returns_at \tab character \tab Returns at. \cr
    short_comment \tab character \tab Short comment. \cr
    long_comment \tab character \tab Long-form play / event comment. \cr

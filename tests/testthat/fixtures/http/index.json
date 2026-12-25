@@ -397,7 +397,8 @@
   "https://site.web.api.espn.com/apis/common/v3/sports/basketball/wnba/athletes/3149391/gamelog?season=2024": {
     "file": "0215.gz",
     "status": 200,
-    "type": "application/json;charset=UTF-8"
+    "type": "application/json;charset=UTF-8",
+    "trimmed": false
   },
   "https://site.web.api.espn.com/apis/common/v3/sports/basketball/wnba/athletes/3149391/overview?season=2024": {
     "file": "0213.gz",
@@ -419,11 +420,6 @@
     "status": 200,
     "type": "application/json;charset=UTF-8"
   },
-  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/womens-college-basketball/athletes/4433404/splits?season=2025": {
-    "file": "0075.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8"
-  },
   "https://site.web.api.espn.com/apis/common/v3/sports/basketball/womens-college-basketball/athletes/4433985/stats?season=2025": {
     "file": "0073.gz",
     "status": 200,
@@ -432,7 +428,8 @@
   "https://site.web.api.espn.com/apis/common/v3/sports/basketball/womens-college-basketball/athletes/5239592/gamelog?season=2025": {
     "file": "0330.gz",
     "status": 200,
-    "type": "application/json;charset=UTF-8"
+    "type": "application/json;charset=UTF-8",
+    "trimmed": false
   },
   "https://site.web.api.espn.com/apis/v2/sports/basketball/wnba/standings?region=us&lang=en&contentorigin=espn&type=0&level=1&sort=winpercent%3Adesc%2Cwins%3Adesc%2Cgamesbehind%3Aasc&season=2021": {
     "file": "0320.gz",
@@ -446,11 +443,6 @@
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/3149391": {
     "file": "0220.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/3149391/awards": {
-    "file": "0210.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
@@ -634,11 +626,6 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/franchises?limit=200&lang=en&region=us": {
-    "file": "0157.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/positions/1?lang=en&region=us": {
     "file": "0225.gz",
     "status": 200,
@@ -661,11 +648,6 @@
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2022/types/2/athletes/2529130/statistics/": {
     "file": "0222.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2024/athletes/3149391/eventlog": {
-    "file": "0217.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
@@ -859,11 +841,6 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/4433404/awards": {
-    "file": "0069.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/4433404/statistics/0?lang=en&region=us": {
     "file": "0070.gz",
     "status": 200,
@@ -1024,11 +1001,6 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/franchises?limit=200&lang=en&region=us": {
-    "file": "0022.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/positions/1?lang=en&region=us": {
     "file": "0084.gz",
     "status": 200,
@@ -1076,11 +1048,6 @@
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2025": {
     "file": "0095.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2025/athletes/5239592/eventlog": {
-    "file": "0331.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
@@ -1343,5 +1310,203 @@
     "file": "0346.gz",
     "status": 200,
     "type": "application/json; charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2024/athletes/3149391/eventlog?limit=1000": {
+    "file": "d82bb9abefeca4f5.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/3149391/awards?limit=1000": {
+    "file": "efdbf5b3bd4cd515.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/awards/237?lang=en&region=us": {
+    "file": "ca2a374f6f5860b9.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/awards/243?lang=en&region=us": {
+    "file": "3180a505d7e972b1.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/awards/245?lang=en&region=us": {
+    "file": "b8de02ba7d055c87.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2025/awards/238?lang=en&region=us": {
+    "file": "88da9945e7c54cea.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/womens-college-basketball/athletes/5239592/splits?season=2026": {
+    "file": "93f77263fb35015c.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/4433404/awards?limit=1000": {
+    "file": "e962fd49a5798c87.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2024/awards/362?lang=en&region=us": {
+    "file": "07ba0ef4f68af3a6.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2024/awards/367?lang=en&region=us": {
+    "file": "ccbb36a6c6067519.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2025/athletes/5239592/eventlog?limit=1000": {
+    "file": "e56e7317fc33d0fc.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2024/types/2/teams/17/leaders": {
+    "file": "0b7dbb969b9208e1.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
+  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/17/athletes/statistics?season=2024": {
+    "file": "eb2d7fbcc5f347b7.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": false
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2025/types/2/teams/2579/leaders": {
+    "file": "fb45541171b6b013.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
+  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/2579/athletes/statistics?season=2025": {
+    "file": "caed9048f8fd7e44.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": false
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/injuries": {
+    "file": "764f74272616f217.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/types/2/groups?limit=200": {
+    "file": "015dfa3b527f592d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/types/2/groups/1?lang=en&region=us": {
+    "file": "7e54add1190848c6.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/types/2/groups/2?lang=en&region=us": {
+    "file": "b955608132c3567a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?limit=1000&dates=20250115": {
+    "file": "4c78c7d797dbc215.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix?prefix=bsl": {
+    "file": "58e989b2679ae661.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-3Point-leaders?seasonId=174&leagueId=22214": {
+    "file": "d5364cda7e423515.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-asist-leaders?seasonId=174&leagueId=22214": {
+    "file": "96aa8066c909db29.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-blok-leaders?seasonId=174&leagueId=22214": {
+    "file": "2307acf88b04cab6.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-duration-leaders?seasonId=174&leagueId=22214": {
+    "file": "9c2ae4553295721d.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-mvp-leaders?seasonId=174&leagueId=22214": {
+    "file": "1408373409842c1e.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-point-leaders?seasonId=174&leagueId=22214": {
+    "file": "b4e26a8aa7ecc6bd.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-ribound-leaders?seasonId=174&leagueId=22214": {
+    "file": "3088a8baf06db111.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-calma-leaders?seasonId=174&leagueId=22214": {
+    "file": "ce97e059940ed709.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-kaybi-leaders?seasonId=174&leagueId=22214": {
+    "file": "40f2f78971ae38b3.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/franchises?limit=1000&lang=en&region=us": {
+    "file": "84bfe9c0d58590b9.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/franchises?limit=1000&lang=en&region=us&page=2": {
+    "file": "12442a12e8369a0a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/franchises?limit=1000&lang=en&region=us": {
+    "file": "6c8b46efc576c368.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
   }
 }

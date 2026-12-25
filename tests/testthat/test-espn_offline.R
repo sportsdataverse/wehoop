@@ -198,10 +198,10 @@ test_that("espn_wbb_player_stats_v3(athlete_id = '4433985', season = 2025) parse
   expect_recorded_data(x)
 })
 
-test_that("espn_wbb_player_splits(athlete_id = '4433404', season = 2025) parses a recorded response", {
+test_that("espn_wbb_player_splits(athlete_id = '5239592', season = 2026) parses a recorded response", {
   skip_on_cran()
   local_http_fixtures()
-  x <- suppressMessages(espn_wbb_player_splits(athlete_id = "4433404", season = 2025))
+  x <- suppressMessages(espn_wbb_player_splits(athlete_id = "5239592", season = 2026))
   expect_recorded_data(x)
 })
 
@@ -1147,6 +1147,27 @@ test_that("espn_wnba_scoreboard(season = '20251010') parses a recorded response"
   skip_on_cran()
   local_http_fixtures()
   x <- suppressMessages(espn_wnba_scoreboard(season = "20251010"))
+  expect_recorded_data(x)
+})
+
+test_that("espn_wbb_team_leaders(team_id = '2579', season = 2025) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wbb_team_leaders(team_id = "2579", season = 2025))
+  expect_recorded_data(x)
+})
+
+test_that("espn_wnba_team_leaders(team_id = '17', season = 2024) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_team_leaders(team_id = "17", season = 2024))
+  expect_recorded_data(x)
+})
+
+test_that("espn_wnba_team_injuries(team_id = '20') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_team_injuries(team_id = "20"))
   expect_recorded_data(x)
 })
 

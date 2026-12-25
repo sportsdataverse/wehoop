@@ -10,6 +10,8 @@ espn_wnba_conferences()
 A \code{wehoop_data} tibble with one row per conference:
 
 Columns as documented in the shared \link{espn_basketball_conferences_schema} table.
+\code{conference_logo} is always \code{NA}: ESPN gives none for the WNBA.
+\code{parent_group_id} is the group both conferences belong to (the league).
 }
 \description{
 \strong{Get ESPN WNBA Conferences}

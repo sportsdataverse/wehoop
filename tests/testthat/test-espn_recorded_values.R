@@ -1,5 +1,6 @@
 # Values, not only shapes: the ESPN parsers against what the recorded payloads say
-# (fixtures/http). Each of these came back as rows of NA until 3.1.0.
+# (fixtures/http). Until 3.1.0 each of these came back empty, as rows of NA or with the
+# statistics missing.
 
 recorded_json <- function(url) {
   hit <- http_fixture_index("http")[[url]]
@@ -65,4 +66,171 @@ test_that("espn_wnba_player_overview() finds the next game", {
   local_http_fixtures()
   x <- suppressMessages(espn_wnba_player_overview(athlete_id = "3149391", season = 2024))$NextGame
   expect_identical(x$name, "Golden State Valkyries at Las Vegas Aces")
+})
+
+test_that("a game log has the game, the opponent and the player's box line", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_player_gamelog(athlete_id = "3149391", season = 2024))
+  # NY @ LV, 2024-10-06, game 4 of the semifinals: 19 points, 10 rebounds on 7 of 13
+  g <- x[x$event_id == "401724941", ]
+  expect_identical(c(g$opponent_abbreviation, g$at_vs, g$game_result, g$score), c("NY", "vs", "L", "76-62"))
+  expect_identical(g$season_type_name, "2024 Postseason")
+  expect_identical(c(g$minutes, g$points, g$total_rebounds, g$assists, g$steals), c(37, 19, 10, 1, 1))
+  expect_identical(c(g$field_goals_made, g$field_goals_attempted, g$field_goal_pct), c(7, 13, 53.8))
+  # every game counts once, and has a line
+  expect_false(anyDuplicated(x$event_id) > 0L)
+  expect_false(anyNA(x[c("season_type_name", "minutes", "points")]))
+
+  x <- suppressMessages(espn_wbb_player_gamelog(athlete_id = "5239592", season = 2025))
+  raw <- recorded_json(paste0("https://site.web.api.espn.com/apis/common/v3/sports/basketball/",
+                              "womens-college-basketball/athletes/5239592/gamelog?season=2025"))
+  first <- raw$seasonTypes[[1]]$categories[[1]]$events[[1]]
+  line <- stats::setNames(unlist(first$stats), unlist(raw$names))
+  g <- x[x$event_id == first$eventId, ]
+  expect_identical(c(g$minutes, g$points), as.numeric(line[c("minutes", "points")]))
+  expect_identical(paste(g$field_goals_made, g$field_goals_attempted, sep = "-"),
+                   line[["fieldGoalsMade-fieldGoalsAttempted"]])
+})
+
+test_that("splits have one numeric column per statistic", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_player_splits(athlete_id = "3149391", season = 2024))
+  expect_identical(c(x$split_name, x$split_abbreviation), c("All Splits", "Total"))
+  expect_identical(c(x$games_played, x$avg_minutes, x$avg_field_goals_made, x$avg_field_goals_attempted, x$field_goal_pct),
+                   c(38, 34.4, 10.1, 19.6, 51.8))
+  x <- suppressMessages(espn_wbb_player_splits(athlete_id = "5239592", season = 2026))
+  expect_identical(x$split_name[1:2], c("Home", "Away"))
+  expect_identical(x$games_played[1:2], c(21, 12))
+  expect_identical(x$avg_field_goals_made[1:2], c(7.9, 6.8))
+})
+
+test_that("the event log lists the season asked for", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_player_eventlog(athlete_id = "3149391", season = 2024))
+  expect_identical(unique(x$team_id), "17")
+  expect_true(all(x$played))
+  expect_true(all(grepl("/events/[0-9]+", x$event_ref)))
+  expect_false(anyNA(x$competition_ref))
+})
+
+test_that("awards carry their names", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_player_awards(athlete_id = "3149391"))
+  first <- recorded_json(paste0("https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/",
+                                "awards/237?lang=en&region=us"))
+  expect_identical(c(x$name[1], x$description[1]), c(first$name, first$description))
+  expect_false(anyNA(x$name))
+  x <- suppressMessages(espn_wbb_player_awards(athlete_id = "4433404"))
+  expect_identical(x$name, c("1st Team AP All-American", "Lisa Leslie Award"))
+  # ESPN describes some awards only
+  expect_identical(x$description, c(NA, "Best center"))
+})
+
+test_that("the statistics log says which team each link is for", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_player_statisticslog(athlete_id = "3149391"))
+  expect_identical(x$type[1:2], c("total", "team"))
+  expect_identical(x$team_id[1:2], c(NA, "17"))
+  expect_true(all(grepl("/athletes/3149391/statistics", x$statistics_ref)))
+})
+
+test_that("an overview has the season line, the last games and the fantasy outlook", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_player_overview(athlete_id = "3149391", season = 2024))
+  expect_identical(x$Statistics$split_name[1:2], c("Regular Season", "Postseason"))
+  expect_identical(x$Statistics$games_played[1:2], c(41, 6))
+  expect_identical(x$Statistics$avg_points[1:2], c(26.2, 27.5))
+  expect_identical(c(x$Last5Games$opponent_abbreviation[1], x$Last5Games$score[1]), c("GS", "87-77 OT"))
+  expect_identical(x$Last5Games$points[1:2], c(21, 24))
+  expect_identical(c(x$FantasyOutlook$draft_rank, x$FantasyOutlook$position_rank), c(1, 1))
+})
+
+test_that("season statistics have a row per season and a column per statistic", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_player_stats_v3(athlete_id = "4068159", season = 2024))
+  expect_identical(x$season[1:2], c(2020L, 2023L))
+  expect_identical(x$team_id[1:2], c("16", "11"))
+  expect_identical(x$avg_games_played[1:2], c(12, 40))
+  expect_identical(x$avg_avg_points[1:2], c(2.8, 8.2))
+  expect_identical(x$tot_points[1:2], c(34, 328))
+  expect_identical(x$misc_assist_turnover_ratio[1:2], c(2, 1.9))
+})
+
+test_that("team leaders name every category and every player", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_team_leaders(team_id = "17", season = 2024))
+  expect_identical(c(x$category[1], x$display_name[1]), c("pointsPerGame", "Points Per Game"))
+  expect_identical(c(x$athlete_id[1], x$athlete_name[1]), c("3149391", "A'ja Wilson"))
+  expect_equal(x$value[1], 26.86842, tolerance = 1e-6)
+  # ranks restart with each category
+  expect_true(all(tapply(x$rank, x$category, min) == 1L))
+  # ESPN lists players with enough games first: 8.6 points in 27 games is behind 1.4 in 39
+  points <- x[x$category == "pointsPerGame", ]
+  expect_identical(points$rank[points$athlete_id == "2590093"], 9L)
+  expect_identical(points$rank[points$athlete_id == "2529122"], 10L)
+  expect_false(anyNA(x))
+  x <- suppressMessages(espn_wbb_team_leaders(team_id = "2579", season = 2025))
+  expect_identical(x$athlete_name[1], "Chloe Kitts")
+  expect_equal(x$value[1], 14)
+})
+
+test_that("espn_wnba_team_injuries() is the team's part of the league's report", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wnba_team_injuries(team_id = "20"))
+  raw <- recorded_json("https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/injuries")
+  team <- Filter(function(team) team$id == "20", raw$injuries)[[1]]
+  expect_identical(x$athlete_name, vapply(team$injuries, function(i) i$athlete$displayName, ""))
+  expect_identical(unique(x$team_id), "20")
+  expect_identical(c(x$athlete_id[2], x$type[2], x$side[2], x$returns_at[2]), c("3058895", "Leg", "Left", "2027-05-01"))
+  # a team with nobody on the report
+  none <- suppressMessages(espn_wbb_team_injuries(team_id = "2579"))
+  expect_identical(nrow(none), 0L)
+})
+
+test_that("espn_wnba_conferences() lists the two conferences", {
+  skip_on_cran()
+  local_http_fixtures()
+  local_mocked_bindings(most_recent_wnba_season = function() 2026L)
+  x <- suppressMessages(espn_wnba_conferences())
+  expect_identical(x$group_id, c(1L, 2L))
+  expect_setequal(x$conference_name, c("Eastern Conference", "Western Conference"))
+  expect_identical(x$parent_group_id, c(3L, 3L))
+  expect_false(anyNA(x$conference_short_name))
+})
+
+test_that("a date without games is an empty scoreboard, not an error", {
+  skip_on_cran()
+  local_http_fixtures()
+  expect_no_message(x <- espn_wnba_scoreboard(season = "20250115"))
+  expect_identical(NROW(x), 0L)
+})
+
+test_that("espn_wnba_transactions() asks for the calendar year by default", {
+  skip_on_cran()
+  asked <- NULL
+  local_mocked_bindings(.retry_request = function(url, ...) {
+    asked <<- url
+    stop("no request in this test")
+  })
+  suppressMessages(espn_wnba_transactions())
+  expect_match(asked, paste0("season=", format(Sys.Date(), "%Y")), fixed = TRUE)
+})
+
+test_that("espn_wbb_franchises() reads every page of ESPN's list", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wbb_franchises())
+  expect_identical(nrow(x), 1525L)
+  expect_identical(anyDuplicated(x$franchise_id), 0L)
+  expect_match(x$franchise_id, "^[0-9]+$")
+  expect_identical(nrow(suppressMessages(espn_wnba_franchises())), 15L)
 })

@@ -599,7 +599,7 @@ NULL
 #'    status \tab character \tab Status label. \cr
 #'    date \tab character \tab Date in YYYY-MM-DD format. \cr
 #'    type \tab character \tab Record type / category. \cr
-#'    side \tab character \tab Side label (e.g. 'home', 'away', or 'overUnder'). \cr
+#'    side \tab character \tab Side of the body, such as Left or Right. \cr
 #'    returns_at \tab character \tab Returns at. \cr
 #'    short_comment \tab character \tab Short comment. \cr
 #'    long_comment \tab character \tab Long-form play / event comment. \cr
@@ -663,12 +663,13 @@ NULL
 #'
 #' |col_name |types |description |
 #' |:-----------|:---------|:-----------------------------------------------------|
-#' |season |character |Season identifier (4-digit year or 'YYYY-YY' string). |
-#' |award_id |character |Unique identifier for award. |
-#' |name |character |Display name. |
-#' |description |character |Long-form description text. |
-#' |date |character |Date in YYYY-MM-DD format. |
-#' |type |character |Record type / category. |
+#' |season |character |Season year of the award (4 digits). |
+#' |award_id |character |ESPN award identifier. |
+#' |name |character |Award name. |
+#' |description |character |Award description. |
+#' |date |character |Always `NA`: ESPN gives no date. |
+#' |type |character |Always `NA`: ESPN gives no type. |
+#' |ref_url |character |Link to the award. |
 #'
 #' @name espn_basketball_player_awards_schema
 #' @keywords internal
@@ -743,7 +744,8 @@ NULL
 #'
 #' |col_name |types |description |
 #' |:--------|:---------|:-----------|
-#' |(varies) |character | |
+#' |split_name |character |What the row covers, such as Regular Season or Career. |
+#' |(statistics) |numeric |One column per statistic ESPN lists, such as `games_played` and `avg_points`. |
 #'
 #' @name espn_basketball_player_overview_statistics_schema
 #' @keywords internal
@@ -1029,7 +1031,7 @@ NULL
 #'    status \tab character \tab Status label. \cr
 #'    date \tab character \tab Date in YYYY-MM-DD format. \cr
 #'    type \tab character \tab Record type / category. \cr
-#'    side \tab character \tab Side label (e.g. 'home', 'away', or 'overUnder'). \cr
+#'    side \tab character \tab Side of the body, such as Left or Right. \cr
 #'    returns_at \tab character \tab Returns at. \cr
 #'    short_comment \tab character \tab Short comment. \cr
 #'    long_comment \tab character \tab Long-form play / event comment. \cr
@@ -1048,12 +1050,12 @@ NULL
 #'    col_name \tab types \tab description \cr
 #'    team_id \tab character \tab Unique team identifier. \cr
 #'    season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-#'    category \tab character \tab Category label. \cr
-#'    display_name \tab character \tab Display name. \cr
+#'    category \tab character \tab ESPN key of the statistic, such as pointsPerGame. \cr
+#'    display_name \tab character \tab Name of the statistic, such as Points Per Game. \cr
 #'    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
 #'    athlete_name \tab character \tab Athlete display name (ESPN). \cr
-#'    value \tab numeric \tab Numeric or string value field. \cr
-#'    rank \tab integer \tab Whether to include statistical ranks in the returned table. \cr
+#'    value \tab numeric \tab Value of the statistic. \cr
+#'    rank \tab integer \tab Place in ESPN's list for the category: players with enough games to qualify come first, so it does not always follow `value`. \cr
 #' }}
 #' \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'
