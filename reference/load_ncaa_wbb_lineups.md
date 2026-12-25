@@ -901,7 +901,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_pbp(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 1,330,635 × 142
+#> # A tibble: 1,330,635 × 150
 #>    game_date  home         away   period clock game_time game_seconds home_score
 #>    <chr>      <chr>        <chr>   <int> <chr> <chr>            <int>      <int>
 #>  1 11/02/2026 Colorado St. Linde…      1 09:58 00:02                2          0
@@ -915,7 +915,7 @@ Saiem Gilani
 #>  9 11/02/2026 Colorado St. Linde…      1 08:35 01:25               85          4
 #> 10 11/02/2026 Colorado St. Linde…      1 08:06 01:54              114          4
 #> # ℹ 1,330,625 more rows
-#> # ℹ 134 more variables: away_score <int>, event_team <chr>,
+#> # ℹ 142 more variables: away_score <int>, event_team <chr>,
 #> #   event_description <chr>, player_1 <chr>, player_2 <chr>, event_type <chr>,
 #> #   event_result <chr>, shot_value <int>, event_length <int>, poss_num <int>,
 #> #   poss_team <chr>, poss_length <int>, is_transition <lgl>, home_1 <chr>,
@@ -998,7 +998,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_possessions(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 378,738 × 56
+#> # A tibble: 380,487 × 56
 #>    game_date  home   away  period poss_num poss_team home_1 home_2 home_3 home_4
 #>    <chr>      <chr>  <chr>  <int>    <int> <chr>     <chr>  <chr>  <chr>  <chr> 
 #>  1 11/02/2026 Color… Lind…      1        1 Lindenwo… CAITL… CAMRY… KLOE.… MCKEN…
@@ -1011,7 +1011,7 @@ Saiem Gilani
 #>  8 11/02/2026 Color… Lind…      1        8 Colorado… CAITL… CAMRY… KLOE.… MCKEN…
 #>  9 11/02/2026 Color… Lind…      1        9 Lindenwo… CAITL… CAMRY… KLOE.… MCKEN…
 #> 10 11/02/2026 Color… Lind…      1       10 Colorado… CAITL… CAMRY… KLOE.… MCKEN…
-#> # ℹ 378,728 more rows
+#> # ℹ 380,477 more rows
 #> # ℹ 46 more variables: home_5 <chr>, away_1 <chr>, away_2 <chr>, away_3 <chr>,
 #> #   away_4 <chr>, away_5 <chr>, home_score <int>, away_score <int>, pts <int>,
 #> #   is_assisted <int>, is_transition <int>, is_garbage_time <int>,

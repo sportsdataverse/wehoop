@@ -29,7 +29,8 @@ For `helper_espn_wbb_pbp()`: a tibble with the columns of
 or `NULL` when the game has no play-by-play. `home_score` / `away_score`
 are rebuilt from the scoring plays when that reproduces the header's
 official final, otherwise they are ESPN's per-play values; the last
-column, `score_source` (`"rebuilt"` / `"espn"`), says which.
+column, `score_source` (`"rebuilt"` / `"patched"` / `"espn"`), says
+which.
 
 Returns a tibble
 
