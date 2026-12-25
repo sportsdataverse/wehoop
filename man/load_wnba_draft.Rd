@@ -489,6 +489,10 @@ modern players, while college and date of birth thin out the other way.
 }
 \seealso{
 Other WNBA loader functions:
-\code{\link[=load_wnba_percentiles]{load_wnba_percentiles()}}
+\code{\link[=load_wnba_game_player_splits]{load_wnba_game_player_splits()}},
+\code{\link[=load_wnba_game_team_splits]{load_wnba_game_team_splits()}},
+\code{\link[=load_wnba_official_seasons]{load_wnba_official_seasons()}},
+\code{\link[=load_wnba_percentiles]{load_wnba_percentiles()}},
+\code{\link[=load_wnba_shot_lineups]{load_wnba_shot_lineups()}}
 }
 \concept{WNBA loader functions}

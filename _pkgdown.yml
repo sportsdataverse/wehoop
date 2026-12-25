@@ -282,6 +282,10 @@ reference:
       - '`load_wnba_officials_manifest`'
       - '`load_wnba_player_core`'
       - '`load_wnba_percentiles`'
+      - '`load_wnba_official_seasons`'
+      - '`load_wnba_game_team_splits`'
+      - '`load_wnba_game_player_splits`'
+      - '`load_wnba_shot_lineups`'
       - '`update_wnba_db`'
   - subtitle: Women's College Basketball Data Functions
     desc: Functions exported by wehoop to access the wehoop-data repository's Women's College Basketball Data
@@ -307,6 +311,9 @@ reference:
       - '`load_wbb_player_core`'
       - '`load_wbb_rolling_windows`'
       - '`load_wbb_percentiles`'
+      - '`load_wbb_official_seasons`'
+      - '`load_wbb_game_team_splits`'
+      - '`load_wbb_game_player_splits`'
       - '`update_wbb_db`'
   - subtitle: WNBA Stats API Data Loaders
     desc: Functions exported by wehoop to access wehoop-wnba-stats-data WNBA Stats API artifacts

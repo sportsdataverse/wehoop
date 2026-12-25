@@ -618,6 +618,15 @@
   200 attempts, 1997 onward) and `load_wnba_stats_team_strength()` (adjusted
   team ratings, strength of schedule, pace and the four factors, each with its
   rank, percentile and sample, 1997 onward). They accept only published seasons.
+* Seven loaders for tables sportsdataverse-data builds from the published
+  play-by-play, box scores, officials and shots, named as in
+  sportsdataverse-py: `load_wnba_official_seasons()` /
+  `load_wbb_official_seasons()` (how the games each official worked were
+  played), `load_wnba_game_team_splits()` / `load_wbb_game_team_splits()` and
+  `load_wnba_game_player_splits()` / `load_wbb_game_player_splits()`
+  (transition, second-chance, points-off-turnover and shot-zone splits by
+  game), and `load_wnba_shot_lineups()` (every WNBA shot since 1997 with the
+  ten players on the court).
 * Four loaders for the season tables wehoop-wbb-data and wehoop-wnba-data build
   from the box scores and the shots, named as in sportsdataverse-py:
   `load_wbb_rolling_windows()` (every Division I shooter's field-goal and

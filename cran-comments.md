@@ -16,6 +16,8 @@ full list of changes is in NEWS.md. The main additions:
   Stats release loaders (game lineups, player and team box scores, metric
   curves, rolling windows and matchups) and Fox Sports,
   Basketball-Reference and crosswalk improvements.
+* Seven loaders for tables built from the ESPN and WNBA Stats releases: officials by season,
+  team and player splits by game, and WNBA shots with the ten players on the court.
 * `wnba_game_story()` and `wbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
 * Second-chance stats (`wnba_second_chance_plays()`,

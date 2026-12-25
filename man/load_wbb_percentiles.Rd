@@ -74,6 +74,9 @@ those seasons.
 }
 \seealso{
 Other WBB loader functions:
+\code{\link[=load_wbb_game_player_splits]{load_wbb_game_player_splits()}},
+\code{\link[=load_wbb_game_team_splits]{load_wbb_game_team_splits()}},
+\code{\link[=load_wbb_official_seasons]{load_wbb_official_seasons()}},
 \code{\link[=load_wbb_pbp]{load_wbb_pbp()}},
 \code{\link[=load_wbb_rolling_windows]{load_wbb_rolling_windows()}}
 }
