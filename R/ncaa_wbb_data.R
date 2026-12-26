@@ -167,11 +167,11 @@ ncaa_wbb_teams <- function(year = most_recent_wbb_season(), division = 1, ...) {
           body,
           regexpr("Reference&#32;&#35;18\\S+|Reference #18\\S+", body)
         )
+        waf <- if (length(ref)) paste("WAF reference:", ref) else
+          "Body did not contain the standard Akamai reference token."
         cli::cli_abort(c(
           "stats.ncaa.org returned HTTP {status} (Akamai WAF block).",
-          "i" = if (length(ref) > 0) {
-                  sprintf("WAF reference: %s", paste(ref, collapse = ", "))
-                } else "Body did not contain the standard Akamai reference token.",
+          "i" = "{waf}", # text of the page: a value, never part of the template
           "i" = "Provide an unblocked proxy via `proxy =` or `options(wehoop.proxy = ...)`."
         ))
       }
