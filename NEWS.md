@@ -183,6 +183,7 @@
     * `nbl_rosetta_match_pbp()` reads an `action_id` sent as `"5"`, `"5.0"` or `5.0` as 5, counts plays that differ only in
       that as one, reads a period sent as `"1.0"`, and reads a home team sent as its id alone. An `action_id` that is no
       whole number is `NA`, with a warning.
+    * In the FIBA functions a whole number sent as text with a decimal (`"12.0"`) is that number.
     * When reading a body fails in `fiba_*()`, `nbl_rosetta_*()` or `tbf_*()`, the frame with zero rows now comes with a
       warning.
     * `nbl_rosetta_next_matches()` gives the division and conference of an NBL1 team by name (`"South Men"`) instead of as
