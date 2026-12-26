@@ -8,6 +8,9 @@
   "* Unofficial: the JSON proxy behind nbl.com.au (not an API the NBL documents or supports). The terms of use were not reviewed; payloads are not redistributed as release assets.",
   "* Gated by a referer, not a key: every request carries Origin / Referer set to nbl.com.au (the runtime sends them); without them the host answers 403 MISSING_API_KEY, which is raised as `wehoop_asset_fetch`.",
   "* Fills a hole in ESPN: ESPN's nbl feed has box scores but no plays for the 2025-26 NBL season (the stats provider changed from Genius Sports to Sportradar DataCore that year). nbl_rosetta_match_pbp has the full event log with shot x/y for 2025-26 and, in the same shape, back to 2011-12 (WNBL about 2014-15). Matches from 1979 have box scores only.",
+  "* Older plays are thinner. NBL: many plays name no player or team in 2011-12 (about half) and 2012-13 (about a fifth), and the matches sampled in 2023-24 had no plays. NBL1: from 2021 to 2024 no play names a team, and the only player key is rosetta_player_id, which does not match the box score's ids.",
+  "* Plays are sorted on period, then action_id. Some 2016-17 matches list plays twice; repeats are kept once.",
+  "* A season's matches can hold a preseason exhibition of another of the three leagues; up to two of them (or 1% of the page) are dropped.",
   "* One host serves three organizations; pass org='nbl' (default), 'wnbl' or 'nbl1'. NBL1 is the second tier (men's and women's conferences, calendar-year seasons).",
   "* Season = the END year (2026 = 2025-26) everywhere. Rosetta's own year is the START year for the NBL and WNBL from 1998-99 and a calendar year for NBL1 and the 1979-1997 winter seasons; the runtime maps it. Year 1998 holds two seasons (calendar 1998 and 1998-99).",
   "* Ids: `<entity>`_id columns are DataCore ids (UUID v1; join on them), rosetta_`<entity>`_id Rosetta's own. match_id is the DataCore fixture id every match route is keyed on.",
@@ -17,7 +20,8 @@
   "season id, an org or season type with nothing, or no season in progress); `wehoop_asset_fetch`",
   "for the 403 gate body, a stub or error envelope, a page cut by Rosetta's path cache, a body for",
   "another org, season or entity than the one asked for, or any other failed fetch;",
-  "`wehoop_bad_request` for an unknown `org` / `season_type`, a malformed id, or HTTP 400 / 422."
+  "`wehoop_bad_request` for an unknown `org` / `season_type`, a malformed id, or HTTP 400 / 422.",
+  "An HTTP 204 or 205 is a frame with zero rows."
 )
 
 #' @title
@@ -562,14 +566,14 @@ nbl_rosetta_match_player_period_box <- function(match_id) {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
 #' @param match_id (*character* required): DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
-#' @return A `wehoop_data` tibble (one row per event, sorted on action_id):
+#' @return A `wehoop_data` tibble (one row per event, sorted on period, then action_id):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
 #'   | match_id | character | DataCore fixture id of the match (UUID v1): the `{match_id}` route key and fixtureId in play-by-play. Join on it. |
 #'   | rosetta_match_id | character | Rosetta's match RECORD id (UUID v4) as carried by box-score and play-by-play rows; no route accepts it. Join on match_id. |
 #'   | match_status | character | Status of the match in Rosetta's words (complete for a finished game): box score and play-by-play of any other status are partial. |
-#'   | action_id | integer | Event sequence number within the match (ascending in feed time) |
+#'   | action_id | integer | Event number in the order the scorer entered it, within a period (a possession change can come just before the basket that caused it); some numbers repeat, NBL1 2020-21 and 2021-22 have none, and on backfilled seasons it does not follow the periods |
 #'   | period | integer | Period number, an INTEGER here (1-4 = quarters) |
 #'   | period_type | character | Period type: regular (overtime unobserved) |
 #'   | clock | character | Game clock at the event, MM:SS remaining in the period; null on some feed-control events. |
@@ -586,7 +590,8 @@ nbl_rosetta_match_player_period_box <- function(match_id) {
 #'   | team_code | character | Team code, e.g. PER (the `{team_code}` path value) |
 #'   | team_name | character | Name of the team as Rosetta spells it, e.g. Perth Wildcats. |
 #'   | is_home | logical | True when the event's team is the match's home team; null when the event has no team. |
-#'   | player_id | character | DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. |
+#'   | player_id | character | DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. Null on events no player owns, and on NBL1 2021 to 2024 plays, which carry only rosetta_player_id. |
+#'   | rosetta_player_id | character | The only player id on NBL1 2021 to 2024 plays (UUID v4 or v5). It separates the players of one game but is not in that game's box score; null on every other play. |
 #'   | player_name | character | Full name of the player the event belongs to; null for events no player owns (team rebounds, period starts). |
 #'   | jersey_number | character | Jersey number of the player at the event, as text (a WNBL backfill writes 6.0). |
 #'   | x | double | Shot or event position along the court length, percent 0-100, in game orientation (each team's shots sit at x > 50 for two periods and x < 50 for the others). Unverified: which end is x = 0; DataCore-era free-throw, foul and turnover coordinates are not at the free-throw line. Null where none was recorded. |
@@ -910,6 +915,8 @@ nbl_rosetta_outcomes <- function(season, org = "wnbl", season_type = "regular") 
 #'   | sc_double_figure_count | integer | Stats in double figures (for the double-double / triple-double bonus) |
 #'   | sc_season_total | integer | Player's SuperCoach total for the season so far. |
 #'   | season_end_year | integer | sdv season key: the END year of the season (2026 = 2025-26), derived from season_year (a START year for the NBL and WNBL from 1998-99, a calendar year for NBL1 and the 1979-1997 winter seasons; year 1998 is split on the start date). Where the body carries no year it is the season asked for. |
+#'   | sc_breakdown_double_double_value | integer | Stats in double figures when the game was a double-double (e.g. 2); null otherwise. |
+#'   | sc_breakdown_double_double_points | integer | SuperCoach bonus points for the double-double (e.g. 5); null when there was none. |
 #'
 #'   Columns the body adds beyond these follow, in body order (sportsdataverse-py keeps them too).
 #' @concept NBL Rosetta Functions

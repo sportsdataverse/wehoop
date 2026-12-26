@@ -23,8 +23,16 @@
   "",
   "**Coverage.** The game routes answer from 2020-21 (Liga Femenina Endesa from",
   "its first game; Primera FEB from 2021-03-12, so its earlier 2020-21 games",
-  "and every earlier season answer 404). 2020-21 play-by-play is text only. The",
+  "and every earlier season answer 404). Up to 2023-24 a play is text only: no",
+  "player, team id, action or coordinates (27 games sampled; `team_side` is",
+  "filled in the 2020-21 game checked). The",
   "schedule pages go back to 1996-97 (`season = 1997`).",
+  "",
+  "**Standings.** A page can show the in-season table and the final",
+  "classification together (LF2 2020-21 and 2023-24): filter on `table`. Some",
+  "older tables (Primera and Segunda FEB 2019-20; LF2 2019-20, 2020-21 and",
+  "2023-24) print league points instead of the winning percentage:",
+  "`league_points` holds them and `win_pct` is `NA`.",
   "",
   "**Seasons** are END years (`season = 2027` is 2026-27); the site's own `t`",
   "key is the START year, so the request sends `t = season - 1`.",
@@ -36,7 +44,9 @@
   "`wehoop_asset_fetch` (any other failure: another status, a transport error,",
   "a token the API still rejects after one renewal, a non-JSON or non-HTML",
   "body, an error or changed envelope, a play-by-play of another game, a page",
-  "for another group or season, or layout drift). All inherit `wehoop_error`."
+  "for another group or season, or layout drift). All inherit `wehoop_error`.",
+  "An HTTP 204 or 205 for a data page is a frame with zero rows; the page the",
+  "access token comes from must hold one."
 )
 
 #' @title
@@ -66,17 +76,17 @@
 #' | referee1 | character | Crew chief (arbitro principal), 'SURNAMES, NAME'. |
 #' | referee2 | character | First umpire (arbitro auxiliar 1), 'SURNAMES, NAME'. |
 #' | referee3 | character | Second umpire (arbitro auxiliar 2), 'SURNAMES, NAME'; null when the game had two referees. |
-#' | status | integer | Game state code: 3 = finished (status_text FINISHED). Null on 2020-21 games. |
-#' | status_text | character | Game state label in English ('FINISHED'). Null on 2020-21 games. |
+#' | status | integer | Game state code: 3 = finished (status_text FINISHED). Null up to 2024-25. |
+#' | status_text | character | Game state label in English ('FINISHED'). Null up to 2024-25. |
 #' | home_team_id | integer | Home team-season id (key space: FEB team registrations, new every season). |
 #' | home_team | character | Home team name for the season (sponsor name, uppercase). |
-#' | home_team_code | character | Home federation team code, 8 digits as a string. Null on 2020-21 games. |
-#' | home_club_code | character | Home federation club code, 6 digits as a string. Null on 2020-21 games. |
+#' | home_team_code | character | Home federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
+#' | home_club_code | character | Home federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
 #' | home_score | integer | Home points: the final score when clock is FINAL, else the live score. |
 #' | away_team_id | integer | Away team-season id (key space: FEB team registrations, new every season). |
 #' | away_team | character | Away team name for the season (sponsor name, uppercase). |
-#' | away_team_code | character | Away federation team code, 8 digits as a string. Null on 2020-21 games. |
-#' | away_club_code | character | Away federation club code, 6 digits as a string. Null on 2020-21 games. |
+#' | away_team_code | character | Away federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
+#' | away_club_code | character | Away federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
 #' | away_score | integer | Away points: the final score when clock is FINAL, else the live score. |
 #' @family FEB Functions
 #' @export
@@ -138,8 +148,8 @@ feb_period_scores <- function(game_id) {
 #' | team_side | character | Side of the game the row belongs to: home or away (the feed's TEAM\[0\] / TEAM\[1\], or its 1/2 and 0/1 side codes, normalized). |
 #' | team_id | integer | Team-season id (key space: FEB team registrations; a NEW id every season, e.g. HLA Alicante = 979989 in 2025-26 and 1008687 in 2026-27). Joins the schedule's home_team_id / away_team_id; not a club or player id. |
 #' | team | character | Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). |
-#' | team_code | character | Federation team code, 8 digits as a string: the 6-digit club_code plus a 2-digit team suffix ('03058600'). Null on 2020-21 games. |
-#' | club_code | character | Federation club code, 6 digits as a string (the first 6 digits of team_code). Whether it is stable across seasons is unverified. Null on 2020-21 games. |
+#' | team_code | character | Federation team code, 8 digits as a string: the 6-digit club_code plus a 2-digit team suffix ('03058600'). Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
+#' | club_code | character | Federation club code, 6 digits as a string (the first 6 digits of team_code). Whether it is stable across seasons is unverified. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
 #' | seconds_played | integer | Seconds on court (the feed's min, an integer count of seconds: 1064 = 17:44; a team row sums its players, 12000 = 200:00). Null on /TeamStats rows. |
 #' | min_formatted | character | Time played as 'mm:ss'; '0:00' on /TeamStats rows (only box-score totals carry a value). |
 #' | pts | integer | Team points: the final score when the game is over, else the live score. |
@@ -204,11 +214,11 @@ feb_team_stats <- function(game_id) {
 #' | team_side | character | Side of the game the row belongs to: home or away (the feed's TEAM\[0\] / TEAM\[1\], or its 1/2 and 0/1 side codes, normalized). |
 #' | team_id | integer | Team-season id (key space: FEB team registrations; a NEW id every season, e.g. HLA Alicante = 979989 in 2025-26 and 1008687 in 2026-27). Joins the schedule's home_team_id / away_team_id; not a club or player id. |
 #' | team | character | Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). |
-#' | player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season licence_id. |
+#' | player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season license_id. |
 #' | shirt_number | character | Shirt number (dorsal) as a string, so '00' and '0' stay distinct. The shot feed names the shooter by this number. |
 #' | player | character | Player name as 'I. SURNAME(S)', uppercase ('V. AGUILAR HERNANDEZ'). |
 #' | starter | logical | True when the player was in the starting five (the page's I column), false when on the bench. |
-#' | captain | logical | True for the team captain. Null on 2020-21 games, where the feed does not send it. |
+#' | captain | logical | True for the team captain. Null up to 2024-25, where the feed does not send it. |
 #' | seconds_played | integer | Seconds on court (the feed's min, an integer count of seconds: 1064 = 17:44; a team row sums its players, 12000 = 200:00). Null on /TeamStats rows. |
 #' | min_formatted | character | Time played as 'mm:ss'. |
 #' | pts | integer | Points scored (the team's points on team rows; the final score when the clock is FINAL, else live). |
@@ -260,8 +270,9 @@ feb_player_box <- function(game_id) {
 #' Endpoint: `GET https://intrafeb.feb.es/LiveStats.API/api/v1/KeyFacts/{game_id}`
 #'
 #' A body whose plays name another game is refused (`wehoop_asset_fetch`), not
-#' returned. 2020-21 games are text only: `action`, the ids, the parameters,
-#' the position and the log times are `NA` there.
+#' returned. Plays up to 2023-24 are text only: `action`, the ids, the
+#' parameters and the position are `NA` there. The log times are `NA` up to
+#' 2024-25 and in most 2025-26 games.
 #' @inheritParams feb_game_info
 #' @eval .intl_details(.feb_game_info_details)
 #' @return A `wehoop_data` tibble with these columns:
@@ -274,15 +285,15 @@ feb_player_box <- function(game_id) {
 #' | clock | character | Game clock REMAINING in the period as 'mm:ss' (it counts down from 10:00). |
 #' | clock_seconds | integer | The clock as whole seconds remaining in the period (08:34 = 514), derived by the parser. |
 #' | team_side | character | Side of the acting team: home (feed code 1) or away (2); null on period lines. |
-#' | team_id | integer | Team-season id of the acting team (new every season); null on period lines and 2020-21 games. |
-#' | player_id | integer | FEB person id of the actor (stable across seasons); null on team, period and 2020-21 lines. |
-#' | license_id | integer | Per-season player license id of the actor (changes when the player re-registers; A. Jorda Rodriguez = 10901171 in 2025-26, 11266668 in 2026-27). Null on team and period lines and 2020-21 games. |
-#' | action | character | Action code: shoot, fthrow, rebound, assist, recovery (steal), lose (turnover), blockshot, foul, subst, timeout, period. Null on 2020-21 games. |
-#' | text | character | Play description in Spanish: '(TEAM) I. SURNAME: ACTION (running count)'; 2020-21 games use older wording and are text only. |
+#' | team_id | integer | Team-season id of the acting team (new every season); null on period lines and on every play up to 2023-24. |
+#' | player_id | integer | FEB person id of the actor (stable across seasons); null on team and period lines and on every play up to 2023-24. |
+#' | license_id | integer | Per-season player license id of the actor (changes when the player re-registers; A. Jorda Rodriguez = 10901171 in 2025-26, 11266668 in 2026-27). Null on team and period lines and on every play up to 2023-24. |
+#' | action | character | Action code: shoot, fthrow, rebound, assist, recovery (steal), lose (turnover), blockshot, foul, subst, timeout, period. Null up to 2023-24. |
+#' | text | character | Play description in Spanish: '(TEAM) I. SURNAME: ACTION (running count)'; 2020-21 games use older wording, and up to 2023-24 this is all a play has. |
 #' | score_home | integer | Home score AFTER the play; filled on scoring plays only. |
 #' | score_away | integer | Away score AFTER the play; filled on scoring plays only. |
-#' | x | double | Court x position of a shoot line: percent (0-100) of the length of a horizontal full-court image, origin top-left (the same scale as feb_shots). Null when the action has none and on 2020-21 games. |
-#' | y | double | Court y position of a shoot line: percent (0-100) of the width from the top edge (the same scale as feb_shots). Null when the action has none and on 2020-21 games. |
+#' | x | double | Court x position of a shoot line: percent (0-100) of the length of a horizontal full-court image, origin top-left (the same scale as feb_shots). Null when the action has none and on every play up to 2023-24. |
+#' | y | double | Court y position of a shoot line: percent (0-100) of the width from the top edge (the same scale as feb_shots). Null when the action has none and on every play up to 2023-24. |
 #' | log_param1 | character | Action parameter 1 (string). Team and player actions: a pseudo-GUID '00000000-0000-000\{side\}-0000-\{game id, 12 digits\}' (side 1 home, 2 away); period lines: the period number. |
 #' | log_param2 | character | Action parameter 2 (string). The actor's license id on shoot, fthrow, foul, rebound, assist, recovery and blockshot lines; period lines: '0' start, '1' end; lose: '0' or '1' (meaning unverified). |
 #' | log_param3 | character | Action parameter 3 (string). fthrow: '1' made, '0' missed; subst: the outgoing player's license; foul: a foul-type code. Others unverified. |
@@ -293,8 +304,8 @@ feb_player_box <- function(game_id) {
 #' | log_param8 | character | Action parameter 8 (string): a small integer on shoot, foul and lose lines (by distribution a zone or sub-type code); unverified. |
 #' | log_param9 | character | Action parameter 9 (string); blank or null in every sampled game. |
 #' | log_param10 | character | Action parameter 10 (string): '1' on almost every foul; meaning unverified. |
-#' | log_time | POSIXct | Wall-clock time the play was logged, Spanish local time (POSIXct, tz Europe/Madrid). NA on 2020-21 games. |
-#' | log_time_utc | POSIXct | The log time in UTC (POSIXct, tz UTC). NA on 2020-21 games. |
+#' | log_time | POSIXct | Wall-clock time the play was logged, Spanish local time (POSIXct, tz Europe/Madrid). Null up to 2024-25 and in most 2025-26 games. |
+#' | log_time_utc | POSIXct | The log time in UTC (POSIXct, tz UTC). Null up to 2024-25 and in most 2025-26 games. |
 #' @family FEB Functions
 #' @export
 #' @examples
@@ -367,11 +378,11 @@ feb_shots <- function(game_id) {
 #' | team | character | Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). |
 #' | category | character | Leader category: points, rebounds, assists or fouls (the feed's Puntos, Rebotes, Asistencias, Faltas). |
 #' | rank | integer | Place in the team's category list, 1 = the leader, in the order the feed lists them. |
-#' | player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season licence_id. |
+#' | player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season license_id. |
 #' | shirt_number | character | Shirt number (dorsal) as a string, so '00' and '0' stay distinct. The shot feed names the shooter by this number. |
 #' | player | character | Player name as 'I. SURNAME(S)', uppercase ('V. AGUILAR HERNANDEZ'). |
 #' | starter | logical | True when the player was in the starting five (the page's I column), false when on the bench. |
-#' | captain | logical | True for the team captain. Null on 2020-21 games, where the feed does not send it. |
+#' | captain | logical | True for the team captain. Null up to 2024-25, where the feed does not send it. |
 #' | value | integer | The player's count in the row's category (points, rebounds, assists or personal fouls). |
 #' @family FEB Functions
 #' @export
@@ -540,8 +551,8 @@ feb_results <- function(group = 4, season) {
 #'
 #' `table` is `live` (the in-season table) or `final` (the final
 #' classification: only `position` and the team, every other statistic is
-#' `NA`); the page shows one of the two. Only the first phase of the group is
-#' shown.
+#' `NA`). A page can show both: filter on `table`. Only the first phase of the
+#' group is shown.
 #' @inheritParams feb_schedule
 #' @eval .intl_details(.feb_game_info_details)
 #' @return A `wehoop_data` tibble with these columns:
@@ -552,7 +563,7 @@ feb_results <- function(group = 4, season) {
 #' | season | integer | Season END year (2027 = 2026-27), the site's START-year key plus one. |
 #' | competition | character | Competition name on the page header ('PRIMERA FEB'). |
 #' | comp_id | integer | Competition id (CompID) read from the page; ties the site group to the API (group 1 -> 115, 2 -> 118, 4 -> 210). |
-#' | table | character | live = the in-season league table; final = the final classification once the season is over. |
+#' | table | character | live = the in-season table with statistics; final = the final classification (position and team only). A page can show both. |
 #' | position | integer | Rank in the table (Po). |
 #' | team_id | integer | Team-season id (new every season; joins the schedule and game wrappers). |
 #' | team | character | Team name as printed in the table (sponsor name, uppercase). |
@@ -561,8 +572,9 @@ feb_results <- function(group = 4, season) {
 #' | lost | integer | Games lost (PP); null in the final classification. |
 #' | points_for | integer | Points scored (PF); null in the final classification. |
 #' | points_against | integer | Points conceded (PC); null in the final classification. |
-#' | point_diff | integer | Point difference (DIF), signed; null in the final classification. |
-#' | win_pct | double | Win percentage, 0-100 (the page's '100,0%', decimal comma converted). |
+#' | point_diff | integer | Point difference (DIF), signed; points_for minus points_against on a table that prints PT instead; null in the final classification. |
+#' | win_pct | double | Win percentage, 0-100 (the page's '100,0%', decimal comma converted); null on a table that prints PT instead. |
+#' | league_points | integer | Classification points (PT), on the past seasons whose table prints them (2019-20, for one); null elsewhere. |
 #' | streak | integer | Current streak as a signed integer: +3 = three wins in a row, -2 = two losses. |
 #' | streak_text | character | The streak cell verbatim ('+3'). |
 #' @family FEB Functions

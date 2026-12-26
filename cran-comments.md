@@ -7,9 +7,8 @@ full list of changes is in NEWS.md. The main additions:
   Sports, Sportradar Atrium, NBL / WNBL, the German DBBL, the Spanish FEB,
   the Turkish Basketball Federation and Japan's W League) plus
   per-competition shortcuts. Each family waits at least 1 s between
-  requests to a host and raises classed conditions (`wehoop_no_data`,
-  `wehoop_asset_fetch`, `wehoop_bad_request`) instead of returning an empty
-  result.
+  requests to a host and, when one fails or finds nothing, raises classed conditions (`wehoop_no_data`,
+  `wehoop_asset_fetch`, `wehoop_bad_request`).
 * WNBA referee assignments from official.nba.com
   (`wnba_referee_assignments()`), new conference and division membership
   loaders (`load_wbb_groups()`, `load_wnba_groups()` and friends), WNBA

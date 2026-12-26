@@ -19,11 +19,11 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    team \tab character \tab Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). \cr
    category \tab character \tab Leader category: points, rebounds, assists or fouls (the feed's Puntos, Rebotes, Asistencias, Faltas). \cr
    rank \tab integer \tab Place in the team's category list, 1 = the leader, in the order the feed lists them. \cr
-   player_id \tab integer \tab FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season licence_id. \cr
+   player_id \tab integer \tab FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season license_id. \cr
    shirt_number \tab character \tab Shirt number (dorsal) as a string, so '00' and '0' stay distinct. The shot feed names the shooter by this number. \cr
    player \tab character \tab Player name as 'I. SURNAME(S)', uppercase ('V. AGUILAR HERNANDEZ'). \cr
    starter \tab logical \tab True when the player was in the starting five (the page's I column), false when on the bench. \cr
-   captain \tab logical \tab True for the team captain. Null on 2020-21 games, where the feed does not send it. \cr
+   captain \tab logical \tab True for the team captain. Null up to 2024-25, where the feed does not send it. \cr
    value \tab integer \tab The player's count in the row's category (points, rebounds, assists or personal fouls). \cr
 }
 }

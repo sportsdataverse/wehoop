@@ -81,7 +81,7 @@ line. An empty valid answer raises \code{wehoop_no_data}; the columns are always
    team_line_fouls_committed \tab integer \tab Team-line fouls committed (not credited to a player). \cr
    team_line_efficiency \tab integer \tab Team-line efficiency (EFF = PTS + REB + AST + STL + BLK - missed FG - missed FT - TO; checked on a 2026 box score) (not credited to a player). \cr
    team_line_plus_minus \tab integer \tab Team-line plus-minus: the team line has no court time, so this is not a margin. \cr
-   field_goals_recomputed \tab logical \tab True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores) and were recomputed from the parts. \cr
+   field_goals_recomputed \tab logical \tab True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores, and team rows up to 2016-17) and were recomputed from the parts. \cr
 }
 }
 \description{

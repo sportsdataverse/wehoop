@@ -281,7 +281,7 @@ test_that("the status vocabulary and the transient flag follow sdv-py", {
     list(422L, "bad", "wehoop_bad_request", NA), list(429L, "slow down", "wehoop_asset_fetch", TRUE),
     list(503L, "down", "wehoop_asset_fetch", TRUE), list(502L, "bad gateway", "wehoop_asset_fetch", TRUE),
     list(403L, "<html>forbidden</html>", "wehoop_asset_fetch", FALSE),
-    list(204L, "", "wehoop_asset_fetch", FALSE)
+    list(206L, "", "wehoop_asset_fetch", FALSE)
   )
   for (cs in cases) {
     g_mock(g_resp(cs[[1]], cs[[2]]))

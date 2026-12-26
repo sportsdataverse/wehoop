@@ -149,7 +149,7 @@
   NBL / WNBL (Rosetta), SCB (DBBL), FEB, TBF and the W League (WJBL), plus the women's
   per-competition aliases; shared engines default to the women's league. They share one
   polite transport (at least 1 s between requests to a host) and raise classed conditions
-  instead of returning empty: `wehoop_no_data`, `wehoop_asset_fetch` (with a `transient`
+  instead of returning empty (but see HTTP 204 below): `wehoop_no_data`, `wehoop_asset_fetch` (with a `transient`
   field) and `wehoop_bad_request`, all inheriting `wehoop_error`. In all, 289 new exports (8 families plus 108 per-competition aliases).
   Every route is tested at parity with sportsdataverse-py on the same fixtures (column names, types,
   every cell and the request sent). Python-only arguments (`return_parsed`, `return_as_pandas`) are not
@@ -161,6 +161,20 @@
   session and then fails with `wehoop_asset_fetch`, or `wehoop_bad_request` when an argument is invalid.
 * `tbf_leaders_minutes()` returns `value` in minutes. It was `NA` on every row, because the league sends a clock
   (`01:51:58` is 111.97).
+* `nbl_rosetta_match_pbp()` lists plays in period order and keeps a play the feed sends twice once. A placeholder id is no
+  longer read as a player, and the new `rosetta_player_id` holds the only player key of NBL1 plays from 2021 to 2024.
+  `nbl_rosetta_match_team_box()` keeps the team id when the feed sends the team as a bare id.
+* `nbl_rosetta_matches()` drops a stray preseason exhibition of another of the three leagues instead of refusing the season.
+* `nbl_rosetta_player_game_log()` gains `sc_breakdown_double_double_value` and `sc_breakdown_double_double_points`.
+* `feb_standings()` reads the older tables that print league points (LF2 2019-20, 2020-21 and 2023-24, for example), in the
+  new `league_points`.
+* The new `rosetta_player_id` and `league_points` columns stand in the middle of their tables, so code that picks columns by
+  position must be adjusted.
+* `scb_game_teams()` corrects the 2-point and field-goal totals of BBL teams (`league = "bbl"`) up to 2016-17, which the API
+  splits between two columns, when the points confirm it.
+* An HTTP 204 or 205 is a frame with zero rows in `scb_*()` (the box score of a game before 2002-03), `feb_*()`,
+  `genius_*()`, `nbl_rosetta_*()` and `atrium_*()` with its league functions such as `nbl1_schedule()`, not an error.
+* A bot-check page is refused at once (`wehoop_asset_fetch`), under any HTTP status, instead of being asked for again.
 
 ### **Behavior changes and bug fixes**
 

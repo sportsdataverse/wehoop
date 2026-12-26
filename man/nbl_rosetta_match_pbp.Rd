@@ -10,12 +10,12 @@ nbl_rosetta_match_pbp(match_id)
 \item{match_id}{(\emph{character} required): DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.}
 }
 \value{
-A \code{wehoop_data} tibble (one row per event, sorted on action_id):\tabular{lll}{
+A \code{wehoop_data} tibble (one row per event, sorted on period, then action_id):\tabular{lll}{
    col_name \tab type \tab description \cr
    match_id \tab character \tab DataCore fixture id of the match (UUID v1): the \code{{match_id}} route key and fixtureId in play-by-play. Join on it. \cr
    rosetta_match_id \tab character \tab Rosetta's match RECORD id (UUID v4) as carried by box-score and play-by-play rows; no route accepts it. Join on match_id. \cr
    match_status \tab character \tab Status of the match in Rosetta's words (complete for a finished game): box score and play-by-play of any other status are partial. \cr
-   action_id \tab integer \tab Event sequence number within the match (ascending in feed time) \cr
+   action_id \tab integer \tab Event number in the order the scorer entered it, within a period (a possession change can come just before the basket that caused it); some numbers repeat, NBL1 2020-21 and 2021-22 have none, and on backfilled seasons it does not follow the periods \cr
    period \tab integer \tab Period number, an INTEGER here (1-4 = quarters) \cr
    period_type \tab character \tab Period type: regular (overtime unobserved) \cr
    clock \tab character \tab Game clock at the event, MM:SS remaining in the period; null on some feed-control events. \cr
@@ -32,7 +32,8 @@ A \code{wehoop_data} tibble (one row per event, sorted on action_id):\tabular{ll
    team_code \tab character \tab Team code, e.g. PER (the \code{{team_code}} path value) \cr
    team_name \tab character \tab Name of the team as Rosetta spells it, e.g. Perth Wildcats. \cr
    is_home \tab logical \tab True when the event's team is the match's home team; null when the event has no team. \cr
-   player_id \tab character \tab DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. \cr
+   player_id \tab character \tab DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. Null on events no player owns, and on NBL1 2021 to 2024 plays, which carry only rosetta_player_id. \cr
+   rosetta_player_id \tab character \tab The only player id on NBL1 2021 to 2024 plays (UUID v4 or v5). It separates the players of one game but is not in that game's box score; null on every other play. \cr
    player_name \tab character \tab Full name of the player the event belongs to; null for events no player owns (team rebounds, period starts). \cr
    jersey_number \tab character \tab Jersey number of the player at the event, as text (a WNBL backfill writes 6.0). \cr
    x \tab double \tab Shot or event position along the court length, percent 0-100, in game orientation (each team's shots sit at x > 50 for two periods and x < 50 for the others). Unverified: which end is x = 0; DataCore-era free-throw, foul and turnover coordinates are not at the free-throw line. Null where none was recorded. \cr

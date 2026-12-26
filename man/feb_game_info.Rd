@@ -25,17 +25,17 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    referee1 \tab character \tab Crew chief (arbitro principal), 'SURNAMES, NAME'. \cr
    referee2 \tab character \tab First umpire (arbitro auxiliar 1), 'SURNAMES, NAME'. \cr
    referee3 \tab character \tab Second umpire (arbitro auxiliar 2), 'SURNAMES, NAME'; null when the game had two referees. \cr
-   status \tab integer \tab Game state code: 3 = finished (status_text FINISHED). Null on 2020-21 games. \cr
-   status_text \tab character \tab Game state label in English ('FINISHED'). Null on 2020-21 games. \cr
+   status \tab integer \tab Game state code: 3 = finished (status_text FINISHED). Null up to 2024-25. \cr
+   status_text \tab character \tab Game state label in English ('FINISHED'). Null up to 2024-25. \cr
    home_team_id \tab integer \tab Home team-season id (key space: FEB team registrations, new every season). \cr
    home_team \tab character \tab Home team name for the season (sponsor name, uppercase). \cr
-   home_team_code \tab character \tab Home federation team code, 8 digits as a string. Null on 2020-21 games. \cr
-   home_club_code \tab character \tab Home federation club code, 6 digits as a string. Null on 2020-21 games. \cr
+   home_team_code \tab character \tab Home federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
+   home_club_code \tab character \tab Home federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
    home_score \tab integer \tab Home points: the final score when clock is FINAL, else the live score. \cr
    away_team_id \tab integer \tab Away team-season id (key space: FEB team registrations, new every season). \cr
    away_team \tab character \tab Away team name for the season (sponsor name, uppercase). \cr
-   away_team_code \tab character \tab Away federation team code, 8 digits as a string. Null on 2020-21 games. \cr
-   away_club_code \tab character \tab Away federation club code, 6 digits as a string. Null on 2020-21 games. \cr
+   away_team_code \tab character \tab Away federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
+   away_club_code \tab character \tab Away federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
    away_score \tab integer \tab Away points: the final score when clock is FINAL, else the live score. \cr
 }
 }
@@ -70,8 +70,16 @@ logged or written. Requests are spaced at least one second apart per host;
 
 \strong{Coverage.} The game routes answer from 2020-21 (Liga Femenina Endesa from
 its first game; Primera FEB from 2021-03-12, so its earlier 2020-21 games
-and every earlier season answer 404). 2020-21 play-by-play is text only. The
+and every earlier season answer 404). Up to 2023-24 a play is text only: no
+player, team id, action or coordinates (27 games sampled; \code{team_side} is
+filled in the 2020-21 game checked). The
 schedule pages go back to 1996-97 (\code{season = 1997}).
+
+\strong{Standings.} A page can show the in-season table and the final
+classification together (LF2 2020-21 and 2023-24): filter on \code{table}. Some
+older tables (Primera and Segunda FEB 2019-20; LF2 2019-20, 2020-21 and
+2023-24) print league points instead of the winning percentage:
+\code{league_points} holds them and \code{win_pct} is \code{NA}.
 
 \strong{Seasons} are END years (\code{season = 2027} is 2026-27); the site's own \code{t}
 key is the START year, so the request sends \code{t = season - 1}.
@@ -84,6 +92,8 @@ an empty overview window), \code{wehoop_bad_request} (HTTP 400 / 422, or a
 a token the API still rejects after one renewal, a non-JSON or non-HTML
 body, an error or changed envelope, a play-by-play of another game, a page
 for another group or season, or layout drift). All inherit \code{wehoop_error}.
+An HTTP 204 or 205 for a data page is a frame with zero rows; the page the
+access token comes from must hold one.
 }
 \examples{
 \donttest{

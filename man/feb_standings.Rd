@@ -22,7 +22,7 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    season \tab integer \tab Season END year (2027 = 2026-27), the site's START-year key plus one. \cr
    competition \tab character \tab Competition name on the page header ('PRIMERA FEB'). \cr
    comp_id \tab integer \tab Competition id (CompID) read from the page; ties the site group to the API (group 1 -> 115, 2 -> 118, 4 -> 210). \cr
-   table \tab character \tab live = the in-season league table; final = the final classification once the season is over. \cr
+   table \tab character \tab live = the in-season table with statistics; final = the final classification (position and team only). A page can show both. \cr
    position \tab integer \tab Rank in the table (Po). \cr
    team_id \tab integer \tab Team-season id (new every season; joins the schedule and game wrappers). \cr
    team \tab character \tab Team name as printed in the table (sponsor name, uppercase). \cr
@@ -31,8 +31,9 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    lost \tab integer \tab Games lost (PP); null in the final classification. \cr
    points_for \tab integer \tab Points scored (PF); null in the final classification. \cr
    points_against \tab integer \tab Points conceded (PC); null in the final classification. \cr
-   point_diff \tab integer \tab Point difference (DIF), signed; null in the final classification. \cr
-   win_pct \tab double \tab Win percentage, 0-100 (the page's '100,0\%', decimal comma converted). \cr
+   point_diff \tab integer \tab Point difference (DIF), signed; points_for minus points_against on a table that prints PT instead; null in the final classification. \cr
+   win_pct \tab double \tab Win percentage, 0-100 (the page's '100,0\%', decimal comma converted); null on a table that prints PT instead. \cr
+   league_points \tab integer \tab Classification points (PT), on the past seasons whose table prints them (2019-20, for one); null elsewhere. \cr
    streak \tab integer \tab Current streak as a signed integer: +3 = three wins in a row, -2 = two losses. \cr
    streak_text \tab character \tab The streak cell verbatim ('+3'). \cr
 }
@@ -45,8 +46,8 @@ Endpoint: \verb{GET https://baloncestoenvivo.feb.es/resultados.aspx?g=\{group\}&
 
 \code{table} is \code{live} (the in-season table) or \code{final} (the final
 classification: only \code{position} and the team, every other statistic is
-\code{NA}); the page shows one of the two. Only the first phase of the group is
-shown.
+\code{NA}). A page can show both: filter on \code{table}. Only the first phase of the
+group is shown.
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=feb_game_info]{feb_game_info()}}.

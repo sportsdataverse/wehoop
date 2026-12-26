@@ -17,11 +17,11 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    team_side \tab character \tab Side of the game the row belongs to: home or away (the feed's TEAM[0] / TEAM[1], or its 1/2 and 0/1 side codes, normalized). \cr
    team_id \tab integer \tab Team-season id (key space: FEB team registrations; a NEW id every season, e.g. HLA Alicante = 979989 in 2025-26 and 1008687 in 2026-27). Joins the schedule's home_team_id / away_team_id; not a club or player id. \cr
    team \tab character \tab Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). \cr
-   player_id \tab integer \tab FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season licence_id. \cr
+   player_id \tab integer \tab FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season license_id. \cr
    shirt_number \tab character \tab Shirt number (dorsal) as a string, so '00' and '0' stay distinct. The shot feed names the shooter by this number. \cr
    player \tab character \tab Player name as 'I. SURNAME(S)', uppercase ('V. AGUILAR HERNANDEZ'). \cr
    starter \tab logical \tab True when the player was in the starting five (the page's I column), false when on the bench. \cr
-   captain \tab logical \tab True for the team captain. Null on 2020-21 games, where the feed does not send it. \cr
+   captain \tab logical \tab True for the team captain. Null up to 2024-25, where the feed does not send it. \cr
    seconds_played \tab integer \tab Seconds on court (the feed's min, an integer count of seconds: 1064 = 17:44; a team row sums its players, 12000 = 200:00). Null on /TeamStats rows. \cr
    min_formatted \tab character \tab Time played as 'mm:ss'. \cr
    pts \tab integer \tab Points scored (the team's points on team rows; the final score when the clock is FINAL, else live). \cr
