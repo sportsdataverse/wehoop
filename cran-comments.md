@@ -15,6 +15,8 @@ full list of changes is in NEWS.md. The main additions:
   Stats release loaders (game lineups, player and team box scores, metric
   curves, rolling windows and matchups) and Fox Sports,
   Basketball-Reference and crosswalk improvements.
+* `load_ncaa_wbb_linescore()`, `load_ncaa_wbb_team_stats()` and `load_ncaa_wbb_officials()`:
+  points by period, team statistics and officials of women's college basketball games.
 * `load_ncaa_wbb_blended_rating()`: women's college basketball players rated by season, from
   the box score and on-court results together, 2013 onward.
 * Seven loaders for tables built from the ESPN and WNBA Stats releases: officials by season,
