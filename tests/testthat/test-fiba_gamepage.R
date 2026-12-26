@@ -281,3 +281,28 @@ test_that("a list in a play costs that value and moves no other row", {
     expect_identical(got$action_id, want$action_id)
   }
 })
+
+test_that("an id sent as a list is NA with a warning", {
+  page <- jsonlite::read_json(gp_fx("fiba_gamepage", "page_elw2025.json"))
+  want <- lapply(c(pbp = "pbp", shots = "shots", box_players = "box_players"), .fiba_gamepage_parse, page = page)
+  period <- which(lengths(lapply(page$playByPlay$items, `[[`, "items")) > 1L)[1]
+  row <- sum(lengths(lapply(page$playByPlay$items[seq_len(period - 1L)], `[[`, "items"))) + 2L
+  for (field in list(c("pId", "player_id"), c("p2Id", "player2_id"), c("oId", "organisation_id"))) {
+    p <- page
+    p$playByPlay$items[[period]]$items[[2]][[field[[1]]]] <- list("P_7")
+    expect_warning(got <- .fiba_gamepage_parse("pbp", p), paste0("^game_id .+: a list or object in ", field[[2]]))
+    expect_identical(got[[field[[2]]]], replace(want$pbp[[field[[2]]]], row, NA))
+  }
+  p <- page
+  p$gameDetails$c[[1]]$Children[[1]]$Id <- list("P_7")
+  expect_warning(got <- .fiba_gamepage_parse("box_players", p), "a list or object in player_id")
+  expect_identical(got$player_id, replace(want$box_players$player_id, 1L, NA))
+  # a play code that is a list: the shots table says why a shot is missing
+  shot <- which(!is.na(want$pbp$shot_type))[1]
+  sizes <- lengths(lapply(page$playByPlay$items, `[[`, "items"))
+  k <- which(cumsum(sizes) >= shot)[1]
+  p <- page
+  p$playByPlay$items[[k]]$items[[shot - sum(sizes[seq_len(k - 1L)])]]$ac <- list("P2")
+  expect_warning(got <- .fiba_gamepage_parse("shots", p), "a list or object in action_code")
+  expect_identical(nrow(got), nrow(want$shots) - 1L)
+})

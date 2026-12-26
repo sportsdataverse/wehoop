@@ -338,7 +338,7 @@
   for (s in names(org)) if (!is.null(org[[s]])) side_of[as.character(org[[s]])] <- s
   list(
     head = list(game_id = .fiba_or(.fiba_id(game[["gameId"]]), .fiba_id(details[["id"]])),
-                competition_id = .fiba_id(.fiba_dict(game[["competition"]])[["competitionId"]])),
+                competition_id = .fiba_id_cell(.fiba_dict(game[["competition"]])[["competitionId"]])),
     system = game[["statisticSystem"]],
     org = org,
     side = function(x) {
@@ -399,10 +399,10 @@
         action_code = code,
         action_family = a[["act"]],
         description = a[["txt"]],
-        organisation_id = org,
+        organisation_id = .fiba_id_cell(a[["oId"]]),
         team_side = info[["side"]](org),
-        player_id = .fiba_id(a[["pId"]]),
-        player2_id = .fiba_id(a[["p2Id"]]),
+        player_id = .fiba_id_cell(a[["pId"]]),
+        player2_id = .fiba_id_cell(a[["p2Id"]]),
         sub_direction = a[["in"]],
         made = a[["made"]],
         points_attempted = a[["pts"]],
@@ -414,6 +414,14 @@
     }
   }
   rows
+}
+
+#' The plays with a shot code. A play whose code is a list is not known to be a shot: it is left out, with a warning.
+#' @noRd
+.fiba_shot_rows <- function(page) {
+  rows <- .fiba_pbp_rows(page)
+  .intl_plain(lapply(rows, `[[`, "action_code"), "action_code", .intl_page(rows))
+  lapply(Filter(function(r) !is.null(r[["shot_type"]]), rows), function(r) r[.FIBA_SHOT_KEEP])
 }
 
 #' `(page ids, team object, side)` for each team of gameDetails.c.
@@ -441,8 +449,8 @@
       who <- if (!is.null(pid)) people[[as.character(pid)]] %||% list() else list()
       rows[[length(rows) + 1L]] <- c(t[["info"]][["head"]], list(
         team_side = t[["side"]],
-        organisation_id = .fiba_id(t[["team"]][["Id"]]),
-        player_id = pid,
+        organisation_id = .fiba_id_cell(t[["team"]][["Id"]]),
+        player_id = .fiba_id_cell(c0[["Id"]]),
         first_name = who[["firstName"]],
         last_name = who[["lastName"]],
         jersey = who[["uniformNumber"]],
@@ -468,7 +476,7 @@
     c(t[["info"]][["head"]], list(
       statistic_system = t[["info"]][["system"]],
       team_side = t[["side"]],
-      organisation_id = .fiba_id(t[["team"]][["Id"]]),
+      organisation_id = .fiba_id_cell(t[["team"]][["Id"]]),
       score = t[["team"]][["Score"]]
     ), .fiba_stat_cols(stats, .FIBA_STATS), .fiba_stat_cols(stats, .FIBA_TEAM_STATS), list(
       lead_changes = game_stats[["A_LC"]],
@@ -489,7 +497,7 @@
       p <- .fiba_dict(pers[[number]])
       rows[[length(rows) + 1L]] <- c(t[["info"]][["head"]], list(
         team_side = t[["side"]],
-        organisation_id = .fiba_id(t[["team"]][["Id"]]),
+        organisation_id = .fiba_id_cell(t[["team"]][["Id"]]),
         period = p[["Id"]],
         period_number = number,
         points = p[["Score"]],
@@ -512,7 +520,7 @@
       rows[[length(rows) + 1L]] <- c(info[["head"]], list(
         team_side = side,
         organisation_id = info[["org"]][[side]],
-        player_id = .fiba_id(p[["personId"]]),
+        player_id = .fiba_id_cell(p[["personId"]]),
         first_name = p[["firstName"]],
         last_name = p[["lastName"]],
         jersey = p[["uniformNumber"]],
@@ -529,7 +537,7 @@
 .fiba_gamepage_parse <- function(route, page) {
   rows <- .intl_rows(switch(route,
     pbp = .fiba_pbp_rows(page),
-    shots = lapply(Filter(function(r) !is.null(r[["shot_type"]]), .fiba_pbp_rows(page)), function(r) r[.FIBA_SHOT_KEEP]),
+    shots = .fiba_shot_rows(page),
     box_players = .fiba_box_player_rows(page),
     box_teams = .fiba_box_team_rows(page),
     period_scores = .fiba_period_rows(page),

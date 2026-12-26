@@ -651,17 +651,15 @@
 #' @noRd
 .nbl_is_home <- function(team, match) {
   ids <- function(x) {
-    if (is.character(x)) return(list(x)) # not expanded: the id alone
-    if (.nbl_is_obj(x)) Filter(.nbl_truthy, list(x[["external_id"]], x[["id"]])) else list()
+    if (is.character(x)) return(x) # not expanded: the id alone
+    x <- if (.nbl_is_obj(x)) list(x[["external_id"]], x[["id"]])
+    vapply(Filter(function(i) !is.list(i) && .nbl_truthy(i), x), as.character, "")
   }
   mine <- ids(team)
-  home <- match[["home_team"]]
-  if (!is.character(home)) {
-    home <- ids(home)
-    return(if (length(mine) && length(home)) .nbl_py_eq(mine[[1L]], home[[1L]]))
-  }
-  if (list(home) %in% mine) return(TRUE)
-  if (any(ids(match[["away_team"]]) %in% mine)) FALSE
+  home <- ids(match[["home_team"]])
+  if (!length(mine) || !length(home)) return(NULL)
+  if (any(home %in% mine)) return(TRUE)
+  if (!is.character(match[["home_team"]]) || any(ids(match[["away_team"]]) %in% mine)) FALSE
 }
 
 #' One play-by-play event.
@@ -837,7 +835,7 @@
 #' polars String -> Int64 (non-strict): an integer literal or null ("3.0" is null).
 #' @noRd
 .nbl_str_int <- function(x) {
-  ok <- !is.na(x) & grepl("^[+-]?[0-9]+$", x)
+  ok <- !is.na(x) & grepl("^[+-]?[0-9]+(\\.0+)?$", x)
   out <- rep(NA_real_, length(x))
   out[ok] <- as.numeric(x[ok])
   out

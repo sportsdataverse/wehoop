@@ -39,6 +39,10 @@
   list()
 }
 
+#' An id for a table: `.fiba_id()`, but a list or object stays one, so that `.intl_plain()` sees it.
+#' @noRd
+.fiba_id_cell <- function(value) if (is.list(value)) value else .fiba_id(value)
+
 #' An id as integer: an integer, a digit string or a `P_123` / `T_64` key; otherwise `NULL`
 #' (sportsdataverse-py `fiba_frames._id`: a float is never an id, a logical is not an integer).
 #' @noRd
