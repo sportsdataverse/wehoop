@@ -166,7 +166,8 @@
   new `league_points`.
 * `scb_game_teams()` corrects the 2-point and field-goal totals of BBL teams (`league = "bbl"`) up to 2016-17, which the API
   splits between two columns, when the points confirm it.
-* An HTTP 204 is a frame with zero rows in `scb_*()` (the box score of a game before 2002-03), not `wehoop_no_data`.
+* An HTTP 204 or 205 is a frame with zero rows in `scb_*()` (the box score of a game before 2002-03), `feb_*()`,
+  `genius_*()` and `nbl_rosetta_*()`, not an error.
 * A bot-check page is refused at once (`wehoop_asset_fetch`), under any HTTP status, instead of being asked for again.
 
 ### **Behavior changes and bug fixes**

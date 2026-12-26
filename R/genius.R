@@ -40,7 +40,7 @@
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #' @param match_id Genius match id (`match_id` of [genius_schedule()], [genius_widget_games()] or
 #'   [genius_competition_games()]), e.g. 2902690.
 #' @param return_parsed Parse into a tibble (default `TRUE`); `FALSE` returns the parsed body or
@@ -120,7 +120,7 @@ genius_game <- function(match_id, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #'
 #' ```r
 #'  genius_team_box(match_id = 2902690)
@@ -244,7 +244,7 @@ genius_team_box <- function(match_id, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #' @param match_id Genius match id (`match_id` of [genius_schedule()], [genius_widget_games()] or
 #'   [genius_competition_games()]), e.g. 2902690.
 #' @param return_parsed Parse into a tibble (default `TRUE`); `FALSE` returns the parsed body or
@@ -354,7 +354,7 @@ genius_player_box <- function(match_id, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #' @param match_id Genius match id (`match_id` of [genius_schedule()], [genius_widget_games()] or
 #'   [genius_competition_games()]), e.g. 2902690.
 #' @param return_parsed Parse into a tibble (default `TRUE`); `FALSE` returns the parsed body or
@@ -438,7 +438,7 @@ genius_pbp <- function(match_id, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #'
 #' ```r
 #'  genius_shots(match_id = 2902690)
@@ -510,7 +510,7 @@ genius_shots <- function(match_id, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #' @param comp_id Genius competition id: one per org competition-season (`comp_id` of
 #'   [genius_competitions()]), e.g. 49915.
 #' @param return_parsed Parse into a tibble (default `TRUE`); `FALSE` returns the parsed body or
@@ -589,7 +589,7 @@ genius_competition_games <- function(comp_id, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #'
 #' ```r
 #'  genius_match_competition(org = "ESAKE", match_id = 2902690)
@@ -664,7 +664,7 @@ genius_match_competition <- function(org, match_id, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #' @param org Genius ORG code of the league (ESAKE, CEBL, BNXT, SLB, ...); see [genius_competitions()].
 #' @param return_parsed Parse into a tibble (default `TRUE`); `FALSE` returns the parsed body or
 #'   page record (a list): `data.json` as served plus `_request` (the ids asked for), or the
@@ -739,7 +739,7 @@ genius_competitions <- function(org, return_parsed = TRUE) {
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #' @param org Genius ORG code of the league (ESAKE, CEBL, BNXT, SLB, ...); see [genius_competitions()].
 #' @param comp_id Genius competition id: one per org competition-season (`comp_id` of
 #'   [genius_competitions()]), e.g. 49915.
@@ -825,7 +825,7 @@ genius_schedule <- function(org, comp_id, round_number = -1, return_parsed = TRU
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #'
 #' ```r
 #'  genius_schedule_embed(org = "HKS", comp_id = 49946)
@@ -902,7 +902,7 @@ genius_schedule_embed <- function(org, comp_id, round_number = -1, return_parsed
 #' "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 #' has occurred" page (`transient = TRUE`: retry later), a dead connection, an error
 #' envelope, a cut-off page, an unfinished game, or a body for another match, competition
-#' or ORG.
+#' or ORG. An HTTP 204 or 205 is a frame with zero rows.
 #'
 #' ```r
 #'  genius_widget_games(widget_key = "RFJIN037I07QV520B7WEXKV1GYNA31")

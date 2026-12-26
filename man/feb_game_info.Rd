@@ -29,13 +29,13 @@ A \code{wehoop_data} tibble with these columns:\tabular{lll}{
    status_text \tab character \tab Game state label in English ('FINISHED'). Null up to 2024-25. \cr
    home_team_id \tab integer \tab Home team-season id (key space: FEB team registrations, new every season). \cr
    home_team \tab character \tab Home team name for the season (sponsor name, uppercase). \cr
-   home_team_code \tab character \tab Home federation team code, 8 digits as a string. Null up to 2024-25. \cr
-   home_club_code \tab character \tab Home federation club code, 6 digits as a string. Null up to 2024-25. \cr
+   home_team_code \tab character \tab Home federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
+   home_club_code \tab character \tab Home federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
    home_score \tab integer \tab Home points: the final score when clock is FINAL, else the live score. \cr
    away_team_id \tab integer \tab Away team-season id (key space: FEB team registrations, new every season). \cr
    away_team \tab character \tab Away team name for the season (sponsor name, uppercase). \cr
-   away_team_code \tab character \tab Away federation team code, 8 digits as a string. Null up to 2024-25. \cr
-   away_club_code \tab character \tab Away federation club code, 6 digits as a string. Null up to 2024-25. \cr
+   away_team_code \tab character \tab Away federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
+   away_club_code \tab character \tab Away federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. \cr
    away_score \tab integer \tab Away points: the final score when clock is FINAL, else the live score. \cr
 }
 }
@@ -91,6 +91,7 @@ an empty overview window), \code{wehoop_bad_request} (HTTP 400 / 422, or a
 a token the API still rejects after one renewal, a non-JSON or non-HTML
 body, an error or changed envelope, a play-by-play of another game, a page
 for another group or season, or layout drift). All inherit \code{wehoop_error}.
+An HTTP 204 or 205 is a frame with zero rows.
 }
 \examples{
 \donttest{

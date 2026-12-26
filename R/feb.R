@@ -43,7 +43,8 @@
   "`wehoop_asset_fetch` (any other failure: another status, a transport error,",
   "a token the API still rejects after one renewal, a non-JSON or non-HTML",
   "body, an error or changed envelope, a play-by-play of another game, a page",
-  "for another group or season, or layout drift). All inherit `wehoop_error`."
+  "for another group or season, or layout drift). All inherit `wehoop_error`.",
+  "An HTTP 204 or 205 is a frame with zero rows."
 )
 
 #' @title
@@ -77,13 +78,13 @@
 #' | status_text | character | Game state label in English ('FINISHED'). Null up to 2024-25. |
 #' | home_team_id | integer | Home team-season id (key space: FEB team registrations, new every season). |
 #' | home_team | character | Home team name for the season (sponsor name, uppercase). |
-#' | home_team_code | character | Home federation team code, 8 digits as a string. Null up to 2024-25. |
-#' | home_club_code | character | Home federation club code, 6 digits as a string. Null up to 2024-25. |
+#' | home_team_code | character | Home federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
+#' | home_club_code | character | Home federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
 #' | home_score | integer | Home points: the final score when clock is FINAL, else the live score. |
 #' | away_team_id | integer | Away team-season id (key space: FEB team registrations, new every season). |
 #' | away_team | character | Away team name for the season (sponsor name, uppercase). |
-#' | away_team_code | character | Away federation team code, 8 digits as a string. Null up to 2024-25. |
-#' | away_club_code | character | Away federation club code, 6 digits as a string. Null up to 2024-25. |
+#' | away_team_code | character | Away federation team code, 8 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
+#' | away_club_code | character | Away federation club code, 6 digits as a string. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
 #' | away_score | integer | Away points: the final score when clock is FINAL, else the live score. |
 #' @family FEB Functions
 #' @export
@@ -145,8 +146,8 @@ feb_period_scores <- function(game_id) {
 #' | team_side | character | Side of the game the row belongs to: home or away (the feed's TEAM\[0\] / TEAM\[1\], or its 1/2 and 0/1 side codes, normalized). |
 #' | team_id | integer | Team-season id (key space: FEB team registrations; a NEW id every season, e.g. HLA Alicante = 979989 in 2025-26 and 1008687 in 2026-27). Joins the schedule's home_team_id / away_team_id; not a club or player id. |
 #' | team | character | Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). |
-#' | team_code | character | Federation team code, 8 digits as a string: the 6-digit club_code plus a 2-digit team suffix ('03058600'). Null up to 2024-25. |
-#' | club_code | character | Federation club code, 6 digits as a string (the first 6 digits of team_code). Whether it is stable across seasons is unverified. Null up to 2024-25. |
+#' | team_code | character | Federation team code, 8 digits as a string: the 6-digit club_code plus a 2-digit team suffix ('03058600'). Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
+#' | club_code | character | Federation club code, 6 digits as a string (the first 6 digits of team_code). Whether it is stable across seasons is unverified. Null on 2020-21 games, filled on 2026-27 games; the seasons between were not checked. |
 #' | seconds_played | integer | Seconds on court (the feed's min, an integer count of seconds: 1064 = 17:44; a team row sums its players, 12000 = 200:00). Null on /TeamStats rows. |
 #' | min_formatted | character | Time played as 'mm:ss'; '0:00' on /TeamStats rows (only box-score totals carry a value). |
 #' | pts | integer | Team points: the final score when the game is over, else the live score. |
