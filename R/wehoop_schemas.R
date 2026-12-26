@@ -144,12 +144,13 @@ NULL
 #'    col_name \tab types \tab description \cr
 #'    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
 #'    full_name \tab character \tab Player's full name. \cr
-#'    jersey \tab character \tab Jersey number worn by the player. \cr
-#'    position \tab character \tab Listed roster position (G, F, C, etc.). \cr
-#'    team_id \tab character \tab Unique team identifier. \cr
-#'    headshot \tab character \tab Headshot image URL. \cr
-#'    status \tab character \tab Status label. \cr
-#'    link \tab character \tab Link. \cr
+#'    jersey \tab character \tab Jersey number on the player's latest team. \cr
+#'    position \tab character \tab Position of the player, abbreviated (G, F, C, ...). \cr
+#'    team_id \tab character \tab ESPN id of the player's latest team, which may not be the team of \code{season}. \cr
+#'    headshot \tab character \tab Address of the player's headshot; \code{NA} when ESPN has none. \cr
+#'    status \tab character \tab Status of the player today: \code{active}, \code{inactive} or \code{free-agent}. \cr
+#'    link \tab character \tab Address of the player's page on ESPN.com. \cr
+#'    ref_url \tab character \tab Address of the player's record in ESPN's API. \cr
 #' }}
 #' \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'
@@ -622,9 +623,9 @@ NULL
 #'    category \tab character \tab Category label. \cr
 #'    abbreviation \tab character \tab Short abbreviation. \cr
 #'    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
-#'    athlete_name \tab character \tab Athlete display name (ESPN). \cr
-#'    team_id \tab character \tab Unique team identifier. \cr
-#'    team_abbrev \tab character \tab Abbreviation for team. \cr
+#'    athlete_name \tab character \tab Name of the player. \cr
+#'    team_id \tab character \tab ESPN id of the player's team. \cr
+#'    team_abbrev \tab character \tab Abbreviation of the player's team. \cr
 #'    value \tab numeric \tab Numeric or string value field. \cr
 #'    rank \tab integer \tab Whether to include statistical ranks in the returned table. \cr
 #'    display_value \tab character \tab Human-readable display value. \cr
@@ -1132,14 +1133,14 @@ NULL
 #' \if{html}{\tabular{lll}{
 #'    col_name \tab types \tab description \cr
 #'    venue_id \tab character \tab Unique venue identifier. \cr
-#'    name \tab character \tab Display name. \cr
-#'    full_name \tab character \tab Player's full name. \cr
-#'    address_city \tab character \tab Address city. \cr
-#'    address_state \tab character \tab Address state. \cr
-#'    capacity \tab integer \tab Capacity. \cr
-#'    indoor \tab logical \tab Indoor. \cr
-#'    grass \tab logical \tab Grass. \cr
-#'    images_url \tab character \tab URL for images. \cr
+#'    name \tab character \tab Name of the venue, the short one where ESPN has one. \cr
+#'    full_name \tab character \tab Full name of the venue. \cr
+#'    address_city \tab character \tab City of the venue. \cr
+#'    address_state \tab character \tab State of the venue; \code{NA} for most venues abroad. \cr
+#'    capacity \tab integer \tab Seats in the venue; \code{NA}, because ESPN no longer sends it. \cr
+#'    indoor \tab logical \tab Whether the venue is indoors. \cr
+#'    grass \tab logical \tab Whether the playing surface is grass. \cr
+#'    images_url \tab character \tab Address of the first image of the venue; \code{NA} for most venues. \cr
 #' }}
 #' \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'

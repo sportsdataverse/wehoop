@@ -14,17 +14,21 @@ forward compatibility. Proxy configuration should use
 \value{
 A single \code{wehoop_data} tibble with one row per season.\tabular{lll}{
    col_name \tab types \tab description \cr
-   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-   start_date \tab character \tab Start date (YYYY-MM-DD). \cr
-   end_date \tab character \tab End date (YYYY-MM-DD). \cr
-   display_name \tab character \tab Display name. \cr
-   season_type_count \tab integer \tab Count of season type. \cr
+   season \tab integer \tab Season, by the year it ends. \cr
+   start_date \tab character \tab Start of the season, a time in UTC such as \verb{2024-09-24T07:00Z}. \cr
+   end_date \tab character \tab End of the season, a time in UTC such as \verb{2025-06-27T06:59Z}. \cr
+   display_name \tab character \tab Name of the season, such as \code{2024-25}. \cr
+   season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season. \cr
 }
 }
 \description{
 \strong{Get ESPN WNBA Seasons}
 
 \strong{Get ESPN WNBA Seasons}
+}
+\details{
+ESPN lists only links, so each season is a request of its own, ten at a
+time.
 }
 \examples{
 \donttest{

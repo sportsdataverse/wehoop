@@ -15,8 +15,8 @@ espn_wbb_athletes_index(
 \item{season}{Season year (numeric, e.g. 2025). Defaults to the most
 recent WBB season.}
 
-\item{active}{logical. When \code{TRUE} (default) only active athletes are
-returned. Set to \code{FALSE} for the full historical roster.}
+\item{active}{Not used: ESPN's list has no such filter. Filter the result by
+its \code{status} column.}
 
 \item{limit}{integer. Maximum number of rows to return. Default 25000.
 WBB can return 6,000-12,000 athletes per season; increase if needed.
@@ -35,6 +35,14 @@ Columns as documented in the shared \link{espn_basketball_athletes_index_schema}
 \strong{Get ESPN Women's College Basketball Athletes Index}
 
 \strong{Get ESPN Women's College Basketball Athletes Index}
+}
+\details{
+ESPN lists only links, so each athlete is a request of its own, ten
+at a time. A full season is 6,000 or more athletes and takes about a minute;
+a small \code{limit} is quick.
+
+\code{team_id}, \code{jersey} and \code{status} are ESPN's latest, not those of \code{season}.
+For the team a player had in a season use \code{\link[=load_wbb_player_box]{load_wbb_player_box()}}.
 }
 \examples{
 \donttest{

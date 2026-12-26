@@ -29,9 +29,9 @@ Columns as documented in the shared \link{espn_basketball_leaders_schema} table.
 \strong{Get ESPN Women's College Basketball League Leaders}
 }
 \examples{
-\donttest{
-  espn_wbb_leaders(season = 2025, season_type = 2)
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+espn_wbb_leaders(season = 2025, season_type = 2)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \link{family_espn_wbb} lists every function in this family.

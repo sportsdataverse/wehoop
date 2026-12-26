@@ -11,12 +11,13 @@ Columns shared verbatim across: espn_wbb_athletes_index, espn_wnba_athletes_inde
    col_name \tab types \tab description \cr
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
    full_name \tab character \tab Player's full name. \cr
-   jersey \tab character \tab Jersey number worn by the player. \cr
-   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
-   team_id \tab character \tab Unique team identifier. \cr
-   headshot \tab character \tab Headshot image URL. \cr
-   status \tab character \tab Status label. \cr
-   link \tab character \tab Link. \cr
+   jersey \tab character \tab Jersey number on the player's latest team. \cr
+   position \tab character \tab Position of the player, abbreviated (G, F, C, ...). \cr
+   team_id \tab character \tab ESPN id of the player's latest team, which may not be the team of \code{season}. \cr
+   headshot \tab character \tab Address of the player's headshot; \code{NA} when ESPN has none. \cr
+   status \tab character \tab Status of the player today: \code{active}, \code{inactive} or \code{free-agent}. \cr
+   link \tab character \tab Address of the player's page on ESPN.com. \cr
+   ref_url \tab character \tab Address of the player's record in ESPN's API. \cr
 }}
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 }

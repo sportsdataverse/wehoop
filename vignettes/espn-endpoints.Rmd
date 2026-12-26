@@ -399,10 +399,9 @@ frames do carry one.
 Sometimes you don't have a specific team or athlete in mind -- you want
 the league-wide leaderboard, every venue, every coach, or the full
 athlete index. The catalog endpoints cover that. ESPN lists venues, coaches,
-athletes and seasons by id alone, so the other columns in those four frames
-are `NA`, apart from the athletes' `link` and `ref_url`. Pass a coach, athlete or season id to `espn_wbb_coach()`,
-`espn_wnba_player_info()` or `espn_wnba_season_info()` for the details; venues
-have no detail wrapper.
+athletes and seasons as links, so these functions read each link to fill in
+the details, ten at a time. Most take a few seconds; the college venues and
+athletes are the slow ones.
 
 ```{r catalogs}
 # Statistical leaders (points, rebounds, assists, ...)
@@ -412,11 +411,12 @@ head(wnba_ldrs)
 # Every WNBA arena ESPN tracks
 wnba_venues <- espn_wnba_venues()
 nrow(wnba_venues)
-head(wnba_venues$venue_id)
+head(wnba_venues[c("venue_id", "name", "address_city", "address_state")])
 
-# Coaches (current season)
+# Today's head coaches, with the team each led in 2024-25 (NA for none)
 wbb_coaches <- espn_wbb_coaches(season = 2025)
 nrow(wbb_coaches)
+head(wbb_coaches[c("coach_id", "full_name", "experience", "team_id")])
 
 # One coach by id
 espn_wbb_coach(coach_id = wbb_coaches$coach_id[1])
@@ -424,22 +424,22 @@ espn_wbb_coach(coach_id = wbb_coaches$coach_id[1])
 
 The athlete index is the largest of the catalog endpoints -- expect
 6,000+ rows for a recent WBB season. Pagination is handled internally,
-but for exploratory pulls you'll usually want a small `limit`.
+but every athlete is a request of its own, so for exploratory pulls you'll
+usually want a small `limit`. `team_id`, `jersey` and `status` are ESPN's
+latest, not those of the season asked for.
 
 ```{r athletes-index}
-# WNBA -- a couple hundred active players
-wnba_athletes <- espn_wnba_athletes_index(
-  season = 2025, active = TRUE, limit = 5000
-)
+# WNBA -- today's players, whatever the season
+wnba_athletes <- espn_wnba_athletes_index(season = 2025)
 nrow(wnba_athletes)
-head(wnba_athletes$athlete_id)
+head(wnba_athletes[c("athlete_id", "full_name", "position", "team_id", "status")])
 
 # One player by id
 espn_wnba_player_info(athlete_id = wnba_athletes$athlete_id[1])$Bio
 
 # WBB -- cap at 50 rows just to peek; the default limit is 25,000
 wbb_athletes <- espn_wbb_athletes_index(season = 2025, limit = 50)
-head(wbb_athletes$athlete_id)
+head(wbb_athletes[c("athlete_id", "full_name", "position", "team_id")])
 ```
 
 The seasons catalog is mostly handy when you want to know which years
@@ -448,6 +448,7 @@ ESPN has on record before you start a multi-season pull.
 ```{r seasons}
 wnba_seasons <- espn_wnba_seasons()
 range(wnba_seasons$season)
+head(wnba_seasons)
 
 # One season: dates and names, plus $ref URLs to its sub-resources
 wnba_s2025 <- espn_wnba_season_info(season = 2025)

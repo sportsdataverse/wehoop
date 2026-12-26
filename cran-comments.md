@@ -39,6 +39,7 @@ full list of changes is in NEWS.md. The main additions:
 * `wnba_shot_zones()` uses a corner-three rule that fits the WNBA line, so it
   relabels some threes and close twos.
 * `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_game_odds()`,
+  `espn_*_venues()`, `espn_*_coaches()`, `espn_*_athletes_index()`,
   `espn_*_seasons()` and other ESPN functions fill columns that were `NA`,
   and the ESPN player game log, splits and overview return the statistics,
   which came back empty.
@@ -87,7 +88,7 @@ full list of changes is in NEWS.md. The main additions:
   for `seasons = TRUE` and `update_wnba_stats_db()`), warning without a
   download when 2019 is asked for.
 * Dependencies: jsonlite now requires (>= 1.6) for parse_json(), httr2
-  (>= 1.0.4) for req_retry(retry_on_failure = ), withr is a new import and
+  (>= 1.2.0) for req_perform_parallel(max_active = ) and its mocks, withr is a new import and
   tibble moved from Suggests to Imports. Rcpp and RcppParallel (unused; the
   package has no compiled code) are no longer imported, glmnet, Matrix and
   stringdist moved to Suggests, and usethis, cachem, crayon, ggrepel, gh,
@@ -216,7 +217,9 @@ be removed in a future release, no earlier than 3.2.0:
     and `load_wbb_game_rosters` pages, one release-file download each.
   * `wjbl_pbp()` (the route takes 5 to 10 s to answer),
     `atrium_player_stats()` (the server can take 5 s to build a season's
-    tables) and `espn_wbb_teams()` (one request per conference, about 30).
+    tables), `espn_wbb_teams()` (one request per conference, about 30),
+    `espn_wbb_venues()` (one per venue, about 1,000) and `espn_wbb_leaders()`
+    (one per player, about 200).
     A quick call to a related function (`wjbl_game()`, `atrium_players()`,
     `espn_wbb_conferences()`) runs on those pages instead.
   * On the `espn_wbb_game_all` and `espn_wnba_game_all` pages: the team

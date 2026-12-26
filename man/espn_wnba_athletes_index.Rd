@@ -13,10 +13,10 @@ espn_wnba_athletes_index(
 }
 \arguments{
 \item{season}{Season year (numeric, e.g. 2025). Defaults to the most
-recent WNBA season.}
+recent WNBA season. ESPN answers every season with today's players.}
 
-\item{active}{logical. When \code{TRUE} (default) only active athletes are
-returned. Set to \code{FALSE} for the full historical roster.}
+\item{active}{Not used: ESPN's list has no such filter. Filter the result by
+its \code{status} column.}
 
 \item{limit}{integer. Maximum number of rows to return. Default 5000.
 Pass a small value (e.g. \code{limit = 50}) in tests to keep execution fast.}
@@ -34,6 +34,13 @@ Columns as documented in the shared \link{espn_basketball_athletes_index_schema}
 \strong{Get ESPN WNBA Athletes Index}
 
 \strong{Get ESPN WNBA Athletes Index}
+}
+\details{
+ESPN lists only links, so each athlete is a request of its own, ten
+at a time. All of them take a few seconds.
+
+\code{team_id}, \code{jersey} and \code{status} are ESPN's latest, not those of \code{season}.
+For the team a player had in a season use \code{\link[=load_wnba_player_box]{load_wnba_player_box()}}.
 }
 \examples{
 \donttest{
