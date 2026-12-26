@@ -119,15 +119,15 @@ The model has no hidden machinery: its inputs are the game results, its output
 is the offense and defense split, and its main check is external agreement with
 reference rating systems.
 
-```{r surface, fig.alt = "Scatter plot of 2025-26 NCAA women's teams with at least 10 games: adjusted offensive efficiency against adjusted defensive efficiency, defense axis reversed."}
+```{r surface, fig.alt = "Scatter plot of 2025-26 NCAA women's teams with at least 10 games: adjusted offensive efficiency against adjusted defensive efficiency, defense axis reversed, the top 25 teams drawn as logos."}
 ggplot(core, aes(adj_o, adj_d)) +
   geom_point(alpha = 0.4, color = "#7c689c") +
-  geom_text(aes(label = team), data = core |> filter(rank <= 8),
-            size = 3, vjust = -0.8, check_overlap = TRUE) +
+  sdvplotR::geom_sdv_logos(aes(team = team_id), data = core |> filter(rank <= 25),
+                           league = "wbb", id_system = "team_id", width = 0.045) +
   scale_y_reverse() +
   labs(
     title = "2025-26 women's college basketball: the rating surface",
-    subtitle = "Teams with 10+ games. Up and to the right is better.",
+    subtitle = "Teams with 10+ games, the top 25 as logos. Up and to the right is better.",
     x = "Adjusted offense (points per 100)", y = "Adjusted defense (reversed)",
     caption = "Data: wehoop::load_wbb_ratings()"
   ) +

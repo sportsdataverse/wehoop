@@ -58,7 +58,7 @@ jobs:
             any::sportyR
             any::tictoc
             any::zoo
-            github::sportsdataverse/sdvplotR
+            any::sdvplotR
             local::.
           needs: website
       - name: Build site
