@@ -636,6 +636,12 @@
   200 attempts, 1997 onward) and `load_wnba_stats_team_strength()` (adjusted
   team ratings, strength of schedule, pace and the four factors, each with its
   rank, percentile and sample, 1997 onward). They accept only published seasons.
+* `load_ncaa_wbb_blended_rating()` reads the new `ncaa_wbb_blended_rating` release: one
+  rating per women's college basketball player per season, 2013 onward, in points
+  per 100 possessions against an average Division I player, from the box score
+  and on-court results together, with its offense and defense parts. Players
+  under 1,000 possessions are listed without a rating. The Python twin has the
+  same name.
 * Seven loaders for tables sportsdataverse-data builds from the published
   play-by-play, box scores, officials and shots, named as in
   sportsdataverse-py: `load_wnba_official_seasons()` /

@@ -9,6 +9,7 @@ so the package tarball stays portable):
 | `espn_womens_college_basketball_rolling_windows.rds` | first 3 of 17,548 | built 2026-12-22 |
 | `ncaa_wbb_metric_curves.rds` | first league, team and player row of 103,695 | built 2026-12-22 |
 | `espn_womens_college_basketball_percentiles.rds` | all 99 | built 2026-12-22 |
+| `ncaa_wbb_blended_rating.rds` | 3 of 4,599: a rated player, one under 1,000 possessions and one no roster lists | downloaded from the release, 2026-12-26 |
 
 "Built" means the producer's own command, `python -m wbb_data_build --dataset <name> -s 2026 -e 2026`
 in wehoop-wbb-data, over that repository's committed shots, box scores and schedules, before the

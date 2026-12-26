@@ -64,6 +64,7 @@ the cross-league contract).
 }
 \seealso{
 Other NCAA WBB loader functions:
+\code{\link[=load_ncaa_wbb_blended_rating]{load_ncaa_wbb_blended_rating()}},
 \code{\link[=load_ncaa_wbb_pbp]{load_ncaa_wbb_pbp()}}
 }
 \concept{NCAA WBB loader functions}

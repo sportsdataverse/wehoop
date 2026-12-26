@@ -132,6 +132,76 @@ load_ncaa_wbb_metric_curves <- function(seasons = most_recent_wbb_season(), ...,
 }
 
 
+#' **Load blended women's college basketball player ratings**
+#' @name load_ncaa_wbb_blended_rating
+NULL
+#' @title
+#' **Load blended women's college basketball player ratings from the data repo**
+#' @rdname load_ncaa_wbb_blended_rating
+#' @description Loads the `ncaa_wbb_blended_rating` release: women's college
+#'   basketball players rated season by season, in points per 100 possessions
+#'   against an average Division I player, from the box score and on-court
+#'   results together. `offense`, `defense` and `rating` are all better when
+#'   higher. One row per player per season; those under 1,000 possessions have
+#'   no rating (`has_rating` is `FALSE`).
+#'
+#'   `person_id` follows a player from season to season, though about 2 in 100
+#'   returning players have a new one. `player_id` and `team_id` are the
+#'   stats.ncaa.org ids, which are new every season; they are integers, as in
+#'   the other `load_ncaa_wbb_*()` loaders. [load_ncaa_wbb_rapm()] is a
+#'   different rating that reads on-court results only, so don't rank the two
+#'   together.
+#'
+#'   The 2027 file is a snapshot of games through December 23, 2026 and is
+#'   not updated daily.
+#' @param seasons A vector of 4-digit years, the season's **END** year (2026 = 2025-26).
+#'   Published coverage starts at 2013 (2012-13). Pass `seasons = TRUE` for
+#'   every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return Returns a `wehoop_data` tibble with one row per player-season.
+#'
+#'    |col_name   |types    |description|
+#'    |:----------|:--------|:----------|
+#'    |season     |integer  |Season as its 4-digit ending year (2026 = 2025-26).|
+#'    |person_id  |character|Id that follows a player from season to season and team to team, linked by name, height and class on the rosters of consecutive seasons. A few links are missed (a skipped season, a namesake, a changed name), so about 2 in 100 returning players have a new id. A player no roster lists has an id made from the season, team and name instead ('name:2013:Brown:...'), good for that season only.|
+#'    |player_id  |integer  |stats.ncaa.org player id. The site gives a player a new one every season; `NA` when there is no roster entry for the player.|
+#'    |player     |character|Player name, from the season's roster where it lists the player.|
+#'    |team_id    |integer  |stats.ncaa.org team id, which is new every season. It is not an ESPN team id.|
+#'    |team       |character|Team name on stats.ncaa.org.|
+#'    |class      |character|Class that season as the roster lists it, for example 'Fr.' or 'Sr.'; '---' where the roster leaves it out, `NA` when there is no roster entry.|
+#'    |position   |character|Position that season as the roster lists it, for example 'G' or 'F'; empty text where the roster leaves it out, `NA` when there is no roster entry.|
+#'    |minutes    |numeric  |Minutes played in the season.|
+#'    |off_poss   |integer  |Offensive possessions the player was on the court for.|
+#'    |def_poss   |integer  |Defensive possessions the player was on the court for.|
+#'    |has_rating |logical  |`TRUE` when the player has a rating: at least 1,000 possessions, offense and defense together.|
+#'    |offense    |numeric  |Points per 100 possessions the player adds on offense, against an average Division I player; higher is better. `NA` when `has_rating` is `FALSE`.|
+#'    |defense    |numeric  |Points per 100 possessions the player prevents on defense, against an average Division I player; higher is better here too. `NA` when `has_rating` is `FALSE`.|
+#'    |rating     |numeric  |offense plus defense: points per 100 possessions against an average Division I player, from the box score and on-court results together. A different rating from `rapm_net` in [load_ncaa_wbb_rapm()], which reads on-court results only. `NA` when `has_rating` is `FALSE`.|
+#'    |low_80     |numeric  |Low end of the 80 percent range for where the rating will stand at the end of the season in progress. Filled only in files built from February 1 to the end of March of that season; `NA` in every file published in December 2026.|
+#'    |high_80    |numeric  |High end of the same 80 percent range as `low_80`, `NA` whenever `low_80` is.|
+#'    |team_rating|numeric  |The team's own rating that season, in points per 100 possessions on the same scale; the same for every player on the team.|
+#'
+#' @source The `ncaa_wbb_blended_rating` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_wbb_blended_rating>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
+#' @export
+#' @family NCAA WBB loader functions
+#' @examples
+#' \donttest{
+#'   try(load_ncaa_wbb_blended_rating(seasons = most_recent_wbb_season()))
+#' }
+load_ncaa_wbb_blended_rating <- function(seasons = most_recent_wbb_season(), ...,
+                                         dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(
+    seasons, "ncaa_wbb_blended_rating", "ncaa_wbb_blended_rating", 2013,
+    fn = "load_ncaa_wbb_blended_rating", default = missing(seasons),
+    last = most_recent_wbb_season(), id_cols = c("player_id", "team_id"),
+    dbConnection = dbConnection, tablename = tablename, ...
+  )
+}
+
+
 #' **Load women's college basketball team-game percentiles**
 #' @name load_wbb_percentiles
 NULL
