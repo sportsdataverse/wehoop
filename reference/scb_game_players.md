@@ -81,7 +81,7 @@ line of both teams (2002-03 on). An empty valid answer raises
 | triple_double | integer | The player's triple-doubles in the game. |
 | fouls_received | integer | The player's fouls drawn in the game. |
 | opponent_team_name | character | Opponent's name. |
-| field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores) and were recomputed from the parts. |
+| field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores, and team rows up to 2016-17) and were recomputed from the parts. |
 
 ## Details
 

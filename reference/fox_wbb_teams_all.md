@@ -40,11 +40,11 @@ Other Fox Sports Functions:
 # \donttest{
   # max_calls = 5 probes five seed team ids (up to five conferences).
   try(fox_wbb_teams_all(max_calls = 5))
-#> ✖ 2026-12-26 02:23:55.14289: Invalid arguments or no Fox wcbk teams data available!
+#> ✖ 2026-12-26 05:00:32.817852: Invalid arguments or no Fox wcbk teams data available!
 #> ✖ Args: sport = "wcbk", resource = "teams", game_id = NULL, team_id = "3", category = "scoring", who = "player", page = 0
 #> ✖ Error: HTTP 404 Not Found from https://api.foxsports.com/bifrost/v1/wcbk/team/3/standings
 #> ── Fox Sports WBB full team directory ────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 02:23:55 UTC
+#> ℹ Data updated: 2026-12-26 05:00:33 UTC
 #> # A tibble: 49 × 3
 #>    fox_team_id fox_team_name                    fox_section                 
 #>    <chr>       <chr>                            <chr>                       

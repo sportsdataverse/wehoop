@@ -40,11 +40,11 @@ A `wehoop_data` tibble with these columns:
 | team_side | character | Side of the game the row belongs to: home or away (the feed's TEAM\[0\] / TEAM\[1\], or its 1/2 and 0/1 side codes, normalized). |
 | team_id | integer | Team-season id (key space: FEB team registrations; a NEW id every season, e.g. HLA Alicante = 979989 in 2025-26 and 1008687 in 2026-27). Joins the schedule's home_team_id / away_team_id; not a club or player id. |
 | team | character | Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). |
-| player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season licence_id. |
+| player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season license_id. |
 | shirt_number | character | Shirt number (dorsal) as a string, so '00' and '0' stay distinct. The shot feed names the shooter by this number. |
 | player | character | Player name as 'I. SURNAME(S)', uppercase ('V. AGUILAR HERNANDEZ'). |
 | starter | logical | True when the player was in the starting five (the page's I column), false when on the bench. |
-| captain | logical | True for the team captain. Null on 2020-21 games, where the feed does not send it. |
+| captain | logical | True for the team captain. Null up to 2024-25, where the feed does not send it. |
 | seconds_played | integer | Seconds on court (the feed's min, an integer count of seconds: 1064 = 17:44; a team row sums its players, 12000 = 200:00). Null on /TeamStats rows. |
 | min_formatted | character | Time played as 'mm:ss'. |
 | pts | integer | Points scored (the team's points on team rows; the final score when the clock is FINAL, else live). |

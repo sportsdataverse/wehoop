@@ -22,7 +22,8 @@ nbl_rosetta_match_pbp(match_id)
 
 ## Value
 
-A `wehoop_data` tibble (one row per event, sorted on action_id):
+A `wehoop_data` tibble (one row per event, sorted on period, then
+action_id):
 
 |  |  |  |
 |----|----|----|
@@ -30,7 +31,7 @@ A `wehoop_data` tibble (one row per event, sorted on action_id):
 | match_id | character | DataCore fixture id of the match (UUID v1): the `{match_id}` route key and fixtureId in play-by-play. Join on it. |
 | rosetta_match_id | character | Rosetta's match RECORD id (UUID v4) as carried by box-score and play-by-play rows; no route accepts it. Join on match_id. |
 | match_status | character | Status of the match in Rosetta's words (complete for a finished game): box score and play-by-play of any other status are partial. |
-| action_id | integer | Event sequence number within the match (ascending in feed time) |
+| action_id | integer | Event number in the order the scorer entered it, within a period (a possession change can come just before the basket that caused it); some numbers repeat, NBL1 2020-21 and 2021-22 have none, and on backfilled seasons it does not follow the periods |
 | period | integer | Period number, an INTEGER here (1-4 = quarters) |
 | period_type | character | Period type: regular (overtime unobserved) |
 | clock | character | Game clock at the event, MM:SS remaining in the period; null on some feed-control events. |
@@ -47,7 +48,8 @@ A `wehoop_data` tibble (one row per event, sorted on action_id):
 | team_code | character | Team code, e.g. PER (the `{team_code}` path value) |
 | team_name | character | Name of the team as Rosetta spells it, e.g. Perth Wildcats. |
 | is_home | logical | True when the event's team is the match's home team; null when the event has no team. |
-| player_id | character | DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. |
+| player_id | character | DataCore id (UUID v1, Sportradar) of the player; stable across seasons and the id to join on across routes. Null on events no player owns, and on NBL1 2021 to 2024 plays, which carry only rosetta_player_id. |
+| rosetta_player_id | character | The only player id on NBL1 2021 to 2024 plays (UUID v4 or v5). It separates the players of one game but is not in that game's box score; null on every other play. |
 | player_name | character | Full name of the player the event belongs to; null for events no player owns (team rebounds, period starts). |
 | jersey_number | character | Jersey number of the player at the event, as text (a WNBL backfill writes 6.0). |
 | x | double | Shot or event position along the court length, percent 0-100, in game orientation (each team's shots sit at x \> 50 for two periods and x \< 50 for the others). Unverified: which end is x = 0; DataCore-era free-throw, foul and turnover coordinates are not at the free-throw line. Null where none was recorded. |
@@ -77,8 +79,8 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_match_pbp(match_id = "b217a699-4bef-11f0-bc08-933162362355"))
 #> ── NBL Rosetta match_pbp from prod.rosetta.nbl.com.au ────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 02:25:31 UTC
-#> # A tibble: 982 × 29
+#> ℹ Data updated: 2026-12-26 05:02:14 UTC
+#> # A tibble: 982 × 30
 #>    match_id     rosetta_match_id match_status action_id period period_type clock
 #>    <chr>        <chr>            <chr>            <int>  <int> <chr>       <chr>
 #>  1 b217a699-4b… 08bccaee-57ee-4… complete             1      1 regular     NA   
@@ -92,11 +94,11 @@ lists every function in this family.
 #>  9 b217a699-4b… 08bccaee-57ee-4… complete             7      1 regular     10:00
 #> 10 b217a699-4b… 08bccaee-57ee-4… complete             9      1 regular     09:38
 #> # ℹ 972 more rows
-#> # ℹ 22 more variables: clock_seconds <dbl>, shot_clock <chr>,
+#> # ℹ 23 more variables: clock_seconds <dbl>, shot_clock <chr>,
 #> #   shot_clock_seconds <dbl>, score_home <int>, score_away <int>,
 #> #   action_type <chr>, sub_type <chr>, sub_type_key <chr>, success <lgl>,
 #> #   team_id <chr>, team_code <chr>, team_name <chr>, is_home <lgl>,
-#> #   player_id <chr>, player_name <chr>, jersey_number <chr>, x <dbl>, y <dbl>,
-#> #   readable_action_type <chr>, system_action_type <chr>, timestamp <chr>, …
+#> #   player_id <chr>, rosetta_player_id <chr>, player_name <chr>,
+#> #   jersey_number <chr>, x <dbl>, y <dbl>, readable_action_type <chr>, …
 # }
 ```

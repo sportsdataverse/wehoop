@@ -67,14 +67,28 @@ back to 1966, DBBL 2024 on). An empty valid answer raises
   seasonPlayerId in box scores, records and /season-players; the person
   in /transfers). Game ids are strings.
 
-- Errors are classed conditions: `wehoop_no_data` (404, 204, a 400 "not
-  a valid" id, no rows, a box score of a game not yet started),
+- Errors are classed conditions: `wehoop_no_data` (404, a 400 "not a
+  valid" id, no rows, a box score of a game not yet started),
   `wehoop_bad_request` (a bad argument, another 400 / 422) and
   `wehoop_asset_fetch` (a refused secret after one re-derive, any other
   non-2xx, an HTML / non-JSON / error-shaped body, a truncated page, a
   body for another game, season, club or league, a box score still in
-  play), all inheriting `wehoop_error`. Wrappers raise; they never
-  return an empty frame.
+  play), all inheriting `wehoop_error`. Wrappers raise; only an HTTP 204
+  or 205 (a box score before 2002-03, for example) and
+  [`scb_game_actions()`](https://wehoop.sportsdataverse.org/reference/scb_game_actions.md)
+  of a game without plays (2005-06, for example) are frames with zero
+  rows.
+
+- Players on plays: from 2017-18 to 2022-23 the API names a player only
+  on made shots and their assists (about one play in five). Misses,
+  rebounds, fouls, turnovers, steals, blocks and substitutions carry the
+  team alone. Use the box score for player totals in those seasons.
+
+- Team totals: up to 2016-17 the BBL box score splits a team's 2-point
+  shots between its 2-point and field-goal columns;
+  [`scb_game_teams()`](https://wehoop.sportsdataverse.org/reference/scb_game_teams.md)
+  adds them up when the points confirm it, and `field_goals_recomputed`
+  is `TRUE`.
 
 ## See also
 

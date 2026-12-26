@@ -99,7 +99,7 @@ with the head coach and the team line. An empty valid answer raises
 | team_line_fouls_committed | integer | Team-line fouls committed (not credited to a player). |
 | team_line_efficiency | integer | Team-line efficiency (EFF = PTS + REB + AST + STL + BLK - missed FG - missed FT - TO; checked on a 2026 box score) (not credited to a player). |
 | team_line_plus_minus | integer | Team-line plus-minus: the team line has no court time, so this is not a margin. |
-| field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores) and were recomputed from the parts. |
+| field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores, and team rows up to 2016-17) and were recomputed from the parts. |
 
 ## Details
 

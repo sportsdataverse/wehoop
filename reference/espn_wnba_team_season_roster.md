@@ -59,7 +59,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_team_season_roster(team_id = 17, season = 2025)
 #> ── ESPN WNBA Team Season Roster ──────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 02:23:22 UTC
+#> ℹ Data updated: 2026-12-26 04:59:54 UTC
 #> # A tibble: 14 × 5
 #>    league team_id season athlete_id ref                                         
 #>    <chr>  <chr>    <int> <chr>      <chr>                                       

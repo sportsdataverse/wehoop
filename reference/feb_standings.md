@@ -8,8 +8,8 @@ Endpoint:
 
 `table` is `live` (the in-season table) or `final` (the final
 classification: only `position` and the team, every other statistic is
-`NA`); the page shows one of the two. Only the first phase of the group
-is shown.
+`NA`). A page can show both: filter on `table`. Only the first phase of
+the group is shown.
 
 ## Usage
 
@@ -42,7 +42,7 @@ A `wehoop_data` tibble with these columns:
 | season | integer | Season END year (2027 = 2026-27), the site's START-year key plus one. |
 | competition | character | Competition name on the page header ('PRIMERA FEB'). |
 | comp_id | integer | Competition id (CompID) read from the page; ties the site group to the API (group 1 -\> 115, 2 -\> 118, 4 -\> 210). |
-| table | character | live = the in-season league table; final = the final classification once the season is over. |
+| table | character | live = the in-season table with statistics; final = the final classification (position and team only). A page can show both. |
 | position | integer | Rank in the table (Po). |
 | team_id | integer | Team-season id (new every season; joins the schedule and game wrappers). |
 | team | character | Team name as printed in the table (sponsor name, uppercase). |
@@ -51,8 +51,9 @@ A `wehoop_data` tibble with these columns:
 | lost | integer | Games lost (PP); null in the final classification. |
 | points_for | integer | Points scored (PF); null in the final classification. |
 | points_against | integer | Points conceded (PC); null in the final classification. |
-| point_diff | integer | Point difference (DIF), signed; null in the final classification. |
-| win_pct | double | Win percentage, 0-100 (the page's '100,0%', decimal comma converted). |
+| point_diff | integer | Point difference (DIF), signed; points_for minus points_against on a table that prints PT instead; null in the final classification. |
+| win_pct | double | Win percentage, 0-100 (the page's '100,0%', decimal comma converted); null on a table that prints PT instead. |
+| league_points | integer | Classification points (PT), on the past seasons whose table prints them (2019-20, for one); null elsewhere. |
 | streak | integer | Current streak as a signed integer: +3 = three wins in a row, -2 = two losses. |
 | streak_text | character | The streak cell verbatim ('+3'). |
 

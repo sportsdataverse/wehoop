@@ -39,11 +39,11 @@ A `wehoop_data` tibble with these columns:
 | team | character | Team name as registered for the season (sponsor name, uppercase: 'HLA ALICANTE'). |
 | category | character | Leader category: points, rebounds, assists or fouls (the feed's Puntos, Rebotes, Asistencias, Faltas). |
 | rank | integer | Place in the team's category list, 1 = the leader, in the order the feed lists them. |
-| player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season licence_id. |
+| player_id | integer | FEB person id: stable across seasons and clubs (A. Jorda Rodriguez = 1676991 in 2025-26 and 2026-27). Joins the box score, play-by-play, shots and leaders; not the per-season license_id. |
 | shirt_number | character | Shirt number (dorsal) as a string, so '00' and '0' stay distinct. The shot feed names the shooter by this number. |
 | player | character | Player name as 'I. SURNAME(S)', uppercase ('V. AGUILAR HERNANDEZ'). |
 | starter | logical | True when the player was in the starting five (the page's I column), false when on the bench. |
-| captain | logical | True for the team captain. Null on 2020-21 games, where the feed does not send it. |
+| captain | logical | True for the team captain. Null up to 2024-25, where the feed does not send it. |
 | value | integer | The player's count in the row's category (points, rebounds, assists or personal fouls). |
 
 ## Details

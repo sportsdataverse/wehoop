@@ -117,6 +117,8 @@ A `wehoop_data` tibble (one row per game):
 | sc_double_figure_count | integer | Stats in double figures (for the double-double / triple-double bonus) |
 | sc_season_total | integer | Player's SuperCoach total for the season so far. |
 | season_end_year | integer | sdv season key: the END year of the season (2026 = 2025-26), derived from season_year (a START year for the NBL and WNBL from 1998-99, a calendar year for NBL1 and the 1979-1997 winter seasons; year 1998 is split on the start date). Where the body carries no year it is the season asked for. |
+| sc_breakdown_double_double_value | integer | Stats in double figures when the game was a double-double (e.g. 2); null otherwise. |
+| sc_breakdown_double_double_points | integer | SuperCoach bonus points for the double-double (e.g. 5); null when there was none. |
 
 Columns the body adds beyond these follow, in body order
 (sportsdataverse-py keeps them too).
