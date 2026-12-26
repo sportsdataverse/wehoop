@@ -4,11 +4,13 @@
 .derived <- list(
   load_wbb_rolling_windows = "espn_womens_college_basketball_rolling_windows/rolling_windows_%d.rds",
   load_ncaa_wbb_metric_curves = "ncaa_wbb_metric_curves/metric_curves_%d.rds",
+  load_ncaa_wbb_blended_rating = "ncaa_wbb_blended_rating/ncaa_wbb_blended_rating_%d.rds",
   load_wbb_percentiles = "espn_womens_college_basketball_percentiles/percentiles_%d.rds",
   load_wnba_percentiles = "espn_wnba_percentiles/percentiles_%d.rds"
 )
 .derived_floor <- c(
   load_wbb_rolling_windows = 2004, load_ncaa_wbb_metric_curves = 2019,
+  load_ncaa_wbb_blended_rating = 2013,
   load_wbb_percentiles = 2004, load_wnba_percentiles = 2004
 )
 .released <- function(fn) {
@@ -32,7 +34,7 @@ test_that("each derived loader reads its asset and returns integer ids", {
     expect_identical(names(out), names(released), info = fn)
     expect_identical(nrow(out), nrow(released), info = fn)
 
-    ids <- intersect(c("entity_id", "team_id"), names(released))
+    ids <- intersect(c("entity_id", "player_id", "team_id"), names(released))
     for (id in ids) {
       expect_type(out[[id]], "integer")
       expect_identical(out[[id]], as.integer(released[[id]]), info = paste(fn, id))
