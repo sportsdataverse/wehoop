@@ -2,8 +2,8 @@
 
 Copied byte for byte from sdv-py `tests/fixtures/wjbl/` at sdv-py `origin/main` `e3d232ebc9` (provenance of the bodies
 themselves: that directory's README), under shorter names without `@`, and only the files the tests read. `full/` are
-untruncated bodies fetched 2026-10-13; `captures/` are the sdv-internal-refs samples (refs `18ee8c3`, captured
-2026-10-12) with arrays cut to 3 rows. Contact data and blood type are already `[redacted]` in every body.
+untruncated bodies fetched 2026-10-13; `captures/` are samples captured
+2026-10-12 with arrays cut to 3 rows. Contact data and blood type are already `[redacted]` in every body.
 
 | wehoop file | sdv-py `tests/fixtures/wjbl/` file |
 |:---|:---|
@@ -21,7 +21,7 @@ untruncated bodies fetched 2026-10-13; `captures/` are the sdv-internal-refs sam
 | `roster_13_169.json` | `captures/team__roster.json` (team 13, phase 169; 3 players, 3 staff) |
 | `player_9799.json` | `captures/player.json` |
 
-The capture files are trimmed (3 rows per array) by the refs capture rule, not here; the runtime checks pass on them
+The capture files are trimmed (3 rows per array) at capture, not here; the runtime checks pass on them
 because none of those routes checks a count.
 
 `parity/` is sdv-py's own output on these files: each `<case>.csv` (`.csv.gz` when over 100 rows) is the frame of the
@@ -30,5 +30,5 @@ sdv-py wrapper `sportsdataverse.basketball.wjbl.<wrapper>` called with the argum
 runtime checks run too. Nulls are written as `\N` (distinct from an empty string); a carriage return inside a value is
 written as the two characters `\r` (`read.csv()` drops a bare one). Floats are Python `repr`. `dtypes.json` is each
 frame's polars schema and `requests.json` the routes and query sdv-py sent, in order. A `__7360` suffix is the same
-wrapper on game 7360. Generated with `/mnt/sdv_repos/sdv-py/.venv/bin/python` on a detached worktree of sdv-py
-`e3d232ebc9` (the generator script is not shipped).
+wrapper on game 7360. Regenerate with `uv run python` in an sdv-py
+checkout at `e3d232ebc9` (the generator script is not shipped).
