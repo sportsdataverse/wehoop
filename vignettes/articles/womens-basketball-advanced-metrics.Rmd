@@ -45,6 +45,7 @@ That is deliberate here: seeing the formula is the point.
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 ```
 
 ## Load the box scores

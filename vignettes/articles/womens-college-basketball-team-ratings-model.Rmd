@@ -54,6 +54,7 @@ standard in college basketball analysis.
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 ```
 
 The ratings are published as Parquet files, so `load_wbb_ratings()` needs the

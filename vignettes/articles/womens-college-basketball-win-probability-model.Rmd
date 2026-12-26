@@ -75,6 +75,7 @@ assuming it (see [below](#does-it-work-on-an-era-it-never-saw)).
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 ```
 
 ```{r load}

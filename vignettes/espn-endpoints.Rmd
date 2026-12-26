@@ -316,6 +316,7 @@ Los Angeles at Las Vegas on June 11, 2025.
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 game_id <- "401736171"
 
