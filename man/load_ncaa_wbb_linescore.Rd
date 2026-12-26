@@ -97,9 +97,9 @@ game and official.\tabular{lll}{
 release: the points each team scored in each period, from the
 stats.ncaa.org box score of each women's college basketball game. \code{final},
 \code{game_date}, \code{venue} and \code{attendance} repeat on every row of a game, so
-take one row per team before adding them up. Seasons start at 2027
-(2026-27), the first one published, and hold only the games whose page has
-been captured.
+take one row per team before adding up \code{final}, and one per game before
+adding up \code{attendance}. Seasons start at 2027 (2026-27), the first one
+published, and hold only the games whose page has been captured.
 
 \code{load_ncaa_wbb_team_stats()} loads the \code{ncaa_wbb_team_stats}
 release: both teams' statistics for the whole game and by period, from the
