@@ -39,6 +39,7 @@ are standard in college basketball analysis.
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 ```
 
 The ratings are published as Parquet files, so
@@ -148,12 +149,12 @@ agreement with reference rating systems.
 
 ggplot(core, aes(adj_o, adj_d)) +
   geom_point(alpha = 0.4, color = "#7c689c") +
-  geom_text(aes(label = team), data = core |> filter(rank <= 8),
-            size = 3, vjust = -0.8, check_overlap = TRUE) +
+  sdvplotR::geom_sdv_logos(aes(team = team_id), data = core |> filter(rank <= 25),
+                           league = "wbb", id_system = "team_id", width = 0.045) +
   scale_y_reverse() +
   labs(
     title = "2025-26 women's college basketball: the rating surface",
-    subtitle = "Teams with 10+ games. Up and to the right is better.",
+    subtitle = "Teams with 10+ games, the top 25 as logos. Up and to the right is better.",
     x = "Adjusted offense (points per 100)", y = "Adjusted defense (reversed)",
     caption = "Data: wehoop::load_wbb_ratings()"
   ) +
@@ -162,8 +163,8 @@ ggplot(core, aes(adj_o, adj_d)) +
 
 ![Scatter plot of 2025-26 NCAA women's teams with at least 10 games:
 adjusted offensive efficiency against adjusted defensive efficiency,
-defense axis
-reversed.](womens-college-basketball-team-ratings-model_files/figure-html/surface-1.png)
+defense axis reversed, the top 25 teams drawn as
+logos.](womens-college-basketball-team-ratings-model_files/figure-html/surface-1.png)
 
 ## How well does it work?
 

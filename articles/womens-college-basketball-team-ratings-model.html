@@ -248,7 +248,8 @@ that are standard in college basketball analysis.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wehoop.sportsdataverse.org">wehoop</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="co"># the logos also need sdvplotR: install.packages("sdvplotR")</span></span></code></pre></div>
 <p>The ratings are published as Parquet files, so
 <code><a href="../reference/load_wbb_player_value.html">load_wbb_ratings()</a></code> needs the <code>arrow</code>
 package.</p>
@@ -342,17 +343,17 @@ external agreement with reference rating systems.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">core</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">adj_o</span>, <span class="va">adj_d</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span>, color <span class="op">=</span> <span class="st">"#7c689c"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">team</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">core</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">rank</span> <span class="op">&lt;=</span> <span class="fl">8</span><span class="op">)</span>,</span>
-<span>            size <span class="op">=</span> <span class="fl">3</span>, vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.8</span>, check_overlap <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">sdvplotR</span><span class="fu">::</span><span class="fu"><a href="https://sdvplotR.sportsdataverse.org/reference/geom_sdv_logos.html" class="external-link">geom_sdv_logos</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>team <span class="op">=</span> <span class="va">team_id</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">core</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">rank</span> <span class="op">&lt;=</span> <span class="fl">25</span><span class="op">)</span>,</span>
+<span>                           league <span class="op">=</span> <span class="st">"wbb"</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span>, width <span class="op">=</span> <span class="fl">0.045</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_reverse</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"2025-26 women's college basketball: the rating surface"</span>,</span>
-<span>    subtitle <span class="op">=</span> <span class="st">"Teams with 10+ games. Up and to the right is better."</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Teams with 10+ games, the top 25 as logos. Up and to the right is better."</span>,</span>
 <span>    x <span class="op">=</span> <span class="st">"Adjusted offense (points per 100)"</span>, y <span class="op">=</span> <span class="st">"Adjusted defense (reversed)"</span>,</span>
 <span>    caption <span class="op">=</span> <span class="st">"Data: wehoop::load_wbb_ratings()"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="womens-college-basketball-team-ratings-model_files/figure-html/surface-1.png" class="r-plt" alt="Scatter plot of 2025-26 NCAA women's teams with at least 10 games: adjusted offensive efficiency against adjusted defensive efficiency, defense axis reversed." width="840"></p>
+<p><img src="womens-college-basketball-team-ratings-model_files/figure-html/surface-1.png" class="r-plt" alt="Scatter plot of 2025-26 NCAA women's teams with at least 10 games: adjusted offensive efficiency against adjusted defensive efficiency, defense axis reversed, the top 25 teams drawn as logos." width="840"></p>
 </div>
 <div class="section level2">
 <h2 id="how-well-does-it-work">How well does it work?<a class="anchor" aria-label="anchor" href="#how-well-does-it-work"></a>
@@ -562,7 +563,7 @@ dataset loaders</a> in the function reference.</li>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.9000.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

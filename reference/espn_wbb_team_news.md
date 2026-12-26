@@ -14,7 +14,7 @@ espn_wbb_team_news(team_id, limit = 25)
 
 - team_id:
 
-  character or integer. ESPN team ID (e.g. `2509` for UConn).
+  character or integer. ESPN team ID (e.g. `41` for UConn).
 
 - limit:
 
@@ -50,7 +50,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_team_news(team_id = "2509", limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team News (team_id=2509) from ESPN.com ───────
-#> ℹ Data updated: 2026-12-26 19:27:11 UTC
+#> ℹ Data updated: 2026-12-26 22:45:47 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    

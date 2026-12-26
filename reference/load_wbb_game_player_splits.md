@@ -108,7 +108,7 @@ Other WBB loader functions:
 # \donttest{
   try(load_wbb_game_player_splits(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 72,864 × 38
+#> # A tibble: 72,852 × 38
 #>     game_id season athlete_id team_id minutes est_possessions points   fga   fgm
 #>       <int>  <int>      <int>   <int>   <dbl>           <dbl>  <int> <int> <int>
 #>  1   4.02e8   2027    5105749      25      12           22.2       7     7     3
@@ -121,7 +121,7 @@ Other WBB loader functions:
 #>  8   4.02e8   2027    5240390      25      17           31.4       4     8     2
 #>  9   4.02e8   2027    5311853      25      28           51.8       6     4     1
 #> 10   4.02e8   2027    5312418      25       2            3.7       0     0     0
-#> # ℹ 72,854 more rows
+#> # ℹ 72,842 more rows
 #> # ℹ 29 more variables: assisted_fgm <int>, assisted_share <dbl>, rim_fga <int>,
 #> #   rim_fgm <int>, rim_assisted_fgm <int>, rim_assisted_share <dbl>,
 #> #   fg3a <int>, fg3m <int>, fg3_assisted_fgm <int>, fg3_assisted_share <dbl>,

@@ -16,7 +16,7 @@ espn_wbb_team_injuries(team_id, ...)
 
   ESPN team identifier (character or numeric; passed as-is). Use
   [`espn_wbb_teams()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_teams.md)
-  to look up team IDs. Example: `"2509"` (UConn).
+  to look up team IDs. Example: `"41"` (UConn).
 
 - ...:
 

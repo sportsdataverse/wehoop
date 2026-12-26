@@ -31,6 +31,7 @@ them out. That is deliberate here: seeing the formula is the point.
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 ```
 
 ## Load the box scores
@@ -250,8 +251,7 @@ team_season |>
 
 ggplot(team_season, aes(net, win_pct)) +
   geom_smooth(method = "lm", se = FALSE, color = "grey70", formula = y ~ x) +
-  geom_point(size = 3, color = "#221A4D") +
-  geom_text(aes(label = team), vjust = -0.9, size = 3.5) +
+  sdvplotR::geom_sdv_logos(aes(team = team), league = "wnba", width = 0.075) +
   labs(
     title = "2025 WNBA: net rating and winning percentage",
     x = "Net rating (points per 100 possessions)", y = "Winning percentage",
@@ -261,8 +261,8 @@ ggplot(team_season, aes(net, win_pct)) +
 ```
 
 ![Scatter plot of 2025 WNBA teams with net rating on the x-axis and
-winning percentage on the
-y-axis.](womens-basketball-advanced-metrics_files/figure-html/net-vs-wins-1.png)
+winning percentage on the y-axis, each team drawn as its
+logo.](womens-basketball-advanced-metrics_files/figure-html/net-vs-wins-1.png)
 
 ``` r
 
@@ -382,7 +382,7 @@ team_game_totals <- games |>
 players <- player_box |>
   filter(did_not_play == FALSE, !is.na(minutes), minutes > 0) |>
   inner_join(team_game_totals, by = c("game_id", "team_id")) |>
-  group_by(athlete_display_name, team_abbreviation) |>
+  group_by(athlete_id, athlete_display_name, team_abbreviation) |>
   summarise(
     games = n(),
     min = sum(minutes),
@@ -429,14 +429,15 @@ qualified <- players |> filter(min >= 500)
 
 ggplot(qualified, aes(usage, ts)) +
   geom_point(alpha = 0.6, color = "#7c689c") +
-  geom_text(
-    aes(label = athlete_display_name),
-    data = qualified |> filter(usage > quantile(usage, 0.93) | ts > quantile(ts, 0.97)),
-    size = 3, vjust = -0.8, check_overlap = TRUE
+  # the eight players with the highest usage, as their headshots
+  sdvplotR::geom_sdv_headshots(
+    aes(player_id = athlete_id),
+    data = slice_max(qualified, usage, n = 8), league = "wnba", height = 0.12
   ) +
   scale_y_continuous(labels = scales::percent) +
   labs(
     title = "2025 WNBA: usage and true shooting (500+ minutes)",
+    subtitle = "Headshots: the eight highest usage rates",
     x = "Usage rate (%)", y = "True shooting",
     caption = "Data: wehoop::load_wnba_player_box(), wehoop::load_wnba_team_box()"
   ) +
@@ -444,8 +445,9 @@ ggplot(qualified, aes(usage, ts)) +
 ```
 
 ![Scatter plot of 2025 WNBA players with at least 500 minutes, usage
-rate on the x-axis and true shooting percentage on the
-y-axis.](womens-basketball-advanced-metrics_files/figure-html/usage-ts-plot-1.png)
+rate on the x-axis and true shooting percentage on the y-axis, the eight
+highest usage rates drawn as player
+headshots.](womens-basketball-advanced-metrics_files/figure-html/usage-ts-plot-1.png)
 
 Players in the top-right carry a large share of the offense and stay
 efficient, which is hard to sustain.

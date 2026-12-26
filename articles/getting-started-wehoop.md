@@ -233,14 +233,20 @@ covers the refinements.)
 
 #### Draw your first chart
 
+The team logos come from
+[`sdvplotR`](https://sdvplotR.sportsdataverse.org/)
+(`install.packages("sdvplotR")`). Its `geom_sdv_logos()` works like
+[`geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html)
+and reads the team abbreviations as they are.
+
 ``` r
 
 ggplot(team_ratings, aes(off_rating, def_rating)) +
   geom_hline(yintercept = mean(team_ratings$def_rating), linetype = "dashed", color = "grey60") +
   geom_vline(xintercept = mean(team_ratings$off_rating), linetype = "dashed", color = "grey60") +
-  geom_point(size = 3, color = "#221A4D") +
-  geom_text(aes(label = team_abbreviation), vjust = -0.9, size = 3.5) +
-  scale_y_reverse() +
+  sdvplotR::geom_sdv_logos(aes(team = team_abbreviation), league = "wnba", width = 0.075) +
+  scale_x_continuous(expand = expansion(mult = 0.09)) +
+  scale_y_reverse(expand = expansion(mult = 0.09)) +
   labs(
     title = paste(wnba_season, "WNBA regular season: team efficiency"),
     subtitle = "Points scored and allowed per 100 estimated possessions. Up and to the right is better.",
@@ -252,8 +258,8 @@ ggplot(team_ratings, aes(off_rating, def_rating)) +
 
 ![Scatter plot of 2025 WNBA teams: offensive rating on the x-axis and
 defensive rating on the y-axis, with the y-axis reversed so better
-defenses sit
-higher.](getting-started-wehoop_files/figure-html/first-plot-1.png)
+defenses sit higher. Each team is drawn as its
+logo.](getting-started-wehoop_files/figure-html/first-plot-1.png)
 
 Teams in the top-right quadrant score efficiently and defend well.
 

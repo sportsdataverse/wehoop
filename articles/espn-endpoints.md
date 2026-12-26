@@ -149,9 +149,9 @@ don’t have NCAA equivalents.
 
 ### Worked examples
 
-The examples below use UConn (`team_id = 2509`) for WBB and the Las
-Vegas Aces (`team_id = 17`) for the WNBA. Most ESPN team IDs and athlete
-IDs are easy to discover with
+The examples below use UConn (`team_id = 41`) for WBB and the Las Vegas
+Aces (`team_id = 17`) for the WNBA. Most ESPN team IDs and athlete IDs
+are easy to discover with
 [`espn_wbb_teams()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_teams.md)
 /
 [`espn_wnba_teams()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_teams.md)
@@ -217,39 +217,51 @@ wrappers when you want a fuller picture.
 ``` r
 
 # UConn at a glance
-uconn <- espn_wbb_team(team_id = 2509, season = 2025)
+uconn <- espn_wbb_team(team_id = 41, season = 2025)
 names(uconn)        # Info, Record, NextEvent, StandingSummary, Coaches
 #> [1] "Info"            "Record"          "NextEvent"       "StandingSummary"
 #> [5] "Coaches"
 
 # Current roster
-uconn_roster <- espn_wbb_team_roster(team_id = 2509, season = 2025)
-head(uconn_roster[, c("athlete_display_name", "position_name", "jersey")])
-#> Error in `uconn_roster[, c("athlete_display_name", "position_name", "jersey")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `athlete_display_name` doesn't exist.
+uconn_roster <- espn_wbb_team_roster(team_id = 41, season = 2025)
+head(uconn_roster[, c("full_name", "position_name", "jersey")])
+#> # A tibble: 6 × 3
+#>   full_name         position_name jersey
+#>   <chr>             <chr>         <chr> 
+#> 1 Aubrey Griffin    Forward       44    
+#> 2 Caroline Ducharme Guard         33    
+#> 3 Paige Bueckers    Guard         5     
+#> 4 Azzi Fudd         Guard         35    
+#> 5 Kaitlyn Chen      Guard         20    
+#> 6 Ice Brady         Forward       25
 
 # Regular-season schedule
 uconn_sched <- espn_wbb_team_schedule(
-  team_id = 2509, season = 2025, season_type = 2
+  team_id = 41, season = 2025, season_type = 2
 )
-head(uconn_sched[, c("name", "date", "home_away", "score")])
-#> Error in `uconn_sched[, c("name", "date", "home_away", "score")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `score` doesn't exist.
+head(uconn_sched[, c("name", "date", "home_away", "team_score", "opponent_score")])
+#> # A tibble: 6 × 5
+#>   name                                 date  home_away team_score opponent_score
+#>   <chr>                                <chr> <chr>     <chr>      <chr>         
+#> 1 Boston University Terriers at UConn… 2024… home      86         32            
+#> 2 South Florida Bulls at UConn Huskies 2024… home      86         49            
+#> 3 UConn Huskies at North Carolina Tar… 2024… away      69         58            
+#> 4 Fairleigh Dickinson Knights at UCon… 2024… home      85         41            
+#> 5 Oregon State Beavers at UConn Huski… 2024… home      71         52            
+#> 6 UConn Huskies at Ole Miss Rebels     2024… away      73         60
 
 # Statistical leaders for the team
-uconn_ldrs <- espn_wbb_team_leaders(team_id = 2509, season = 2025)
+uconn_ldrs <- espn_wbb_team_leaders(team_id = 41, season = 2025)
 head(uconn_ldrs)
 #> # A tibble: 6 × 8
 #>   team_id season category      display_name  athlete_id athlete_name value  rank
 #>   <chr>    <int> <chr>         <chr>         <chr>      <chr>        <dbl> <int>
-#> 1 2509      2025 pointsPerGame Points Per G… 4899611    Reagan Bass   15.5     1
-#> 2 2509      2025 pointsPerGame Points Per G… 4597501    Destini Lom…  13       2
-#> 3 2509      2025 pointsPerGame Points Per G… 5175725    Sophie Swan…  10.5     3
-#> 4 2509      2025 pointsPerGame Points Per G… 5240041    Lana McCart…   9.5     4
-#> 5 2509      2025 pointsPerGame Points Per G… 5175721    Rashunda Jo…   8.5     5
-#> 6 2509      2025 pointsPerGame Points Per G… 5240039    Ella Collier   5.5     6
+#> 1 41        2025 pointsPerGame Points Per G… 4433730    Paige Bueck… 20        1
+#> 2 41        2025 pointsPerGame Points Per G… 5239592    Sarah Strong 16        2
+#> 3 41        2025 pointsPerGame Points Per G… 5174493    Ashlynn Sha…  8.5      3
+#> 4 41        2025 pointsPerGame Points Per G… 4899328    Kaitlyn Chen  8        4
+#> 5 41        2025 pointsPerGame Points Per G… 5106202    Ice Brady     7.75     5
+#> 6 41        2025 pointsPerGame Points Per G… 5125264    Jana El Alfy  7.25     6
 ```
 
 The same shape applies to WNBA teams – `espn_wnba_team(17, 2025)` for
@@ -293,61 +305,63 @@ keyed off the same `athlete_id`.
 
 library(dplyr)
 
-uconn_roster <- espn_wbb_team_roster(team_id = 2509, season = 2025)
+uconn_roster <- espn_wbb_team_roster(team_id = 41, season = 2025)
 
-athlete_id   <- uconn_roster$athlete_id[1]
-athlete_name <- uconn_roster$athlete_display_name[1]
+athlete_name <- "Paige Bueckers"
+athlete_id   <- uconn_roster$athlete_id[uconn_roster$full_name == athlete_name]
 message("Selected: ", athlete_name, " (", athlete_id, ")")
 
 # Bio and profile
 bio <- espn_wbb_player_info(athlete_id = athlete_id)
 glimpse(bio)
 #> List of 6
-#>  $ Bio     : wehop_dt [1 × 16] (S3: wehoop_data/tbl_df/tbl/data.frame)
-#>   ..$ id            : chr "4565530"
-#>   ..$ uid           : chr "s:40~l:54~a:4565530"
-#>   ..$ guid          : chr "594f7378-c053-3931-8d25-2111361ddad7"
-#>   ..$ first_name    : chr "Mila"
-#>   ..$ last_name     : chr "Reynolds"
-#>   ..$ full_name     : chr "Mila Reynolds"
-#>   ..$ display_name  : chr "Mila Reynolds"
-#>   ..$ short_name    : chr "M. Reynolds"
-#>   ..$ height        : num 75
-#>   ..$ display_height: chr "6' 3\""
-#>   ..$ jersey        : chr "7"
-#>   ..$ active        : logi TRUE
-#>   ..$ headshot_href : chr "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4565530.png"
-#>   ..$ birth_city    : chr "South Bend"
-#>   ..$ birth_state   : chr "IN"
+#>  $ Bio     : wehop_dt [1 × 18] (S3: wehoop_data/tbl_df/tbl/data.frame)
+#>   ..$ id            : chr "4433730"
+#>   ..$ uid           : chr "s:40~l:54~a:4433730"
+#>   ..$ guid          : chr "5d79683b-b6b8-3474-a96f-617daff9251e"
+#>   ..$ first_name    : chr "Paige"
+#>   ..$ last_name     : chr "Bueckers"
+#>   ..$ full_name     : chr "Paige Bueckers"
+#>   ..$ display_name  : chr "Paige Bueckers"
+#>   ..$ short_name    : chr "P. Bueckers"
+#>   ..$ height        : num 72
+#>   ..$ display_height: chr "6' 0\""
+#>   ..$ age           : int 24
+#>   ..$ date_of_birth : chr "2001-10-20T07:00Z"
+#>   ..$ jersey        : chr "5"
+#>   ..$ active        : logi FALSE
+#>   ..$ headshot_href : chr "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433730.png"
+#>   ..$ birth_city    : chr "Hopkins"
+#>   ..$ birth_state   : chr "MN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 19:34:20"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : wehop_dt [1 × 1] (S3: wehoop_data/tbl_df/tbl/data.frame)
-#>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/167?l"| __truncated__
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 19:34:20"
+#>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2025/teams/41?lang=en&region=us"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: wehop_dt [1 × 5] (S3: wehoop_data/tbl_df/tbl/data.frame)
-#>   ..$ id          : chr "2"
-#>   ..$ name        : chr "Forward"
-#>   ..$ display_name: chr "Forward"
-#>   ..$ abbreviation: chr "F"
+#>   ..$ id          : chr "3"
+#>   ..$ name        : chr "Guard"
+#>   ..$ display_name: chr "Guard"
+#>   ..$ abbreviation: chr "G"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 19:34:20"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : wehop_dt [1 × 4] (S3: wehoop_data/tbl_df/tbl/data.frame)
-#>   ..$ id          : chr "1"
-#>   ..$ name        : chr "Active"
-#>   ..$ type        : chr "active"
-#>   ..$ abbreviation: chr "Active"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 19:34:20"
+#>   ..$ id          : chr "2"
+#>   ..$ name        : chr "Inactive"
+#>   ..$ type        : chr "inactive"
+#>   ..$ abbreviation: chr "Inactive"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
-#>  $ College : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
-#>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 19:34:20"
+#>  $ College : wehop_dt [1 × 1] (S3: wehoop_data/tbl_df/tbl/data.frame)
+#>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/colleges/41?lang=en&region=us"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 19:34:20"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -363,17 +377,33 @@ gamelog <- espn_wbb_player_gamelog(
   athlete_id = athlete_id, season = 2025
 )
 head(gamelog[, c("game_date", "opponent_display_name", "points", "total_rebounds", "assists")])
-#> Error in `gamelog[, c("game_date", "opponent_display_name", "points", "total_rebounds",
-#>     "assists")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `game_date`, `opponent_display_name`, `points`, `total_rebounds`, and `assists` don't exist.
+#> # A tibble: 6 × 5
+#>   game_date                  opponent_display_name points total_rebounds assists
+#>   <chr>                      <chr>                  <dbl>          <dbl>   <dbl>
+#> 1 2025-04-06T19:00:00.000+0… South Carolina Gamec…     17              6       3
+#> 2 2025-04-05T01:30:00.000+0… UCLA Bruins               16              5       2
+#> 3 2025-04-01T01:20:00.000+0… USC Trojans               31              3       6
+#> 4 2025-03-29T21:30:00.000+0… Oklahoma Sooners          40              6       1
+#> 5 2025-03-25T00:00:00.000+0… South Dakota State J…     34              3       4
+#> 6 2025-03-22T17:00:00.000+0… Arkansas State Red W…     11              1       4
 
 # Situational splits (home/away, by month, vs ranked, ...)
 splits <- espn_wbb_player_splits(
   athlete_id = athlete_id, season = 2025
 )
 head(splits)
-#> # A tibble: 0 × 0
+#> # A tibble: 2 × 25
+#>   athlete_id season category split_name split_abbreviation games_played
+#>   <chr>       <dbl> <chr>    <chr>      <chr>                     <dbl>
+#> 1 4433730      2025 split    Home       Home                         19
+#> 2 4433730      2025 split    Away       Away                         13
+#> # ℹ 19 more variables: avg_minutes <dbl>, avg_field_goals_made <dbl>,
+#> #   avg_field_goals_attempted <dbl>, field_goal_pct <dbl>,
+#> #   avg_three_point_field_goals_made <dbl>,
+#> #   avg_three_point_field_goals_attempted <dbl>,
+#> #   three_point_field_goal_pct <dbl>, avg_free_throws_made <dbl>,
+#> #   avg_free_throws_attempted <dbl>, free_throw_pct <dbl>,
+#> #   avg_offensive_rebounds <dbl>, avg_defensive_rebounds <dbl>, …
 ```
 
 Everything above works the same on the WNBA side – swap `espn_wbb_*` for
@@ -394,14 +424,15 @@ A few things to know about the athlete endpoints:
 #### Charting win probability
 
 The combination of `_pbp()` and `_event_probabilities()` is the quickest
-way to chart a game’s momentum. Event `'401736171'` below is a 2024 WNBA
-regular-season game.
+way to chart a game’s momentum. Event `'401736171'` below is Los Angeles
+at Las Vegas on June 11, 2025.
 
 ``` r
 
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 game_id <- "401736171"
 
@@ -415,6 +446,15 @@ plot_data <- probs %>%
 ggplot(plot_data, aes(x = seq, y = as.numeric(home_win_percentage))) +
   geom_line(color = "#221A4D", linewidth = 0.8) +
   geom_hline(yintercept = 0.5, linetype = "dashed", color = "grey50") +
+  # each team's logo on its own side: home at 100%, away at 0%
+  sdvplotR::geom_sdv_logos(
+    data = data.frame(
+      seq = min(plot_data$seq), home_win_percentage = c(0.93, 0.07),
+      team = c(pbp$home_team_abbrev[1], pbp$away_team_abbrev[1])
+    ),
+    aes(team = team), league = "wnba", width = 0.08
+  ) +
+  scale_y_continuous(limits = c(0, 1), labels = scales::percent) +
   labs(
     title = paste("Win probability --", game_id),
     x = "Play sequence",
@@ -436,17 +476,23 @@ odds <- espn_wnba_game_odds(event_id = game_id)
 
 # Officials
 officials <- espn_wnba_game_officials(event_id = game_id)
-officials[, c("full_name", "position")]
-#> Error in `officials[, c("full_name", "position")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `position` doesn't exist.
+officials[, c("full_name", "position_name")]
+#> # A tibble: 3 × 2
+#>   full_name              position_name
+#>   <chr>                  <chr>        
+#> 1 Michael Price          Referee      
+#> 2 Fatou Cissoko-Stephens Referee      
+#> 3 Jason Alabanza         Referee
 
 # Broadcast outlets
 broadcasts <- espn_wnba_game_broadcasts(event_id = game_id)
-broadcasts[, c("market", "names")]
-#> Error in `broadcasts[, c("market", "names")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `market` doesn't exist.
+broadcasts[, c("market_type", "names")]
+#> # A tibble: 3 × 2
+#>   market_type names
+#>   <chr>       <chr>
+#> 1 National    NA   
+#> 2 Away        NA   
+#> 3 Home        NA
 ```
 
 ESPN doesn’t carry betting lines for NCAA games, so
@@ -465,10 +511,16 @@ portal isn’t part of ESPN’s basketball API.
 
 # 2025 WNBA draft picks
 draft_2025 <- espn_wnba_draft(season = 2025)
-head(draft_2025[, c("pick", "round", "team_name", "athlete_display_name")])
-#> Error in `draft_2025[, c("pick", "round", "team_name", "athlete_display_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `team_name` and `athlete_display_name` don't exist.
+head(draft_2025[, c("overall", "round", "pick", "team_id", "athlete_id")])
+#> # A tibble: 6 × 5
+#>   overall round  pick team_id athlete_id
+#>     <int> <int> <int> <chr>   <chr>     
+#> 1       1     1     1 3       109591    
+#> 2       2     1     2 14      109595    
+#> 3       3     1     3 16      109597    
+#> 4       4     1     4 16      109593    
+#> 5       5     1     5 129689  109608    
+#> 6       6     1     6 16      109599
 
 # Transactions of one calendar year (waivers, trades, signings)
 txn <- espn_wnba_transactions(season = 2025, limit = 100)
@@ -498,7 +550,15 @@ free-agent frames do carry one.
 
 Sometimes you don’t have a specific team or athlete in mind – you want
 the league-wide leaderboard, every venue, every coach, or the full
-athlete index. The catalog endpoints cover that.
+athlete index. The catalog endpoints cover that. ESPN lists venues,
+coaches, athletes and seasons by id alone, so the other columns in those
+four frames are `NA`, apart from the athletes’ `link` and `ref_url`.
+Pass a coach, athlete or season id to
+[`espn_wbb_coach()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_coach.md),
+[`espn_wnba_player_info()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_player_info.md)
+or
+[`espn_wnba_season_info()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_season_info.md)
+for the details; venues have no detail wrapper.
 
 ``` r
 
@@ -519,17 +579,24 @@ head(wnba_ldrs)
 
 # Every WNBA arena ESPN tracks
 wnba_venues <- espn_wnba_venues()
-head(wnba_venues[, c("full_name", "city", "state", "capacity")])
-#> Error in `wnba_venues[, c("full_name", "city", "state", "capacity")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `city` and `state` don't exist.
+nrow(wnba_venues)
+#> [1] 227
+head(wnba_venues$venue_id)
+#> [1] "20"  "64"  "146" "194" "282" "317"
 
 # Coaches (current season)
 wbb_coaches <- espn_wbb_coaches(season = 2025)
-head(wbb_coaches[, c("full_name", "team_name", "experience")])
-#> Error in `wbb_coaches[, c("full_name", "team_name", "experience")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `team_name` doesn't exist.
+nrow(wbb_coaches)
+#> [1] 376
+
+# One coach by id
+espn_wbb_coach(coach_id = wbb_coaches$coach_id[1])
+#> # A tibble: 1 × 12
+#>   coach_id uid         first_name last_name date_of_birth birth_city birth_state
+#>   <chr>    <chr>       <chr>      <chr>     <chr>         <chr>      <chr>      
+#> 1 2167842  s:40~l:54~… Larry      Vickers   NA            Virginia … VA         
+#> # ℹ 5 more variables: n_career_records <int>, n_coach_seasons <int>,
+#> #   college_ref <chr>, team_ref <chr>, league <chr>
 ```
 
 The athlete index is the largest of the catalog endpoints – expect
@@ -544,17 +611,24 @@ wnba_athletes <- espn_wnba_athletes_index(
 )
 nrow(wnba_athletes)
 #> [1] 207
-head(wnba_athletes[, c("display_name", "position_name", "team_name")])
-#> Error in `wnba_athletes[, c("display_name", "position_name", "team_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `display_name`, `position_name`, and `team_name` don't exist.
+head(wnba_athletes$athlete_id)
+#> [1] "924"     "2529047" "3904577" "3906949" "3913881" "3920741"
+
+# One player by id
+espn_wnba_player_info(athlete_id = wnba_athletes$athlete_id[1])$Bio
+#> # A tibble: 1 × 20
+#>   id    uid         guid  first_name last_name full_name display_name short_name
+#>   <chr> <chr>       <chr> <chr>      <chr>     <chr>     <chr>        <chr>     
+#> 1 924   s:40~l:59~… 0960… Alysha     Clark     Alysha C… Alysha Clark A. Clark  
+#> # ℹ 12 more variables: weight <dbl>, display_weight <chr>, height <dbl>,
+#> #   display_height <chr>, age <int>, date_of_birth <chr>, jersey <chr>,
+#> #   active <lgl>, headshot_href <chr>, birth_city <chr>, birth_state <chr>,
+#> #   birth_country <chr>
 
 # WBB -- cap at 50 rows just to peek; the default limit is 25,000
 wbb_athletes <- espn_wbb_athletes_index(season = 2025, limit = 50)
-head(wbb_athletes[, c("display_name", "position_name", "team_name")])
-#> Error in `wbb_athletes[, c("display_name", "position_name", "team_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `display_name`, `position_name`, and `team_name` don't exist.
+head(wbb_athletes$athlete_id)
+#> [1] "8941"  "19319" "19747" "19748" "19749" "19750"
 ```
 
 The seasons catalog is mostly handy when you want to know which years
@@ -563,14 +637,16 @@ ESPN has on record before you start a multi-season pull.
 ``` r
 
 wnba_seasons <- espn_wnba_seasons()
-head(wnba_seasons[, c("year", "start_date", "end_date")])
-#> Error in `wnba_seasons[, c("year", "start_date", "end_date")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `year` doesn't exist.
+range(wnba_seasons$season)
+#> [1] 1997 2027
 
-# Single-season metadata is mostly $ref URLs to sub-resources, so
-# espn_*_seasons() is usually the more useful starting point
+# One season: dates and names, plus $ref URLs to its sub-resources
 wnba_s2025 <- espn_wnba_season_info(season = 2025)
+wnba_s2025$Info
+#> # A tibble: 1 × 6
+#>    year start_date        end_date          display_name type_id type_name     
+#>   <int> <chr>             <chr>             <chr>        <chr>   <chr>         
+#> 1  2025 2025-04-14T07:00Z 2025-10-20T06:59Z 2025         2       Regular Season
 ```
 
 ### Core-v2 deep expansion
@@ -644,7 +720,7 @@ library(wehoop)
 # Career stats — long format, one row per (stat_type x category x stat).
 # Default `stat_type = c(0L, 1L)` fetches regular season + postseason and
 # binds them so a single call gives you the player's full career sheet.
-caitlin_career <- espn_wbb_player_career_stats(athlete_id = 4433404)
+caitlin_career <- espn_wbb_player_career_stats(athlete_id = 4433403)
 aja_career     <- espn_wnba_player_career_stats(athlete_id = 3149391)
 
 # Per-(athlete x season) event log -- core-v2 variant. Returns
@@ -846,11 +922,11 @@ espn_wbb_season_group_teams(group_id = 50, season = 2024, season_type = 2)
 
 # Per-(team x season) profile — a $ref index for that team-season's
 # deeper resources (record, statistics, leaders, roster, ...).
-espn_wbb_team_season_profile(team_id = 2509, season = 2024)
+espn_wbb_team_season_profile(team_id = 41, season = 2024)
 #> # A tibble: 1 × 35
 #>   id    guid       uid   slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>      <chr> <chr> <chr>    <chr> <chr>    <chr>        <chr>       
-#> 1 2509  2fe4080d-… s:40… purd… Purdue   Boil… Purdue   PUR          Purdue Boil…
+#> 1 41    179cc0cf-… s:40… ucon… UConn    Husk… UConn    CONN         UConn Huski…
 #> # ℹ 26 more variables: short_display_name <chr>, color <chr>,
 #> #   alternate_color <chr>, is_active <lgl>, is_all_star <lgl>, season <int>,
 #> #   logo <chr>, logo_dark <chr>, record_ref <chr>, venue_ref <chr>,
@@ -860,40 +936,49 @@ espn_wbb_team_season_profile(team_id = 2509, season = 2024)
 #> #   events_ref <chr>, transactions_ref <chr>, coaches_ref <chr>, …
 
 # Roster the same team carried for that season.
-espn_wbb_team_season_roster(team_id = 2509, season = 2024)
-#> # A tibble: 23 × 5
+espn_wbb_team_season_roster(team_id = 41, season = 2024)
+#> # A tibble: 20 × 5
 #>    league                    team_id season athlete_id ref                      
 #>    <chr>                     <chr>    <int> <chr>      <chr>                    
-#>  1 womens-college-basketball 2509      2024 19486      http://sports.core.api.e…
-#>  2 womens-college-basketball 2509      2024 4595183    http://sports.core.api.e…
-#>  3 womens-college-basketball 2509      2024 4398945    http://sports.core.api.e…
-#>  4 womens-college-basketball 2509      2024 5107952    http://sports.core.api.e…
-#>  5 womens-college-basketball 2509      2024 4419354    http://sports.core.api.e…
-#>  6 womens-college-basketball 2509      2024 5108545    http://sports.core.api.e…
-#>  7 womens-college-basketball 2509      2024 5175721    http://sports.core.api.e…
-#>  8 womens-college-basketball 2509      2024 5175722    http://sports.core.api.e…
-#>  9 womens-college-basketball 2509      2024 4433438    http://sports.core.api.e…
-#> 10 womens-college-basketball 2509      2024 4899062    http://sports.core.api.e…
-#> # ℹ 13 more rows
+#>  1 womens-college-basketball 41        2024 19488      http://sports.core.api.e…
+#>  2 womens-college-basketball 41        2024 5174491    http://sports.core.api.e…
+#>  3 womens-college-basketball 41        2024 5106201    http://sports.core.api.e…
+#>  4 womens-college-basketball 41        2024 5106202    http://sports.core.api.e…
+#>  5 womens-college-basketball 41        2024 4433730    http://sports.core.api.e…
+#>  6 womens-college-basketball 41        2024 4433516    http://sports.core.api.e…
+#>  7 womens-college-basketball 41        2024 4433534    http://sports.core.api.e…
+#>  8 womens-college-basketball 41        2024 4433408    http://sports.core.api.e…
+#>  9 womens-college-basketball 41        2024 5125264    http://sports.core.api.e…
+#> 10 womens-college-basketball 41        2024 4433790    http://sports.core.api.e…
+#> 11 womens-college-basketball 41        2024 4432844    http://sports.core.api.e…
+#> 12 womens-college-basketball 41        2024 19472      http://sports.core.api.e…
+#> 13 womens-college-basketball 41        2024 4433468    http://sports.core.api.e…
+#> 14 womens-college-basketball 41        2024 5106203    http://sports.core.api.e…
+#> 15 womens-college-basketball 41        2024 19422      http://sports.core.api.e…
+#> 16 womens-college-basketball 41        2024 18922      http://sports.core.api.e…
+#> 17 womens-college-basketball 41        2024 19492      http://sports.core.api.e…
+#> 18 womens-college-basketball 41        2024 5174492    http://sports.core.api.e…
+#> 19 womens-college-basketball 41        2024 5174493    http://sports.core.api.e…
+#> 20 womens-college-basketball 41        2024 19470      http://sports.core.api.e…
 
 # Full team-season stat sheet in long format, with league rank embedded
 # per stat. Smoke-tested at 109 rows x 13 cols for a single NBA team --
 # WBB shapes are comparable.
-espn_wbb_team_season_statistics(team_id = 2509, season = 2024,
+espn_wbb_team_season_statistics(team_id = 41, season = 2024,
                                 season_type = 2)
 #> # A tibble: 77 × 13
 #>    league    season season_type team_id category_name category_display stat_name
 #>    <chr>      <int>       <int> <chr>   <chr>         <chr>            <chr>    
-#>  1 womens-c…   2024           2 2509    defensive     Defensive        blocks   
-#>  2 womens-c…   2024           2 2509    defensive     Defensive        defensiv…
-#>  3 womens-c…   2024           2 2509    defensive     Defensive        steals   
-#>  4 womens-c…   2024           2 2509    defensive     Defensive        turnover…
-#>  5 womens-c…   2024           2 2509    defensive     Defensive        avgDefen…
-#>  6 womens-c…   2024           2 2509    defensive     Defensive        avgBlocks
-#>  7 womens-c…   2024           2 2509    defensive     Defensive        avgSteals
-#>  8 womens-c…   2024           2 2509    general       General          disquali…
-#>  9 womens-c…   2024           2 2509    general       General          flagrant…
-#> 10 womens-c…   2024           2 2509    general       General          fouls    
+#>  1 womens-c…   2024           2 41      defensive     Defensive        blocks   
+#>  2 womens-c…   2024           2 41      defensive     Defensive        defensiv…
+#>  3 womens-c…   2024           2 41      defensive     Defensive        steals   
+#>  4 womens-c…   2024           2 41      defensive     Defensive        turnover…
+#>  5 womens-c…   2024           2 41      defensive     Defensive        avgDefen…
+#>  6 womens-c…   2024           2 41      defensive     Defensive        avgBlocks
+#>  7 womens-c…   2024           2 41      defensive     Defensive        avgSteals
+#>  8 womens-c…   2024           2 41      general       General          disquali…
+#>  9 womens-c…   2024           2 41      general       General          flagrant…
+#> 10 womens-c…   2024           2 41      general       General          fouls    
 #> # ℹ 67 more rows
 #> # ℹ 6 more variables: stat_abbrev <chr>, stat_display <chr>, value <dbl>,
 #> #   display_value <chr>, rank <int>, rank_display_value <chr>

@@ -61,13 +61,14 @@ to the halves era rather than assuming it (see
 library(wehoop)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 ```
 
 ``` r
 
 pbp <- load_wbb_pbp(seasons = 2026) |>
   select(game_id, order_index, period_number, clock_display_value,
-         home_team_name, away_team_name, home_score, away_score,
+         home_team_name, away_team_name, home_team_id, away_team_id, home_score, away_score,
          home_win_prob, pregame_home_prob, text)
 
 nrow(pbp)
@@ -224,7 +225,8 @@ comeback <- plays |>
     winner_low = if_else(first(home_win) == 1, min(home_win_prob), min(1 - home_win_prob)),
     last_play_gap = abs(last(home_win_prob) - first(home_win)),
     home = first(home_team_name), away = first(away_team_name),
-    final = paste(first(final_home), "-", first(final_away)),
+    home_id = first(home_team_id), away_id = first(away_team_id),
+    final = paste(first(final_away), "-", first(final_home)),
     .groups = "drop"
   ) |>
   filter(last_play_gap < 0.05) |>
@@ -232,10 +234,10 @@ comeback <- plays |>
   slice(1)
 
 comeback
-#> # A tibble: 1 × 6
-#>     game_id winner_low last_play_gap home      away     final   
-#>       <int>      <dbl>         <dbl> <chr>     <chr>    <chr>   
-#> 1 401825222   0.000992        0.0128 Minnesota Maryland 99 - 100
+#> # A tibble: 1 × 8
+#>     game_id winner_low last_play_gap home      away     home_id away_id final   
+#>       <int>      <dbl>         <dbl> <chr>     <chr>      <int>   <int> <chr>   
+#> 1 401825222   0.000992        0.0128 Minnesota Maryland     135     120 100 - 99
 ```
 
 ``` r
@@ -246,6 +248,12 @@ plays |>
   ggplot(aes(order_index, home_win_prob)) +
   geom_hline(yintercept = 0.5, color = "grey70") +
   geom_step(color = "#221A4D") +
+  # the home team at 100%, the away team at 0%
+  sdvplotR::geom_sdv_logos(
+    aes(x = 8, y = y, team = team),
+    data = tibble(y = c(0.93, 0.07), team = as.character(c(comeback$home_id, comeback$away_id))),
+    league = "wbb", id_system = "team_id", width = 0.08
+  ) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
   labs(
     title = paste0(comeback$away, " at ", comeback$home, " (", comeback$final, ")"),
