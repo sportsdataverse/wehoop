@@ -37,7 +37,8 @@ with nothing in it raises \code{wehoop_no_data}, as in sportsdataverse-py.\tabul
 
 Deprecated in wehoop 3.1.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 (checked 2026-12-15), wehoop does not solve bot checks, and the federation publishes no other API. A call warns
-and then fails with \code{wehoop_asset_fetch}. The \verb{tbf_*()} functions will be removed in a later release.
+and then fails with \code{wehoop_asset_fetch}, or \code{wehoop_bad_request} when an argument is invalid. The \verb{tbf_*()}
+functions will be removed in a later release.
 
 Every player registered in one league-season (birth dates are not returned).
 
