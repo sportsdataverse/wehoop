@@ -9,6 +9,7 @@
   .feb_page_record = "parses the html it is given; no request",
   .wehoop_fallback = "a value fallback that records its cause for .wehoop_report_fallbacks(); no request",
   .intl_json = "parses the text it is given; no request",
+  .intl_rows = "reads a body it is given, no request; its warning names the cause",
   .players_on_court_v3_wnba = "takes a play-by-play frame, not request arguments",
   .read_games_index_strict = "aborts on purpose, with the cause as parent = e",
   update_wbb_db = "aborts on purpose in .read_games_index_strict(), with the cause as parent = e",
