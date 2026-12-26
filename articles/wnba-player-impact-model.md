@@ -79,21 +79,21 @@ impact |>
 #> # A tibble: 15 × 9
 #>    player_name    team_abbreviation    gp   min  rapm adj_rapm   spm   bpm   war
 #>    <chr>          <chr>             <int> <dbl> <dbl>    <dbl> <dbl> <dbl> <dbl>
-#>  1 A'ja Wilson    LVA                  40  1247  5.49     7.18  2.18  8.53 10.4 
-#>  2 Skylar Diggins SEA                  43  1346  3.79     4.57  1.2   3.85  8.62
-#>  3 Alyssa Thomas  PHX                  39  1220  4.21     5.44  3.19 10.4   8.49
-#>  4 Napheesa Coll… MIN                  33  1065  4.73     5.96  1.73  8.14  7.8 
-#>  5 Naz Hillmon    ATL                  44  1122  4.44     3.74  0.33  2.04  7.77
-#>  6 Dearica Hamby  LAS                  44  1372  3.02     3.78  1.21  2.94  7.75
-#>  7 Courtney Will… MIN                  44  1262  3.59     3.97  1.48  3.07  7.74
-#>  8 Jackie Young   LVA                  44  1336  3.16     3.8   1.44  5.96  7.61
-#>  9 Breanna Stewa… NYL                  31   947  4.98     6.29  1.48  3.35  7.45
-#> 10 Gabby Williams SEA                  44  1390  2.53     2.79  0.73  2.1   6.96
-#> 11 Allisha Gray   ATL                  42  1452  2.38     3.15  0.93  3.77  6.9 
-#> 12 Veronica Burt… GSV                  44  1291  2.84     3.55  1.81  7.43  6.59
-#> 13 Kayla McBride  MIN                  39  1221  2.87     4.03  0.46  2.07  6.49
-#> 14 Lexie Hull     IND                  44  1187  2.95     1.8  -0.43 -1.09  6.45
-#> 15 Chelsea Gray   LVA                  44  1372  2.25     2.32  1.1   2.89  6.42
+#>  1 A'ja Wilson    LVA                  40  1247  5.49     7.18  2.18  8.53  5.19
+#>  2 Skylar Diggins SEA                  43  1346  3.79     4.57  1.2   3.85  4.31
+#>  3 Alyssa Thomas  PHX                  39  1220  4.21     5.44  3.19 10.4   4.24
+#>  4 Napheesa Coll… MIN                  33  1065  4.73     5.96  1.73  8.14  3.9 
+#>  5 Naz Hillmon    ATL                  44  1122  4.44     3.74  0.33  2.04  3.88
+#>  6 Dearica Hamby  LAS                  44  1372  3.02     3.78  1.21  2.94  3.88
+#>  7 Courtney Will… MIN                  44  1262  3.59     3.97  1.48  3.07  3.87
+#>  8 Jackie Young   LVA                  44  1336  3.16     3.8   1.44  5.96  3.8 
+#>  9 Breanna Stewa… NYL                  31   947  4.98     6.29  1.48  3.35  3.73
+#> 10 Gabby Williams SEA                  44  1390  2.53     2.79  0.73  2.1   3.48
+#> 11 Allisha Gray   ATL                  42  1452  2.38     3.15  0.93  3.77  3.45
+#> 12 Veronica Burt… GSV                  44  1291  2.84     3.55  1.81  7.43  3.3 
+#> 13 Kayla McBride  MIN                  39  1221  2.87     4.03  0.46  2.07  3.25
+#> 14 Lexie Hull     IND                  44  1187  2.95     1.8  -0.43 -1.09  3.23
+#> 15 Chelsea Gray   LVA                  44  1372  2.25     2.32  1.1   2.89  3.21
 ```
 
 ## Data

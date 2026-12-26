@@ -55,12 +55,12 @@ library(ggplot2)
 rapm <- load_ncaa_wbb_rapm(seasons = 2026)
 
 nrow(rapm)
-#> [1] 4596
+#> [1] 4594
 count(rapm, estimand)
 #> # A tibble: 1 × 2
 #>   estimand     n
 #>   <chr>    <int>
-#> 1 league    4596
+#> 1 league    4594
 ```
 
 The top of the 2025-26 season among players with at least 800
@@ -76,23 +76,23 @@ rapm |>
   mutate(across(where(is.double), ~ round(.x, 2))) |>
   head(15)
 #> # A tibble: 15 × 6
-#>    player                team           off_poss orapm drapm rapm_net
-#>    <chr>                 <chr>             <int> <dbl> <dbl>    <dbl>
-#>  1 SARAH.STRONG          UConn              1954 11.2   8.44     19.7
-#>  2 MADISON.BOOKER        Texas              2328  8.53  9.21     17.7
-#>  3 AZZI.FUDD             UConn              2088  8.04  8.95     17.0
-#>  4 JOYCE.EDWARDS         South Carolina     2270  8.33  7.52     15.8
-#>  5 GABRIELA.JAQUEZ       UCLA               1998  8.72  6.03     14.8
-#>  6 HANNAH.HIDALGO        Notre Dame         2316  6.84  7.68     14.5
-#>  7 MADINA.OKOT           South Carolina     1678  8.93  4.96     13.9
-#>  8 JORDAN.LEE            Texas              2260  8.86  4.61     13.5
-#>  9 MILAYSIA.FULWILEY     LSU                1567  6.47  6.95     13.4
-#> 10 ASHLYNN.SHADE         UConn              1934  4.69  8.4      13.1
-#> 11 AUBREY.GALVAN         Vanderbilt         2171  9.87  3.12     13.0
-#> 12 GIANNA.KNEEPKENS      UCLA               1865  8.22  4.68     12.9
-#> 13 CHARLISSE.LEGERWALKER UCLA               1871  7.7   5.02     12.7
-#> 14 RAEGAN.BEERS          Oklahoma           1688  7.15  5.55     12.7
-#> 15 TESSA.JOHNSON         South Carolina     1952  8.46  4.23     12.7
+#>    player            team           off_poss orapm drapm rapm_net
+#>    <chr>             <chr>             <int> <dbl> <dbl>    <dbl>
+#>  1 SARAH.STRONG      UConn              1952 11.3   8.55     19.9
+#>  2 MADISON.BOOKER    Texas              2320  8.34  9.3      17.6
+#>  3 AZZI.FUDD         UConn              2087  8.19  8.86     17.1
+#>  4 JOYCE.EDWARDS     South Carolina     2268  8.37  7.22     15.6
+#>  5 GABRIELA.JAQUEZ   UCLA               1998  8.66  5.91     14.6
+#>  6 HANNAH.HIDALGO    Notre Dame         2303  6.76  7.59     14.4
+#>  7 MADINA.OKOT       South Carolina     1677  8.76  5.17     13.9
+#>  8 JORDAN.LEE        Texas              2239  9.06  4.58     13.6
+#>  9 MILAYSIA.FULWILEY LSU                1565  6.31  7.03     13.3
+#> 10 ASHLYNN.SHADE     UConn              1933  4.57  8.57     13.1
+#> 11 TESSA.JOHNSON     South Carolina     1952  8.58  4.5      13.1
+#> 12 AVA.HEIDEN        Iowa               1582  7.15  5.75     12.9
+#> 13 AUBREY.GALVAN     Vanderbilt         2167  9.72  3.1      12.8
+#> 14 SYDNEY.SHAW       West Virginia      1973  5.69  7.11     12.8
+#> 15 RAEGAN.BEERS      Oklahoma           1678  7.2   5.46     12.7
 ```
 
 ## Data: possessions, lineups and stints
@@ -198,7 +198,7 @@ treat overlapping bands as a tier, not a ranking.
 ``` r
 
 intersect(c("orapm_se", "drapm_se", "rapm_net_se"), names(rapm))
-#> character(0)
+#> [1] "orapm_se"    "drapm_se"    "rapm_net_se"
 ```
 
 At the time this page was built the release file that
@@ -273,7 +273,7 @@ both |>
 #> # A tibble: 1 × 2
 #>   players correlation
 #>     <int>       <dbl>
-#> 1    3162       0.845
+#> 1    3155       0.846
 ```
 
 They agree broadly but not exactly. A player on a deep team shares

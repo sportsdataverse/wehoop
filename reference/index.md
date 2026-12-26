@@ -173,6 +173,26 @@ Data
 
   **Load the WNBA team-game percentiles**
 
+- [`load_wnba_official_seasons()`](https://wehoop.sportsdataverse.org/reference/load_wnba_official_seasons.md)
+  :
+
+  **Load the officials of the WNBA by season**
+
+- [`load_wnba_game_team_splits()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_team_splits.md)
+  :
+
+  **Load the WNBA team splits by game**
+
+- [`load_wnba_game_player_splits()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_player_splits.md)
+  :
+
+  **Load the WNBA player splits by game**
+
+- [`load_wnba_shot_lineups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_lineups.md)
+  :
+
+  **Load the WNBA shots with the ten players on the court**
+
 - [`update_wnba_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_db.md)
   :
 
@@ -217,6 +237,21 @@ Women’s College Basketball Data
   :
 
   **Load women's college basketball team-game percentiles**
+
+- [`load_wbb_official_seasons()`](https://wehoop.sportsdataverse.org/reference/load_wbb_official_seasons.md)
+  :
+
+  **Load the officials of women's college basketball by season**
+
+- [`load_wbb_game_team_splits()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_team_splits.md)
+  :
+
+  **Load women's college basketball team splits by game**
+
+- [`load_wbb_game_player_splits()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_player_splits.md)
+  :
+
+  **Load women's college basketball player splits by game**
 
 - [`update_wbb_db()`](https://wehoop.sportsdataverse.org/reference/update_wbb_db.md)
   :

@@ -51,7 +51,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_coach_season(coach_id = 52063, season = 2025)
 #> ── ESPN WNBA Coach-in-Season Detail ──────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 04:59:29 UTC
+#> ℹ Data updated: 2026-12-26 07:00:41 UTC
 #> # A tibble: 1 × 13
 #>   league season coach_id uid       first_name last_name date_of_birth birth_city
 #>   <chr>   <int> <chr>    <chr>     <chr>      <chr>     <chr>         <chr>     

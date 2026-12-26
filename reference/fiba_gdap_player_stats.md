@@ -120,7 +120,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_player_stats(player_id = 211501, comp = 208182))
 #> ── FIBA gdap_player_stats from fiba.basketball ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 05:00:17 UTC
+#> ℹ Data updated: 2026-12-26 07:01:34 UTC
 #> # A tibble: 1 × 64
 #>   player_id competition_id points_per_game rebounds_per_game
 #>       <int>          <int>           <dbl>             <dbl>

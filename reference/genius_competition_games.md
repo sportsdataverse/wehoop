@@ -120,7 +120,7 @@ Other Genius Functions:
 # \donttest{
   try(genius_competition_games(comp_id = 49915))
 #> ── Genius LiveStats competition games ────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 05:00:34 UTC
+#> ℹ Data updated: 2026-12-26 07:01:48 UTC
 #> # A tibble: 1 × 20
 #>   league_id competition_id match_id match_status match_time match_time_utc  live
 #>       <int>          <int>    <int> <chr>        <chr>      <chr>          <int>

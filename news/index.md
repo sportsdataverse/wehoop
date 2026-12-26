@@ -1002,6 +1002,24 @@
   (adjusted team ratings, strength of schedule, pace and the four
   factors, each with its rank, percentile and sample, 1997 onward). They
   accept only published seasons.
+- Seven loaders for tables sportsdataverse-data builds from the
+  published play-by-play, box scores, officials and shots, named as in
+  sportsdataverse-py:
+  [`load_wnba_official_seasons()`](https://wehoop.sportsdataverse.org/reference/load_wnba_official_seasons.md)
+  /
+  [`load_wbb_official_seasons()`](https://wehoop.sportsdataverse.org/reference/load_wbb_official_seasons.md)
+  (how the games each official worked were played),
+  [`load_wnba_game_team_splits()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_team_splits.md)
+  /
+  [`load_wbb_game_team_splits()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_team_splits.md)
+  and
+  [`load_wnba_game_player_splits()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_player_splits.md)
+  /
+  [`load_wbb_game_player_splits()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_player_splits.md)
+  (transition, second-chance, points-off-turnover and shot-zone splits
+  by game), and
+  [`load_wnba_shot_lineups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_lineups.md)
+  (every WNBA shot since 1997 with the ten players on the court).
 - Four loaders for the season tables wehoop-wbb-data and
   wehoop-wnba-data build from the box scores and the shots, named as in
   sportsdataverse-py:

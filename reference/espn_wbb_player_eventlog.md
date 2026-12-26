@@ -171,7 +171,7 @@ Saiem Gilani
   espn_wbb_player_overview(athlete_id = "4433404", season = 2025)
 #> $Statistics
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Overview Statistics from ESPN.com ────
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 4 × 13
 #>   split_name games_played avg_minutes avg_points avg_rebounds avg_assists
 #>   <chr>             <dbl>       <dbl>      <dbl>        <dbl>       <dbl>
@@ -185,7 +185,7 @@ Saiem Gilani
 #> 
 #> $NextGame
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Overview NextGame from ESPN.com ──────
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 1 × 4
 #>   id        date                          name                        short_name
 #>   <chr>     <chr>                         <chr>                       <chr>     
@@ -193,7 +193,7 @@ Saiem Gilani
 #> 
 #> $Last5Games
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Overview Last5Games from ESPN.com ────
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 5 × 38
 #>   id       week  at_vs game_date score home_team_id away_team_id home_team_score
 #>   <chr>    <chr> <chr> <chr>     <chr> <chr>        <chr>        <chr>          
@@ -212,7 +212,7 @@ Saiem Gilani
 #> 
 #> $Headlines
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Overview Headlines from ESPN.com ─────
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 4 × 5
 #>   headline                                    description published byline type 
 #>   <chr>                                       <chr>       <chr>     <chr>  <chr>
@@ -223,14 +223,14 @@ Saiem Gilani
 #> 
 #> $FantasyOutlook
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Overview FantasyOutlook from ESPN.com 
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 0 × 0
 #> 
 # }
 # \donttest{
   espn_wbb_player_stats_v3(athlete_id = "4433985", season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 5 × 52
 #>   athlete_id season team_id team_slug         avg_games_played avg_games_started
 #>   <chr>       <int> <chr>   <chr>                        <dbl>             <dbl>
@@ -254,7 +254,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_player_splits(athlete_id = "4433404", season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Splits from ESPN.com ─────────────────
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 0 × 0
 # }
 # \donttest{
@@ -264,7 +264,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_player_statisticslog(athlete_id = "4433404", season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Statisticslog from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-26 04:59:08 UTC
+#> ℹ Data updated: 2026-12-26 07:00:18 UTC
 #> # A tibble: 8 × 5
 #>   athlete_id season type  team_id statistics_ref                                
 #>   <chr>       <int> <chr> <chr>   <chr>                                         
