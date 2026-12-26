@@ -106,29 +106,23 @@ full list of changes is in NEWS.md. The main additions:
 
 ## Test environments
 
-The checks below ran on caafd24dc (2026-12-11), the head of main; the
-submitted commit differs from it only in this file.
+The first two checks below ran on 01b3e9db7 and f66cc7fb7 (2026-12-26). Repeat all of them,
+the PDF manual included, on the commit to be submitted and update this section.
 
-* Local Windows 10 x64 (build 19045), R 4.6.0 (ucrt),
-  `R CMD check --as-cran --run-donttest --timings` with the PDF manual, on
-  the tarball built from `git archive` of caafd24dc (2,008,159 bytes), with
-  `_R_CHECK_CRAN_INCOMING_REMOTE_=true`, NOT_CRAN unset and an empty user
-  `.Renviron` (no API keys, no live-test switches), 2026-12-11 (US Eastern):
-  `Status: 1 NOTE` (example timing, below). Tests: 0 failures, 0 warnings,
-  729 skips, 8,840 passes. The PDF and HTML manuals build.
-* R-hub v2, R-devel, `--as-cran --no-manual`, on caafd24dc, 2026-12-11
-  (US Eastern) (https://github.com/sportsdataverse/wehoop/actions/runs/48931619060):
-  `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 729
-  skips, 8,840 passes on each; installed size 7.1 Mb (linux) and 7.0 Mb
-  (windows), reported as INFO. Its macOS job was left out: on every R-hub
-  run this week (wehoop, hoopR, fastRhockey, cfbfastR, cfb4th) it hung in R
-  setup for over an hour before the check started.
-* GitHub Actions R-CMD-check on caafd24dc
-  (https://github.com/sportsdataverse/wehoop/actions/runs/48931024475):
-  macos-latest and ubuntu-latest (R 4.6.2, `--as-cran --no-manual`) both
-  `Status: OK`, tests 0 failures, 0 warnings, 637 skips, 10,735 passes
-  (`NOT_CRAN=true`, so the tests that skip on CRAN run there; the live-API
-  tests skip on CI).
+* R-hub v2, R-devel (2026-12-25 r91158), `--as-cran --no-manual`, 2026-12-26
+  (https://github.com/sportsdataverse/wehoop/actions/runs/51968318888):
+  `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 894 skips,
+  10,338 passes on each; installed size 7.4 Mb, reported as INFO.
+* Ubuntu 24.04, R 4.5.3, `R CMD check --as-cran --run-donttest --timings
+  --no-manual` on the tarball built from `git archive` (2,229,600 bytes),
+  NOT_CRAN unset, no API keys, 2026-12-26: 0 errors, 0 warnings, 2 NOTEs: links
+  (below), and one test fixture whose path was over 100 bytes. Tests: 0
+  failures, 0 warnings, 894 skips, 10,338 passes. It ran on f66cc7fb7; 01b3e9db7
+  shortens that file name, and R-hub's portable file name check is OK there.
+* GitHub Actions R-CMD-check: macos-latest and ubuntu-latest (R release,
+  `--as-cran --no-manual`) run on every pull request.
+* Local Windows 10 x64, R 4.6.0 (ucrt), with the PDF and HTML manuals, on
+  caafd24dc (2026-12-11): `Status: 1 NOTE` (example timing). 26 commits older.
 * Earlier in this cycle, the tarball of 661c66fc6 checked offline under
   R 4.6.0 (`R CMD check --run-donttest --no-tests --no-manual` with every
   proxy variable pointed at a closed local port) gave `Status: OK`: with no
@@ -142,27 +136,24 @@ submitted commit differs from it only in this file.
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel;
-R-hub does not run `\donttest{}` examples). The local R 4.6.0 check gave
-1 NOTE, on example timing:
+R-hub does not run `\donttest{}` examples). The Ubuntu check gave one
+NOTE that still applies there:
 
-* **Example timing.** Locally, seven networked examples went over 5 s
-  elapsed, none over 5 s CPU: `load_ncaa_wbb_lineups` (0.72 s CPU, 12.41 s
-  elapsed), `load_wbb_player_crosswalk` (0.40 / 10.97),
-  `bart_wbb_game_schedule` (4.35 / 6.55), `wbb_team_crosswalk`
-  (0.20 / 6.34), `load_wbb_player_value` (0.23 / 5.72), `espn_wbb_team`
-  (1.74 / 5.57) and `load_wbb_ncaa_espn_team_crosswalk` (0.15 / 5.33). The
-  time is mostly network wait: four are single-file downloads from GitHub
-  release assets, and in the local check of the previous head earlier the same day
-  (ecc93e34a, `Status: OK`) every example took under 4 s elapsed, the
-  slowest `nbl_rosetta_players` at 2.45 s CPU / 3.93 s elapsed.
+* **Possibly invalid URLs.** GitHub and orcid.org links answered 403 to that
+  machine's proxy, and herhoopstats.com and stats.wnba.com were switched off on
+  it on purpose; they open in a browser, and R-hub reports none of them.
+* **Example timing.** No example used 5 s of CPU. Two went over 5 s elapsed,
+  waiting on the network: `nbl_rosetta_player_stats` (0.08 s CPU, 9.85 s
+  elapsed) and `nbl_rosetta_teams` (0.12 / 5.67). On 2026-12-11 seven others
+  did, up to 12.41 s, and in a check earlier that day none did.
 
-* **Installed package size (INFO).** Locally (R 4.6.0):
+* **Installed package size (INFO).** Ubuntu, R 4.5.3 (R-hub linux: 7.4 Mb):
 
       checking installed package size ... INFO
-        installed size is  5.6Mb
+        installed size is  5.9Mb
         sub-directories of 1Mb or more:
-          R      2.1Mb
-          help   3.0Mb
+          help   3.2Mb
+          R      2.2Mb
 
   This is down from 6.7 MB earlier in this release cycle. The large
   families link to one family index page in "See also" instead of n²
@@ -186,7 +177,7 @@ The DESCRIPTION link to <https://stats.wnba.com/> is unchanged since 3.0.0.
 
 There are no reverse dependencies on CRAN
 (`tools::package_dependencies("wehoop", reverse = TRUE, which = "all", db = available.packages(repos = "https://cloud.r-project.org"))`
-is empty, 2026-12-11).
+is empty, 2026-12-26).
 
 ## Notes for the CRAN team
 
