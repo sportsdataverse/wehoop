@@ -164,6 +164,8 @@
 * `nbl_rosetta_player_game_log()` gains `sc_breakdown_double_double_value` and `sc_breakdown_double_double_points`.
 * `feb_standings()` reads the older tables that print league points (LF2 2019-20, 2020-21 and 2023-24, for example), in the
   new `league_points`.
+* The new `rosetta_player_id` and `league_points` columns stand in the middle of their tables, so code that picks columns by
+  position must be adjusted.
 * `scb_game_teams()` corrects the 2-point and field-goal totals of BBL teams (`league = "bbl"`) up to 2016-17, which the API
   splits between two columns, when the points confirm it.
 * An HTTP 204 or 205 is a frame with zero rows in `scb_*()` (the box score of a game before 2002-03), `feb_*()`,
