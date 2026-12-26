@@ -163,3 +163,10 @@ test_that("label rules are case-insensitive include-and-not-exclude", {
                                     c("WBBL Championship 2025-26", "WBBL Championship Play-Offs", "WBBL Trophy")),
                    c(TRUE, FALSE, FALSE))
 })
+
+test_that("a shell answered with no content is asked for again", {
+  gc_mock(stats::setNames(list(gc_resp(200L, gc_text("full/data_2902690.json.gz")),
+                               list(gc_resp(204L), gc_resp(200L, gc_text("html/u_ESAKE_2902690.html")))), c(GAME, U_ESAKE)))
+  expect_error(.genius_check(ESAKE, 2902690, "genius_pbp"), gc_re("names no competition"), class = "wehoop_asset_fetch")
+  expect_true(.genius_check(ESAKE, 2902690, "genius_pbp"))
+})
