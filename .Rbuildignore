@@ -15,7 +15,8 @@
 ^docs$
 ^pkgdown$
 ^logo\.png$
-^man/figures$
+^man/figures/logo\.png$
+^man/figures/wehoop_gh\.png$
 ^tools$
 ^vignettes$
 ^LICENSE\.md$

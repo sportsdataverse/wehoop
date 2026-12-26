@@ -185,6 +185,12 @@ is empty, 2026-12-11).
 
 ### Deprecations
 
+The 32 `tbf_*()` functions (Turkish Basketball Federation) are new in 3.1.0
+and already call `lifecycle::deprecate_warn()`: the federation's API started
+to answer every request with HTTP 403 while this version was in development.
+They will be removed in a later release. Their examples run inside `try()`
+in `\donttest{}`.
+
 The 3.0.0 cran-comments said the following defunct wrappers (they call
 `lifecycle::deprecate_stop()` because their WNBA Stats endpoints no longer
 return data) would be removed in 3.1.0. They stay exported in 3.1.0 to give

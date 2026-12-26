@@ -18,12 +18,11 @@ Description: A utility for working with women's basketball data. A
     Federation ('FIBA') competitions, the Spanish Basketball Federation
     ('FEB') leagues, Germany's women's Basketball Bundesliga ('DBBL'),
     Japan's 'W League', Australia's Women's National Basketball League
-    ('WNBL'), the Turkish Basketball Federation leagues and leagues served
-    by 'Genius Sports' and 'Sportradar Atrium'. Loaders read pre-scraped
-    play-by-play, box score, schedule and model datasets from the
-    'SportsDataverse' data releases. It provides users with the capability
-    to access the game play-by-plays, box scores, standings and results to
-    analyze the data for themselves.
+    ('WNBL') and leagues served by 'Genius Sports' and 'Sportradar
+    Atrium'. Loaders read pre-scraped play-by-play, box score, schedule
+    and model datasets from the 'SportsDataverse' data releases. It
+    provides users with the capability to access the game play-by-plays,
+    box scores, standings and results to analyze the data for themselves.
 License: MIT + file LICENSE
 URL: https://wehoop.sportsdataverse.org,
     https://github.com/sportsdataverse/wehoop
