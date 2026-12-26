@@ -1,7 +1,7 @@
 # genius_runtime.R -- Genius Sports LiveStats: transport, page records and frame parsers (internal).
 #
 # R mirror of sdv-py sportsdataverse/basketball/genius/{genius_runtime,genius_parsers}.py
-# (sdv-py origin/main e3d232e). Three keyless hosts:
+# (sdv-py origin/main 7dec447a2). Three keyless hosts:
 #   fibalivestats.dcd.shared.geniussports.com  /data/{matchId}/data.json, /data/competition/{compId}.json,
 #                                               the /u/{ORG}/{matchId}/ HTML shell
 #   hosted.dcd.shared.geniussports.com          hosted WebStats pages (chooser, schedules, /embednf/)

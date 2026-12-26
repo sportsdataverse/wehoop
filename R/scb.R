@@ -1,5 +1,5 @@
 # scb.R -- BBL and DBBL (Germany) wrappers over the SCB API, at parity with sdv-py
-# sportsdataverse/basketball/scb (origin/main e3d232e). One API on two hosts:
+# sportsdataverse/basketball/scb (origin/main 7dec447a2). One API on two hosts:
 # api.basketball-bundesliga.de (BBL, men) and api-1.dbbl.scb.world (DBBL, women); `league`
 # picks the host. Transport and refusals: R/scb_runtime.R; frames: R/scb_parsers.R.
 
@@ -21,11 +21,17 @@
   "  player per season and per club (a player traded mid-season has two); realPlayerId is the person. playerId",
   "  is ambiguous (the seasonPlayerId in box scores, records and /season-players; the person in /transfers).",
   "  Game ids are strings.",
-  '* Errors are classed conditions: `wehoop_no_data` (404, 204, a 400 "not a valid" id, no rows, a box score of',
+  '* Errors are classed conditions: `wehoop_no_data` (404, a 400 "not a valid" id, no rows, a box score of',
   "  a game not yet started), `wehoop_bad_request` (a bad argument, another 400 / 422) and `wehoop_asset_fetch`",
   "  (a refused secret after one re-derive, any other non-2xx, an HTML / non-JSON / error-shaped body, a",
   "  truncated page, a body for another game, season, club or league, a box score still in play), all",
-  "  inheriting `wehoop_error`. Wrappers raise; they never return an empty frame."
+  "  inheriting `wehoop_error`. Wrappers raise; only an HTTP 204 (the box score of a game before 2002-03) is a",
+  "  frame with zero rows.",
+  "* Players on plays: from 2017-18 to 2022-23 the API names a player only on made shots and their assists (about",
+  "  one play in five). Misses, rebounds, fouls, turnovers, steals, blocks and substitutions carry the team alone.",
+  "  Use the box score for player totals in those seasons.",
+  "* Team totals: up to 2016-17 the BBL box score splits a team's 2-point shots between its 2-point and field-goal",
+  "  columns; [scb_game_teams()] adds them up when the points confirm it, and `field_goals_recomputed` is `TRUE`."
 )
 
 #' @title
@@ -933,7 +939,7 @@ scb_game <- function(game_id, league = "dbbl") {
 #' | triple_double | integer | The player's triple-doubles in the game. |
 #' | fouls_received | integer | The player's fouls drawn in the game. |
 #' | opponent_team_name | character | Opponent's name. |
-#' | field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores) and were recomputed from the parts. |
+#' | field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores, and team rows up to 2016-17) and were recomputed from the parts. |
 #' @eval .intl_details(.scb_seasons_details)
 #' @examples
 #' \donttest{
@@ -1034,7 +1040,7 @@ scb_game_players <- function(game_id, league = "dbbl") {
 #' | team_line_fouls_committed | integer | Team-line fouls committed (not credited to a player). |
 #' | team_line_efficiency | integer | Team-line efficiency (EFF = PTS + REB + AST + STL + BLK - missed FG - missed FT - TO; checked on a 2026 box score) (not credited to a player). |
 #' | team_line_plus_minus | integer | Team-line plus-minus: the team line has no court time, so this is not a margin. |
-#' | field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores) and were recomputed from the parts. |
+#' | field_goals_recomputed | logical | True when the API's field-goal totals disagreed with its 2-point plus 3-point parts (2005-06 box scores, and team rows up to 2016-17) and were recomputed from the parts. |
 #' @eval .intl_details(.scb_seasons_details)
 #' @examples
 #' \donttest{
@@ -1088,7 +1094,7 @@ scb_game_teams <- function(game_id, league = "dbbl") {
 #' | season_team_id | character | Season-team id; equal to the club `teamId` in every sample (BBL 2005-2026, DBBL 2024-2026). |
 #' | side | character | `home` or `guest` (the away side), for the team the row belongs to. |
 #' | season_player_id | character | Season-player id: one player's engagement with one club (kept across seasons while he stays, new after a move; see README). Joins to box-score `seasonPlayer.id`, action `seasonPlayerId` and `/season-players/{seasonPlayerId}`. Null on team and period rows. |
-#' | assisting_season_player_id | character | Season-player id of the assisting player; only on assisted made shots. Joins to box-score `seasonPlayer.id` and action `seasonPlayerId`. |
+#' | assisting_season_player_id | character | Season-player id of the assisting player on an assisted made shot. On a SUBSTITUTION row (2008-09 to 2016-17 and 2023-24 on; null between) it is the player coming in, and `season_player_id` the player going out. Joins to box-score `seasonPlayer.id` and action `seasonPlayerId`. |
 #' | shot_x | integer | Shot x on the site's half-court chart (0-280 across, 140 through the rim); null without a location. Scale and orientation unverified. |
 #' | shot_y | integer | Shot y along the court from behind the baseline (rim near 45, arc top near 147); null without a location. Scale and orientation unverified. |
 #' | home_team_points | integer | Home score after this action; only on scoring actions. |

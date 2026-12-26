@@ -172,6 +172,18 @@ test_that("FEB schedule pages match sdv-py and map the END-year season to the si
   expect_identical(feb_mismatches(fin, "standings_final"), 0L)
 })
 
+test_that("an older FEB standings table with league points is read", {
+  # Primera FEB 2019-20 prints PT where later seasons print DIF and %
+  local_feb_site(feb_page_handler(feb_read("resultados_g1_t2019.html"),
+                                  "https://baloncestoenvivo.feb.es/resultados/1/2019"))
+  st <- feb_standings(group = 1, season = 2020)
+  feb_expect_types(st, "standings")
+  expect_identical(feb_mismatches(st, "standings_points"), 0L)
+  expect_identical(st$team[1], "CARRAMIMBRE CBC VALLADOLID")
+  expect_identical(c(st$won[1], st$lost[1], st$league_points[1], st$point_diff[1]), c(18L, 6L, 42L, 115L))
+  expect_true(all(is.na(st$win_pct)))
+})
+
 test_that("wehoop defaults to Liga Femenina Endesa: the schedule pages ask for group 4", {
   for (fn in c("feb_schedule", "feb_results", "feb_standings")) {
     # a group-1 page answers, so the scope check refuses it; the request is what is asserted

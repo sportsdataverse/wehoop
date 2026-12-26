@@ -157,6 +157,17 @@
   run only with `WEHOOP_INTL_LIVE_TESTS=1`; Genius needs `GENIUS_PROXY`. (#100, #101, #103)
 * `tbf_leaders_minutes()` returns `value` in minutes. It was `NA` on every row, because the league sends a clock
   (`01:51:58` is 111.97).
+* `nbl_rosetta_match_pbp()` lists plays in period order and keeps a play the feed sends twice once. A placeholder id is no
+  longer read as a player, and the new `rosetta_player_id` holds the only player key of NBL1 plays from 2021 to 2024.
+  `nbl_rosetta_match_team_box()` keeps the team id when the feed sends the team as a bare id.
+* `nbl_rosetta_matches()` drops a stray preseason exhibition of another of the three leagues instead of refusing the season.
+* `nbl_rosetta_player_game_log()` gains `sc_breakdown_double_double_value` and `sc_breakdown_double_double_points`.
+* `feb_standings()` reads the older tables that print league points (LF2 2019-20, 2020-21 and 2023-24, for example), in the
+  new `league_points`.
+* `scb_game_teams()` corrects the 2-point and field-goal totals of BBL teams (`league = "bbl"`) up to 2016-17, which the API
+  splits between two columns.
+* An HTTP 204 is a frame with zero rows in `scb_*()` (the box score of a game before 2002-03), not `wehoop_no_data`.
+* A bot-check page is refused at once (`wehoop_asset_fetch`), under any HTTP status, instead of being asked for again.
 
 ### **Behavior changes and bug fixes**
 
