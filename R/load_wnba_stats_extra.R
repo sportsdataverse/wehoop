@@ -5,7 +5,7 @@
 # `first`..`last` (see .loader_seasons()). Also behind the loaders of R/load_derived.R and
 # load_wbb_team_adjustment_ledger().
 .load_wnba_stats_release <- function(seasons, tag, prefix, first, fn, default = FALSE, id_cols = NULL,
-                                     last = most_recent_wnba_stats_season(), ext = "rds",
+                                     last = most_recent_wnba_stats_season(), ext = "rds", gaps = NULL,
                                      dbConnection = NULL, tablename = NULL, ...) {
   # arrow.int64_downcast = TRUE: an int64 column whose values fit is read as
   # integer, as documented, even when the caller set it FALSE.
@@ -17,7 +17,7 @@
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/",
     tag, "/", prefix, "_", seasons, ".", ext, recycle0 = TRUE
   )
-  seasons <- .loader_seasons(seasons, first, last,
+  seasons <- .loader_seasons(seasons, first, last, gaps = gaps,
                              fn = fn, url_for = url_for, default = default)
 
   p <- NULL

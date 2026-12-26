@@ -73,6 +73,10 @@ rung of \code{tov_pct} is a turnover-prone game.
 }
 \seealso{
 Other WNBA loader functions:
-\code{\link[=load_wnba_pbp]{load_wnba_pbp()}}
+\code{\link[=load_wnba_game_player_splits]{load_wnba_game_player_splits()}},
+\code{\link[=load_wnba_game_team_splits]{load_wnba_game_team_splits()}},
+\code{\link[=load_wnba_official_seasons]{load_wnba_official_seasons()}},
+\code{\link[=load_wnba_pbp]{load_wnba_pbp()}},
+\code{\link[=load_wnba_shot_lineups]{load_wnba_shot_lineups()}}
 }
 \concept{WNBA loader functions}
