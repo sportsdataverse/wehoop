@@ -171,7 +171,7 @@ Saiem Gilani
   espn_wnba_player_overview(athlete_id = "3149391", season = 2024)
 #> $Statistics
 #> ── ESPN WNBA Athlete Overview Statistics from ESPN.com ───────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:56 UTC
+#> ℹ Data updated: 2026-12-26 10:14:10 UTC
 #> # A tibble: 3 × 13
 #>   split_name     games_played avg_minutes avg_points avg_rebounds avg_assists
 #>   <chr>                 <dbl>       <dbl>      <dbl>        <dbl>       <dbl>
@@ -184,7 +184,7 @@ Saiem Gilani
 #> 
 #> $NextGame
 #> ── ESPN WNBA Athlete Overview NextGame from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:56 UTC
+#> ℹ Data updated: 2026-12-26 10:14:10 UTC
 #> # A tibble: 1 × 4
 #>   id        date                          name                        short_name
 #>   <chr>     <chr>                         <chr>                       <chr>     
@@ -192,7 +192,7 @@ Saiem Gilani
 #> 
 #> $Last5Games
 #> ── ESPN WNBA Athlete Overview Last5Games from ESPN.com ───────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:56 UTC
+#> ℹ Data updated: 2026-12-26 10:14:10 UTC
 #> # A tibble: 5 × 36
 #>   id        at_vs game_date      score home_team_id away_team_id home_team_score
 #>   <chr>     <chr> <chr>          <chr> <chr>        <chr>        <chr>          
@@ -211,7 +211,7 @@ Saiem Gilani
 #> 
 #> $Headlines
 #> ── ESPN WNBA Athlete Overview Headlines from ESPN.com ────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:56 UTC
+#> ℹ Data updated: 2026-12-26 10:14:10 UTC
 #> # A tibble: 13 × 5
 #>    headline                                   description published byline type 
 #>    <chr>                                      <chr>       <chr>     <chr>  <chr>
@@ -231,7 +231,7 @@ Saiem Gilani
 #> 
 #> $FantasyOutlook
 #> ── ESPN WNBA Athlete Overview FantasyOutlook from ESPN.com ───── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:56 UTC
+#> ℹ Data updated: 2026-12-26 10:14:10 UTC
 #> # A tibble: 1 × 5
 #>   outlook                      draft_rank position_rank percent_owned last7_days
 #>   <chr>                             <dbl>         <dbl>         <dbl>      <dbl>
@@ -241,7 +241,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_player_stats_v3(athlete_id = "4068159", season = 2024)
 #> ── ESPN WNBA Athlete Stats from ESPN.com ─────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:56 UTC
+#> ℹ Data updated: 2026-12-26 10:14:11 UTC
 #> # A tibble: 9 × 53
 #>   athlete_id season team_id team_slug         avg_games_played avg_games_started
 #>   <chr>       <int> <chr>   <chr>                        <dbl>             <dbl>
@@ -265,7 +265,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_player_gamelog(athlete_id = "3149391", season = 2024)
 #> ── ESPN WNBA Athlete Gamelog from ESPN.com ───────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:57 UTC
+#> ℹ Data updated: 2026-12-26 10:14:11 UTC
 #> # A tibble: 46 × 45
 #>    athlete_id season id        at_vs game_date   score home_team_id away_team_id
 #>    <chr>       <dbl> <chr>     <chr> <chr>       <chr> <chr>        <chr>       
@@ -290,7 +290,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_player_splits(athlete_id = "3149391", season = 2024)
 #> ── ESPN WNBA Athlete Splits from ESPN.com ────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:58 UTC
+#> ℹ Data updated: 2026-12-26 10:14:12 UTC
 #> # A tibble: 51 × 25
 #>    athlete_id season category split_name split_abbreviation games_played
 #>    <chr>       <dbl> <chr>    <chr>      <chr>                     <dbl>
@@ -315,7 +315,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_player_eventlog(athlete_id = "3149391", season = 2024)
 #> ── ESPN WNBA Athlete Eventlog from ESPN.com ──────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:58 UTC
+#> ℹ Data updated: 2026-12-26 10:14:12 UTC
 #> # A tibble: 40 × 8
 #>    athlete_id season event_ref   competition_ref team_ref statistics_ref team_id
 #>    <chr>       <dbl> <chr>       <chr>           <chr>    <chr>          <chr>  
@@ -335,7 +335,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_player_statisticslog(athlete_id = "3149391", season = 2024)
 #> ── ESPN WNBA Athlete Statisticslog from ESPN.com ─────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 07:00:58 UTC
+#> ℹ Data updated: 2026-12-26 10:14:12 UTC
 #> # A tibble: 18 × 5
 #>    athlete_id season type  team_id statistics_ref                               
 #>    <chr>       <int> <chr> <chr>   <chr>                                        

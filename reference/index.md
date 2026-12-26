@@ -370,6 +370,11 @@ published to sportsdataverse-data
   **Load women's college basketball field-goal percentage by shot
   distance**
 
+- [`load_ncaa_wbb_blended_rating()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_blended_rating.md)
+  :
+
+  **Load blended women's college basketball player ratings**
+
 ### Model Dataset Loaders
 
 Functions exported by wehoop to access published WNBA / NCAA WBB
