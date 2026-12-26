@@ -30,5 +30,5 @@ sdv-py wrapper `sportsdataverse.basketball.wjbl.<wrapper>` called with the argum
 runtime checks run too. Nulls are written as `\N` (distinct from an empty string); a carriage return inside a value is
 written as the two characters `\r` (`read.csv()` drops a bare one). Floats are Python `repr`. `dtypes.json` is each
 frame's polars schema and `requests.json` the routes and query sdv-py sent, in order. A `__7360` suffix is the same
-wrapper on game 7360. Generated with `uv run python` in an sdv-py
+wrapper on game 7360. Regenerate with `uv run python` in an sdv-py
 checkout at `e3d232ebc9` (the generator script is not shipped).

@@ -9,9 +9,9 @@ empty string is `""`, a null is `<NA>`). `test-genius.R` compares the R tibble t
 NA-vs-value as a mismatch. Regenerate by running the same wrappers on these files from a sdv-py checkout; never edit
 them by hand.
 
-`parity/dtypes.json` is sdv-py's polars dtype per column of each parity frame, from the same fixtures:
-written with `uv run python` in an sdv-py checkout at e3d232ebc9
-by a generator kept outside the repo (the same wrappers, `genius_runtime._fetch` stubbed). The test asserts each R column's class against it.
+`parity/dtypes.json` is sdv-py's polars dtype per column of each parity frame, from the same fixtures.
+Regenerate with `uv run python` in an sdv-py checkout at e3d232ebc9;
+the generator is not in this repo (the same wrappers, `genius_runtime._fetch` stubbed). The test asserts each R column's class against it.
 
 ---
 

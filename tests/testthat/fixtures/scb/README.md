@@ -7,7 +7,7 @@ untruncated on 2026-10-12). Copied verbatim: only the files the tests read. No a
 `parity/` is sdv-py's own output on these files: each `<case>.csv` is the frame of the sdv-py wrapper
 (`sportsdataverse.basketball.scb.<wrapper>`) called with the arguments in `SCB_CASES` of `test-scb.R`, its
 transport (`scb_runtime._send`) faked to answer the fixture, so the runtime checks and the request stamp run too;
-`dtypes.json` is each frame's polars schema and `requests.json` the URL and query sdv-py sent. Generated with
+`dtypes.json` is each frame's polars schema and `requests.json` the URL and query sdv-py sent. Regenerate with
 `uv run python` in an sdv-py checkout at `e3d232ebc9`.
 A `__2005` suffix is the same wrapper on the 2005-06 box score.
 
