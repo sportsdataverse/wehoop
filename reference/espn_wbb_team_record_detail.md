@@ -53,7 +53,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_team_record_detail(team_id = 2509, season = 2024, record_id = 0)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Team Record Detail ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:29 UTC
+#> ℹ Data updated: 2026-12-26 00:35:57 UTC
 #> # A tibble: 20 × 15
 #>    league         team_id season season_type record_id record_name record_abbrev
 #>    <chr>          <chr>    <int>       <int> <chr>     <chr>       <chr>        

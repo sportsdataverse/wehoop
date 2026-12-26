@@ -169,7 +169,7 @@ Saiem Gilani
   try(espn_wnba_game_all(game_id = 401244185))
 #> $Plays
 #> ── ESPN WNBA Play-by-Play Information from ESPN.com ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:41 UTC
+#> ℹ Data updated: 2026-12-26 00:36:06 UTC
 #> # A tibble: 388 × 55
 #>    id       sequence_number text  away_score home_score scoring_play score_value
 #>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
@@ -193,7 +193,7 @@ Saiem Gilani
 #> 
 #> $Team
 #> ── ESPN WNBA Team Box Information from ESPN.com ──────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:42 UTC
+#> ℹ Data updated: 2026-12-26 00:36:06 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -209,20 +209,20 @@ Saiem Gilani
 #> 
 #> $Player
 #> ── ESPN WNBA Player Box Information from ESPN.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:42 UTC
+#> ℹ Data updated: 2026-12-26 00:36:06 UTC
 #> # A tibble: 25 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
-#>  1 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3149391
-#>  2 401244185   2020           3 2020-10-06 2020-10-06 19:00:00       1014
-#>  3 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2529205
-#>  4 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        872
-#>  5 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        982
+#>  1 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        872
+#>  2 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        982
+#>  3 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3149391
+#>  4 401244185   2020           3 2020-10-06 2020-10-06 19:00:00       1014
+#>  5 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2529205
 #>  6 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2284331
-#>  7 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3058908
-#>  8 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    4065870
-#>  9 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2491197
-#> 10 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2566452
+#>  7 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2566452
+#>  8 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2491197
+#>  9 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3058908
+#> 10 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    4065870
 #> # ℹ 15 more rows
 #> # ℹ 51 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
@@ -236,7 +236,7 @@ Saiem Gilani
 # \donttest{
    try(espn_wnba_pbp(game_id = 401455681))
 #> ── ESPN WNBA Play-by-Play Information from ESPN.com ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:43 UTC
+#> ℹ Data updated: 2026-12-26 00:36:07 UTC
 #> # A tibble: 343 × 55
 #>    id       sequence_number text  away_score home_score scoring_play score_value
 #>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
@@ -262,7 +262,7 @@ Saiem Gilani
   # Interactive only: espn_wnba_game_all() returns this table too.
    try(espn_wnba_team_box(game_id = 401244185))
 #> ── ESPN WNBA Team Box Information from ESPN.com ──────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:43 UTC
+#> ℹ Data updated: 2026-12-26 00:36:07 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -280,20 +280,20 @@ Saiem Gilani
   # Interactive only: espn_wnba_game_all() returns this table too.
   try(espn_wnba_player_box(game_id = 401244185))
 #> ── ESPN WNBA Player Box Information from ESPN.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:43 UTC
+#> ℹ Data updated: 2026-12-26 00:36:08 UTC
 #> # A tibble: 25 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
-#>  1 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3149391
-#>  2 401244185   2020           3 2020-10-06 2020-10-06 19:00:00       1014
-#>  3 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2529205
-#>  4 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        872
-#>  5 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        982
+#>  1 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        872
+#>  2 401244185   2020           3 2020-10-06 2020-10-06 19:00:00        982
+#>  3 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3149391
+#>  4 401244185   2020           3 2020-10-06 2020-10-06 19:00:00       1014
+#>  5 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2529205
 #>  6 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2284331
-#>  7 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3058908
-#>  8 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    4065870
-#>  9 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2491197
-#> 10 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2566452
+#>  7 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2566452
+#>  8 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    2491197
+#>  9 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    3058908
+#> 10 401244185   2020           3 2020-10-06 2020-10-06 19:00:00    4065870
 #> # ℹ 15 more rows
 #> # ℹ 51 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
@@ -306,7 +306,7 @@ Saiem Gilani
   # Interactive only: it follows the game request with one request per team (about 4 s).
   try(espn_wnba_game_rosters(game_id = 401244185))
 #> ── ESPN WNBA Game Roster Information from ESPN.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-25 10:27:45 UTC
+#> ℹ Data updated: 2026-12-26 00:36:09 UTC
 #> # A tibble: 24 × 156
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    

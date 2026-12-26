@@ -973,7 +973,7 @@ Saiem Gilani
   # A season of this table is a multi-MB download, so the example runs interactively only.
   try(load_ncaa_wbb_matchup_stints(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 106,414 × 33
+#> # A tibble: 106,416 × 33
 #>    contest_id season game_date  home   away  game_stint_num period start_seconds
 #>         <int>  <int> <chr>      <chr>  <chr>          <int>  <int>         <int>
 #>  1    6607281   2027 11/02/2026 Color… Lind…              1      1             2
@@ -986,7 +986,7 @@ Saiem Gilani
 #>  8    6607281   2027 11/02/2026 Color… Lind…              8      1           461
 #>  9    6607281   2027 11/02/2026 Color… Lind…              9      1           510
 #> 10    6607281   2027 11/02/2026 Color… Lind…             10      1           520
-#> # ℹ 106,404 more rows
+#> # ℹ 106,406 more rows
 #> # ℹ 25 more variables: end_seconds <int>, duration_seconds <int>,
 #> #   matchup_key <chr>, home_lineup_key <chr>, away_lineup_key <chr>,
 #> #   home_lineup <chr>, away_lineup <chr>, end_home_score <int>,
