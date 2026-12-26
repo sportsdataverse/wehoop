@@ -557,10 +557,11 @@
 .nbl_next_matches_shape <- function(raw) {
   r <- .nbl_rows(raw)
   out <- list()
+  plain <- function(x) if (.nbl_is_obj(x)) x[["name"]] else x # NBL1 sends {"name": "South Men"}
   for (team in r$rows) {
     head <- list(
       rosetta_team_id = team[["id"]], team_name = team[["name"]], team_code = team[["team_code"]],
-      division = team[["division"]], conference = team[["conference"]]
+      division = plain(team[["division"]]), conference = plain(team[["conference"]])
     )
     nxts <- team[["nextMatches"]]
     if (!.nbl_truthy(nxts)) nxts <- list(stats::setNames(list(), character()))
@@ -646,6 +647,23 @@
 # DataCore ids that stand for "no player" on plays (they are in no roster or box score)
 .NBL_NO_PLAYER <- c("c13c4279-57d9-11f0-b2f6-6fca221d4a9e", "5dc94621-58b5-11f0-997a-5ba51ae39533")
 
+#' Whether `team` is the home team; `NULL` when the match body does not tell.
+#' @noRd
+.nbl_is_home <- function(team, match) {
+  ids <- function(x) {
+    if (is.character(x)) return(list(x)) # not expanded: the id alone
+    if (.nbl_is_obj(x)) Filter(.nbl_truthy, list(x[["external_id"]], x[["id"]])) else list()
+  }
+  mine <- ids(team)
+  home <- match[["home_team"]]
+  if (!is.character(home)) {
+    home <- ids(home)
+    return(if (length(mine) && length(home)) .nbl_py_eq(mine[[1L]], home[[1L]]))
+  }
+  if (list(home) %in% mine) return(TRUE)
+  if (any(ids(match[["away_team"]]) %in% mine)) FALSE
+}
+
 #' One play-by-play event.
 #' @noRd
 .nbl_event <- function(e, match) {
@@ -653,9 +671,6 @@
   player <- obj(e[["player"]])
   team <- obj(e[["team"]])
   coords <- obj(e[["coordinates"]])
-  home_team <- match[["home_team"]]
-  home_team <- if (is.character(home_team)) list(id = home_team) else obj(home_team) # not expanded: the id alone
-  home <- .nbl_or(home_team[["external_id"]], home_team[["id"]])
   team_id <- .nbl_or(.nbl_or(team[["external_id"]], team[["id"]]), NULL)
   person <- .nbl_or(.nbl_or(e[["personId"]], player[["external_id"]]), NULL)
   rosetta <- NULL
@@ -687,11 +702,11 @@
     team_id = team_id,
     team_code = team[["team_code"]],
     team_name = team[["name"]],
-    is_home = if (.nbl_truthy(team_id) && .nbl_truthy(home)) .nbl_py_eq(team_id, home) else NULL,
+    is_home = .nbl_is_home(team, match),
     player_id = person,
     rosetta_player_id = rosetta,
     player_name = .nbl_or(player[["full_name"]], NULL),
-    jersey_number = if (is.null(jersey)) NULL else .nbl_py_str(jersey),
+    jersey_number = if (is.null(jersey) || is.list(jersey)) jersey else .nbl_py_str(jersey),
     x = coords[["x"]],
     y = coords[["y"]],
     readable_action_type = e[["readable_action_type"]],
@@ -721,11 +736,11 @@
 
 #' `5`, `5.0`, `"5"` and `"5.0"` -> 5; anything else is `NA`, with a warning.
 #' @noRd
-.nbl_action_id <- function(x, type) {
+.nbl_action_id <- function(x, type, page) {
   num <- if (type == "s") .nbl_str_num(x) else as.numeric(x)
   num[!is.finite(num) | num != round(num)] <- NA
   lost <- sum(is.na(num)) - sum(is.na(x))
-  if (lost > 0) cli::cli_warn("{lost} action_id value{?s} {?is/are} not a whole number and {?is/are} NA.")
+  if (lost > 0) cli::cli_warn("{page}{lost} action_id value{?s} {?is/are} not a whole number and {?is/are} NA.")
   .nbl_int(num)
 }
 
@@ -854,9 +869,9 @@
 
 #' sportsdataverse-py `_typed`: ids -> text, rates and minutes -> double, counts -> integer.
 #' @noRd
-.nbl_typed <- function(col, x, type) {
+.nbl_typed <- function(col, x, type, page = "") {
   if (type == "n") return(list(.nbl_cast(x, "n", .nbl_dtype_for(col)), .nbl_dtype_for(col)))
-  if (col == "action_id") return(list(.nbl_action_id(x, type), "i"))
+  if (col == "action_id") return(list(.nbl_action_id(x, type, page), "i"))
   if (grepl(.NBL_ID_COL, col, perl = TRUE)) {
     if (type == "f") x <- .nbl_cast(x, "f", "i")
     return(list(.nbl_cast(x, if (type == "f") "i" else type, "s"), "s"))
@@ -877,12 +892,13 @@
   rows <- Filter(function(r) length(r) > 0, rows)
   if (!length(rows)) return(list(cols = list(), types = character()))
   names_all <- unique(unlist(lapply(rows, names), use.names = FALSE))
+  page <- .intl_page(rows)
   cols <- list()
   types <- character()
   for (col in names_all) {
-    vals <- .intl_plain(lapply(rows, function(r) r[[col]]), col)
+    vals <- .intl_plain(lapply(rows, function(r) r[[col]]), col, page)
     type <- .nbl_infer(vals)
-    typed <- .nbl_typed(col, .nbl_column(vals, type), type)
+    typed <- .nbl_typed(col, .nbl_column(vals, type), type, page)
     cols[[col]] <- typed[[1]]
     types[[col]] <- typed[[2]]
   }

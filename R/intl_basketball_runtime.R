@@ -115,17 +115,32 @@
   cli::cli_abort(message, ..., class = c("wehoop_bad_request", "wehoop_error"), call = call, .envir = .envir)
 }
 
-#' The values of column `col` with every list or object as `NULL` (missing), with a warning: a feed sends plain
-#' values here, and a list would shift the rows below it.
+#' The values of column `col` with everything that is not one plain value (a list, an object) as `NULL` (missing),
+#' with a warning: a list would shift the rows below it. `page` names the game (`.intl_page()`).
 #' @noRd
-.intl_plain <- function(vals, col) {
-  odd <- vapply(vals, is.list, logical(1))
+.intl_plain <- function(vals, col, page = "") {
+  odd <- vapply(vals, function(v) is.list(v) || (!is.null(v) && length(v) != 1L), logical(1))
   if (any(odd)) {
     vals[odd] <- list(NULL)
-    cli::cli_warn("A list or object in {.field {col}}, where a plain value belongs, is NA.")
+    cli::cli_warn("{page}a list or object in {.field {col}}, where a plain value belongs, is NA.")
   }
   vals
 }
+
+#' `"game_id 5: "` for the rows of one game, else `""`.
+#' @noRd
+.intl_page <- function(rows) {
+  first <- if (length(rows)) rows[[1L]] else list()
+  for (key in c("match_id", "game_id")) {
+    id <- first[[key]]
+    if (is.atomic(id) && length(id) == 1L && !is.na(id)) return(paste0(key, " ", id, ": "))
+  }
+  ""
+}
+
+#' `x` as text; a list or object stays one, so that `.intl_plain()` sees it.
+#' @noRd
+.intl_text <- function(x) if (is.null(x) || is.list(x)) x else as.character(x)
 
 #' `rows`, or no rows with a warning when the body of `what` can't be read.
 #' @noRd

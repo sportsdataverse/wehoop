@@ -258,3 +258,26 @@ test_that("live: the World Cup 2023 final play-by-play", {
   expect_gt(nrow(df), 400L)
   expect_identical(names(df), names(.FIBA_DTYPES$fiba_gamepage_pbp))
 })
+
+test_that("a list in a play costs that value and moves no other row", {
+  page <- jsonlite::read_json(gp_fx("fiba_gamepage", "page_elw2025.json"))
+  want <- .fiba_gamepage_parse("pbp", page)
+  period <- which(lengths(lapply(page$playByPlay$items, `[[`, "items")) > 1L)[1]
+  row <- sum(lengths(lapply(page$playByPlay$items[seq_len(period - 1L)], `[[`, "items"))) + 2L
+  for (field in list(c("Id", "action_id"), c("Time", "clock"), c("SA", "score_a"), c("txt", "description"))) {
+    for (odd in list(list(7L, 8L), list("7"), list(), list(a = 1L))) {
+      p <- page
+      p$playByPlay$items[[period]]$items[[2]][[field[[1]]]] <- odd
+      expect_warning(got <- .fiba_gamepage_parse("pbp", p), paste0("^game_id .+: a list or object in ", field[[2]]))
+      expect_identical(got[[field[[2]]]], replace(want[[field[[2]]]], row, NA))
+      expect_identical(got$description[-row], want$description[-row])
+    }
+  }
+  for (odd in list(list("Q", "x"), list("Q"))) {
+    p <- page
+    p$playByPlay$items[[period]]$name <- odd
+    expect_warning(got <- .fiba_gamepage_parse("pbp", p), "a list or object in period")
+    expect_identical(got$period, ifelse(want$period_number == period, NA, want$period))
+    expect_identical(got$action_id, want$action_id)
+  }
+})
