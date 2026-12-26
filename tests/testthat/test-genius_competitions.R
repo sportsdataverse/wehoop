@@ -170,3 +170,16 @@ test_that("a shell answered with no content is asked for again", {
   expect_error(.genius_check(ESAKE, 2902690, "genius_pbp"), gc_re("names no competition"), class = "wehoop_asset_fetch")
   expect_true(.genius_check(ESAKE, 2902690, "genius_pbp"))
 })
+
+test_that("a shell with a blank competition name is asked for again", {
+  rm(list = ls(.genius_cache), envir = .genius_cache)
+  sent <- list(list(match_id = 1L, competition_name = " "), list(match_id = 1L, competition_name = "GREEK BASKETBALL LEAGUE"))
+  local_mocked_bindings(genius_match_competition = function(...) {
+    out <- sent[[1]]
+    sent <<- sent[-1]
+    out
+  })
+  expect_error(.genius_check(ESAKE, 1L, "genius_pbp"), "names no competition", class = "wehoop_asset_fetch")
+  try(.genius_check(ESAKE, 1L, "genius_pbp"), silent = TRUE)
+  expect_length(sent, 0L)
+})

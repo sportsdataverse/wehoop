@@ -172,9 +172,18 @@
   position must be adjusted.
 * `scb_game_teams()` corrects the 2-point and field-goal totals of BBL teams (`league = "bbl"`) up to 2016-17, which the API
   splits between two columns, when the points confirm it.
-* An HTTP 204 or 205 is a frame with zero rows in `scb_*()` (the box score of a game before 2002-03), `feb_*()`,
-  `genius_*()`, `nbl_rosetta_*()` and `atrium_*()` with its league functions such as `nbl1_schedule()`, not an error.
+* An HTTP 204 or 205 to a data request is a frame with zero rows in `scb_*()` (the box score of a game before 2002-03),
+  `feb_*()`, `genius_*()`, `nbl_rosetta_*()` and `atrium_*()` with its league functions such as `nbl1_schedule()`, not an
+  error. For what a request needs first (the Atrium season list, the FEB token page, the SCB key page) it stays an error.
 * A bot-check page is refused at once (`wehoop_asset_fetch`), under any HTTP status, instead of being asked for again.
+* One odd value in a FIBA or NBL answer no longer empties or shifts a table:
+    * In `fiba_*()` and `nbl_rosetta_*()` a list or object where a plain value belongs is `NA`, with a warning. In the FIBA
+      functions such a list could move the values below it to another row.
+    * `nbl_rosetta_match_pbp()` reads an `action_id` sent as `"5"`, `"5.0"` or `5.0` as 5, counts plays that differ only in
+      that as one, and reads a home team sent as its id alone. An `action_id` that is no whole number is `NA`, with a warning.
+    * A body that `fiba_*()`, `nbl_rosetta_*()` or `tbf_*()` can't read is a frame with zero rows and a warning; the warning
+      is new.
+* The Genius league functions ask again for a game whose page named no competition, instead of refusing it for an hour.
 
 ### **Behavior changes and bug fixes**
 
