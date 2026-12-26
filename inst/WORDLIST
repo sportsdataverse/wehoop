@@ -64,6 +64,7 @@ Bifrost
 Blesse
 Boxscore
 Boxscores
+BSN
 Bundesliga
 ByActualMarginPlayerDashboard
 ByActualMarginTeamDashboard
@@ -76,6 +77,7 @@ ByScoreMarginTeamDashboard
 ByYearPlayerDashboard
 ByYearTeamDashboard
 CALIENTE
+CBFFE
 CCC
 CDN
 CEBL
@@ -245,6 +247,7 @@ Geoff
 Gi
 HEADCOACH
 HH
+HKS
 HLA
 HTM
 Hafta
@@ -431,6 +434,7 @@ POSIXct
 POSTs
 PPG
 PRE
+Premijer
 PRIMERA
 PROGR
 PTS
@@ -748,6 +752,7 @@ awardLevel
 awayTeamScore
 awayTopFive
 backfill
+backfilled
 backfills
 backoff
 balones
@@ -997,6 +1002,7 @@ kbsl
 keyless
 kisiID
 kiyaku
+liga
 lVert
 labelled
 lang
