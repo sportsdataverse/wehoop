@@ -278,7 +278,7 @@ Other WBB Crosswalk Functions:
 # \donttest{
   try(load_wbb_player_crosswalk(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 5,017 × 18
+#> # A tibble: 5,016 × 18
 #>    season espn_team_id team_abbreviation player_name        espn_athlete_id
 #>     <int>        <int> <chr>             <chr>                        <int>
 #>  1   2027         2250 GONZ              zeryhia aokuso             5240811
@@ -291,7 +291,7 @@ Other WBB Crosswalk Functions:
 #>  8   2027         2250 GONZ              christabel osarobo         5240788
 #>  9   2027         2250 GONZ              emmy roach                 5242251
 #> 10   2027         2250 GONZ              taylor smith               5176502
-#> # ℹ 5,007 more rows
+#> # ℹ 5,006 more rows
 #> # ℹ 13 more variables: espn_full_name <chr>, espn_jersey <chr>,
 #> #   espn_position <chr>, fox_athlete_id <chr>, fox_player <chr>,
 #> #   fox_jersey <chr>, fox_position_group <chr>, yahoo_player_id <chr>,

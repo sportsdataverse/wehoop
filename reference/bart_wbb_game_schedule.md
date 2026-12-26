@@ -34,7 +34,7 @@ Other Bart Torvik Functions:
 ``` r
 # \donttest{
   try(bart_wbb_game_schedule(year = 2024))
-#> ✖ 2026-12-26 12:14:04.422058: No women's schedule available for 2024!
+#> ✖ 2026-12-26 16:06:08.890865: No women's schedule available for 2024!
 #> ✖ Args: year = 2024
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/ncaaw/2024_super_sked.json
 #> data frame with 0 columns and 0 rows
