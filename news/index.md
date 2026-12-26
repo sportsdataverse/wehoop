@@ -1027,6 +1027,14 @@
   (adjusted team ratings, strength of schedule, pace and the four
   factors, each with its rank, percentile and sample, 1997 onward). They
   accept only published seasons.
+- [`load_ncaa_wbb_linescore()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_linescore.md),
+  [`load_ncaa_wbb_team_stats()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_linescore.md)
+  and
+  [`load_ncaa_wbb_officials()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_linescore.md)
+  read three new releases of stats.ncaa.org women’s college basketball
+  games: points by period, both teams’ statistics by period, and the
+  officials who worked each game. The first season is 2027 (2026-27).
+  The Python twins have the same names.
 - [`load_ncaa_wbb_blended_rating()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_blended_rating.md)
   reads the new `ncaa_wbb_blended_rating` release: one rating per
   women’s college basketball player per season, 2013 onward, in points

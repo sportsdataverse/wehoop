@@ -86,6 +86,7 @@ Returns a `wehoop_data` tibble with one row per player-season.
 ## See also
 
 Other NCAA WBB loader functions:
+[`load_ncaa_wbb_linescore()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_linescore.md),
 [`load_ncaa_wbb_metric_curves()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_metric_curves.md),
 [`load_ncaa_wbb_pbp()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_lineups.md)
 

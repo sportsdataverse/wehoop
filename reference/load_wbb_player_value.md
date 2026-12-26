@@ -262,7 +262,7 @@ Saiem Gilani
 # \donttest{
   try(load_wbb_player_value(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 8,217 × 9
+#> # A tibble: 8,216 × 9
 #>    player_id player     season team_id   min box_obpm box_dbpm box_bpm qualified
 #>    <chr>     <chr>       <int> <chr>   <dbl>    <dbl>    <dbl>   <dbl> <lgl>    
 #>  1 5315317   Megan Roc…   2027 107         4    38.9    -14.5     24.4 FALSE    
@@ -275,7 +275,7 @@ Saiem Gilani
 #>  8 5311555   Jessica F…   2027 130        80     6.85    11.0     17.9 FALSE    
 #>  9 5468530   Grace Guz…   2027 2905       10    13.5      3.76    17.3 FALSE    
 #> 10 5240205   Shaelyn S…   2027 2633       31     7.45     9.22    16.7 FALSE    
-#> # ℹ 8,207 more rows
+#> # ℹ 8,206 more rows
 # }
 # \donttest{
   try(load_wbb_ratings(seasons = most_recent_wbb_season()))

@@ -375,6 +375,14 @@ published to sportsdataverse-data
 
   **Load blended women's college basketball player ratings**
 
+- [`load_ncaa_wbb_linescore()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_linescore.md)
+  [`load_ncaa_wbb_team_stats()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_linescore.md)
+  [`load_ncaa_wbb_officials()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_linescore.md)
+  :
+
+  **Load NCAA women's college basketball line scores, team stats and
+  officials**
+
 ### Model Dataset Loaders
 
 Functions exported by wehoop to access published WNBA / NCAA WBB
