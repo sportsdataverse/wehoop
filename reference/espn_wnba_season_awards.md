@@ -49,7 +49,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_season_awards(season = 2024)
 #> ── ESPN WNBA Season Awards Index ─────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 00:36:19 UTC
+#> ℹ Data updated: 2026-12-26 02:23:14 UTC
 #> # A tibble: 15 × 4
 #>    season award_id ref                                                    league
 #>     <int> <chr>    <chr>                                                  <chr> 

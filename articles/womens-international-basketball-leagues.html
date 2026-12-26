@@ -169,10 +169,10 @@ Geoffery Hutchinson</h4>
 <p><strong><code>wehoop</code> reaches well beyond the WNBA and NCAA: it
 wraps the official data feeds behind FIBA’s national-team tournaments,
 Europe’s club competitions, and domestic women’s leagues in Australia,
-Japan, France, Great Britain, Germany, Spain, Turkey and Latin
-America.</strong> This article is a map of those functions: which league
-each family covers, how seasons are numbered, and the function to call
-for a schedule, play-by-play, box score or shot chart.</p>
+Japan, France, Great Britain, Germany, Spain and Latin America.</strong>
+This article is a map of those functions: which league each family
+covers, how seasons are numbered, and the function to call for a
+schedule, play-by-play, box score or shot chart.</p>
 <p>None of the code in this article is run when the site is built. Every
 function here calls a live source, so copy the examples into your own
 session.</p>
@@ -369,12 +369,11 @@ default)</td>
 <td>KBSL (Kadinlar Basketbol Super Ligi)</td>
 <td>Turkey</td>
 <td>
-<code>tbf_</code> (<code>competition = "kbsl"</code>, the
-default)</td>
-<td>yes</td>
-<td>yes</td>
-<td>yes</td>
-<td>player, team</td>
+<code>tbf_</code> (deprecated, see below)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>LNBP Femenil (with LNBP and Copa Value)</td>
@@ -421,11 +420,15 @@ standings and teams functions.</li>
 <strong>LFB coverage.</strong> Genius Sports hosts only the 2018 and
 2019 LFB seasons.</li>
 <li>
-<strong>TBF and FEB coverage.</strong> TBF serves play-by-play and
-shots for finished games from the 2025-26 season. FEB <code>group</code>
-is the site’s menu group (1 Primera FEB, 2 Segunda FEB, 4 Liga Femenina
-Endesa, 9 and 10 LF-2, 67 LF Challenge, 73 Copa de Espana, 74 Liga U),
-not a competition id.</li>
+<strong>TBF is deprecated.</strong> The Turkish federation’s app API
+now answers every request with a bot-check page, so the
+<code>tbf_*()</code> functions fail and will be removed in a later
+release.</li>
+<li>
+<strong>FEB coverage.</strong> FEB <code>group</code> is the site’s
+menu group (1 Primera FEB, 2 Segunda FEB, 4 Liga Femenina Endesa, 9 and
+10 LF-2, 67 LF Challenge, 73 Copa de Espana, 74 Liga U), not a
+competition id.</li>
 <li>
 <strong>Shot charts.</strong> The WNBL Rosetta, W League and SCB
 feeds have no shot locations.</li>
@@ -641,7 +644,7 @@ the column documentation translates the vocabulary.</p>
 leagues.</p>
 </div>
 <div class="section level2">
-<h2 id="germany-spain-and-turkey">Germany, Spain and Turkey<a class="anchor" aria-label="anchor" href="#germany-spain-and-turkey"></a>
+<h2 id="germany-and-spain">Germany and Spain<a class="anchor" aria-label="anchor" href="#germany-and-spain"></a>
 </h2>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Germany: DBBL (the default league for the scb_ family)</span></span>
@@ -654,13 +657,7 @@ leagues.</p>
 <span><span class="va">lf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/feb_schedule.html">feb_schedule</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/feb_pbp.html">feb_pbp</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">game_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/feb_shots.html">feb_shots</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">game_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/feb_player_box.html">feb_player_box</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">game_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Turkey: KBSL (the default competition)</span></span>
-<span><span class="va">kbsl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tbf_schedule.html">tbf_schedule</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/tbf_pbp.html">tbf_pbp</a></span><span class="op">(</span><span class="va">kbsl</span><span class="op">$</span><span class="va">match_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/tbf_shots.html">tbf_shots</a></span><span class="op">(</span><span class="va">kbsl</span><span class="op">$</span><span class="va">match_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/tbf_standings.html">tbf_standings</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/feb_player_box.html">feb_player_box</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">game_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="latin-america-mexico-el-salvador-and-panama">Latin America: Mexico, El Salvador and Panama<a class="anchor" aria-label="anchor" href="#latin-america-mexico-el-salvador-and-panama"></a>
@@ -691,8 +688,8 @@ parallel loops.</li>
 <code>wehoop_asset_fetch</code>. Wrap loops in <code><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch()</a></code>
 so one missing game does not stop the run.</li>
 <li>
-<strong>Finished games only.</strong> Several feeds (TBF, the W
-League) serve only final games and check that the answer matches the
+<strong>Finished games only.</strong> Several feeds (the W League,
+for one) serve only final games and check that the answer matches the
 game you asked for.</li>
 <li>
 <strong>Check the terms before you republish.</strong> Some sources

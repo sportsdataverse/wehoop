@@ -45,7 +45,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_player_eventlog_v2(athlete_id = 4433404, season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Athlete Event Log ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 00:35:44 UTC
+#> ℹ Data updated: 2026-12-26 02:22:39 UTC
 #> # A tibble: 0 × 8
 #> # ℹ 8 variables: league <chr>, athlete_id <chr>, season <int>, event_id <chr>,
 #> #   team_id <chr>, played <lgl>, event_ref <chr>, competition_ref <chr>

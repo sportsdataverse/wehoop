@@ -11,12 +11,12 @@ Association ('NBA') officiating site. It also reads international
 women's basketball: International Basketball Federation ('FIBA')
 competitions, the Spanish Basketball Federation ('FEB') leagues,
 Germany's women's Basketball Bundesliga ('DBBL'), Japan's 'W League',
-Australia's Women's National Basketball League ('WNBL'), the Turkish
-Basketball Federation leagues and leagues served by 'Genius Sports' and
-'Sportradar Atrium'. Loaders read pre-scraped play-by-play, box score,
-schedule and model datasets from the 'SportsDataverse' data releases. It
-provides users with the capability to access the game play-by-plays, box
-scores, standings and results to analyze the data for themselves.
+Australia's Women's National Basketball League ('WNBL') and leagues
+served by 'Genius Sports' and 'Sportradar Atrium'. Loaders read
+pre-scraped play-by-play, box score, schedule and model datasets from
+the 'SportsDataverse' data releases. It provides users with the
+capability to access the game play-by-plays, box scores, standings and
+results to analyze the data for themselves.
 
 ## See also
 

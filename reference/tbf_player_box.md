@@ -1,5 +1,14 @@
 # **TBF Player Box Score**
 
+**\[deprecated\]**
+
+Deprecated in wehoop 3.1.0: the federation's app API answers every
+request with HTTP 403 and a bot-check page (checked 2026-12-15), wehoop
+does not solve bot checks, and the federation publishes no other API. A
+call warns and then fails with `wehoop_asset_fetch`, or
+`wehoop_bad_request` when an argument is invalid. The `tbf_*()`
+functions will be removed in a later release.
+
 Player box score of a finished game: minutes, shooting splits, rebounds,
 assists, +/- and efficiency.
 
@@ -82,6 +91,11 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_player_box(match_id = 346279))
+#> Warning: `tbf_player_box()` was deprecated in wehoop 3.1.0.
+#> ℹ miniappapi.tbf.org.tr answers every request with HTTP 403 and a bot-check
+#>   page (checked 2026-12-15).
+#> ℹ wehoop does not solve bot checks and TBF publishes no other API, so the
+#>   `tbf_*()` functions will be removed in a later release.
 #> Error in tbf_player_box(match_id = 346279) : 
 #>   miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header answered HTTP
 #> 403: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie"

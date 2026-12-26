@@ -1,5 +1,14 @@
 # **TBF Leagues**
 
+**\[deprecated\]**
+
+Deprecated in wehoop 3.1.0: the federation's app API answers every
+request with HTTP 403 and a bot-check page (checked 2026-12-15), wehoop
+does not solve bot checks, and the federation publishes no other API. A
+call warns and then fails with `wehoop_asset_fetch`, or
+`wehoop_bad_request` when an argument is invalid. The `tbf_*()`
+functions will be removed in a later release.
+
 The featured leagues (league-season activities) of one TBF season: BSL,
 TBL, KBSL and the others.
 
@@ -57,6 +66,11 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_leagues(season = 2027))
+#> Warning: `tbf_leagues()` was deprecated in wehoop 3.1.0.
+#> ℹ miniappapi.tbf.org.tr answers every request with HTTP 403 and a bot-check
+#>   page (checked 2026-12-15).
+#> ℹ wehoop does not solve bot checks and TBF publishes no other API, so the
+#>   `tbf_*()` functions will be removed in a later release.
 #> Error in tbf_leagues(season = 2027) : 
 #> miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix
 #> answered HTTP 403: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6

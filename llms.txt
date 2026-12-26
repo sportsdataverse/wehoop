@@ -3226,30 +3226,31 @@ Spanish FEB competitions; defaults to the Liga Femenina Endesa.
 
 ### TBF
 
-Turkish Basketball Federation app API; defaults to the KBSL.
+Turkish Basketball Federation app API; defaults to the KBSL. Deprecated:
+the API refuses automated requests.
 
 - [`tbf_daily_matches()`](https://wehoop.sportsdataverse.org/reference/tbf_daily_matches.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Daily Matches**
 
 - [`tbf_game_header()`](https://wehoop.sportsdataverse.org/reference/tbf_game_header.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Game Header**
 
 - [`tbf_game_leaders()`](https://wehoop.sportsdataverse.org/reference/tbf_game_leaders.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Game Leaders**
 
 - [`tbf_game_players()`](https://wehoop.sportsdataverse.org/reference/tbf_game_players.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Game Players**
 
 - [`tbf_highlights()`](https://wehoop.sportsdataverse.org/reference/tbf_highlights.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Highlights**
 
@@ -3262,97 +3263,97 @@ Turkish Basketball Federation app API; defaults to the KBSL.
   [`tbf_leaders_threes()`](https://wehoop.sportsdataverse.org/reference/tbf_leaders.md)
   [`tbf_leaders_turnovers()`](https://wehoop.sportsdataverse.org/reference/tbf_leaders.md)
   [`tbf_leaders_efficiency()`](https://wehoop.sportsdataverse.org/reference/tbf_leaders.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders**
 
 - [`tbf_league_seasons()`](https://wehoop.sportsdataverse.org/reference/tbf_league_seasons.md)
-  :
+  **\[deprecated\]** :
 
   **TBF League Seasons**
 
 - [`tbf_leagues()`](https://wehoop.sportsdataverse.org/reference/tbf_leagues.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leagues**
 
 - [`tbf_pbp()`](https://wehoop.sportsdataverse.org/reference/tbf_pbp.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Play-by-Play**
 
 - [`tbf_period_scores()`](https://wehoop.sportsdataverse.org/reference/tbf_period_scores.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Period Scores**
 
 - [`tbf_player_box()`](https://wehoop.sportsdataverse.org/reference/tbf_player_box.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Player Box Score**
 
 - [`tbf_player_career()`](https://wehoop.sportsdataverse.org/reference/tbf_player_career.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Player Career**
 
 - [`tbf_players()`](https://wehoop.sportsdataverse.org/reference/tbf_players.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Players**
 
 - [`tbf_schedule()`](https://wehoop.sportsdataverse.org/reference/tbf_schedule.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Schedule**
 
 - [`tbf_seasons()`](https://wehoop.sportsdataverse.org/reference/tbf_seasons.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Seasons**
 
 - [`tbf_shots()`](https://wehoop.sportsdataverse.org/reference/tbf_shots.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Shots**
 
 - [`tbf_standings()`](https://wehoop.sportsdataverse.org/reference/tbf_standings.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Standings**
 
 - [`tbf_team_box()`](https://wehoop.sportsdataverse.org/reference/tbf_team_box.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Box Score**
 
 - [`tbf_team_games()`](https://wehoop.sportsdataverse.org/reference/tbf_team_games.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Games**
 
 - [`tbf_team_player_stats()`](https://wehoop.sportsdataverse.org/reference/tbf_team_player_stats.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Player Stats**
 
 - [`tbf_team_roster()`](https://wehoop.sportsdataverse.org/reference/tbf_team_roster.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Roster**
 
 - [`tbf_team_staff()`](https://wehoop.sportsdataverse.org/reference/tbf_team_staff.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Staff**
 
 - [`tbf_teams()`](https://wehoop.sportsdataverse.org/reference/tbf_teams.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Teams**
 
 - [`tbf_weeks()`](https://wehoop.sportsdataverse.org/reference/tbf_weeks.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Weeks**
 

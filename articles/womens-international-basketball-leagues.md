@@ -3,10 +3,10 @@
 **`wehoop` reaches well beyond the WNBA and NCAA: it wraps the official
 data feeds behind FIBA’s national-team tournaments, Europe’s club
 competitions, and domestic women’s leagues in Australia, Japan, France,
-Great Britain, Germany, Spain, Turkey and Latin America.** This article
-is a map of those functions: which league each family covers, how
-seasons are numbered, and the function to call for a schedule,
-play-by-play, box score or shot chart.
+Great Britain, Germany, Spain and Latin America.** This article is a map
+of those functions: which league each family covers, how seasons are
+numbered, and the function to call for a schedule, play-by-play, box
+score or shot chart.
 
 None of the code in this article is run when the site is built. Every
 function here calls a live source, so copy the examples into your own
@@ -40,7 +40,7 @@ session.
 | Women’s British Basketball League (WBBL) | Great Britain | `wbbl_` (Genius Sports) | yes | yes | yes | player, team |
 | DBBL (Damen-Basketball-Bundesliga) | Germany | `scb_` (`league = "dbbl"`, the default) | yes | [`scb_game_actions()`](https://wehoop.sportsdataverse.org/reference/scb_game_actions.md) |  | player, team |
 | Liga Femenina Endesa and other FEB competitions | Spain | `feb_` (`group = 4`, the default) | yes | yes | yes | player |
-| KBSL (Kadinlar Basketbol Super Ligi) | Turkey | `tbf_` (`competition = "kbsl"`, the default) | yes | yes | yes | player, team |
+| KBSL (Kadinlar Basketbol Super Ligi) | Turkey | `tbf_` (deprecated, see below) |  |  |  |  |
 | LNBP Femenil (with LNBP and Copa Value) | Mexico | `lnbp_` (Atrium) | yes | yes | yes | player, team |
 | Liga Mayor de Baloncesto | El Salvador | `lmb_` (Atrium) | yes | yes | yes | player, team |
 | LPB / LPBF | Panama | `lpb_` (Atrium) | yes | yes | yes | player, team |
@@ -53,11 +53,12 @@ Notes on the table:
   `season_id`) to the schedule, standings and teams functions.
 - **LFB coverage.** Genius Sports hosts only the 2018 and 2019 LFB
   seasons.
-- **TBF and FEB coverage.** TBF serves play-by-play and shots for
-  finished games from the 2025-26 season. FEB `group` is the site’s menu
-  group (1 Primera FEB, 2 Segunda FEB, 4 Liga Femenina Endesa, 9 and 10
-  LF-2, 67 LF Challenge, 73 Copa de Espana, 74 Liga U), not a
-  competition id.
+- **TBF is deprecated.** The Turkish federation’s app API now answers
+  every request with a bot-check page, so the `tbf_*()` functions fail
+  and will be removed in a later release.
+- **FEB coverage.** FEB `group` is the site’s menu group (1 Primera FEB,
+  2 Segunda FEB, 4 Liga Femenina Endesa, 9 and 10 LF-2, 67 LF Challenge,
+  73 Copa de Espana, 74 Liga U), not a competition id.
 - **Shot charts.** The WNBL Rosetta, W League and SCB feeds have no shot
   locations.
 
@@ -245,7 +246,7 @@ lfb_schedule(season = 2019)    # Genius hosts the 2018 and 2019 LFB seasons
 `genius_competitions(org = ...)` and `genius_schedule(org, comp_id)`
 reach other Genius-hosted leagues.
 
-## Germany, Spain and Turkey
+## Germany and Spain
 
 ``` r
 
@@ -260,12 +261,6 @@ lf <- feb_schedule(season = 2026)
 feb_pbp(lf$game_id[1])
 feb_shots(lf$game_id[1])
 feb_player_box(lf$game_id[1])
-
-# Turkey: KBSL (the default competition)
-kbsl <- tbf_schedule(season = 2026)
-tbf_pbp(kbsl$match_id[1])
-tbf_shots(kbsl$match_id[1])
-tbf_standings(season = 2026)
 ```
 
 ## Latin America: Mexico, El Salvador and Panama
@@ -293,8 +288,9 @@ lpb_seasons()      # Panama (LPB and the women's LPBF)
   `wehoop_bad_request`, and anything else raises `wehoop_asset_fetch`.
   Wrap loops in [`tryCatch()`](https://rdrr.io/r/base/conditions.html)
   so one missing game does not stop the run.
-- **Finished games only.** Several feeds (TBF, the W League) serve only
-  final games and check that the answer matches the game you asked for.
+- **Finished games only.** Several feeds (the W League, for one) serve
+  only final games and check that the answer matches the game you asked
+  for.
 - **Check the terms before you republish.** Some sources are unofficial
   uses of public sites. The SCB (BBL and DBBL) and W League reference
   pages quote the relevant site notices; read them before you store or

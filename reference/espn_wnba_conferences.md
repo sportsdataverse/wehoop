@@ -34,7 +34,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wnba_conferences())
 #> ── ESPN WNBA Conferences Information from ESPN.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 00:36:03 UTC
+#> ℹ Data updated: 2026-12-26 02:22:59 UTC
 #> # A tibble: 2 × 7
 #>   group_id conference_short_name conference_uid conference_name  conference_logo
 #>      <int> <chr>                 <chr>          <chr>            <chr>          
