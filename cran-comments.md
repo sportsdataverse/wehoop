@@ -19,6 +19,9 @@ full list of changes is in NEWS.md. The main additions:
   the box score and on-court results together, 2013 onward.
 * Seven loaders for tables built from the ESPN and WNBA Stats releases: officials by season,
   team and player splits by game, and WNBA shots with the ten players on the court.
+* Nine loaders for other published tables: percentiles (`load_wbb_percentiles()`,
+  `load_wnba_percentiles()`), college rolling windows and shot curves, WNBA current
+  impact, shot value (players and teams), play type impact and adjusted team strength.
 * `wnba_game_story()` and `wbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
 * Second-chance stats (`wnba_second_chance_plays()`,
@@ -167,9 +170,9 @@ R-hub does not run `\donttest{}` examples). The local R 4.6.0 check gave
   link to the return table of the function they wrap instead of repeating
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
-  exports 790 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), documented on 579 help pages
-  (`man/*.Rd` files), 422 of which carry a table of the columns the
+  exports 798 functions (up from 452 in 3.0.0; 289 of them belong to the new
+  international league families), documented on 587 help pages
+  (`man/*.Rd` files), 430 of which carry a table of the columns the
   function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 
