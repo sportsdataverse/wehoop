@@ -653,7 +653,8 @@
   player <- obj(e[["player"]])
   team <- obj(e[["team"]])
   coords <- obj(e[["coordinates"]])
-  home_team <- obj(match[["home_team"]])
+  home_team <- match[["home_team"]]
+  home_team <- if (is.character(home_team)) list(id = home_team) else obj(home_team) # not expanded: the id alone
   home <- .nbl_or(home_team[["external_id"]], home_team[["id"]])
   team_id <- .nbl_or(.nbl_or(team[["external_id"]], team[["id"]]), NULL)
   person <- .nbl_or(.nbl_or(e[["personId"]], player[["external_id"]]), NULL)
@@ -705,13 +706,27 @@
   match <- .nbl_match_of(raw)$match
   block <- match[["play_by_play"]]
   if (!.nbl_is_arr(block)) return(list())
-  events <- lapply(Filter(.nbl_is_obj, block), .nbl_event, match = match)
-  if (!length(events)) return(events)
-  key <- function(k) vapply(events, function(e) if (is.null(e[[k]])) NA_real_ else as.numeric(e[[k]]), numeric(1))
+  lapply(Filter(.nbl_is_obj, block), .nbl_event, match = match)
+}
+
+#' The typed plays without repeats, in order.
+#' @noRd
+.nbl_pbp_order <- function(df) {
   # some 2016-17 backfills list whole periods twice, every field alike: keep one copy
-  events <- events[is.na(key("action_id")) | !duplicated(events)]
+  repeats <- duplicated(do.call(Map, c(f = list, unname(as.list(df)))))
+  df <- df[is.na(df$action_id) | !repeats, ]
   # a backfill's action_id does not follow the periods, so the period sorts first
-  events[order(key("period"), key("action_id"), method = "radix")]
+  df[order(df$period, df$action_id, method = "radix"), ]
+}
+
+#' `5`, `5.0`, `"5"` and `"5.0"` -> 5; anything else is `NA`, with a warning.
+#' @noRd
+.nbl_action_id <- function(x, type) {
+  num <- if (type == "s") .nbl_str_num(x) else as.numeric(x)
+  num[!is.finite(num) | num != round(num)] <- NA
+  lost <- sum(is.na(num)) - sum(is.na(x))
+  if (lost > 0) cli::cli_warn("{lost} action_id value{?s} {?is/are} not a whole number and {?is/are} NA.")
+  .nbl_int(num)
 }
 
 .NBL_SHAPES <- list(
@@ -841,7 +856,7 @@
 #' @noRd
 .nbl_typed <- function(col, x, type) {
   if (type == "n") return(list(.nbl_cast(x, "n", .nbl_dtype_for(col)), .nbl_dtype_for(col)))
-  if (col == "action_id") return(list(.nbl_cast(x, type, "i"), "i"))
+  if (col == "action_id") return(list(.nbl_action_id(x, type), "i"))
   if (grepl(.NBL_ID_COL, col, perl = TRUE)) {
     if (type == "f") x <- .nbl_cast(x, "f", "i")
     return(list(.nbl_cast(x, if (type == "f") "i" else type, "s"), "s"))
@@ -865,8 +880,7 @@
   cols <- list()
   types <- character()
   for (col in names_all) {
-    vals <- lapply(rows, function(r) r[[col]])
-    vals <- lapply(vals, function(v) if (is.list(v)) .nbl_dumps(v) else v)
+    vals <- .intl_plain(lapply(rows, function(r) r[[col]]), col)
     type <- .nbl_infer(vals)
     typed <- .nbl_typed(col, .nbl_column(vals, type), type)
     cols[[col]] <- typed[[1]]
@@ -902,6 +916,7 @@
 #' @noRd
 .nbl_rosetta_parse <- function(raw, short) {
   parser <- .NBL_ROSETTA_PARSER[[short]]
-  rows <- tryCatch(.NBL_SHAPES[[parser]](raw), error = function(e) list())
-  .nbl_finish(.nbl_frame(rows), .NBL_ROSETTA_COLUMNS[[short]], parser)
+  rows <- .intl_rows(.NBL_SHAPES[[parser]](raw), paste0("nbl_rosetta_", short))
+  out <- .nbl_finish(.nbl_frame(rows), .NBL_ROSETTA_COLUMNS[[short]], parser)
+  if (parser == "parse_nbl_rosetta_match_pbp" && nrow(out)) .nbl_pbp_order(out) else out
 }

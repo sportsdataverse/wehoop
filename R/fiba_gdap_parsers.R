@@ -173,7 +173,7 @@
 #' empty or malformed body).
 #' @noRd
 .fiba_gdap_parse <- function(route, raw) {
-  rows <- tryCatch(.fiba_gdap_shaper(route)(raw), error = function(e) list())
+  rows <- .intl_rows(.fiba_gdap_shaper(route)(raw), paste0("fiba_gdap_", route))
   .fiba_finish(.fiba_frame(rows), paste0("fiba_gdap_", route))
 }
 

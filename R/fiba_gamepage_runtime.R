@@ -527,7 +527,7 @@
 #' A game-page dict as the route's typed tibble.
 #' @noRd
 .fiba_gamepage_parse <- function(route, page) {
-  rows <- tryCatch(switch(route,
+  rows <- .intl_rows(switch(route,
     pbp = .fiba_pbp_rows(page),
     shots = lapply(Filter(function(r) !is.null(r[["shot_type"]]), .fiba_pbp_rows(page)), function(r) r[.FIBA_SHOT_KEEP]),
     box_players = .fiba_box_player_rows(page),
@@ -535,7 +535,7 @@
     period_scores = .fiba_period_rows(page),
     lineup = .fiba_lineup_rows(page),
     stop("unknown fiba_gamepage route: ", route)
-  ), error = function(e) list())
+  ), paste0("fiba_gamepage_", route))
   .fiba_finish(.fiba_frame(rows), paste0("fiba_gamepage_", route))
 }
 

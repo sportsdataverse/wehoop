@@ -397,7 +397,7 @@
   rows <- Filter(function(r) length(r) > 0L, rows)
   if (!length(rows)) return(list())
   nm <- unique(unlist(lapply(rows, names), use.names = FALSE))
-  cols <- lapply(nm, function(n) .fiba_column(lapply(rows, function(r) r[[n]])))
+  cols <- lapply(nm, function(n) .fiba_column(.intl_plain(lapply(rows, function(r) r[[n]]), n)))
   names(cols) <- nm
   cols
 }

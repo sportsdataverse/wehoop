@@ -115,6 +115,27 @@
   cli::cli_abort(message, ..., class = c("wehoop_bad_request", "wehoop_error"), call = call, .envir = .envir)
 }
 
+#' The values of column `col` with every list or object as `NULL` (missing), with a warning: a feed sends plain
+#' values here, and a list would shift the rows below it.
+#' @noRd
+.intl_plain <- function(vals, col) {
+  odd <- vapply(vals, is.list, logical(1))
+  if (any(odd)) {
+    vals[odd] <- list(NULL)
+    cli::cli_warn("A list or object in {.field {col}}, where a plain value belongs, is NA.")
+  }
+  vals
+}
+
+#' `rows`, or no rows with a warning when the body of `what` can't be read.
+#' @noRd
+.intl_rows <- function(rows, what) {
+  tryCatch(rows, error = function(e) {
+    cli::cli_warn("{what}: the body could not be read, so the table is empty ({conditionMessage(e)}).")
+    list()
+  })
+}
+
 # ---------------------------------------------------------------------------
 # Transport
 # ---------------------------------------------------------------------------

@@ -437,3 +437,36 @@ test_that("live: NBL Rosetta seasons and a match page", {
   expect_true(all(.NBL_ROSETTA_COLUMNS$match_pbp %in% names(pbp)))
   expect_gt(nrow(pbp), 100)
 })
+
+test_that("one odd value in the plays costs that value, not the table", {
+  raw <- jsonlite::parse_json(nbl_text("live--nbl_2025.json"))
+  read <- function(key, value, n = 1L) {
+    r <- raw
+    r$data[[1]]$play_by_play[[n]][key] <- list(value)
+    .nbl_rosetta_parse(r, "match_pbp")
+  }
+  want <- .nbl_rosetta_parse(raw, "match_pbp")
+  id <- raw$data[[1]]$play_by_play[[1]]$action_id
+  period <- raw$data[[1]]$play_by_play[[1]]$period
+  for (same in list(as.character(id), paste0(id, ".0"), as.double(id))) expect_identical(read("action_id", same), want)
+  expect_identical(read("period", as.character(period)), want)
+  for (odd in list("x", id + 0.5, paste0(id, ".5"))) {
+    expect_warning(got <- read("action_id", odd), "1 action_id value is not a whole number")
+    expect_identical(c(nrow(got), sum(is.na(got$action_id))), c(nrow(want), 1L + sum(is.na(want$action_id))))
+  }
+  for (key in c("action_id", "period", "action_type")) for (odd in list(list(1L, 2L), list(a = 1L))) {
+    expect_warning(got <- read(key, odd), paste("A list or object in", key))
+    expect_identical(c(nrow(got), sum(is.na(got[[key]]))), c(nrow(want), 1L + sum(is.na(want[[key]]))))
+  }
+  # a repeat that differs only in `5` and `"5"` is one play
+  r <- raw
+  plays <- r$data[[1]]$play_by_play
+  plays[[length(plays) + 1L]] <- utils::modifyList(plays[[1]], list(action_id = as.character(id)))
+  r$data[[1]]$play_by_play <- plays
+  expect_identical(.nbl_rosetta_parse(r, "match_pbp"), want)
+  # the home team as its id alone
+  r <- raw
+  r$data[[1]]$home_team <- r$data[[1]]$home_team$id
+  expect_setequal(want$is_home, c(TRUE, FALSE, NA))
+  expect_identical(.nbl_rosetta_parse(r, "match_pbp"), want)
+})
