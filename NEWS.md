@@ -155,6 +155,10 @@
   every cell and the request sent). Python-only arguments (`return_parsed`, `return_as_pandas`) are not
   ported, and a whole-number double is accepted wherever sportsdataverse-py takes an integer. Live tests
   run only with `WEHOOP_INTL_LIVE_TESTS=1`; Genius needs `GENIUS_PROXY`. (#100, #101, #103)
+* The 32 `tbf_*()` functions (Turkish Basketball Federation) are deprecated and will be removed in a later release, as in
+  sportsdataverse-py. The federation's app API answers every request with HTTP 403 and a bot-check page (checked
+  2026-12-15), wehoop does not solve bot checks, and the federation publishes no other API. Each call warns once per
+  session and then fails with `wehoop_asset_fetch`, or `wehoop_bad_request` when an argument is invalid.
 * `tbf_leaders_minutes()` returns `value` in minutes. It was `NA` on every row, because the league sends a clock
   (`01:51:58` is 111.97).
 
