@@ -74,6 +74,7 @@ not updated daily.
 }
 \seealso{
 Other NCAA WBB loader functions:
+\code{\link[=load_ncaa_wbb_linescore]{load_ncaa_wbb_linescore()}},
 \code{\link[=load_ncaa_wbb_metric_curves]{load_ncaa_wbb_metric_curves()}},
 \code{\link[=load_ncaa_wbb_pbp]{load_ncaa_wbb_pbp()}}
 }
