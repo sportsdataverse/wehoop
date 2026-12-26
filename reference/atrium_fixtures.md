@@ -163,8 +163,9 @@ site, which the API answers alike with an empty fixture);
 mapped (an ambiguous END year, `season` with `season_id`);
 `wehoop_asset_fetch` for any other failed fetch, an error / stub body,
 or a body that belongs to another site, type, season, game, player or
-team than the one asked for. An HTTP 204 or 205 is a frame with zero
-rows.
+team than the one asked for. An HTTP 204 or 205 for the data is a frame
+with zero rows; for the season list, which `season` is looked up in, it
+is an error.
 
 ## See also
 
@@ -203,7 +204,7 @@ Other Atrium Functions:
 # \donttest{
   try(atrium_fixtures(website_id = 14))
 #> ── Atrium fixtures from embed-api.eui.connect.sportradar.com ─── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 10:12:50 UTC
+#> ℹ Data updated: 2026-12-26 12:13:49 UTC
 #> # A tibble: 20 × 40
 #>    website_id season_id          competition_id competition_name season_end_year
 #>         <int> <chr>              <chr>          <chr>                      <int>

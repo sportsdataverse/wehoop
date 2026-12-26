@@ -187,8 +187,19 @@
 <li>The new <code>rosetta_player_id</code> and <code>league_points</code> columns stand in the middle of their tables, so code that picks columns by position must be adjusted.</li>
 <li>
 <code><a href="../reference/scb_game_teams.html">scb_game_teams()</a></code> corrects the 2-point and field-goal totals of BBL teams (<code>league = "bbl"</code>) up to 2016-17, which the API splits between two columns, when the points confirm it.</li>
-<li>An HTTP 204 or 205 is a frame with zero rows in <code>scb_*()</code> (the box score of a game before 2002-03), <code>feb_*()</code>, <code>genius_*()</code>, <code>nbl_rosetta_*()</code> and <code>atrium_*()</code> with its league functions such as <code><a href="../reference/nbl1_competition.html">nbl1_schedule()</a></code>, not an error.</li>
+<li>An HTTP 204 or 205 to a data request is a frame with zero rows in <code>scb_*()</code> (the box score of a game before 2002-03), <code>feb_*()</code>, <code>genius_*()</code>, <code>nbl_rosetta_*()</code> and <code>atrium_*()</code> with its league functions such as <code><a href="../reference/nbl1_competition.html">nbl1_schedule()</a></code>, not an error. For what a request needs first (the Atrium season list, the FEB token page, the SCB key page) it stays an error.</li>
 <li>A bot-check page is refused at once (<code>wehoop_asset_fetch</code>), under any HTTP status, instead of being asked for again.</li>
+<li>One odd value in a FIBA or NBL answer no longer empties or shifts a table:
+<ul><li>In the plays, box scores and lineups of <code>fiba_*()</code> and the plays of <code><a href="../reference/nbl_rosetta_match_pbp.html">nbl_rosetta_match_pbp()</a></code> a list or object where a plain value belongs is <code>NA</code>, with a warning that names the game. In the FIBA functions such a list could move the values below it to another row.</li>
+<li>
+<code><a href="../reference/nbl_rosetta_match_pbp.html">nbl_rosetta_match_pbp()</a></code> reads an <code>action_id</code> sent as <code>"5"</code>, <code>"5.0"</code> or <code>5.0</code> as 5, counts plays that differ only in that as one, reads a period sent as <code>"1.0"</code>, and reads a home team sent as its id alone. An <code>action_id</code> that is no whole number is <code>NA</code>, with a warning.</li>
+<li>In the FIBA functions a whole number sent as text with a decimal (<code>"12.0"</code>) is that number.</li>
+<li>When reading a body fails in <code>fiba_*()</code>, <code>nbl_rosetta_*()</code> or <code>tbf_*()</code>, the frame with zero rows now comes with a warning.</li>
+<li>
+<code><a href="../reference/nbl_rosetta_next_matches.html">nbl_rosetta_next_matches()</a></code> gives the division and conference of an NBL1 team by name (<code>"South Men"</code>) instead of as JSON text.</li>
+</ul></li>
+<li>The Genius league functions ask again for a game whose page named no competition, instead of refusing it for an hour.</li>
+<li>The reference number of a stats.ncaa.org block page is shown as plain text in the error, never read as code.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="behavior-changes-and-bug-fixes-3-1-0"><strong>Behavior changes and bug fixes</strong><a class="anchor" aria-label="anchor" href="#behavior-changes-and-bug-fixes-3-1-0"></a></h4>

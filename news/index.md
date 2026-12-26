@@ -229,13 +229,38 @@
   corrects the 2-point and field-goal totals of BBL teams
   (`league = "bbl"`) up to 2016-17, which the API splits between two
   columns, when the points confirm it.
-- An HTTP 204 or 205 is a frame with zero rows in `scb_*()` (the box
-  score of a game before 2002-03), `feb_*()`, `genius_*()`,
-  `nbl_rosetta_*()` and `atrium_*()` with its league functions such as
+- An HTTP 204 or 205 to a data request is a frame with zero rows in
+  `scb_*()` (the box score of a game before 2002-03), `feb_*()`,
+  `genius_*()`, `nbl_rosetta_*()` and `atrium_*()` with its league
+  functions such as
   [`nbl1_schedule()`](https://wehoop.sportsdataverse.org/reference/nbl1_competition.md),
-  not an error.
+  not an error. For what a request needs first (the Atrium season list,
+  the FEB token page, the SCB key page) it stays an error.
 - A bot-check page is refused at once (`wehoop_asset_fetch`), under any
   HTTP status, instead of being asked for again.
+- One odd value in a FIBA or NBL answer no longer empties or shifts a
+  table:
+  - In the plays, box scores and lineups of `fiba_*()` and the plays of
+    [`nbl_rosetta_match_pbp()`](https://wehoop.sportsdataverse.org/reference/nbl_rosetta_match_pbp.md)
+    a list or object where a plain value belongs is `NA`, with a warning
+    that names the game. In the FIBA functions such a list could move
+    the values below it to another row.
+  - [`nbl_rosetta_match_pbp()`](https://wehoop.sportsdataverse.org/reference/nbl_rosetta_match_pbp.md)
+    reads an `action_id` sent as `"5"`, `"5.0"` or `5.0` as 5, counts
+    plays that differ only in that as one, reads a period sent as
+    `"1.0"`, and reads a home team sent as its id alone. An `action_id`
+    that is no whole number is `NA`, with a warning.
+  - In the FIBA functions a whole number sent as text with a decimal
+    (`"12.0"`) is that number.
+  - When reading a body fails in `fiba_*()`, `nbl_rosetta_*()` or
+    `tbf_*()`, the frame with zero rows now comes with a warning.
+  - [`nbl_rosetta_next_matches()`](https://wehoop.sportsdataverse.org/reference/nbl_rosetta_next_matches.md)
+    gives the division and conference of an NBL1 team by name
+    (`"South Men"`) instead of as JSON text.
+- The Genius league functions ask again for a game whose page named no
+  competition, instead of refusing it for an hour.
+- The reference number of a stats.ncaa.org block page is shown as plain
+  text in the error, never read as code.
 
 #### **Behavior changes and bug fixes**
 
