@@ -376,6 +376,10 @@ test_that("a list among plain values is NA and shifts no other row", {
   expect_identical(x, c("a", NA, NA, "c"))
   expect_warning(x <- col("a", c("7", "8"), "c"), "a list or object in a") # a list made text before it gets here
   expect_identical(x, c("a", NA, "c"))
+  # the warning names a game only when all rows are of that game
+  expect_identical(.intl_page(list(list(game_id = 1e5), list(a = 1L), list(game_id = 1e5))), "game_id 100000: ")
+  expect_identical(.intl_page(list(list(game_id = 1L), list(game_id = 2L))), "")
+  expect_identical(.intl_page(list()), "")
   expect_no_warning(col(1L, NULL, 3L))
 })
 

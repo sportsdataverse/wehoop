@@ -489,6 +489,15 @@ test_that("a home team sent as its id alone is read", {
   match$away_team <- NULL
   expect_identical(is_home(home_team = home, away_team = away), want)
   expect_true(all(is.na(is_home(home_team = "nobody"))))
+  # an id sent as a list is passed over for the other one
+  side <- list(home_team = list(external_id = list("H"), id = "h1"), away_team = list(id = "a1"))
+  expect_true(.nbl_is_home(list(external_id = "H", id = "h1"), side))
+  expect_false(.nbl_is_home(list(external_id = list(a = 1L), id = "a1"), side))
+  expect_null(.nbl_is_home(list(external_id = list(a = 1L)), side))
+})
+
+test_that("a period sent as text or with decimals reads like a number", {
+  expect_identical(.nbl_typed("period", c("1", "1.0", "2", "1.5", "x"), "s"), list(c(1L, 1L, 2L, NA, NA), "i"))
 })
 
 test_that("next matches give the name of a division sent as an object", {

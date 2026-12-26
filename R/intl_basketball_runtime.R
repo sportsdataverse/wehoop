@@ -127,13 +127,14 @@
   vals
 }
 
-#' `"game_id 5: "` for the rows of one game, else `""`.
+#' `"game_id 5: "` when the rows are of one game, else `""`.
 #' @noRd
 .intl_page <- function(rows) {
-  first <- if (length(rows)) rows[[1L]] else list()
   for (key in c("match_id", "game_id")) {
-    id <- first[[key]]
-    if (is.atomic(id) && length(id) == 1L && !is.na(id)) return(paste0(key, " ", id, ": "))
+    id <- unique(Filter(length, lapply(rows, `[[`, key)))
+    if (length(id) == 1L && is.atomic(id[[1L]]) && !anyNA(id[[1L]])) {
+      return(paste0(key, " ", format(id[[1L]], scientific = FALSE), ": "))
+    }
   }
   ""
 }
