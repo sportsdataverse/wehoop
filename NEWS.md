@@ -177,12 +177,15 @@
   error. For what a request needs first (the Atrium season list, the FEB token page, the SCB key page) it stays an error.
 * A bot-check page is refused at once (`wehoop_asset_fetch`), under any HTTP status, instead of being asked for again.
 * One odd value in a FIBA or NBL answer no longer empties or shifts a table:
-    * In `fiba_*()` and `nbl_rosetta_*()` a list or object where a plain value belongs is `NA`, with a warning. In the FIBA
-      functions such a list could move the values below it to another row.
+    * In the plays, box scores and lineups of `fiba_*()` and the plays of `nbl_rosetta_match_pbp()` a list or object where
+      a plain value belongs is `NA`, with a warning that names the game. In the FIBA functions such a list could move the
+      values below it to another row.
     * `nbl_rosetta_match_pbp()` reads an `action_id` sent as `"5"`, `"5.0"` or `5.0` as 5, counts plays that differ only in
       that as one, and reads a home team sent as its id alone. An `action_id` that is no whole number is `NA`, with a warning.
-    * A body that `fiba_*()`, `nbl_rosetta_*()` or `tbf_*()` can't read is a frame with zero rows and a warning; the warning
-      is new.
+    * When reading a body fails in `fiba_*()`, `nbl_rosetta_*()` or `tbf_*()`, the frame with zero rows now comes with a
+      warning.
+    * `nbl_rosetta_next_matches()` gives the division and conference of an NBL1 team by name (`"South Men"`) instead of as
+      JSON text.
 * The Genius league functions ask again for a game whose page named no competition, instead of refusing it for an hour.
 
 ### **Behavior changes and bug fixes**

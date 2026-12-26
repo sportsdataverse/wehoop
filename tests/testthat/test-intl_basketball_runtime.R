@@ -370,10 +370,12 @@ test_that("text from a page is shown in a message, never run", {
 
 test_that("a list among plain values is NA and shifts no other row", {
   col <- function(...) .fiba_frame(lapply(list(...), function(v) list(a = v)))$a
-  expect_warning(x <- col(1L, list(7L, 8L), 3L), "A list or object in a")
+  expect_warning(x <- col(1L, list(7L, 8L), 3L), "a list or object in a")
   expect_identical(x, c(1L, NA, 3L))
-  expect_warning(x <- col("a", list(), list(b = 1), "c"), "A list or object in a")
+  expect_warning(x <- col("a", list(), list(b = 1), "c"), "a list or object in a")
   expect_identical(x, c("a", NA, NA, "c"))
+  expect_warning(x <- col("a", c("7", "8"), "c"), "a list or object in a") # a list made text before it gets here
+  expect_identical(x, c("a", NA, "c"))
   expect_no_warning(col(1L, NULL, 3L))
 })
 
@@ -384,5 +386,10 @@ test_that("a body that can't be read is an empty table with a warning", {
   expect_warning(x <- .nbl_rosetta_parse(list(), "match_pbp"), "nbl_rosetta_match_pbp: the body")
   expect_identical(nrow(x), 0L)
   expect_warning(x <- .fiba_gamepage_parse("pbp", list()), "fiba_gamepage_pbp: the body")
+  expect_identical(nrow(x), 0L)
+  local_mocked_bindings(.fiba_gdap_shaper = function(...) stop("odd"), .tbf_row_builders = list(list = function(...) stop("odd")))
+  expect_warning(x <- .fiba_gdap_parse("schedule", list()), "fiba_gdap_schedule: the body")
+  expect_identical(nrow(x), 0L)
+  expect_warning(x <- .tbf_parse("team_games", list()), "tbf_team_games: the body")
   expect_identical(nrow(x), 0L)
 })

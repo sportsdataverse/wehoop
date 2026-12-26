@@ -387,9 +387,9 @@
       is_shot <- is.character(code) && length(code) == 1L && code %in% names(.FIBA_SHOT_CODES)
       rows[[length(rows) + 1L]] <- c(info[["head"]], list(
         statistic_system = info[["system"]],
-        period = as.character(pname),
+        period = .intl_text(pname),
         period_number = number,
-        action_id = if (is.null(a[["Id"]])) NULL else as.character(a[["Id"]]),
+        action_id = .intl_text(a[["Id"]]),
         order = a[["order"]],
         clock = a[["Time"]],
         clock_seconds = .fiba_seconds(a[["Time"]]),
