@@ -23,7 +23,7 @@ Captured 2026-10-12 from `prod.rosetta.nbl.com.au` (the `fetched` stamp of every
 | `live--box_bare_team--wnbl_2026.json` | `full/match__box_bare_team--wnbl_2026.json` |
 | `live--pbp_bare_player--nbl1_2021.json` | `full/match__pbp_bare_player--nbl1_2021.json` |
 | `live--pbp_period_order--nbl_2011.json` | `full/match__pbp_period_order--nbl_2011.json` |
-| `live--pbp_placeholder_player--nbl_2019.json` | `full/match__pbp_placeholder_player--nbl_2019.json` |
+| `live--pbp_placeholder--nbl_2019.json` | `full/match__pbp_placeholder_player--nbl_2019.json` |
 | `live--pbp_repeated--nbl_2016.json` | `full/match__pbp_repeated--nbl_2016.json` |
 | `live--pbp_repeated--wnbl_2016.json` | `full/match__pbp_repeated--wnbl_2016.json` |
 | `outcomes--nbl1_2025.json` | `match__outcomes__for__org__teams__in__season__year__type--nbl1_2025.json` |
