@@ -5066,8 +5066,8 @@
   },
   "nrow": 3
  },
- "match_pbp--live--pbp_placeholder_player--nbl_2019": {
-  "fixture": "live--pbp_placeholder_player--nbl_2019.json",
+ "match_pbp--live--pbp_placeholder--nbl_2019": {
+  "fixture": "live--pbp_placeholder--nbl_2019.json",
   "args": {
    "match_id": "d13fd243-4113-11f0-bd0e-91aa3f9b43d2"
   },

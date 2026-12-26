@@ -363,11 +363,11 @@ test_that("plays are in period order, sent once, and name real players only", {
   x <- pbp("pbp_repeated--wnbl_2016") # one copy names the placeholder player, the other none
   expect_identical(c(length(x$sent), nrow(x$df)), c(6L, 3L))
   expect_false(anyDuplicated(x$df$action_id) > 0)
-  x <- pbp("pbp_placeholder_player--nbl_2019") # four plays of a real player sent as a bare id
+  x <- pbp("pbp_placeholder--nbl_2019") # four plays of a real player sent as a bare id
   expect_identical(sum(x$df$player_id %in% "6a91e4c9-410d-11f0-93e3-9dbbf7342624"), 4L)
   expect_identical(sum(!is.na(x$df$player_id)), 6L)
   expect_true(all(is.na(x$df$rosetta_player_id)))
-  nbl_transport(gsub('"personId": *"[^"]*"', '"personId": null', nbl_text("live--pbp_placeholder_player--nbl_2019.json")))
+  nbl_transport(gsub('"personId": *"[^"]*"', '"personId": null', nbl_text("live--pbp_placeholder--nbl_2019.json")))
   alone <- nbl_rosetta_match_pbp(x$df$match_id[1]) # the bare id still tells whose id it is
   expect_identical(sum(alone$player_id %in% "6a91e4c9-410d-11f0-93e3-9dbbf7342624"), 4L)
   expect_true(all(is.na(alone$rosetta_player_id)))

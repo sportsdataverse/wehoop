@@ -48,10 +48,10 @@ Follow](https://img.shields.io/twitter/follow/hutchngo?label=%40hutchngo&logo=x&
 
 The goal of [**`wehoop`**](https://wehoop.sportsdataverse.org/) is to
 provide tools for working with women’s college and professional
-basketball data. It exports 790 functions: live wrappers for ESPN, the
+basketball data. It exports 798 functions: live wrappers for ESPN, the
 WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop
 Stats, Bart Torvik, official.nba.com and eight international data
-providers, plus 124 `load_*()` functions that read pre-built season
+providers, plus 132 `load_*()` functions that read pre-built season
 files (play-by-play, box scores, rosters, schedules, crosswalks and
 model outputs) instead of calling the sources.
 
@@ -186,7 +186,7 @@ reference](https://wehoop.sportsdataverse.org/reference/index.html).
 
 ## **Bulk datasets**
 
-The 124 `load_*()` functions read pre-built season files (rds or
+The 132 `load_*()` functions read pre-built season files (rds or
 parquet) from the
 [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data/releases)
 releases instead of calling the source APIs. Most take `seasons` and
@@ -205,7 +205,7 @@ season); most can also write to a database through `dbConnection` and
     officials, player matchups (`load_wnba_stats_matchups()`), shot
     quality (`load_wnba_stats_shot_quality()`) and possessions
     (`load_wnba_stats_possessions()`).
-  - **NCAA play-by-play engine** (`load_ncaa_wbb_*`, 13 loaders):
+  - **NCAA play-by-play engine** (`load_ncaa_wbb_*`, 15 loaders):
     play-by-play, shots, lineups, matchup stints, possessions, RAPM
     (within-team and league-wide), box scores, rosters, schedules and
     team ids, built by
