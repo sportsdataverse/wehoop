@@ -208,7 +208,7 @@ comeback <- plays |>
     last_play_gap = abs(last(home_win_prob) - first(home_win)),
     home = first(home_team_name), away = first(away_team_name),
     home_id = first(home_team_id), away_id = first(away_team_id),
-    final = paste(first(final_home), "-", first(final_away)),
+    final = paste(first(final_away), "-", first(final_home)),
     .groups = "drop"
   ) |>
   filter(last_play_gap < 0.05) |>

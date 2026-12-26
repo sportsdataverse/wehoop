@@ -39,7 +39,7 @@ NULL
 #' **Get ESPN Women's College Basketball Team News**
 #' @rdname espn_wbb_team_news
 #' @author Saiem Gilani
-#' @param team_id character or integer. ESPN team ID (e.g. `2509` for UConn).
+#' @param team_id character or integer. ESPN team ID (e.g. `41` for UConn).
 #' @param limit integer. Maximum number of articles to return. Default `25`.
 #' @return Returns a tibble of team news articles.
 #'

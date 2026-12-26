@@ -8,7 +8,7 @@ espn_wbb_team_injuries(team_id, ...)
 }
 \arguments{
 \item{team_id}{ESPN team identifier (character or numeric; passed as-is).
-Use \code{espn_wbb_teams()} to look up team IDs. Example: \code{"2509"} (UConn).}
+Use \code{espn_wbb_teams()} to look up team IDs. Example: \code{"41"} (UConn).}
 
 \item{...}{Currently unused; reserved for future argument threading.}
 }

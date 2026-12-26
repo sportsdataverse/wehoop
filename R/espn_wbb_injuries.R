@@ -45,7 +45,7 @@ NULL
 #' @rdname espn_wbb_team_injuries
 #' @author Saiem Gilani
 #' @param team_id ESPN team identifier (character or numeric; passed as-is).
-#'   Use `espn_wbb_teams()` to look up team IDs. Example: `"2509"` (UConn).
+#'   Use `espn_wbb_teams()` to look up team IDs. Example: `"41"` (UConn).
 #' @param ... Currently unused; reserved for future argument threading.
 #' @return Returns a tibble of injury records for the specified WBB team.
 #'   Returns an empty tibble (zero rows) when the team has no reported

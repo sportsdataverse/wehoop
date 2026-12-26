@@ -7,7 +7,7 @@
 espn_wbb_team_news(team_id, limit = 25)
 }
 \arguments{
-\item{team_id}{character or integer. ESPN team ID (e.g. \code{2509} for UConn).}
+\item{team_id}{character or integer. ESPN team ID (e.g. \code{41} for UConn).}
 
 \item{limit}{integer. Maximum number of articles to return. Default \code{25}.}
 }
