@@ -10,7 +10,7 @@ nbl_rosetta_match_pbp(match_id)
 \item{match_id}{(\emph{character} required): DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.}
 }
 \value{
-A \code{wehoop_data} tibble (one row per event, sorted on action_id):\tabular{lll}{
+A \code{wehoop_data} tibble (one row per event, sorted on period, then action_id):\tabular{lll}{
    col_name \tab type \tab description \cr
    match_id \tab character \tab DataCore fixture id of the match (UUID v1): the \code{{match_id}} route key and fixtureId in play-by-play. Join on it. \cr
    rosetta_match_id \tab character \tab Rosetta's match RECORD id (UUID v4) as carried by box-score and play-by-play rows; no route accepts it. Join on match_id. \cr

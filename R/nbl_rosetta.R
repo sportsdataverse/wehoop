@@ -565,7 +565,7 @@ nbl_rosetta_match_player_period_box <- function(match_id) {
 #' Endpoint: `GET https://prod.rosetta.nbl.com.au/get/match/{match_id}/live/all`
 #' @eval .intl_details(.nbl_rosetta_seasons_details)
 #' @param match_id (*character* required): DataCore fixture id of the match (match_id of nbl_rosetta_matches), a UUID, e.g. b217a699-4bef-11f0-bc08-933162362355.
-#' @return A `wehoop_data` tibble (one row per event, sorted on action_id):
+#' @return A `wehoop_data` tibble (one row per event, sorted on period, then action_id):
 #'
 #'   | col_name | type | description |
 #'   |:---|:---|:---|
