@@ -77,7 +77,7 @@ A game rosters data frame
       slug \tab character \tab URL-safe identifier. \cr
       headshot_href \tab character \tab Headshot image URL. \cr
       headshot_alt \tab character \tab Alternative-text label for the headshot. \cr
-      jersey \tab character \tab Jersey number worn by the player. \cr
+      jersey \tab character \tab Jersey number on the game's roster, else the one on the player's current ESPN profile. \cr
       position_id \tab integer \tab Unique position identifier. \cr
       position_name \tab character \tab Listed roster position ('Guard', 'Forward', 'Center'). \cr
       position_display_name \tab character \tab Position display name. \cr

@@ -203,6 +203,14 @@
       column of `NA`.
     * `espn_*_player_statisticslog()` has a row per season total and per team, `espn_*_player_eventlog()` adds
       `team_id` and `played`, and `espn_*_player_awards()` fills `name` and `description`.
+* `espn_wnba_game_rosters()` and `espn_wbb_game_rosters()` return the roster again. ESPN leaves a field out when it has
+  no value for it (a jersey, a team color, the statistics link), and one such gap emptied the whole game. A missing
+  field is now `NA` and the documented columns are always there.
+    * `espn_wnba_game_rosters()` no longer drops players without a birthplace. It did so without a message:
+      19 of 24 players came back for game 400445822.
+    * A listed player whose ESPN profile is gone (HTTP 404) is left out with a warning; any other failed request is
+      reported and the result is empty.
+    * `jersey` falls back to the number on the player's profile where the game's roster has none.
 * `espn_*_team_leaders()` ranks the players of the team and `season` asked for. `category` is ESPN's key for the
   statistic, such as `pointsPerGame`. `rank` is ESPN's order, which puts players with enough games first.
 * `espn_*_team_injuries()` reads the league's injury report, because ESPN's page for one team is always empty.

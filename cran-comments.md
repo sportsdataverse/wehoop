@@ -48,7 +48,8 @@ full list of changes is in NEWS.md. The main additions:
   `minute_game` and `time_remaining` correctly.
 * Fixes for ESPN play-by-play running scores, past-season ESPN rosters,
   `wnba_todays_scoreboard()` and the cdn.nba.com / cdn.wnba.com headers,
-  `wbb_team_crosswalk()` and `bart_wbb_ratings()`.
+  `wbb_team_crosswalk()`, `bart_wbb_ratings()` and `espn_*_game_rosters()` (a
+  field ESPN leaves out no longer empties the roster or drops the player).
 * `wbb_team_crosswalk()` lists the teams that were Division I in the
   requested season instead of today's teams, and
   `espn_wbb_season_group_teams()` / `espn_wnba_season_group_teams()` read
