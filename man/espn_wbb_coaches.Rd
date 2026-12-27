@@ -18,17 +18,22 @@ forward compatibility. Proxy configuration should use
 A single \code{wehoop_data} tibble with one row per coach.\tabular{lll}{
    col_name \tab types \tab description \cr
    coach_id \tab character \tab Unique identifier for coach. \cr
-   first_name \tab character \tab Player's first name. \cr
-   last_name \tab character \tab Player's last name. \cr
-   full_name \tab character \tab Player's full name. \cr
-   experience \tab integer \tab Years of professional experience. \cr
-   team_id \tab character \tab Unique team identifier. \cr
+   first_name \tab character \tab First name of the coach. \cr
+   last_name \tab character \tab Last name of the coach. \cr
+   full_name \tab character \tab First and last name of the coach. \cr
+   experience \tab integer \tab Years of experience as a head coach; \code{NA} for most college and WNBA coaches. \cr
+   team_id \tab character \tab ESPN id of the team the coach led in \code{season}; \code{NA} when the coach led none. \cr
 }
 }
 \description{
 \strong{Get ESPN Women's College Basketball Coaches}
 
 \strong{Get ESPN Women's College Basketball Coaches}
+}
+\details{
+ESPN lists today's head coaches whatever the \code{season}; \code{team_id} and
+\code{experience} are those of the season asked for. Each coach is a request of its
+own, ten at a time.
 }
 \examples{
 \donttest{

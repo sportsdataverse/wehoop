@@ -32,10 +32,8 @@ NULL
 #' @export
 #' @concept ESPN WBB Functions
 #' @seealso [family_espn_wbb] lists every function in this family.
-#' @examples
-#' \donttest{
-#'   espn_wbb_leaders(season = 2025, season_type = 2)
-#' }
+#' @examplesIf interactive()
+#' espn_wbb_leaders(season = 2025, season_type = 2)
 espn_wbb_leaders <- function(season      = most_recent_wbb_season(),
                               season_type = 2,
                               ...) {
@@ -65,16 +63,16 @@ NULL
 #'
 #'    Columns as documented in the shared [espn_basketball_venues_schema] table.
 #'
+#' @details ESPN lists only links, so each venue is a request of its own, ten at a
+#'   time. The whole list takes a few seconds.
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
 #' @importFrom janitor clean_names
 #' @export
 #' @concept ESPN WBB Functions
 #' @seealso [family_espn_wbb] lists every function in this family.
-#' @examples
-#' \donttest{
-#'   espn_wbb_venues()
-#' }
+#' @examplesIf interactive()
+#' espn_wbb_venues()
 espn_wbb_venues <- function(...) {
   .espn_basketball_venues(
     league = "womens-college-basketball",
@@ -100,15 +98,18 @@ NULL
 #'   `options(wehoop.proxy = ...)` -- see `?wehoop` for details.
 #' @return A single `wehoop_data` tibble with one row per coach.
 #'
-#'    |col_name   |types     |description                       |
-#'    |:----------|:---------|:---------------------------------|
-#'    |coach_id   |character |Unique identifier for coach.      |
-#'    |first_name |character |Player's first name.              |
-#'    |last_name  |character |Player's last name.               |
-#'    |full_name  |character |Player's full name.               |
-#'    |experience |integer   |Years of professional experience. |
-#'    |team_id    |character |Unique team identifier.           |
+#'    |col_name  |types    |description                                                                 |
+#'    |:---------|:--------|:---------------------------------------------------------------------------|
+#'    |coach_id  |character|Unique identifier for coach.                                                |
+#'    |first_name|character|First name of the coach.                                                    |
+#'    |last_name |character|Last name of the coach.                                                     |
+#'    |full_name |character|First and last name of the coach.                                           |
+#'    |experience|integer  |Years of experience as a head coach; `NA` for most college and WNBA coaches.|
+#'    |team_id   |character|ESPN id of the team the coach led in `season`; `NA` when the coach led none.|
 #'
+#' @details ESPN lists today's head coaches whatever the `season`; `team_id` and
+#'   `experience` are those of the season asked for. Each coach is a request of its
+#'   own, ten at a time.
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
 #' @importFrom janitor clean_names
@@ -141,8 +142,8 @@ NULL
 #' @author Saiem Gilani
 #' @param season Season year (numeric, e.g. 2025). Defaults to the most
 #'   recent WBB season.
-#' @param active logical. When `TRUE` (default) only active athletes are
-#'   returned. Set to `FALSE` for the full historical roster.
+#' @param active Not used: ESPN's list has no such filter. Filter the result by
+#'   its `status` column.
 #' @param limit integer. Maximum number of rows to return. Default 25000.
 #'   WBB can return 6,000-12,000 athletes per season; increase if needed.
 #'   Pass a small value (e.g. `limit = 50`) in tests to keep execution fast.
@@ -153,6 +154,12 @@ NULL
 #'
 #'    Columns as documented in the shared [espn_basketball_athletes_index_schema] table.
 #'
+#' @details ESPN lists only links, so each athlete is a request of its own, ten
+#'   at a time. A full season is 6,000 or more athletes and takes about a minute;
+#'   a small `limit` is quick.
+#'
+#'   `team_id`, `jersey` and `status` are ESPN's latest, not those of `season`.
+#'   For the team a player had in a season use [load_wbb_player_box()].
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
 #' @importFrom janitor clean_names
@@ -192,14 +199,16 @@ NULL
 #'   `options(wehoop.proxy = ...)` -- see `?wehoop` for details.
 #' @return A single `wehoop_data` tibble with one row per season.
 #'
-#'    |col_name          |types     |description                                           |
-#'    |:-----------------|:---------|:-----------------------------------------------------|
-#'    |season            |integer   |Season identifier (4-digit year or 'YYYY-YY' string). |
-#'    |start_date        |character |Start date (YYYY-MM-DD).                              |
-#'    |end_date          |character |End date (YYYY-MM-DD).                                |
-#'    |display_name      |character |Display name.                                         |
-#'    |season_type_count |integer   |Count of season type.                                 |
+#'    |col_name         |types    |description                                                          |
+#'    |:----------------|:--------|:--------------------------------------------------------------------|
+#'    |season           |integer  |Season, by the year it ends.                                         |
+#'    |start_date       |character|Start of the season, a time in UTC such as `2024-09-24T07:00Z`.      |
+#'    |end_date         |character|End of the season, a time in UTC such as `2025-06-27T06:59Z`.        |
+#'    |display_name     |character|Name of the season, such as `2024-25`.                               |
+#'    |season_type_count|integer  |Number of parts the season has, such as preseason and regular season.|
 #'
+#' @details ESPN lists only links, so each season is a request of its own, ten at a
+#'   time.
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of
 #' @importFrom janitor clean_names

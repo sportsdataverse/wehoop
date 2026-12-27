@@ -21,6 +21,10 @@ Columns as documented in the shared \link{espn_basketball_venues_schema} table.
 
 \strong{Get ESPN WNBA Venues}
 }
+\details{
+ESPN lists only links, so each venue is a request of its own, ten at a
+time. The whole list takes a few seconds.
+}
 \examples{
 \donttest{
   espn_wnba_venues()

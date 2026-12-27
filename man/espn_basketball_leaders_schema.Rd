@@ -14,9 +14,9 @@ Columns shared verbatim across: espn_wbb_leaders, espn_wnba_leaders.
    category \tab character \tab Category label. \cr
    abbreviation \tab character \tab Short abbreviation. \cr
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
-   athlete_name \tab character \tab Athlete display name (ESPN). \cr
-   team_id \tab character \tab Unique team identifier. \cr
-   team_abbrev \tab character \tab Abbreviation for team. \cr
+   athlete_name \tab character \tab Name of the player. \cr
+   team_id \tab character \tab ESPN id of the player's team. \cr
+   team_abbrev \tab character \tab Abbreviation of the player's team. \cr
    value \tab numeric \tab Numeric or string value field. \cr
    rank \tab integer \tab Whether to include statistical ranks in the returned table. \cr
    display_value \tab character \tab Human-readable display value. \cr

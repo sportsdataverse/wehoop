@@ -21,10 +21,14 @@ Columns as documented in the shared \link{espn_basketball_venues_schema} table.
 
 \strong{Get ESPN Women's College Basketball Venues}
 }
-\examples{
-\donttest{
-  espn_wbb_venues()
+\details{
+ESPN lists only links, so each venue is a request of its own, ten at a
+time. The whole list takes a few seconds.
 }
+\examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+espn_wbb_venues()
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \link{family_espn_wbb} lists every function in this family.
