@@ -50,25 +50,23 @@ Saiem Gilani
 ## Examples
 
 ``` r
-# \donttest{
-  espn_wbb_leaders(season = 2025, season_type = 2)
+espn_wbb_leaders(season = 2025, season_type = 2)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Leaders from ESPN.com ──────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:45:32 UTC
+#> ℹ Data updated: 2026-12-27 01:02:36 UTC
 #> # A tibble: 350 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
-#>  1   2025           2 pointsPerGame PTS          5247335    NA           2179   
-#>  2   2025           2 pointsPerGame PTS          4903679    NA           3141   
-#>  3   2025           2 pointsPerGame PTS          5180981    NA           112702 
-#>  4   2025           2 pointsPerGame PTS          5254897    NA           2225   
-#>  5   2025           2 pointsPerGame PTS          5188152    NA           2036   
-#>  6   2025           2 pointsPerGame PTS          5247503    NA           507    
-#>  7   2025           2 pointsPerGame PTS          5247764    NA           2202   
-#>  8   2025           2 pointsPerGame PTS          5184789    NA           2161   
-#>  9   2025           2 pointsPerGame PTS          5114898    NA           2008   
-#> 10   2025           2 pointsPerGame PTS          5117248    NA           2339   
+#>  1   2025           2 pointsPerGame PTS          5247335    Cayla Howard 2179   
+#>  2   2025           2 pointsPerGame PTS          4903679    Ethena Silva 3141   
+#>  3   2025           2 pointsPerGame PTS          5180981    Emilee Weak… 112702 
+#>  4   2025           2 pointsPerGame PTS          5254897    Keely Olive… 2225   
+#>  5   2025           2 pointsPerGame PTS          5188152    Camryn Poole 2036   
+#>  6   2025           2 pointsPerGame PTS          5247503    Raelyn Kelty 507    
+#>  7   2025           2 pointsPerGame PTS          5247764    Kelsie Sieg… 2202   
+#>  8   2025           2 pointsPerGame PTS          5184789    Maddie Bril… 2161   
+#>  9   2025           2 pointsPerGame PTS          5114898    Lili Wilken  2008   
+#> 10   2025           2 pointsPerGame PTS          5117248    Ciani Montg… 2339   
 #> # ℹ 340 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>
-# }
 ```

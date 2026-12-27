@@ -334,11 +334,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "Hopkins"
 #>   ..$ birth_state   : chr "MN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-27 01:10:22"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : wehop_dt [1 × 1] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2025/teams/41?lang=en&region=us"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-27 01:10:22"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: wehop_dt [1 × 5] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "3"
@@ -346,22 +346,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Guard"
 #>   ..$ abbreviation: chr "G"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-27 01:10:22"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : wehop_dt [1 × 4] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-27 01:10:22"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : wehop_dt [1 × 1] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/colleges/41?lang=en&region=us"
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-27 01:10:22"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : wehop_dt [0 × 0] (S3: wehoop_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-26 22:52:25"
+#>   ..- attr(*, "wehoop_timestamp")= POSIXct[1:1], format: "2026-12-27 01:10:22"
 #>   ..- attr(*, "wehoop_type")= chr "ESPN WOMENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -551,14 +551,9 @@ free-agent frames do carry one.
 Sometimes you don’t have a specific team or athlete in mind – you want
 the league-wide leaderboard, every venue, every coach, or the full
 athlete index. The catalog endpoints cover that. ESPN lists venues,
-coaches, athletes and seasons by id alone, so the other columns in those
-four frames are `NA`, apart from the athletes’ `link` and `ref_url`.
-Pass a coach, athlete or season id to
-[`espn_wbb_coach()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_coach.md),
-[`espn_wnba_player_info()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_player_info.md)
-or
-[`espn_wnba_season_info()`](https://wehoop.sportsdataverse.org/reference/espn_wnba_season_info.md)
-for the details; venues have no detail wrapper.
+coaches, athletes and seasons as links, so these functions read each
+link to fill in the details, ten at a time. Most take a few seconds; the
+college venues and athletes are the slow ones.
 
 ``` r
 
@@ -566,14 +561,14 @@ for the details; venues have no detail wrapper.
 wnba_ldrs <- espn_wnba_leaders(season = 2024, season_type = 2)
 head(wnba_ldrs)
 #> # A tibble: 6 × 11
-#>   season season_type category      abbreviation athlete_id athlete_name team_id
-#>    <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
-#> 1   2024           2 pointsPerGame PTS          3149391    NA           17     
-#> 2   2024           2 pointsPerGame PTS          3904577    NA           3      
-#> 3   2024           2 pointsPerGame PTS          2998938    NA           11     
-#> 4   2024           2 pointsPerGame PTS          2998928    NA           9      
-#> 5   2024           2 pointsPerGame PTS          3917450    NA           8      
-#> 6   2024           2 pointsPerGame PTS          2987869    NA           17     
+#>   season season_type category      abbreviation athlete_id athlete_name  team_id
+#>    <int>       <int> <chr>         <chr>        <chr>      <chr>         <chr>  
+#> 1   2024           2 pointsPerGame PTS          3149391    A'ja Wilson   17     
+#> 2   2024           2 pointsPerGame PTS          3904577    Arike Ogunbo… 3      
+#> 3   2024           2 pointsPerGame PTS          2998938    Kahleah Copp… 11     
+#> 4   2024           2 pointsPerGame PTS          2998928    Breanna Stew… 9      
+#> 5   2024           2 pointsPerGame PTS          3917450    Napheesa Col… 8      
+#> 6   2024           2 pointsPerGame PTS          2987869    Jewell Loyd   17     
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>
 
@@ -581,13 +576,31 @@ head(wnba_ldrs)
 wnba_venues <- espn_wnba_venues()
 nrow(wnba_venues)
 #> [1] 227
-head(wnba_venues$venue_id)
-#> [1] "20"  "64"  "146" "194" "282" "317"
+head(wnba_venues[c("venue_id", "name", "address_city", "address_state")])
+#> # A tibble: 6 × 4
+#>   venue_id name                 address_city address_state
+#>   <chr>    <chr>                <chr>        <chr>        
+#> 1 20       MVP Arena            Albany       NY           
+#> 2 64       PeoplesBank Arena    Hartford     CT           
+#> 3 146      Dunkin Donuts Center Providence   RI           
+#> 4 194      John M. Belk Arena   Davidson     NC           
+#> 5 282      Purcell Pavilion     South Bend   IN           
+#> 6 317      Value City Arena     Columbus     OH
 
-# Coaches (current season)
+# Today's head coaches, with the team each led in 2024-25 (NA for none)
 wbb_coaches <- espn_wbb_coaches(season = 2025)
 nrow(wbb_coaches)
-#> [1] 376
+#> [1] 375
+head(wbb_coaches[c("coach_id", "full_name", "experience", "team_id")])
+#> # A tibble: 6 × 4
+#>   coach_id full_name       experience team_id
+#>   <chr>    <chr>                <int> <chr>  
+#> 1 2167842  Larry Vickers           NA NA     
+#> 2 3068921  Randy Norton             3 5      
+#> 3 5153396  Yolisha Jackson         NA 6      
+#> 4 19643    G.P. Gromacki           NA 7      
+#> 5 5077966  Kelsi Musick            NA 198    
+#> 6 4697867  Molly Miller            NA 2253
 
 # One coach by id
 espn_wbb_coach(coach_id = wbb_coaches$coach_id[1])
@@ -601,18 +614,26 @@ espn_wbb_coach(coach_id = wbb_coaches$coach_id[1])
 
 The athlete index is the largest of the catalog endpoints – expect
 6,000+ rows for a recent WBB season. Pagination is handled internally,
-but for exploratory pulls you’ll usually want a small `limit`.
+but every athlete is a request of its own, so for exploratory pulls
+you’ll usually want a small `limit`. `team_id`, `jersey` and `status`
+are ESPN’s latest, not those of the season asked for.
 
 ``` r
 
-# WNBA -- a couple hundred active players
-wnba_athletes <- espn_wnba_athletes_index(
-  season = 2025, active = TRUE, limit = 5000
-)
+# WNBA -- today's players, whatever the season
+wnba_athletes <- espn_wnba_athletes_index(season = 2025)
 nrow(wnba_athletes)
 #> [1] 207
-head(wnba_athletes$athlete_id)
-#> [1] "924"     "2529047" "3904577" "3906949" "3913881" "3920741"
+head(wnba_athletes[c("athlete_id", "full_name", "position", "team_id", "status")])
+#> # A tibble: 6 × 5
+#>   athlete_id full_name        position team_id status
+#>   <chr>      <chr>            <chr>    <chr>   <chr> 
+#> 1 924        Alysha Clark     F        16      active
+#> 2 2529047    Odyssey Sims     G        6       active
+#> 3 3904577    Arike Ogunbowale G        3       active
+#> 4 3906949    Jessica Shepard  F        8       active
+#> 5 3913881    Alanna Smith     F        8       active
+#> 6 3920741    Kitija Laksa     G        11      active
 
 # One player by id
 espn_wnba_player_info(athlete_id = wnba_athletes$athlete_id[1])$Bio
@@ -627,8 +648,16 @@ espn_wnba_player_info(athlete_id = wnba_athletes$athlete_id[1])$Bio
 
 # WBB -- cap at 50 rows just to peek; the default limit is 25,000
 wbb_athletes <- espn_wbb_athletes_index(season = 2025, limit = 50)
-head(wbb_athletes$athlete_id)
-#> [1] "8941"  "19319" "19747" "19748" "19749" "19750"
+head(wbb_athletes[c("athlete_id", "full_name", "position", "team_id")])
+#> # A tibble: 6 × 4
+#>   athlete_id full_name          position team_id
+#>   <chr>      <chr>              <chr>    <chr>  
+#> 1 8941       Keisha Newell      G        2473   
+#> 2 19319      Molly Goodenbour   G        24     
+#> 3 19747      Ukari Figgs        G        2509   
+#> 4 19748      Michelle Marciniak G        2633   
+#> 5 19749      Bridgette Gordon   F        2633   
+#> 6 19750      Tonya Edwards      G        2633
 ```
 
 The seasons catalog is mostly handy when you want to know which years
@@ -639,6 +668,16 @@ ESPN has on record before you start a multi-season pull.
 wnba_seasons <- espn_wnba_seasons()
 range(wnba_seasons$season)
 #> [1] 1997 2027
+head(wnba_seasons)
+#> # A tibble: 6 × 5
+#>   season start_date        end_date          display_name season_type_count
+#>    <int> <chr>             <chr>             <chr>                    <int>
+#> 1   2027 2027-04-12T07:00Z 2027-12-01T07:59Z 2027                         4
+#> 2   2026 2026-04-03T07:00Z 2026-11-05T07:59Z 2026                         4
+#> 3   2025 2025-04-14T07:00Z 2025-10-20T06:59Z 2025                         4
+#> 4   2024 2024-04-15T07:00Z 2024-10-21T06:59Z 2024                         4
+#> 5   2023 2023-04-21T07:00Z 2023-11-02T06:59Z 2023                         4
+#> 6   2022 2022-04-22T07:00Z 2022-10-19T06:59Z 2022                         4
 
 # One season: dates and names, plus $ref URLs to its sub-resources
 wnba_s2025 <- espn_wnba_season_info(season = 2025)

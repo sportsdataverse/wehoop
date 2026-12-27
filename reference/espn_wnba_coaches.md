@@ -29,15 +29,21 @@ espn_wnba_coaches(season = most_recent_wnba_season(), ...)
 
 A single `wehoop_data` tibble with one row per coach.
 
-|            |           |                                   |
-|------------|-----------|-----------------------------------|
-| col_name   | types     | description                       |
-| coach_id   | character | Unique identifier for coach.      |
-| first_name | character | Player's first name.              |
-| last_name  | character | Player's last name.               |
-| full_name  | character | Player's full name.               |
-| experience | integer   | Years of professional experience. |
-| team_id    | character | Unique team identifier.           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| coach_id | character | Unique identifier for coach. |
+| first_name | character | First name of the coach. |
+| last_name | character | Last name of the coach. |
+| full_name | character | First and last name of the coach. |
+| experience | integer | Years of experience as a head coach; `NA` for most college and WNBA coaches. |
+| team_id | character | ESPN id of the team the coach led in `season`; `NA` when the coach led none. |
+
+## Details
+
+ESPN lists today's head coaches whatever the `season`; `team_id` and
+`experience` are those of the season asked for. Each coach is a request
+of its own, ten at a time.
 
 ## See also
 
@@ -54,21 +60,21 @@ Saiem Gilani
 # \donttest{
   espn_wnba_coaches(season = 2025)
 #> ── ESPN WNBA Coaches from ESPN.com ───────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:46:00 UTC
+#> ℹ Data updated: 2026-12-27 01:03:06 UTC
 #> # A tibble: 12 × 6
-#>    coach_id first_name last_name full_name experience team_id
-#>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
-#>  1 52063    NA         NA        NA                NA NA     
-#>  2 2354148  NA         NA        NA                NA NA     
-#>  3 3026461  NA         NA        NA                NA NA     
-#>  4 2613450  NA         NA        NA                NA NA     
-#>  5 4691993  NA         NA        NA                NA NA     
-#>  6 52061    NA         NA        NA                NA NA     
-#>  7 14       NA         NA        NA                NA NA     
-#>  8 5258295  NA         NA        NA                NA NA     
-#>  9 2233263  NA         NA        NA                NA NA     
-#> 10 2497107  NA         NA        NA                NA NA     
-#> 11 5280979  NA         NA        NA                NA NA     
-#> 12 2064590  NA         NA        NA                NA NA     
+#>    coach_id first_name last_name  full_name        experience team_id
+#>    <chr>    <chr>      <chr>      <chr>                 <int> <chr>  
+#>  1 52063    Jose       Fernandez  Jose Fernandez           NA NA     
+#>  2 2354148  Cheryl     Reeve      Cheryl Reeve             NA 8      
+#>  3 3026461  James      Wade       James Wade               NA NA     
+#>  4 2613450  Nate       Tibbetts   Nate Tibbetts            NA 11     
+#>  5 4691993  Sonia      Raman      Sonia Raman              NA 9      
+#>  6 52061    Sydney     Johnson    Sydney Johnson           NA 16     
+#>  7 14       Becky      Hammon     Becky Hammon             NA 17     
+#>  8 5258295  Rachid     Meziane    Rachid Meziane            1 18     
+#>  9 2233263  Tyler      Marsh      Tyler Marsh              NA 19     
+#> 10 2497107  Karl       Smesko     Karl Smesko              NA 20     
+#> 11 5280979  Bruno      Guidorizzi Bruno Guidorizzi         NA NA     
+#> 12 2064590  Natalie    Nakase     Natalie Nakase           NA 129689 
 # }
 ```

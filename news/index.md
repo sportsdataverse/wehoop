@@ -338,9 +338,23 @@
   the money lines with the opening and closing ones. All of these were
   `NA`.
 
-- Where ESPN lists links only, the id in the link is read: `season` in
-  `espn_*_seasons()` (which returned one row in all), `venue_id` in
-  `espn_*_venues()`, `coach_id` in `espn_*_coaches()`, `season` and
+- `espn_*_venues()`, `espn_*_coaches()`, `espn_*_athletes_index()` and
+  `espn_*_seasons()` return the details, not only ids: venue names and
+  cities, coach names and teams, player names, positions and headshots,
+  season dates. ESPN now lists all four as links only, so every other
+  column was `NA` and `espn_*_seasons()` had one row. Each link is now
+  read, ten at a time: most lists take under 5 seconds, the college
+  venues up to 15 and a full college season of athletes about 45
+  (`limit` reads fewer). An athlete’s `link` is the player’s page on
+  ESPN.com; it was the address in ESPN’s API, which stays in `ref_url`.
+  The athletes’ `team_id`, `jersey` and `status` are ESPN’s latest, not
+  those of `season`, and `active` has no effect: filter by `status`.
+  ESPN no longer sends a venue’s `capacity`.
+
+- `espn_*_leaders()` fills `athlete_name` and `team_abbrev`, which were
+  `NA` for the same reason.
+
+- Where ESPN lists links only, the id in the link is read: `season` and
   `award_id` in `espn_*_player_awards()`, and `play_id` in
   `espn_*_game_probabilities()`. `espn_*_player_overview()` finds the
   next game again.
@@ -1165,10 +1179,10 @@ raises the `httr2` and `testthat` floors (see Dependencies).
   options with it).
   ([\#100](https://github.com/sportsdataverse/wehoop/issues/100))
 - `jsonlite` now has a `(>= 1.6)` floor, the release that added
-  `parse_json()`. The `httr2` floor rises to 1.0.4 for
-  `req_retry(retry_on_failure = )`, and the `testthat` floor (Suggests)
-  rises to 3.1.9: `local_mocked_bindings(.package = )` needs 3.1.7, and
-  `expect_in()`, already used across the test suite, needs 3.1.9.
+  `parse_json()`. The `httr2` floor rises to 1.2.0, to make several
+  requests at once, and the `testthat` floor (Suggests) rises to 3.1.9:
+  `local_mocked_bindings(.package = )` needs 3.1.7, and `expect_in()`,
+  already used across the test suite, needs 3.1.9.
   ([\#84](https://github.com/sportsdataverse/wehoop/issues/84))
 - `Rcpp` and `RcppParallel` are no longer Imports (wehoop has no
   compiled code), and `usethis` is no longer in Suggests: the

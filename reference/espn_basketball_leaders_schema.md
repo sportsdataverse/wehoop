@@ -12,9 +12,9 @@ Columns shared verbatim across: espn_wbb_leaders, espn_wnba_leaders.
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
-| athlete_name | character | Athlete display name (ESPN). |
-| team_id | character | Unique team identifier. |
-| team_abbrev | character | Abbreviation for team. |
+| athlete_name | character | Name of the player. |
+| team_id | character | ESPN id of the player's team. |
+| team_abbrev | character | Abbreviation of the player's team. |
 | value | numeric | Numeric or string value field. |
 | rank | integer | Whether to include statistical ranks in the returned table. |
 | display_value | character | Human-readable display value. |
