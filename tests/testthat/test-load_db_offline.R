@@ -2,7 +2,7 @@
 # The release readers are mocked to return a one-row table, so nothing is downloaded.
 
 fake_release <- function(url) {
-  data.table::data.table(season = 2024L, game_id = 401L, team_id = 5L, athlete_id = 1L)
+  data.table::data.table(season = 2024L, game_id = 401L, team_id = 5L, athlete_id = 1L, PBP = TRUE)
 }
 
 local_fake_releases <- function(env = parent.frame()) {

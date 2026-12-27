@@ -97,12 +97,9 @@ load_wnba_pbp <- function(seasons = most_recent_wnba_season(), ...,
   
   if (!is.null(dbConnection) && !is.null(tablename)) in_db <- TRUE else in_db <- FALSE
   
-  url_for <- function(seasons) paste0("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_pbp/play_by_play_", seasons, ".rds")
-  seasons <- .loader_seasons(seasons, 2002, most_recent_wnba_season(),
-                             fn = "load_wnba_pbp", url_for = url_for,
-                             default = missing(seasons))
+  seasons <- .wnba_pbp_seasons(seasons, default = missing(seasons))
 
-  urls <- url_for(seasons)
+  urls <- .wnba_pbp_url(seasons)
   
   p <- NULL
   if (is_installed("progressr")) p <- progressr::progressor(along = seasons)
@@ -110,13 +107,24 @@ load_wnba_pbp <- function(seasons = most_recent_wnba_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    .db_append_pbp(dbConnection, tablename, out, ...)
     out <- NULL
   } else {
     class(out) <- c("wehoop_data","tbl_df","tbl","data.frame")
     
   }
   out
+}
+
+.wnba_pbp_url <- function(seasons) {
+  paste0("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_pbp/play_by_play_", seasons, ".rds")
+}
+
+# The play-by-play seasons the release publishes (`TRUE`), or `seasons` checked
+# against them.
+.wnba_pbp_seasons <- function(seasons = TRUE, default = FALSE) {
+  .loader_seasons(seasons, 2002, most_recent_wnba_season(),
+                  fn = "load_wnba_pbp", url_for = .wnba_pbp_url, default = default)
 }
 #' @title
 #' **Load cleaned WNBA team box scores from the data repo**
@@ -261,12 +269,11 @@ load_wnba_schedule <- function(seasons = most_recent_wnba_season(), ...,
   out
 }
 
-# load games file. `strict = TRUE` (for build_wnba_db()) fails on a partial
-# read and aborts with an error that names the index url.
-load_wnba_games <- function(strict = FALSE) {
-  .url <- "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_schedules/wnba_games_in_data_repo.csv"
-  if (!strict) return(.release_csv_from_url(.url))
-  .read_games_index_strict(.url)
+# Every game with published play-by-play (see .pbp_games_index()).
+load_wnba_games <- function(seasons = .wnba_pbp_seasons()) {
+  .pbp_games_index(seasons, function(s) {
+    paste0("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_schedules/wnba_schedule_", s, ".rds")
+  })
 }
 
 
@@ -879,6 +886,11 @@ NULL
 #' to the 2002 season and adds the most recent completed games as soon as they
 #' are available for `wehoop`.
 #'
+#' A new table downloads every published season (about 0.1 GB; the table takes about 1.2 GB),
+#' and writes one season at a time. On an existing table, each season that lacks a
+#' published game is downloaded again and replaced; a season whose download fails
+#' keeps its rows, with a warning.
+#'
 #' The argument `force_rebuild` is of hybrid type. It can rebuild the play
 #' by play data table either for the whole wehoop era (with `force_rebuild = TRUE`)
 #' or just for specified seasons (e.g. `force_rebuild = c(2019, 2020)`).
@@ -954,6 +966,7 @@ update_wnba_db <- function(dbdir = tools::R_user_dir("wehoop", "data"),
   
   if (is.null(db_connection)) {
     connection <- DBI::dbConnect(RSQLite::SQLite(), file.path(dbdir, dbname))
+    on.exit(DBI::dbDisconnect(connection), add = TRUE)
   } else {
     connection <- db_connection
   }
@@ -998,112 +1011,17 @@ update_wnba_db <- function(dbdir = tools::R_user_dir("wehoop", "data"),
     }
     message_completed("Database update completed", in_builder = TRUE)
     cli::cli_alert_info("{my_time()} | Path to your db: {.file {DBI::dbGetInfo(connection)$dbname}}")
-    if (is.null(db_connection)) DBI::dbDisconnect(connection)
     return(invisible(TRUE))
   }
 
-  # create db if it doesn't exist or user forces rebuild
-  if (!DBI::dbExistsTable(connection, tblname)) {
-    build_wnba_db(tblname, connection, rebuild = "NEW")
-  } else if (DBI::dbExistsTable(connection, tblname) & all(force_rebuild != FALSE)) {
-    build_wnba_db(tblname, connection, rebuild = force_rebuild)
-  }
-  
-  # get completed games
-  user_message("Checking for missing completed games...", "todo")
-  completed_games <- load_wnba_games() %>%
-    # completed games since 2002, excluding the broken games
-    dplyr::filter(.data$season >= 2002) %>%
-    dplyr::pull(.data$game_id)
-  
-  # function below
-  missing <- get_missing_wnba_games(completed_games, connection, tblname)
-  
-  # rebuild db if number of missing games is too large
-  if (length(missing) > 100) {
-    build_wnba_db(tblname, connection, show_message = FALSE, rebuild = as.numeric(unique(stringr::str_sub(missing, 1, 4))))
-    missing <- get_missing_wnba_games(completed_games, connection, tblname)
-  }
-  
-  # # if there's missing games, scrape and write to db
-  # if (length(missing) > 0) {
-  #   new_pbp <- build_wehoop_pbp(missing, rules = FALSE)
-  #   
-  #   if (nrow(new_pbp) == 0) {
-  #     user_message("Raw data of new games are not yet ready. Please try again in about 10 minutes.", "oops")
-  #   } else {
-  #     user_message("Appending new data to database...", "todo")
-  #     DBI::dbWriteTable(connection, tblname, new_pbp, append = TRUE)
-  #   }
-  # }
-  
+  # Read in full before anything is changed.
+  games <- load_wnba_games()
+  .update_pbp_table(connection, tblname, force_rebuild, games, load_pbp = function(s) load_wnba_pbp(s))
+
   message_completed("Database update completed", in_builder = TRUE)
   cli::cli_alert_info("{my_time()} | Path to your db: {.file {DBI::dbGetInfo(connection)$dbname}}")
-  if (is.null(db_connection)) DBI::dbDisconnect(connection)
   # rule_footer("DONE")
-}
-
-# this is a helper function to build wehoop database from Scratch
-build_wnba_db <- function(tblname = "wehoop_wnba_pbp", db_conn, rebuild = FALSE, show_message = TRUE) {
-  
-  old <- options(list(stringsAsFactors = FALSE, scipen = 999))
-  on.exit(options(old))
-  # The whole index is read before anything is purged; a failed or partial
-  # read aborts here and leaves the table as it was.
-  valid_seasons <- load_wnba_games(strict = TRUE) %>%
-    dplyr::filter(.data$season >= 2002) %>%
-    dplyr::group_by(.data$season) %>%
-    dplyr::summarise() %>%
-    dplyr::ungroup()
-  
-  if (all(rebuild == TRUE)) {
-    cli::cli_ul("{my_time()} | Purging the complete data table {.val {tblname}} in your connected database...")
-    DBI::dbRemoveTable(db_conn, tblname)
-    seasons <- valid_seasons %>% dplyr::pull("season")
-    cli::cli_ul("{my_time()} | Starting download of {length(seasons)} seasons between {min(seasons)} and {max(seasons)}...")
-  } else if (is.numeric(rebuild) & all(rebuild %in% valid_seasons$season)) {
-    string <- paste0(rebuild, collapse = ", ")
-    if (show_message) {cli::cli_ul("{my_time()} | Purging {string} season(s) from the data table {.val {tblname}} in your connected database...")}
-    DBI::dbExecute(
-      db_conn,
-      paste0(
-        "DELETE FROM ", DBI::dbQuoteIdentifier(db_conn, tblname),
-        " WHERE season IN (",
-        paste(rep("?", length(rebuild)), collapse = ", "),
-        ")"
-      ),
-      params = as.list(rebuild)
-    )
-    seasons <- valid_seasons %>% dplyr::filter(.data$season %in% rebuild) %>% dplyr::pull("season")
-    cli::cli_ul("{my_time()} | Starting download of the {string} season(s)...")
-  } else if (all(rebuild == "NEW")) {
-    cli::cli_alert_info("{my_time()} | Can't find the data table {.val {tblname}} in your database. Will load the play by play data from scratch.")
-    seasons <- valid_seasons %>% dplyr::pull("season")
-    cli::cli_ul("{my_time()} | Starting download of {length(seasons)} seasons between {min(seasons)} and {max(seasons)}...")
-  } else {
-    seasons <- NULL
-    cli::cli_alert_danger("{my_time()} | At least one invalid value passed to argument {.code force_rebuild}. Please try again with valid input.")
-  }
-  
-  if (!is.null(seasons)) {
-    # this function lives in R/utils.R
-    load_wnba_pbp(seasons, dbConnection = db_conn, tablename = tblname)
-  }
-}
-
-# this is a helper function to check a list of completed games
-# against the games that exist in a database connection
-get_missing_wnba_games <- function(completed_games, dbConnection, tablename) {
-  # Plain DBI: dplyr::tbl() on a connection needs dbplyr, which wehoop does not declare.
-  db_ids <- DBI::dbGetQuery(
-    dbConnection,
-    paste0("SELECT DISTINCT game_id FROM ", DBI::dbQuoteIdentifier(dbConnection, tablename))
-  )[["game_id"]]
-  
-  need_scrape <- completed_games[!completed_games %in% db_ids]
-  
-  cli::cli_alert_info("{my_time()} | You have {length(db_ids)} games and are missing {length(need_scrape)}.")
-  return(need_scrape)
+  invisible(TRUE)
 }
 
 #' @title

@@ -54,8 +54,13 @@ This function creates and updates a data table with the name \code{tblname}
 within a SQLite database (other drivers via \code{db_connection}) located in
 \code{dbdir} and named \code{dbname}.
 The data table combines all play by play data for every available game back
-to the 2002 season and adds the most recent completed games as soon as they
+to the 2004 season and adds the most recent completed games as soon as they
 are available for \code{wehoop}.
+
+A new table downloads every published season (about 0.9 GB; the table takes about 10 GB),
+and writes one season at a time. On an existing table, each season that lacks a
+published game is downloaded again and replaced; a season whose download fails
+keeps its rows, with a warning.
 
 The argument \code{force_rebuild} is of hybrid type. It can rebuild the play
 by play data table either for the whole wehoop era (with \code{force_rebuild = TRUE})

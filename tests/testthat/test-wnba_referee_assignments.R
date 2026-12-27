@@ -257,6 +257,10 @@ test_that("a missing or malformed wnba Table/Table1 block is a fetch error, not 
                  '{"wnba":{"Table":{"rows":null},"Table1":{"rows":[]}}}',
                  '{"wnba":{"Table":{"rows":{"game_id":"1022600097"}},"Table1":{"rows":[]}}}',
                  '{"wnba":{"Table":{"rows":[1,2]},"Table1":{"rows":[]}}}',
+                 # the no-record block, but with a game in it or without its pair
+                 '{"wnba":{"Table":{"rows":[{"game_id":"1022600097"}],"Table1":["rows",[]]}}}',
+                 '{"wnba":{"Table":{"rows":[],"Table1":["rows",[{"replaycenter_official":"A Ref"}]]}}}',
+                 '{"wnba":{"Table":{"rows":[],"Table1":[]}}}',
                  '{"wnba":{"Table":{"rows":{}},"Table1":{"rows":[]}}}',
                  '{"wnba":{"Table":{"rows":[]},"Table1":{"rows":{}}}}',
                  '{"wnba":{"Table":{"rows":[{"game_id":"not-an-id","official1":"A Ref"}]},"Table1":{"rows":[]}}}',
@@ -273,6 +277,19 @@ test_that("a missing or malformed wnba Table/Table1 block is a fetch error, not 
   result <- wnba_referee_assignments("2026-06-13")
   expect_equal(nrow(result$officials), 0L)
   expect_equal(nrow(result$replay_center), 0L)
+})
+
+test_that("a date the feed holds nothing on for the WNBA is zero rows, not a fetch error", {
+  # Two real days: the feed's first, before it covered the WNBA, and one asked
+  # for before its crews were posted.
+  for (day in c("2015-12-02", "2026-12-27")) {
+    local_official_response(official_response(200L, paste0("referee_assignments_", day, ".json")))
+    result <- wnba_referee_assignments(day)
+    expect_equal(nrow(result$officials), 0L, info = day)
+    expect_equal(nrow(result$replay_center), 0L, info = day)
+    expect_identical(col_classes(result$officials), officials_schema, info = day)
+    expect_identical(col_classes(result$replay_center), replay_schema, info = day)
+  }
 })
 
 test_that("an S3 AccessDenied 403 or a 404 signals wehoop_no_data", {

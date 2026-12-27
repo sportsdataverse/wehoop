@@ -62,8 +62,10 @@ crews have three officials, so slot 4 is usually absent):
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
 A date with no WNBA games returns zero-row tibbles carrying this schema,
-not an error. A field the feed omits comes back as \code{NA}; it never drops
-the row or the column.
+not an error. So does a date the feed holds nothing on for the WNBA: one
+it does not cover that far back, or one whose crews are not posted yet (the
+league posts them the morning of the games). A field the feed omits comes
+back as \code{NA}; it never drops the row or the column.
 }
 \description{
 Retrieves the referee crew assignments and replay-center officials for
@@ -95,7 +97,9 @@ with a \code{Table} row that has no \code{game_id} or a \code{Table1} row that h
 \code{replaycenter_official} name, or a transport failure (DNS,
 TLS, dropped connection). The feed carries the \code{wnba} block on every
 date, with zero rows on a day without games, so a missing block is never
-an empty day.
+an empty day. The one exception is the block it sends when it holds
+nothing on the WNBA, which has \code{Table1} inside an empty \code{Table}: that is
+zero rows.
 }
 
 An invalid argument (\code{date} or \code{proxy}), including an impossible date such
