@@ -204,9 +204,9 @@ NULL
 #'    |col_name         |types    |description                                                          |
 #'    |:----------------|:--------|:--------------------------------------------------------------------|
 #'    |season           |integer  |Season, by the year it ends.                                         |
-#'    |start_date       |character|Start of the season, a time in UTC such as `2024-09-24T07:00Z`.      |
-#'    |end_date         |character|End of the season, a time in UTC such as `2025-06-27T06:59Z`.        |
-#'    |display_name     |character|Name of the season, such as `2024-25`.                               |
+#'    |start_date       |character|Start of the season, a time in UTC such as `2025-04-14T07:00Z`.      |
+#'    |end_date         |character|End of the season, a time in UTC such as `2025-10-20T06:59Z`.        |
+#'    |display_name     |character|Name of the season, such as `2025`.                                  |
 #'    |season_type_count|integer  |Number of parts the season has, such as preseason and regular season.|
 #'
 #' @details ESPN lists only links, so each season is a request of its own, ten at a
