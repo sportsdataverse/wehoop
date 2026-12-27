@@ -174,8 +174,10 @@ crews have three officials, so slot 4 is usually absent):</p>
       inferred to be the crew chief.</td></tr><tr><td>official_id</td><td>integer</td><td>Official id.</td></tr><tr><td>official_name</td><td>character</td><td>Official display name.</td></tr><tr><td>jersey_num</td><td>character</td><td>Official jersey number.</td></tr></table><p><code>replay_center</code> – one row per replay-center official per game date:</p>
 <p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>league</td><td>character</td><td>League slug; always "wnba".</td></tr><tr><td>game_date</td><td>Date</td><td>Game date.</td></tr><tr><td>official_id</td><td>integer</td><td>Replay-center official id.</td></tr><tr><td>official_name</td><td>character</td><td>Replay-center official display
       name.</td></tr></table><p>A date with no WNBA games returns zero-row tibbles carrying this schema,
-not an error. A field the feed omits comes back as <code>NA</code>; it never drops
-the row or the column.</p>
+not an error. So does a date the feed holds nothing on for the WNBA: one
+it does not cover that far back, or one whose crews are not posted yet (the
+league posts them the morning of the games). A field the feed omits comes
+back as <code>NA</code>; it never drops the row or the column.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -196,7 +198,9 @@ with a <code>Table</code> row that has no <code>game_id</code> or a <code>Table1
 <code>replaycenter_official</code> name, or a transport failure (DNS,
 TLS, dropped connection). The feed carries the <code>wnba</code> block on every
 date, with zero rows on a day without games, so a missing block is never
-an empty day.</p></li>
+an empty day. The one exception is the block it sends when it holds
+nothing on the WNBA, which has <code>Table1</code> inside an empty <code>Table</code>: that is
+zero rows.</p></li>
 </ul><p>An invalid argument (<code>date</code> or <code>proxy</code>), including an impossible date such
 as <code>"2026-02-31"</code>, is an ordinary error raised before any request.</p>
 <p>Statuses 408, 429, 500, 502, 503 and 504 and transport failures are retried
@@ -213,7 +217,7 @@ as <code>"2026-02-31"</code>, is an ordinary error raised before any request.</p
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">wnba_referee_assignments</span><span class="op">(</span>date <span class="op">=</span> <span class="st">"2026-06-13"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $officials</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── WNBA referee assignments from official.nba.com ────────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 01:09:02 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 03:45:44 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 12 × 14</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    league game_id    game_date  season season_type game_code       home_team_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
@@ -235,7 +239,7 @@ as <code>"2026-02-31"</code>, is an ordinary error raised before any request.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $replay_center</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── WNBA replay-center officials from official.nba.com ────────── <span style="font-style: italic;">wehoop 3.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 01:09:02 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 03:45:44 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   league game_date  official_id official_name</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        </span>

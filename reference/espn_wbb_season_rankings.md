@@ -53,7 +53,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_season_rankings(season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Season Rankings Index ──────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 01:02:47 UTC
+#> ℹ Data updated: 2026-12-27 03:37:35 UTC
 #> # A tibble: 2 × 4
 #>   league                    season ranking_id ref                               
 #>   <chr>                      <int> <chr>      <chr>                             

@@ -75,6 +75,11 @@ within a SQLite database (other drivers via `db_connection`) located in
 data for every available game back to the 2002 season and adds the most
 recent completed games as soon as they are available for `wehoop`.
 
+A new table downloads every published season (about 0.1 GB; the table
+takes about 1.2 GB), and writes one season at a time. On an existing
+table, each season that lacks a published game is downloaded again and
+replaced; a season whose download fails keeps its rows, with a warning.
+
 The argument `force_rebuild` is of hybrid type. It can rebuild the play
 by play data table either for the whole wehoop era (with
 `force_rebuild = TRUE`) or just for specified seasons (e.g.

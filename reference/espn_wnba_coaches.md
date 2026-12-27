@@ -60,21 +60,21 @@ Saiem Gilani
 # \donttest{
   espn_wnba_coaches(season = 2025)
 #> ── ESPN WNBA Coaches from ESPN.com ───────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 01:03:06 UTC
+#> ℹ Data updated: 2026-12-27 03:38:04 UTC
 #> # A tibble: 12 × 6
 #>    coach_id first_name last_name  full_name        experience team_id
 #>    <chr>    <chr>      <chr>      <chr>                 <int> <chr>  
 #>  1 52063    Jose       Fernandez  Jose Fernandez           NA NA     
-#>  2 2354148  Cheryl     Reeve      Cheryl Reeve             NA 8      
+#>  2 2354148  Cheryl     Reeve      Cheryl Reeve             NA NA     
 #>  3 3026461  James      Wade       James Wade               NA NA     
-#>  4 2613450  Nate       Tibbetts   Nate Tibbetts            NA 11     
+#>  4 2613450  Nate       Tibbetts   Nate Tibbetts            NA NA     
 #>  5 4691993  Sonia      Raman      Sonia Raman              NA 9      
-#>  6 52061    Sydney     Johnson    Sydney Johnson           NA 16     
-#>  7 14       Becky      Hammon     Becky Hammon             NA 17     
-#>  8 5258295  Rachid     Meziane    Rachid Meziane            1 18     
-#>  9 2233263  Tyler      Marsh      Tyler Marsh              NA 19     
-#> 10 2497107  Karl       Smesko     Karl Smesko              NA 20     
+#>  6 52061    Sydney     Johnson    Sydney Johnson           NA NA     
+#>  7 14       Becky      Hammon     Becky Hammon             NA NA     
+#>  8 5258295  Rachid     Meziane    Rachid Meziane            1 NA     
+#>  9 2233263  Tyler      Marsh      Tyler Marsh              NA NA     
+#> 10 2497107  Karl       Smesko     Karl Smesko              NA NA     
 #> 11 5280979  Bruno      Guidorizzi Bruno Guidorizzi         NA NA     
-#> 12 2064590  Natalie    Nakase     Natalie Nakase           NA 129689 
+#> 12 2064590  Natalie    Nakase     Natalie Nakase           NA NA     
 # }
 ```

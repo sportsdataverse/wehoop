@@ -69,8 +69,10 @@ crews have three officials, so slot 4 is usually absent):
 | official_name | character | Replay-center official display name. |
 
 A date with no WNBA games returns zero-row tibbles carrying this schema,
-not an error. A field the feed omits comes back as `NA`; it never drops
-the row or the column.
+not an error. So does a date the feed holds nothing on for the WNBA: one
+it does not cover that far back, or one whose crews are not posted yet
+(the league posts them the morning of the games). A field the feed omits
+comes back as `NA`; it never drops the row or the column.
 
 ## Details
 
@@ -95,7 +97,9 @@ Failures are signaled as classed conditions, both inheriting
   that has no `replaycenter_official` name, or a transport failure (DNS,
   TLS, dropped connection). The feed carries the `wnba` block on every
   date, with zero rows on a day without games, so a missing block is
-  never an empty day.
+  never an empty day. The one exception is the block it sends when it
+  holds nothing on the WNBA, which has `Table1` inside an empty `Table`:
+  that is zero rows.
 
 An invalid argument (`date` or `proxy`), including an impossible date
 such as `"2026-02-31"`, is an ordinary error raised before any request.
@@ -115,7 +119,7 @@ Saiem Gilani
   try(wnba_referee_assignments(date = "2026-06-13"))
 #> $officials
 #> ── WNBA referee assignments from official.nba.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 01:09:02 UTC
+#> ℹ Data updated: 2026-12-27 03:45:44 UTC
 #> # A tibble: 12 × 14
 #>    league game_id    game_date  season season_type game_code       home_team_id
 #>    <chr>  <chr>      <date>      <int> <chr>       <chr>                  <int>
@@ -137,7 +141,7 @@ Saiem Gilani
 #> 
 #> $replay_center
 #> ── WNBA replay-center officials from official.nba.com ────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 01:09:02 UTC
+#> ℹ Data updated: 2026-12-27 03:45:44 UTC
 #> # A tibble: 1 × 4
 #>   league game_date  official_id official_name
 #>   <chr>  <date>           <int> <chr>        

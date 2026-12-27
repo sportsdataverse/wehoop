@@ -886,25 +886,35 @@
   afterwards) and retry a failed download twice. A 404 is not retried.
   If a file still fails, the warning names its URL and says the result
   is incomplete; the seasons that loaded are still returned.
-- The release `.csv` files get the same raised timeout and retries: the
-  28 `*_manifest()` loaders and the games indexes behind
-  [`update_wbb_db()`](https://wehoop.sportsdataverse.org/reference/update_wbb_db.md)
+- The release `.csv` files behind the 28 `*_manifest()` loaders get the
+  same raised timeout and retries. A manifest that still fails warns
+  with its URL and then raises the error, as before.
+- [`update_wbb_db()`](https://wehoop.sportsdataverse.org/reference/update_wbb_db.md)
   and
-  [`update_wnba_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_db.md).
-  A manifest that still fails warns with its URL and then raises the
-  error, as before.
-- A failed or partial read of the games index no longer empties the play
-  by play table in `update_wbb_db(force_rebuild = TRUE)` and
-  `update_wnba_db(force_rebuild = TRUE)`. The table was dropped and
-  rebuilt only for the seasons in the index, and a truncated index
-  (`fread()` stops at a malformed row with only a warning) dropped the
-  other seasons. The index is now read in full first. Any failure,
-  including a `fread()` warning (not retried: the file is the same on
-  every try) or an index with no rows, stops with an error that names
-  the index URL, and the table is left as it was. Release `.csv` and
-  `.parquet` files are now downloaded with the `"libcurl"` method
-  whatever `options(download.file.method)` says: with `"curl"`, an HTTP
-  503 error page was read as csv and the raised timeout did not apply.
+  [`update_wnba_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_db.md)
+  build from the published releases. They took their seasons from a list
+  of games that is not kept current: the women’s college one had no
+  2026-27 season.
+- [`update_wbb_db()`](https://wehoop.sportsdataverse.org/reference/update_wbb_db.md)
+  and
+  [`update_wnba_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_db.md)
+  bring an existing table up to date. The check for missing games read
+  the first four digits of a game id as its season, so it never added
+  anything. Each season that lacks a published game is now downloaded
+  again and replaced.
+- The same two functions write one season at a time, since the full
+  women’s college table (21 million plays, about 10 GB) does not fit in
+  memory, and they,
+  [`load_wbb_pbp()`](https://wehoop.sportsdataverse.org/reference/load_wbb_game_rosters.md)
+  and
+  [`load_wnba_pbp()`](https://wehoop.sportsdataverse.org/reference/load_wnba_draft.md)
+  add the columns an existing table lacks. A season’s old rows go only
+  once its new ones are downloaded, and nothing is changed when a
+  schedule cannot be read.
+- Release `.csv` and `.parquet` files are now downloaded with the
+  `"libcurl"` method whatever `options(download.file.method)` says: with
+  `"curl"`, an HTTP 503 error page was read as csv and the raised
+  timeout did not apply.
 
 #### **Deprecations**
 
@@ -1153,9 +1163,10 @@ conditions inheriting `wehoop_error`: `wehoop_no_data` (HTTP 404, or an
 S3 `AccessDenied` 403 – no report for the date) and `wehoop_fetch_error`
 (any other non-200, an empty or non-JSON body, a missing or malformed
 `wnba` `Table`/`Table1` block – including a game row without a `game_id`
-or a replay-center row without a name – or a transport failure). Mirrors
-the sportsdataverse-py `nba_referee_assignments()` parity port. Port of
-the scraping logic in
+or a replay-center row without a name – or a transport failure). A date
+the feed holds nothing on for the WNBA (2015 to 2017, or crews not
+posted yet) returns zero rows. Mirrors the sportsdataverse-py
+`nba_referee_assignments()` parity port. Port of the scraping logic in
 [atlhawksfanatic/L2M](https://github.com/atlhawksfanatic/L2M) (MIT). It
 raises the `httr2` and `testthat` floors (see Dependencies).
 ([\#84](https://github.com/sportsdataverse/wehoop/issues/84))
