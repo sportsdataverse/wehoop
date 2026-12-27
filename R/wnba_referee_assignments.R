@@ -221,7 +221,9 @@ NULL
 #'   `replaycenter_official` name, or a transport failure (DNS,
 #'   TLS, dropped connection). The feed carries the `wnba` block on every
 #'   date, with zero rows on a day without games, so a missing block is never
-#'   an empty day.
+#'   an empty day. The one exception is the block it sends when it holds
+#'   nothing on the WNBA, which has `Table1` inside an empty `Table`: that is
+#'   zero rows.
 #'
 #' An invalid argument (`date` or `proxy`), including an impossible date such
 #' as `"2026-02-31"`, is an ordinary error raised before any request.

@@ -97,7 +97,9 @@ with a \code{Table} row that has no \code{game_id} or a \code{Table1} row that h
 \code{replaycenter_official} name, or a transport failure (DNS,
 TLS, dropped connection). The feed carries the \code{wnba} block on every
 date, with zero rows on a day without games, so a missing block is never
-an empty day.
+an empty day. The one exception is the block it sends when it holds
+nothing on the WNBA, which has \code{Table1} inside an empty \code{Table}: that is
+zero rows.
 }
 
 An invalid argument (\code{date} or \code{proxy}), including an impossible date such
