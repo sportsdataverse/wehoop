@@ -73,8 +73,9 @@ full list of changes is in NEWS.md. The main additions:
   ids as integer (including `entity_id` / `team_id` in
   `load_wnba_stats_metric_curves()` and `load_wnba_stats_rolling_windows()`;
   an id that is not a whole number becomes NA with a warning).
-  `update_wbb_db()` / `update_wnba_db()` read the games index in full
-  before they drop or rebuild a table. After the data releases' 2026-11
+  `update_wbb_db()` / `update_wnba_db()` build every published season, add the
+  seasons an existing table lacks, and leave the table as it was when the
+  schedules cannot be read. After the data releases' 2026-11
   backfill, the WBB and WNBA loaders no longer skip seasons that used to be
   missing, every published season of these loaders is available as `.rds`,
   so they do not need arrow for an older season (the team adjustment
