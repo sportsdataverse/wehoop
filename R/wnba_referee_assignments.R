@@ -56,6 +56,13 @@
   official_id = integer(), official_name = character()
 )
 
+# What the feed sends for a league it holds nothing on for a date: `Table1`
+# inside `Table`, as a pair, instead of two empty tables. Seen for the WNBA in
+# 2015-16 and 2016-17, for the days before the feed's first (2015-12-02), for
+# April 2020, and for a date whose crews are not posted yet. As read with
+# simplifyVector = FALSE.
+.NO_RECORD_BLOCK <- list(Table = list(rows = list(), Table1 = list("rows", list())))
+
 #' Parse an official.nba.com get-game-officials payload for one league block
 #'
 #' Internal parser for [wnba_referee_assignments()]. Kept separate from the
@@ -190,8 +197,10 @@ NULL
 #'    \if{latex}{See the HTML help or pkgdown reference for the column table.}
 #'
 #'   A date with no WNBA games returns zero-row tibbles carrying this schema,
-#'   not an error. A field the feed omits comes back as `NA`; it never drops
-#'   the row or the column.
+#'   not an error. So does a date the feed holds nothing on for the WNBA: one
+#'   it does not cover that far back, or one whose crews are not posted yet (the
+#'   league posts them the morning of the games). A field the feed omits comes
+#'   back as `NA`; it never drops the row or the column.
 #' @details
 #' `crew_position` (1-4) is the feed's slot order; slot 1 is inferred to be
 #' the crew chief -- official.nba.com does not label crew roles in this feed.
@@ -306,8 +315,9 @@ wnba_referee_assignments <- function(date, proxy = NULL) {
   )
 
   # The feed always carries nba, gl and wnba blocks, each with Table and Table1
-  # (zero rows on a day without games), so a missing block is a changed schema
-  # or an error envelope, not a day without WNBA games.
+  # (zero rows on a day without games), or exactly .NO_RECORD_BLOCK where it holds
+  # nothing. Anything else is a changed schema or an error envelope, not a day
+  # without WNBA games.
   block <- if (is.list(payload)) payload[["wnba"]] else NULL
   # Each table must hold a rows array of row objects: with simplifyVector = FALSE a
   # JSON array is an unnamed list and an object a named one. A null table, missing
@@ -337,8 +347,9 @@ wnba_referee_assignments <- function(date, proxy = NULL) {
       length(v) > 0L && !(is.character(v) && length(v) == 1L && (is.na(v) || !nzchar(stringr::str_trim(v))))
     }, logical(1)))
   }
-  if (!is.list(block) || !has_rows("Table") || !has_rows("Table1") || !has_game_ids() ||
-      !has_replay_names()) {
+  if (!identical(block, .NO_RECORD_BLOCK) &&
+      (!is.list(block) || !has_rows("Table") || !has_rows("Table1") || !has_game_ids() ||
+        !has_replay_names())) {
     cli::cli_abort(
       "official.nba.com returned a missing or malformed {.val wnba} Table/Table1 block for {day} ({.url {url}}).",
       class = c("wehoop_fetch_error", "wehoop_error"),

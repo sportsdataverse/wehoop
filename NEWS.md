@@ -736,7 +736,8 @@ back as `NA`. Failures are classed conditions inheriting `wehoop_error`:
 date) and `wehoop_fetch_error` (any other non-200, an empty or non-JSON body,
 a missing or malformed `wnba` `Table`/`Table1` block -- including a game row
 without a `game_id` or a replay-center row without a name -- or a transport
-failure). Mirrors the sportsdataverse-py
+failure). A date the feed holds nothing on for the WNBA (2015 to 2017, or crews
+not posted yet) returns zero rows. Mirrors the sportsdataverse-py
 `nba_referee_assignments()` parity port. Port of the scraping logic in
 [atlhawksfanatic/L2M](https://github.com/atlhawksfanatic/L2M) (MIT). It raises
 the `httr2` and `testthat` floors (see Dependencies). (#84)

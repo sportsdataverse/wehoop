@@ -62,8 +62,10 @@ crews have three officials, so slot 4 is usually absent):
 \if{latex}{See the HTML help or pkgdown reference for the column table.}
 
 A date with no WNBA games returns zero-row tibbles carrying this schema,
-not an error. A field the feed omits comes back as \code{NA}; it never drops
-the row or the column.
+not an error. So does a date the feed holds nothing on for the WNBA: one
+it does not cover that far back, or one whose crews are not posted yet (the
+league posts them the morning of the games). A field the feed omits comes
+back as \code{NA}; it never drops the row or the column.
 }
 \description{
 Retrieves the referee crew assignments and replay-center officials for
