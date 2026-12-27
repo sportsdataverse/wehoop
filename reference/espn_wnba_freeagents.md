@@ -65,7 +65,7 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_wnba_freeagents(season = 2025)
-#> ✖ 2026-12-27 03:38:05.825125: Failed to retrieve ESPN WNBA free agents for season 2025
+#> ✖ 2026-12-27 04:34:03.693368: Failed to retrieve ESPN WNBA free agents for season 2025
 #> ✖ Args: season = 2025
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2025/freeagents
 #> data frame with 0 columns and 0 rows

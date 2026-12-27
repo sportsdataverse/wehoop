@@ -51,7 +51,7 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_wnba_season_ranking(ranking_id = 1, season = 2025)
-#> ✖ 2026-12-27 03:38:21.63852: Failed to retrieve ESPN wnba ranking 1 for season=2025
+#> ✖ 2026-12-27 04:34:22.072478: Failed to retrieve ESPN wnba ranking 1 for season=2025
 #> ✖ Args: league = "wnba", season = 2025, ranking_id = 1
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2025/rankings/1
 #> NULL

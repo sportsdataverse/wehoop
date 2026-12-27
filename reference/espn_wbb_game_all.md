@@ -100,7 +100,7 @@ A game rosters data frame
 | slug | character | URL-safe identifier. |
 | headshot_href | character | Headshot image URL. |
 | headshot_alt | character | Alternative-text label for the headshot. |
-| jersey | character | Jersey number worn by the player. |
+| jersey | character | Jersey number on the game's roster, else the one on the player's current ESPN profile. |
 | position_id | integer | Unique position identifier. |
 | position_name | character | Listed roster position ('Guard', 'Forward', 'Center'). |
 | position_display_name | character | Position display name. |
@@ -166,7 +166,7 @@ Saiem Gilani
   try(espn_wbb_game_all(game_id = 401276115))
 #> $Plays
 #> ── ESPN WBB Play-by-Play Information from ESPN.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:37:22 UTC
+#> ℹ Data updated: 2026-12-27 04:33:24 UTC
 #> # A tibble: 386 × 54
 #>    id       sequence_number text  away_score home_score scoring_play score_value
 #>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
@@ -190,7 +190,7 @@ Saiem Gilani
 #> 
 #> $Team
 #> ── ESPN WBB Team Box Information from ESPN.com ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:37:22 UTC
+#> ℹ Data updated: 2026-12-27 04:33:24 UTC
 #> # A tibble: 2 × 56
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -206,7 +206,7 @@ Saiem Gilani
 #> 
 #> $Player
 #> ── ESPN WBB Player Box Information from ESPN.com ─────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:37:22 UTC
+#> ℹ Data updated: 2026-12-27 04:33:24 UTC
 #> # A tibble: 25 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -232,7 +232,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wbb_pbp(game_id = 401498717))
 #> ── ESPN WBB Play-by-Play Information from ESPN.com ───────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:37:23 UTC
+#> ℹ Data updated: 2026-12-27 04:33:25 UTC
 #> # A tibble: 369 × 50
 #>    id       sequence_number text  away_score home_score scoring_play score_value
 #>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
@@ -258,7 +258,7 @@ Saiem Gilani
   # Interactive only: espn_wbb_game_all() returns this table too.
   try(espn_wbb_team_box(game_id = 401276115))
 #> ── ESPN WBB Team Box Information from ESPN.com ───────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:37:23 UTC
+#> ℹ Data updated: 2026-12-27 04:33:25 UTC
 #> # A tibble: 2 × 56
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -276,7 +276,7 @@ Saiem Gilani
   # Interactive only: espn_wbb_game_all() returns this table too.
   try(espn_wbb_player_box(game_id = 401276115))
 #> ── ESPN WBB Player Box Information from ESPN.com ─────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:37:23 UTC
+#> ℹ Data updated: 2026-12-27 04:33:25 UTC
 #> # A tibble: 25 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -302,8 +302,8 @@ Saiem Gilani
   # Interactive only: it follows the game request with one request per team (about 4 s).
   try(espn_wbb_game_rosters(game_id = 401276115))
 #> ── ESPN WBB Game Roster Information from ESPN.com ────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:37:24 UTC
-#> # A tibble: 25 × 147
+#> ℹ Data updated: 2026-12-27 04:33:26 UTC
+#> # A tibble: 25 × 148
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
 #>  1    4398583 s:40~l:54~a… 16320b07-a4… basketball   4.40e6 Valencia   Myers    
@@ -317,11 +317,11 @@ Saiem Gilani
 #>  9    4068155 s:40~l:54~a… b021b84d-e0… basketball   4.07e6 Tiana      England  
 #> 10    4398609 s:40~l:54~a… 3d615a46-f3… basketball   4.40e6 Erin       Howard   
 #> # ℹ 15 more rows
-#> # ℹ 140 more variables: full_name <chr>, athlete_display_name <chr>,
+#> # ℹ 141 more variables: full_name <chr>, athlete_display_name <chr>,
 #> #   short_name <chr>, height <int>, display_height <chr>,
 #> #   birth_place_city <chr>, birth_place_state <chr>, birth_place_country <chr>,
-#> #   birth_country_alternate_id <chr>, birth_country_abbreviation <chr>,
-#> #   slug <chr>, headshot_href <chr>, headshot_alt <chr>, jersey_x <chr>,
-#> #   flag_href <chr>, flag_alt <chr>, flag_rel <chr>, position_id <int>, …
+#> #   slug <chr>, headshot_href <chr>, headshot_alt <chr>, jersey <chr>,
+#> #   position_id <int>, position_name <chr>, position_display_name <chr>,
+#> #   position_abbreviation <chr>, position_leaf <lgl>, linked <lgl>, …
 # }
 ```

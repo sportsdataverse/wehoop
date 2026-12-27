@@ -66,7 +66,7 @@ Other Genius Functions:
   standings <- data.frame(team_uuid = c("a1", "b2"), team_id = c(101L, 102L))
   genius_team_crosswalk(standings, "sportality_standings")
 #> ── Genius LiveStats team crosswalk ───────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:39:08 UTC
+#> ℹ Data updated: 2026-12-27 04:35:16 UTC
 #> # A tibble: 2 × 2
 #>   team_uuid genius_team_id
 #>   <chr>              <int>
