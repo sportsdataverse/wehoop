@@ -325,10 +325,10 @@ A dataframe of play-by-play events with the columns documented below:
 | home_team_mascot | home team mascot |
 | home_team_abbrev | Text abbreviation for the home team |
 | home_team_name_alt | Alternate versions of the home team abbreviation |
-| home_team_spread | The game spread with respect to the home team |
-| game_spread | Game spread in (-X Team) format |
+| home_team_spread | Home team's expected margin from the line, the negative of game_spread |
+| game_spread | Home team's point spread, negative when the home team is favored. NA where ESPN published no line |
 | home_favorite | Logical (TRUE/FALSE) indicating whether the home team is favored |
-| game_spread_available | Logical (TRUE/FALSE) indicating whether the spread was available from ESPN. Basically, I would just not recommend using any of the spread information, I think I defaulted a lot of them to -2.5 for the home team. Most games probably do not have spread information. This column should really be listed first |
+| game_spread_available | Logical (TRUE/FALSE) indicating whether ESPN published a betting line for the game. Most women's college games have none, and the spread columns are then NA |
 | game_id | Unique identifier for the game event |
 | qtr | Quarter of the game |
 | time | Time left within the period |

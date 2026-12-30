@@ -74,6 +74,7 @@
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-rapm-model.html">Women's College Basketball RAPM</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-team-ratings-model.html">Women's College Basketball Team Ratings</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-value-model.html">Women's College Basketball Player Value (BPM)</a></li>
+    <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-rating-model.html">Women's College Basketball Player Rating</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-win-probability-model.html">Women's College Basketball Win Probability</a></li>
   </ul>
 </li>
@@ -540,9 +541,10 @@ game do points get scored?</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>             4  <span style="text-decoration: underline;">12</span>318   312            39.5</span></span></code></pre></div>
 <p>The <code>pbp</code> table also carries <code>game_spread</code>,
 <code>home_favorite</code>, <code>game_spread_available</code> and
-<code>home_team_spread</code>. In the current releases these columns
-hold a placeholder value, not a real market line, so leave them out of
-any analysis.</p>
+<code>home_team_spread</code>. They hold the betting line where ESPN
+published one, and <code>NA</code> elsewhere: every 2026 game has one,
+and many earlier seasons have none. <code>game_spread</code> is negative
+when the home team is favored.</p>
 </div>
 <div class="section level4">
 <h4 id="load-player-box-scores">Load player box scores<a class="anchor" aria-label="anchor" href="#load-player-box-scores"></a>
@@ -711,6 +713,10 @@ your own RAPM with <code><a href="../reference/wnba_rapm.html">wnba_rapm()</a></
 <a href="womens-college-basketball-team-ratings-model.html">Women’s
 college team ratings</a>: opponent-adjusted offensive and defensive
 efficiency.</li>
+<li>
+<a href="womens-college-basketball-player-rating-model.html">Women’s
+college player rating</a>: the box score and on-court results in one
+rating.</li>
 <li>
 <a href="womens-college-basketball-player-value-model.html">Women’s
 college player value</a>: box plus/minus.</li>

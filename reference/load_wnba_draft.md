@@ -349,8 +349,8 @@ A dataframe with the columns documented below:
 | home_team_mascot | home team mascot |
 | home_team_abbrev | Text abbreviation for the home team |
 | home_team_name_alt | Alternate versions of the home team abbreviation |
-| home_team_spread | The game spread with respect to the home team |
-| game_spread | Game spread in (-X Team) format. There are almost none, I would recommend not trusting any of these three columns |
+| home_team_spread | Home team's expected margin from the line, the negative of game_spread |
+| game_spread | Home team's point spread, negative when the home team is favored. NA where ESPN published no line: every 2026 game has one, and many earlier seasons have none |
 | home_favorite | Logical (TRUE/FALSE) indicating whether the home team is favored |
 | clock_minutes | Clock minutes split from seconds for developer convenience |
 | clock_seconds | Clock seconds split from minutes for developer convenience |

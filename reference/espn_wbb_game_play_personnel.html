@@ -49,6 +49,7 @@ rows; the wrapper returns a typed empty tibble in that case."><meta property="og
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-rapm-model.html">Women's College Basketball RAPM</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-team-ratings-model.html">Women's College Basketball Team Ratings</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-value-model.html">Women's College Basketball Player Value (BPM)</a></li>
+    <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-rating-model.html">Women's College Basketball Player Rating</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-win-probability-model.html">Women's College Basketball Win Probability</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-newspaper"></span> News</a></li>
@@ -165,7 +166,7 @@ rows; the wrapper returns a typed empty tibble in that case.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_wbb_game_play_personnel</span><span class="op">(</span>event_id <span class="op">=</span> <span class="fl">401276115</span>, play_id <span class="op">=</span> <span class="fl">401276115101899901</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-30 06:51:20.813062: Failed to retrieve ESPN womens-college-basketball play personnel for event_id=401276115, play_id=401276115101899904</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-30 07:22:21.337363: Failed to retrieve ESPN womens-college-basketball play personnel for event_id=401276115, play_id=401276115101899904</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: league = "womens-college-basketball", event_id = 401276115, play_id = 401276115101899904</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/events/401276115/competitions/401276115/plays/401276115101899904/personnel</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>

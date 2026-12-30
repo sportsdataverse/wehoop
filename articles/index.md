@@ -63,6 +63,13 @@
   wehoop box scores: possessions, pace, ratings, four factors, TS% and
   usage.
 
+- [Women's College Basketball Player Rating
+  Model](https://wehoop.sportsdataverse.org/articles/womens-college-basketball-player-rating-model.md):
+
+  One rating for every women’s college basketball player from the box
+  score and on-court results together: how it works, how it did on later
+  games, and where it falls short.
+
 - [Women's College Basketball Player Value: Box Plus-Minus
   Model](https://wehoop.sportsdataverse.org/articles/womens-college-basketball-player-value-model.md):
 

@@ -53,7 +53,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_seasons()
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Seasons from ESPN.com ──────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:51:35 UTC
+#> ℹ Data updated: 2026-12-30 07:22:33 UTC
 #> # A tibble: 46 × 5
 #>    season start_date        end_date          display_name season_type_count
 #>     <int> <chr>             <chr>             <chr>                    <int>

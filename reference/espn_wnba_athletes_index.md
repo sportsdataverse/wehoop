@@ -73,7 +73,7 @@ Saiem Gilani
   espn_wnba_athletes_index(season = 2025, limit = 50)
 #> Fetching 50 athletes for wnba (season=2025)...
 #> ── ESPN WNBA Athletes Index from ESPN.com ────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:52:01 UTC
+#> ℹ Data updated: 2026-12-30 07:22:43 UTC
 #> # A tibble: 50 × 9
 #>    athlete_id full_name    jersey position team_id headshot status link  ref_url
 #>    <chr>      <chr>        <chr>  <chr>    <chr>   <chr>    <chr>  <chr> <chr>  

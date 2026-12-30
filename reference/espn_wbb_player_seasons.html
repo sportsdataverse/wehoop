@@ -45,6 +45,7 @@ bounding follow-up calls to per-season endpoints."><meta property="og:image" con
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-rapm-model.html">Women's College Basketball RAPM</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-team-ratings-model.html">Women's College Basketball Team Ratings</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-value-model.html">Women's College Basketball Player Value (BPM)</a></li>
+    <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-rating-model.html">Women's College Basketball Player Rating</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-win-probability-model.html">Women's College Basketball Win Probability</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-newspaper"></span> News</a></li>
@@ -155,7 +156,7 @@ bounding follow-up calls to per-season endpoints.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="co"># LeBron James (1966): 23 career seasons</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_wbb_player_seasons</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="fl">4433404</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-30 06:51:28.001952: Failed to retrieve ESPN womens-college-basketball athlete seasons for athlete_id=4433404</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-30 07:22:26.236612: Failed to retrieve ESPN womens-college-basketball athlete seasons for athlete_id=4433404</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: league = "womens-college-basketball", athlete_id = 4433404</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/4433404/seasons</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>

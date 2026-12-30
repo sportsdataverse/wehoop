@@ -74,6 +74,7 @@
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-rapm-model.html">Women's College Basketball RAPM</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-team-ratings-model.html">Women's College Basketball Team Ratings</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-value-model.html">Women's College Basketball Player Value (BPM)</a></li>
+    <li><a class="dropdown-item" href="../articles/womens-college-basketball-player-rating-model.html">Women's College Basketball Player Rating</a></li>
     <li><a class="dropdown-item" href="../articles/womens-college-basketball-win-probability-model.html">Women's College Basketball Win Probability</a></li>
   </ul>
 </li>
@@ -199,19 +200,24 @@ data.</p>
 </tr>
 <tr class="even">
 <td><code>pregame_home_prob</code></td>
-<td>Probability the home team wins, before the game, from an as-of team
-rating model</td>
+<td>Probability the home team wins, before the game, from team ratings
+as of that day</td>
 </tr>
 </tbody>
 </table>
 <p>The away team’s probability is <code>1 - home_win_prob</code>.</p>
-<p>The pregame prior is a team-rating model fitted on the season’s own
-results up to that point. It is <strong>not</strong> a betting line. The
-play-by-play also carries <code>game_spread</code>,
+<p>The pregame prior rates each team on the season’s games before that
+day, with last season’s rating, pulled toward the average, blended in as
+if it were three extra games. It is <strong>not</strong> a betting line.
+Seasons through 2008 have no turnovers in ESPN’s box scores, so they
+keep an older weekly rating, and 2009 has no rated season before it to
+blend in.</p>
+<p>The play-by-play also carries <code>game_spread</code>,
 <code>home_favorite</code>, <code>game_spread_available</code> and
-<code>home_team_spread</code>; in the current releases those columns
-hold a placeholder rather than a real market line, the WP model does not
-use them, and you should drop them.</p>
+<code>home_team_spread</code>. They hold a real betting line where ESPN
+published one, a small share of women’s games, and are <code>NA</code>
+everywhere else. <code>game_spread</code> is negative when the home team
+is favored. The WP model does not use them.</p>
 <p>The play-by-play also has <code>espn_home_wp</code>, ESPN’s own win
 probability where ESPN publishes one. It is a separate model from
 <code>home_win_prob</code>.</p>
@@ -223,16 +229,17 @@ probability where ESPN publishes one. It is a separate model from
 classifier over game state:</p>
 <ul>
 <li>the score margin;</li>
-<li>seconds left in the game, and its square root (the margin matters
-more as time runs out);</li>
+<li>the square root of the time left, and the margin divided by it (a
+lead matters more as time runs out);</li>
 <li>the pregame prior, on the logit scale;</li>
 <li>which team has possession.</li>
 </ul>
-<p>It is fitted on one recent season and applied to every published
-season. Women’s college basketball was played in halves before the
-2015-16 season and in quarters since. The game-state features do not
-depend on the period structure, and the card measures how well the model
-transfers to the halves era rather than assuming it (see <a href="#does-it-work-on-an-era-it-never-saw">below</a>).</p>
+<p>It is fitted on the 2022, 2023 and 2025 seasons and applied to every
+published season, so 2024 and 2026 are seasons it never saw. Women’s
+college basketball was played in halves before the 2015-16 season and in
+quarters since. The game-state features do not depend on the period
+structure, and the card measures how well the model transfers to the
+halves era rather than assuming it (see <a href="#does-it-work-on-an-era-it-never-saw">below</a>).</p>
 </div>
 <div class="section level2">
 <h2 id="loading-the-play-by-play">Loading the play-by-play<a class="anchor" aria-label="anchor" href="#loading-the-play-by-play"></a>
@@ -301,8 +308,8 @@ baseline to beat.</p>
 <span><span class="co">#&gt;           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>        0.098<span style="text-decoration: underline;">2</span>          0.234               0.151             0.580</span></span></code></pre></div>
 <p>As reported in the model card for the same season, the in-game Brier
-score is 0.1045 against a baseline of 0.2341, and the pregame prior
-alone scores 0.1638. The in-game model beating its own prior is the
+score is 0.0989 against a baseline of 0.2342, and the pregame prior
+alone scores 0.1516. The in-game model beating its own prior is the
 value the play-by-play state adds.</p>
 </div>
 <div class="section level3">
@@ -360,11 +367,9 @@ should fall period by period.</p>
 </h3>
 <p>As reported in the model card, the same model applied to the 2012-13
 season, from the halves era and never seen in training, scores a Brier
-of 0.1136 against a baseline of 0.2313 (51% skill over the baseline,
-against 55% in the 2025-26 season), with a 20-bin calibration error of
-0.0273 against 0.0143 in-era. The model transfers across the change from
-halves to quarters, with somewhat more calibration error in the older
-era.</p>
+of 0.0959 against a baseline of 0.2313 (58.5% better than the baseline,
+against 57.8% in the 2025-26 season), with a 20-bin calibration error of
+0.0156 against 0.0178. It works as well on halves as on quarters.</p>
 </div>
 </div>
 <div class="section level2">
@@ -424,14 +429,17 @@ game in <code>order_index</code>, its corrected play order, rather than
 <div class="section level2">
 <h2 id="which-seasons-have-the-columns">Which seasons have the columns?<a class="anchor" aria-label="anchor" href="#which-seasons-have-the-columns"></a>
 </h2>
-<p>As reported in the model card, a whole-history republish in 2026 left
-the WP columns only on the 2024 through 2026 releases; earlier seasons
-need a one-off republish, after which every season from 2003 on is meant
-to carry them. The publish step now refuses to upload a play-by-play
-file without them. Check before you rely on an older season:</p>
+<p>Every published season. The publish step refuses to upload a
+play-by-play file without them. For example, a season from the halves
+era:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_wbb_game_rosters.html">load_wbb_pbp</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2016</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"home_win_prob"</span>, <span class="st">"pregame_home_prob"</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">old</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_wbb_game_rosters.html">load_wbb_pbp</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2015</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html" class="external-link">is.finite</a></span><span class="op">(</span><span class="va">old</span><span class="op">$</span><span class="va">home_win_prob</span><span class="op">)</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1</span></span></code></pre></div>
+<p>Seasons 2009 on were scored again on December 28, 2026, with the
+pregame prior described above. As reported in the model card, the
+pregame Brier score over those 55,335 games fell from 0.1680 to 0.1487.
+A file you downloaded earlier has the older numbers.</p>
 </div>
 <div class="section level2">
 <h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
@@ -442,17 +450,17 @@ file without them. Check before you rely on an older season:</p>
 timeouts remaining are not model inputs, so late-game probabilities in
 close games ignore them.</li>
 <li>
-<strong>One training season.</strong> The model is fitted on one
-recent season. The unseen-era test above bounds the error from applying
-it elsewhere, but does not remove it.</li>
+<strong>Three recent training seasons.</strong> The model is fitted
+on 2022, 2023 and 2025. The older-era test above bounds the error from
+applying it elsewhere, but does not remove it.</li>
 <li>
-<strong>The prior moves too.</strong> The pregame prior is rebuilt
-from each season’s own results, so in the first weeks of a season it
-rests on few games.</li>
+<strong>The prior is only results.</strong> It knows nothing of
+injuries, transfers or lineups, and in the first weeks of a season it
+leans on last season.</li>
 <li>
-<strong>Placeholder spread columns.</strong> The spread columns in
-the play-by-play are not real market lines; do not use them as a prior
-or a feature.</li>
+<strong>Few betting lines.</strong> Most women’s games have no
+spread in the play-by-play, so check <code>game_spread_available</code>
+before using one.</li>
 </ul>
 </div>
 <div class="section level2">

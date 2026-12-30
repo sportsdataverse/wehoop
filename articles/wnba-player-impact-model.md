@@ -273,6 +273,70 @@ below a floor does not publish. No public WNBA player impact metric is
 available to validate against, so the suite has no external accuracy
 gate.
 
+## A rating for a date: `load_wnba_current_impact()`
+
+A season rating looks back over the whole season. In the opening weeks
+it has almost nothing to go on, and in a test of a betting or lineup
+idea it gives away games that hadn’t been played yet.
+[`load_wnba_current_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.md)
+is dated: once a week from opening night, it rates every player with a
+game in the past year, from the games before that day and none after it.
+
+It starts from the player’s box scores over the past 365 days, then
+corrects that guess with how the team did while she was on the floor.
+The scale is points per 100 possessions, and a positive defensive rating
+is good defense.
+
+``` r
+
+current <- load_wnba_current_impact(seasons = 2025)
+
+names <- impact |>
+  filter(season == 2025, season_type == "Regular Season") |>
+  distinct(player_id, player_name)
+
+current |>
+  filter(as_of == max(as_of)) |>
+  inner_join(names, by = "player_id") |>
+  slice_max(current_impact, n = 10) |>
+  select(player_name, as_of, o_current_impact, d_current_impact, current_impact) |>
+  mutate(across(where(is.double) & !as_of, \(x) round(x, 2)))
+#> # A tibble: 10 × 5
+#>    player_name      as_of      o_current_impact d_current_impact current_impact
+#>    <chr>            <date>                <dbl>            <dbl>          <dbl>
+#>  1 Alyssa Thomas    2025-09-12             4.75             5.35          10.1 
+#>  2 Napheesa Collier 2025-09-12             5.15             2.88           8.03
+#>  3 Breanna Stewart  2025-09-12             3.21             3.47           6.68
+#>  4 A'ja Wilson      2025-09-12             3.63             2.62           6.25
+#>  5 Jonquel Jones    2025-09-12             2.88             3.36           6.24
+#>  6 Brionna Jones    2025-09-12             3.35             2.69           6.04
+#>  7 Allisha Gray     2025-09-12             4.7              1.21           5.91
+#>  8 Dearica Hamby    2025-09-12             3.88             1.72           5.6 
+#>  9 Skylar Diggins   2025-09-12             4.32             1.09           5.41
+#> 10 Veronica Burton  2025-09-12             3.5              1.41           4.91
+```
+
+In the test behind it, each rating predicted the points of every
+possession in the next 28 days, once a week from 2014 to 2026. The error
+is the average squared miss per possession. The gaps are small because
+one possession is mostly chance, but the 95% range of each is above
+zero.
+
+| Rating                                                  | Error    |
+|---------------------------------------------------------|----------|
+| Current impact                                          | 1.314655 |
+| This season’s possessions, with the same starting guess | 1.314925 |
+| Box score guess alone                                   | 1.315367 |
+| This season’s possessions and box scores only           | 1.315432 |
+
+Seasons won out of 13: 10 against the second row, 12 against the third
+and all 13 against the last. Its lead over the last row was biggest in
+the first four weeks. The whole test is in the [sportsdataverse-py
+write-up](https://py.sportsdataverse.org/docs/guides/models/current-player-impact).
+
+**Never use a row dated after the decision you are testing.** The
+settings were fitted on 2007 to 2013, so test an idea on 2014 and later.
+
 ## Reproducing it yourself
 
 - Ratings: `load_wnba_player_impact(seasons = ...)`, 1997 onward.
