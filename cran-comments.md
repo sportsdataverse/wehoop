@@ -19,6 +19,10 @@ full list of changes is in NEWS.md. The main additions:
   points by period, team statistics and officials of women's college basketball games.
 * `load_ncaa_wbb_blended_rating()`: women's college basketball players rated by season, from
   the box score and on-court results together, 2013 onward.
+* `load_wbb_adjusted_breakdowns()`, `load_wbb_head_coaches()` and `load_wbb_assistant_coaches()`:
+  women's college basketball team rates adjusted for the opponents played, head coaches from
+  2011 and assistant coaches from 2024 (teams with a Wikipedia season article). The package downloads the coach tables, which are under
+  CC BY-SA 4.0; it does not contain them.
 * Seven loaders for tables built from the ESPN and WNBA Stats releases: officials by season,
   team and player splits by game, and WNBA shots with the ten players on the court.
 * Nine loaders for other published tables: percentiles (`load_wbb_percentiles()`,
@@ -166,9 +170,9 @@ NOTE that still applies there:
   link to the return table of the function they wrap instead of repeating
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
-  exports 798 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), documented on 587 help pages
-  (`man/*.Rd` files), 430 of which carry a table of the columns the
+  exports 804 functions (up from 452 in 3.0.0; 289 of them belong to the new
+  international league families), documented on 591 help pages
+  (`man/*.Rd` files), 434 of which carry a table of the columns the
   function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 

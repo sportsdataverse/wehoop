@@ -314,6 +314,8 @@ reference:
       - '`load_wbb_official_seasons`'
       - '`load_wbb_game_team_splits`'
       - '`load_wbb_game_player_splits`'
+      - '`load_wbb_head_coaches`'
+      - '`load_wbb_assistant_coaches`'
       - '`update_wbb_db`'
   - subtitle: WNBA Stats API Data Loaders
     desc: Functions exported by wehoop to access wehoop-wnba-stats-data WNBA Stats API artifacts
@@ -389,6 +391,7 @@ reference:
       - '`load_wbb_player_value`'
       - '`load_wbb_ratings`'
       - '`load_wbb_team_adjustment_ledger`'
+      - '`load_wbb_adjusted_breakdowns`'
   - subtitle: Conference and Division Group Loaders
     desc: Season-by-season conference and division lineages, names, aliases, and team membership published to sportsdataverse-data
     contents:

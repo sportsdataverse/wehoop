@@ -93,6 +93,7 @@ The files are Parquet, so this function needs the \code{arrow} package.
 }
 \seealso{
 Other Model Dataset loader functions:
+\code{\link[=load_wbb_adjusted_breakdowns]{load_wbb_adjusted_breakdowns()}},
 \code{\link[=load_wnba_current_impact]{load_wnba_current_impact()}},
 \code{\link[=load_wnba_player_impact]{load_wnba_player_impact()}},
 \code{\link[=load_wnba_playtype_impact]{load_wnba_playtype_impact()}},

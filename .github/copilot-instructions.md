@@ -87,7 +87,9 @@ reading datasets produced by the sportsdataverse-py NCAA engine over
 stats.ncaa.org — wehoop ships loaders only. Coverage 2010-2026 (`shots`
 2019-2026, `rapm` 2011-2026). **Model-dataset loaders (3.0.0)**:
 `load_wnba_player_impact()`, `load_wbb_player_value()`, `load_wbb_ratings()`,
-`load_wnba_stats_possessions()`; 3.1.0 adds `load_wbb_team_adjustment_ledger()`.
+`load_wnba_stats_possessions()`; 3.1.0 adds `load_wbb_team_adjustment_ledger()`
+and `load_wbb_adjusted_breakdowns()`. `load_wbb_head_coaches()` and
+`load_wbb_assistant_coaches()` (3.1.0) read one CC BY-SA 4.0 file each, no `seasons`.
 
 ## Roxygen Documentation
 
