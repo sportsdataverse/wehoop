@@ -94,11 +94,11 @@ personal fouls, plus/minus). Backed by the `wehoop-wnba-stats-data`
 pipeline that publishes parquet/rds artifacts to the
 `wnba_stats_player_game_logs` release tag.
 
-Loads season-level WNBA schedules scraped from
-`stats.wnba.com/leaguegamefinder` (regular season + playoffs combined,
-pre-rejoined home/away). Backed by the `wehoop-wnba-stats-data` pipeline
-that publishes parquet/rds artifacts to the `wnba_stats_schedules`
-release tag.
+Loads season-level WNBA schedules, one row per finished game with both
+teams' scores. They come from `stats.wnba.com/leaguegamelog`, regular
+season and playoffs together. Backed by the `wehoop-wnba-stats-data`
+pipeline that publishes parquet/rds artifacts to the
+`wnba_stats_schedules` release tag.
 
 Loads season-level WNBA play-by-play (V3), supplied by
 [`wnba_pbp()`](https://wehoop.sportsdataverse.org/reference/wnba_pbp.md)

@@ -1241,6 +1241,9 @@ raises the `httr2` and `testthat` floors (see Dependencies).
 
 #### **Documentation**
 
+- [`load_wnba_stats_schedule()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.md)
+  names the right source on its help page: `leaguegamelog`, not
+  `leaguegamefinder`.
 - New article on the women’s college player rating
   ([`load_ncaa_wbb_blended_rating()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_blended_rating.md)):
   how it works, how it did on later games and what it can’t do. The WNBA
