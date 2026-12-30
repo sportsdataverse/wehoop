@@ -193,6 +193,31 @@ Data
 
   **Load the WNBA shots with the ten players on the court**
 
+- [`load_wnba_game_on_off()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_on_off.md)
+  :
+
+  **Load each WNBA player's on-off results by game**
+
+- [`load_wnba_game_stints()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_stints.md)
+  :
+
+  **Load every stint of every WNBA player**
+
+- [`load_wnba_game_units()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_units.md)
+  :
+
+  **Load every WNBA unit of one to five players by game**
+
+- [`load_wnba_injuries()`](https://wehoop.sportsdataverse.org/reference/load_wnba_injuries.md)
+  :
+
+  **Load the daily ESPN WNBA injury lists**
+
+- [`load_wnba_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wnba_coaches.md)
+  :
+
+  **Load the daily ESPN WNBA head coaches**
+
 - [`update_wnba_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_db.md)
   :
 
@@ -345,6 +370,11 @@ API artifacts
   :
 
   **Load wehoop WNBA Stats shot quality**
+
+- [`load_wnba_stats_gravity()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_gravity.md)
+  :
+
+  **Load wnba.com's gravity scores by player**
 
 - [`update_wnba_stats_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_stats_db.md)
   :

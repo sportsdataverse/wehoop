@@ -162,7 +162,7 @@ Other WBB loader functions:
 # \donttest{
   try(load_wbb_game_team_splits(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 5,294 × 92
+#> # A tibble: 5,378 × 92
 #>      game_id season team_id points possessions   ppp non_possession_points
 #>        <int>  <int>   <int>  <int>       <int> <dbl>                 <int>
 #>  1 401903553   2027      25     80          74 1.08                      0
@@ -175,7 +175,7 @@ Other WBB loader functions:
 #>  8 401903556   2027     265     72          77 0.935                     0
 #>  9 401903557   2027     264     82          65 1.26                      0
 #> 10 401903557   2027     265     54          63 0.857                     0
-#> # ℹ 5,284 more rows
+#> # ℹ 5,368 more rows
 #> # ℹ 85 more variables: avg_possession_seconds <dbl>, transition_poss <int>,
 #> #   transition_pts <int>, transition_ppp <dbl>, half_court_poss <int>,
 #> #   half_court_pts <int>, half_court_ppp <dbl>, second_chance_poss <int>,

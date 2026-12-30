@@ -358,10 +358,15 @@
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wbb_team_aliases.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wbb_team_group_seasons.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_coaches.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_draft.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_game_on_off.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_game_player_splits.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_game_stints.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_game_team_splits.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_game_units.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_injuries.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_official_seasons.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_percentiles.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.html</loc></url>
@@ -370,6 +375,7 @@
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_shot_value_teams.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_coaches.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_game_lineups.html</loc></url>
+<url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_gravity.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_leaguedash.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_matchups.html</loc></url>
 <url><loc>https://wehoop.sportsdataverse.org/reference/load_wnba_stats_metric_curves.html</loc></url>

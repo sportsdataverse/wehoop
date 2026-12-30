@@ -154,7 +154,7 @@ Other NCAA WBB loader functions:
 # \donttest{
   try(load_ncaa_wbb_linescore(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 21,432 × 13
+#> # A tibble: 21,770 × 13
 #>    contest_id team      home_away period points final game_date venue attendance
 #>         <int> <chr>     <chr>     <chr>   <int> <int> <chr>     <chr>      <int>
 #>  1    6607281 Lindenwo… away      1           8    46 11/02/20… Moby…       1414
@@ -167,14 +167,14 @@ Other NCAA WBB loader functions:
 #>  8    6607281 Colorado… home      4          20    63 11/02/20… Moby…       1414
 #>  9    6607283 Lindenwo… away      1          15    52 11/04/20… Hami…        368
 #> 10    6607283 Lindenwo… away      2          15    52 11/04/20… Hami…        368
-#> # ℹ 21,422 more rows
+#> # ℹ 21,760 more rows
 #> # ℹ 4 more variables: team_ncaa_team_id <int>, team_espn_team_id <int>,
 #> #   espn_game_id <int>, season <int>
 # }
 # \donttest{
   try(load_ncaa_wbb_team_stats(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 352,782 × 13
+#> # A tibble: 358,479 × 13
 #>    contest_id stat  period     away_team  away_value home_team    home_value
 #>         <int> <chr> <chr>      <chr>      <chr>      <chr>        <chr>     
 #>  1    6607281 MP    total      Lindenwood 200:00     Colorado St. 200:00    
@@ -187,7 +187,7 @@ Other NCAA WBB loader functions:
 #>  8    6607281 FGM   2nd Period Lindenwood 5          Colorado St. 7         
 #>  9    6607281 FGM   3rd Period Lindenwood 4          Colorado St. 6         
 #> 10    6607281 FGM   4th Period Lindenwood 5          Colorado St. 7         
-#> # ℹ 352,772 more rows
+#> # ℹ 358,469 more rows
 #> # ℹ 6 more variables: away_team_ncaa_team_id <int>,
 #> #   away_team_espn_team_id <int>, home_team_ncaa_team_id <int>,
 #> #   home_team_espn_team_id <int>, espn_game_id <int>, season <int>
@@ -195,7 +195,7 @@ Other NCAA WBB loader functions:
 # \donttest{
   try(load_ncaa_wbb_officials(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 7,659 × 5
+#> # A tibble: 7,776 × 5
 #>    contest_id role  official              espn_game_id season
 #>         <int> <chr> <chr>                        <int>  <int>
 #>  1    6607281 NA    Devorah Robinson-Ashe    401927946   2027
@@ -208,6 +208,6 @@ Other NCAA WBB loader functions:
 #>  8    6607284 NA    Paige Hurst              401919679   2027
 #>  9    6607284 NA    Missy Brooks             401919679   2027
 #> 10    6607285 NA    Alganese G. Carr         401906077   2027
-#> # ℹ 7,649 more rows
+#> # ℹ 7,766 more rows
 # }
 ```

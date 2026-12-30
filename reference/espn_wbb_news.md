@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 09:10:01 UTC
+#> ℹ Data updated: 2026-12-30 22:49:51 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50916408 Recap Sayvia Seller… — Sayvia S… 2026-12-… FALSE   http://… 54       
-#> 2 50916011 Media Washington Hu… Washington… 2026-12-… FALSE   https:/… 54       
-#> 3 50915966 Media Evansville Pu… Evansville… 2026-12-… FALSE   https:/… 54       
-#> 4 50915833 Media Tarleton Stat… Tarleton S… 2026-12-… FALSE   https:/… 54       
-#> 5 50915774 Media Arkansas Tech… Arkansas T… 2026-12-… FALSE   https:/… 54       
+#> 1 50922812 Media Presbyterian … Presbyteri… 2026-12-… FALSE   https:/… 54       
+#> 2 50922644 Media Bucknell Biso… Bucknell B… 2026-12-… FALSE   https:/… 54       
+#> 3 50922470 Media American Univ… American U… 2026-12-… FALSE   https:/… 54       
+#> 4 50922414 Media St. Francis (… St. Franci… 2026-12-… FALSE   https:/… 54       
+#> 5 50922285 Media Charlotte 49e… Charlotte … 2026-12-… FALSE   https:/… 54       
 # }
 ```

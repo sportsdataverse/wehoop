@@ -1118,6 +1118,20 @@
   by game), and
   [`load_wnba_shot_lineups()`](https://wehoop.sportsdataverse.org/reference/load_wnba_shot_lineups.md)
   (every WNBA shot since 1997 with the ten players on the court).
+- Six loaders for WNBA releases only the Python package could read:
+  [`load_wnba_game_on_off()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_on_off.md)
+  (the team’s results with each player on and off the floor),
+  [`load_wnba_game_stints()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_stints.md)
+  (each stretch a player was on the floor) and
+  [`load_wnba_game_units()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_units.md)
+  (every unit of one to five teammates), all since 1997;
+  [`load_wnba_stats_gravity()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_gravity.md)
+  (wnba.com’s gravity scores, 2025 onward); and
+  [`load_wnba_injuries()`](https://wehoop.sportsdataverse.org/reference/load_wnba_injuries.md)
+  and
+  [`load_wnba_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wnba_coaches.md)
+  (ESPN’s injury list and head coaches, saved daily since September 8
+  and December 16, 2026). The Python twins have the same names.
 - Four loaders for the season tables wehoop-wbb-data and
   wehoop-wnba-data build from the box scores and the shots, named as in
   sportsdataverse-py:

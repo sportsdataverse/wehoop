@@ -21,10 +21,10 @@
 
 The goal of [**`wehoop`**](https://wehoop.sportsdataverse.org/) is to
 provide tools for working with women’s college and professional
-basketball data. It exports 804 functions: live wrappers for ESPN, the
+basketball data. It exports 810 functions: live wrappers for ESPN, the
 WNBA Stats API, the NCAA, Fox Sports, Basketball-Reference, Her Hoop
 Stats, Bart Torvik, official.nba.com and eight international data
-providers, plus 138 `load_*()` functions that read pre-built season
+providers, plus 144 `load_*()` functions that read pre-built season
 files (play-by-play, box scores, rosters, schedules, crosswalks and
 model outputs) instead of calling the sources.
 
@@ -170,7 +170,7 @@ reference](https://wehoop.sportsdataverse.org/reference/index.html).
 
 ## **Bulk datasets**
 
-The 138 `load_*()` functions read pre-built season files (rds or
+The 144 `load_*()` functions read pre-built season files (rds or
 parquet) from the
 [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data/releases)
 releases instead of calling the source APIs. Most take `seasons` and
@@ -585,6 +585,31 @@ Data
 
   **Load the WNBA shots with the ten players on the court**
 
+- [`load_wnba_game_on_off()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_on_off.md)
+  :
+
+  **Load each WNBA player's on-off results by game**
+
+- [`load_wnba_game_stints()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_stints.md)
+  :
+
+  **Load every stint of every WNBA player**
+
+- [`load_wnba_game_units()`](https://wehoop.sportsdataverse.org/reference/load_wnba_game_units.md)
+  :
+
+  **Load every WNBA unit of one to five players by game**
+
+- [`load_wnba_injuries()`](https://wehoop.sportsdataverse.org/reference/load_wnba_injuries.md)
+  :
+
+  **Load the daily ESPN WNBA injury lists**
+
+- [`load_wnba_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wnba_coaches.md)
+  :
+
+  **Load the daily ESPN WNBA head coaches**
+
 - [`update_wnba_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_db.md)
   :
 
@@ -737,6 +762,11 @@ API artifacts
   :
 
   **Load wehoop WNBA Stats shot quality**
+
+- [`load_wnba_stats_gravity()`](https://wehoop.sportsdataverse.org/reference/load_wnba_stats_gravity.md)
+  :
+
+  **Load wnba.com's gravity scores by player**
 
 - [`update_wnba_stats_db()`](https://wehoop.sportsdataverse.org/reference/update_wnba_stats_db.md)
   :
