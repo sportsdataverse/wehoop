@@ -33,6 +33,7 @@ Air Force). `wbb_head_coaches.rds` holds nine of 5,685 rows, one team season for
 2011 `record_split`, Northwestern State 2013 `co_head`, Houston 2014 `dated_change`, La Salle 2025 `unresolved`,
 UConn 2026 `season_only`). `wbb_assistant_coaches.rds` holds UConn 2026, the first row with a `note` and the first
 with a `coach_article`, of 3,671. The two coach tables are CC BY-SA 4.0: credit Wikipedia and SportsDataverse.
+`.Rbuildignore` keeps both out of the built package, and the tests that read them skip there.
 
 ## The stats.ncaa.org box score tabs
 
