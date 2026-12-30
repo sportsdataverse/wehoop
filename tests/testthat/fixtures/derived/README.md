@@ -26,6 +26,14 @@ first three rows of the season-2026 files that `data-raw/basketball_derived/buil
 from the published releases on 2026-12-25, before the tags' first publish. Ids are whole numbers there, except the
 league's own `game_id` in the shot lineups, which is text (its leading zeros matter).
 
+## The WNBA lineup, gravity, injury and coach tables
+
+Downloaded 2026-12-30, three rows of each season-2026 file. `wnba_game_on_off.rds` (first 3 of 7,023) and
+`wnba_game_stints.rds` (first 3 of 31,057). `wnba_game_units.rds` holds the first unit of one, two and five players,
+of 131,818. `wnba_stats_gravity.rds` holds two playoff rows and one regular-season row, of 112.
+`espn_wnba_injuries.parquet` holds one player on two snapshot dates and the first row without an injury detail, of
+5,001; `espn_wnba_coaches.parquet` one coach on two dates and the first with `experience`, of 195 (both Parquet only).
+
 ## The college tables
 
 Downloaded 2026-12-30. `wbb_adjusted_breakdowns.rds` holds three teams of the season-2026 file (UConn, Duke,

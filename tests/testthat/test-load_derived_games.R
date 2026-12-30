@@ -1,11 +1,15 @@
-# The basketball tables sportsdataverse-data builds itself (data-raw/basketball_derived). Every
-# fixture is the first three rows of a built season-2026 file (fixtures/derived/README.md).
+# The basketball tables sportsdataverse-data builds itself (data-raw/basketball_derived) and the
+# lineup tables of wehoop-wnba-stats-data (wnba_game_*). Every fixture is three rows of a
+# season-2026 file (fixtures/derived/README.md).
 
 .games <- list(
   load_wnba_official_seasons = "espn_wnba_official_seasons/official_seasons_%d.rds",
   load_wnba_game_team_splits = "espn_wnba_game_team_splits/game_team_splits_%d.rds",
   load_wnba_game_player_splits = "espn_wnba_game_player_splits/game_player_splits_%d.rds",
   load_wnba_shot_lineups = "wnba_shot_lineups/shot_lineups_%d.rds",
+  load_wnba_game_on_off = "wnba_game_on_off/wnba_game_on_off_%d.rds",
+  load_wnba_game_stints = "wnba_game_stints/wnba_game_stints_%d.rds",
+  load_wnba_game_units = "wnba_game_units/wnba_game_units_%d.rds",
   load_wbb_official_seasons = "espn_womens_college_basketball_official_seasons/official_seasons_%d.rds",
   load_wbb_game_team_splits = "espn_womens_college_basketball_game_team_splits/game_team_splits_%d.rds",
   load_wbb_game_player_splits = "espn_womens_college_basketball_game_player_splits/game_player_splits_%d.rds"
@@ -18,6 +22,9 @@
   load_wnba_game_team_splits = 2007,
   load_wnba_game_player_splits = 2007,
   load_wnba_shot_lineups = 1997,
+  load_wnba_game_on_off = 1997,
+  load_wnba_game_stints = 1997,
+  load_wnba_game_units = 1997,
   load_wbb_official_seasons = 2020,
   load_wbb_game_team_splits = 2012,
   load_wbb_game_player_splits = 2012

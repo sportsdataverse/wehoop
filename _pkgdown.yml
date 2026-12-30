@@ -288,6 +288,11 @@ reference:
       - '`load_wnba_game_team_splits`'
       - '`load_wnba_game_player_splits`'
       - '`load_wnba_shot_lineups`'
+      - '`load_wnba_game_on_off`'
+      - '`load_wnba_game_stints`'
+      - '`load_wnba_game_units`'
+      - '`load_wnba_injuries`'
+      - '`load_wnba_coaches`'
       - '`update_wnba_db`'
   - subtitle: Women's College Basketball Data Functions
     desc: Functions exported by wehoop to access the wehoop-data repository's Women's College Basketball Data
@@ -359,6 +364,7 @@ reference:
       - '`load_wnba_stats_rolling_windows`'
       - '`load_wnba_stats_team_strength`'
       - '`load_wnba_stats_shot_quality`'
+      - '`load_wnba_stats_gravity`'
       - '`update_wnba_stats_db`'
   - subtitle: NCAA Women's College Basketball Play-by-Play Engine Data Loaders
     desc: Functions exported by wehoop to access sdv-py ncaa_wbb engine artifacts published to sportsdataverse-data

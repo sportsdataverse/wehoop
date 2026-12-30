@@ -63,6 +63,27 @@ test_that("load_wnba_stats_team_strength() returns the released table, columns a
   expect_identical(out$adj_net_rtg_rank[best], 1)
 })
 
+test_that("load_wnba_stats_gravity() returns the released table (offline)", {
+  released <- readRDS(test_path("fixtures", "derived", "wnba_stats_gravity.rds"))
+  urls <- character()
+  local_mocked_bindings(
+    rds_from_url = function(url) {
+      urls <<- c(urls, url)
+      data.table::copy(data.table::as.data.table(released))
+    },
+    .release_asset_exists = function(url) TRUE
+  )
+  out <- load_wnba_stats_gravity(2026)
+  expect_identical(urls, paste0(base, "wnba_stats_gravity/gravity_2026.rds"))
+  expect_s3_class(out, "wehoop_data")
+  expect_identical(lapply(out, identity), lapply(released, identity))
+  expect_setequal(out$season_type, c("regular-season", "playoffs"))
+  # The four situations' frames add up to the player's frames.
+  parts <- rowSums(as.data.frame(out)[grep("ball_.*_frames$", names(out))])
+  expect_equal(unname(parts), as.numeric(out$frames))
+  expect_error(load_wnba_stats_gravity(seasons = 2024), "Published seasons: 2025")
+})
+
 test_that("the box score loaders refuse seasons before their 2026 floor (offline)", {
   local_mocked_bindings(
     rds_from_url = function(url) stop("no download expected"),
