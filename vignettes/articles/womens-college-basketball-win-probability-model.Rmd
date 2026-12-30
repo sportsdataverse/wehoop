@@ -39,15 +39,21 @@ results are recomputed below from the published data.
 | Column | Meaning |
 |---|---|
 | `home_win_prob` | Probability the home team wins, after this play |
-| `pregame_home_prob` | Probability the home team wins, before the game, from an as-of team rating model |
+| `pregame_home_prob` | Probability the home team wins, before the game, from team ratings as of that day |
 
 The away team's probability is `1 - home_win_prob`.
 
-The pregame prior is a team-rating model fitted on the season's own results up to
-that point. It is **not** a betting line. The play-by-play also carries
-`game_spread`, `home_favorite`, `game_spread_available` and `home_team_spread`;
-in the current releases those columns hold a placeholder rather than a real
-market line, the WP model does not use them, and you should drop them.
+The pregame prior rates each team on the season's games before that day, with last
+season's rating, pulled toward the average, blended in as if it were three extra
+games. It is **not** a betting line. Seasons through 2008 have no turnovers in
+ESPN's box scores, so they keep an older weekly rating, and 2009 has no rated
+season before it to blend in.
+
+The play-by-play also carries `game_spread`, `home_favorite`,
+`game_spread_available` and `home_team_spread`. They hold a real betting line where
+ESPN published one, a small share of women's games, and are `NA` everywhere else.
+`game_spread` is negative when the home team is favored. The WP model does not use
+them.
 
 The play-by-play also has `espn_home_wp`, ESPN's own win probability where ESPN
 publishes one. It is a separate model from `home_win_prob`.
@@ -58,12 +64,13 @@ As reported in the model card, the in-game model is an XGBoost classifier over
 game state:
 
 - the score margin;
-- seconds left in the game, and its square root (the margin matters more as time
-  runs out);
+- the square root of the time left, and the margin divided by it (a lead matters
+  more as time runs out);
 - the pregame prior, on the logit scale;
 - which team has possession.
 
-It is fitted on one recent season and applied to every published season.
+It is fitted on the 2022, 2023 and 2025 seasons and applied to every published
+season, so 2024 and 2026 are seasons it never saw.
 Women's college basketball was played in halves before the 2015-16 season and in
 quarters since. The game-state features do not depend on the period structure,
 and the card measures how well the model transfers to the halves era rather than
@@ -133,7 +140,7 @@ plays |>
 ```
 
 As reported in the model card for the same season, the in-game Brier score is
-0.1045 against a baseline of 0.2341, and the pregame prior alone scores 0.1638.
+0.0989 against a baseline of 0.2342, and the pregame prior alone scores 0.1516.
 The in-game model beating its own prior is the value the play-by-play state
 adds.
 
@@ -185,11 +192,10 @@ plays |>
 ### Does it work on an era it never saw? {#does-it-work-on-an-era-it-never-saw}
 
 As reported in the model card, the same model applied to the 2012-13 season, from
-the halves era and never seen in training, scores a Brier of 0.1136 against a
-baseline of 0.2313 (51% skill over the baseline, against 55% in the 2025-26
-season), with a 20-bin calibration error of 0.0273 against 0.0143 in-era. The
-model transfers across the change from halves to quarters, with somewhat more
-calibration error in the older era.
+the halves era and never seen in training, scores a Brier of 0.0959 against a
+baseline of 0.2313 (58.5% better than the baseline, against 57.8% in the 2025-26
+season), with a 20-bin calibration error of 0.0156 against 0.0178. It works as well
+on halves as on quarters.
 
 ## A game, told by its win probability
 
@@ -244,27 +250,30 @@ plays |>
 
 ## Which seasons have the columns?
 
-As reported in the model card, a whole-history republish in 2026 left the WP
-columns only on the 2024 through 2026 releases; earlier seasons need a one-off
-republish, after which every season from 2003 on is meant to carry them. The
-publish step now refuses to upload a play-by-play file without them. Check before
-you rely on an older season:
+Every published season. The publish step refuses to upload a play-by-play file
+without them. For example, a season from the halves era:
 
-```{r check-older, eval = FALSE}
-old <- load_wbb_pbp(seasons = 2016)
-c("home_win_prob", "pregame_home_prob") %in% names(old)
+```{r check-older}
+old <- load_wbb_pbp(seasons = 2015)
+round(mean(is.finite(old$home_win_prob)), 3)
 ```
+
+Seasons 2009 on were scored again on December 28, 2026, with the pregame prior
+described above. As reported in the model card, the pregame Brier score over those
+55,335 games fell from 0.1680 to 0.1487. A file you downloaded earlier has the older
+numbers.
 
 ## Limitations
 
 - **Missing game state.** Foul counts, the bonus and timeouts remaining are not
   model inputs, so late-game probabilities in close games ignore them.
-- **One training season.** The model is fitted on one recent season. The unseen-era
-  test above bounds the error from applying it elsewhere, but does not remove it.
-- **The prior moves too.** The pregame prior is rebuilt from each season's own
-  results, so in the first weeks of a season it rests on few games.
-- **Placeholder spread columns.** The spread columns in the play-by-play are not
-  real market lines; do not use them as a prior or a feature.
+- **Three recent training seasons.** The model is fitted on 2022, 2023 and 2025. The
+  older-era test above bounds the error from applying it elsewhere, but does not
+  remove it.
+- **The prior is only results.** It knows nothing of injuries, transfers or lineups,
+  and in the first weeks of a season it leans on last season.
+- **Few betting lines.** Most women's games have no spread in the play-by-play, so
+  check `game_spread_available` before using one.
 
 ## Where to go next
 
