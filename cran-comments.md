@@ -20,8 +20,8 @@ full list of changes is in NEWS.md. The main additions:
 * `load_ncaa_wbb_blended_rating()`: women's college basketball players rated by season, from
   the box score and on-court results together, 2013 onward.
 * `load_wbb_adjusted_breakdowns()`, `load_wbb_head_coaches()` and `load_wbb_assistant_coaches()`:
-  women's college basketball team rates adjusted for the opponents played, and the head and
-  assistant coaches of every season. The package downloads the coach tables, which are under
+  women's college basketball team rates adjusted for the opponents played, head coaches from
+  2011 and assistant coaches from 2024 (teams with a Wikipedia season article). The package downloads the coach tables, which are under
   CC BY-SA 4.0; it does not contain them.
 * Seven loaders for tables built from the ESPN and WNBA Stats releases: officials by season,
   team and player splits by game, and WNBA shots with the ten players on the court.

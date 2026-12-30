@@ -28,7 +28,9 @@ the season data into a database.}
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-Returns a \code{wehoop_data} tibble with one row per team per season.\tabular{lll}{
+Returns a \code{wehoop_data} tibble with one row per team per season. With
+both \code{dbConnection} and \code{tablename}, it writes the table to the database and
+returns \code{NULL}.\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season, named by the year it ends (2026 = 2025-26). \cr
    team_id \tab integer \tab The team's ESPN id, a whole number (150 is Duke). \cr
@@ -93,5 +95,8 @@ Other Model Dataset loader functions:
 \code{\link[=load_wnba_shot_value_players]{load_wnba_shot_value_players()}},
 \code{\link[=load_wnba_shot_value_teams]{load_wnba_shot_value_teams()}},
 \code{\link[=load_wnba_team_power_index]{load_wnba_team_power_index()}}
+}
+\author{
+Saiem Gilani
 }
 \concept{Model Dataset loader functions}

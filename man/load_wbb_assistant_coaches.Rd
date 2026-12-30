@@ -18,7 +18,9 @@ the data into a database.}
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-Returns a \code{wehoop_data} tibble with one row per coach, team and season.\tabular{lll}{
+Returns a \code{wehoop_data} tibble with one row per coach, team and season. With
+both \code{dbConnection} and \code{tablename}, it writes the table to the database and
+returns \code{NULL}.\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season, named by the year it ends (2026 = 2025-26). \cr
    team_id \tab integer \tab The team's ESPN id, a whole number (150 is Duke). \cr
@@ -61,5 +63,8 @@ anything built from the table under the same license.
 \seealso{
 Other WBB coach loader functions:
 \code{\link[=load_wbb_head_coaches]{load_wbb_head_coaches()}}
+}
+\author{
+Saiem Gilani
 }
 \concept{WBB coach loader functions}

@@ -54,7 +54,9 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @return Returns a `wehoop_data` tibble with one row per team per season.
+#' @return Returns a `wehoop_data` tibble with one row per team per season. With
+#'   both `dbConnection` and `tablename`, it writes the table to the database and
+#'   returns `NULL`.
 #'
 #'    |col_name |types |description |
 #'    |:--------|:-----|:-----------|
@@ -89,6 +91,7 @@ NULL
 #'
 #' @source The `wbb_adjusted_breakdowns` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wbb_adjusted_breakdowns>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
 #' @seealso [load_wbb_ratings()] for each team's overall offense and defense.
+#' @author Saiem Gilani
 #' @export
 #' @family Model Dataset loader functions
 #' @examples
@@ -134,7 +137,9 @@ NULL
 #'   the data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @return Returns a `wehoop_data` tibble with one row per coach, team and spell.
+#' @return Returns a `wehoop_data` tibble with one row per coach, team and spell. With
+#'   both `dbConnection` and `tablename`, it writes the table to the database and
+#'   returns `NULL`.
 #'
 #'    |col_name |types |description |
 #'    |:--------|:-----|:-----------|
@@ -155,6 +160,7 @@ NULL
 #'    |last_game_id |integer |ESPN id of the spell's last game; NA for co_head and unresolved rows. |
 #'
 #' @source The `wbb_head_coaches` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wbb_head_coaches>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
+#' @author Saiem Gilani
 #' @export
 #' @family WBB coach loader functions
 #' @examples
@@ -190,7 +196,9 @@ NULL
 #'   under wehoop's own license. Credit Wikipedia and SportsDataverse, and share
 #'   anything built from the table under the same license.
 #' @inheritParams load_wbb_head_coaches
-#' @return Returns a `wehoop_data` tibble with one row per coach, team and season.
+#' @return Returns a `wehoop_data` tibble with one row per coach, team and season. With
+#'   both `dbConnection` and `tablename`, it writes the table to the database and
+#'   returns `NULL`.
 #'
 #'    |col_name |types |description |
 #'    |:--------|:-----|:-----------|
@@ -207,6 +215,7 @@ NULL
 #'    |license |character |License of the row: CC BY-SA 4.0. |
 #'
 #' @source The `wbb_assistant_coaches` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wbb_assistant_coaches>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
+#' @author Saiem Gilani
 #' @export
 #' @family WBB coach loader functions
 #' @examples
