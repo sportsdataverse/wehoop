@@ -252,12 +252,12 @@ are never confused.</p>
 <code class="sourceCode R"><span><span class="va">rapm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_ncaa_wbb_lineups.html">load_ncaa_wbb_rapm</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">rapm</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 4594</span></span>
+<span><span class="co">#&gt; [1] 4597</span></span>
 <span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">rapm</span>, <span class="va">estimand</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 2</span></span></span>
 <span><span class="co">#&gt;   estimand     n</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> league    <span style="text-decoration: underline;">4</span>594</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> league    <span style="text-decoration: underline;">4</span>597</span></span></code></pre></div>
 <p>The top of the 2025-26 season among players with at least 800
 possessions, offense and defense combined (the floor the model card uses
 for its leaderboard):</p>
@@ -271,21 +271,21 @@ for its leaderboard):</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 15 × 6</span></span></span>
 <span><span class="co">#&gt;    player            team           off_poss orapm drapm rapm_net</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> SARAH.STRONG      UConn              <span style="text-decoration: underline;">1</span>952 11.3   8.55     19.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> MADISON.BOOKER    Texas              <span style="text-decoration: underline;">2</span>320  8.34  9.3      17.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> AZZI.FUDD         UConn              <span style="text-decoration: underline;">2</span>087  8.19  8.86     17.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> JOYCE.EDWARDS     South Carolina     <span style="text-decoration: underline;">2</span>268  8.37  7.22     15.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> GABRIELA.JAQUEZ   UCLA               <span style="text-decoration: underline;">1</span>998  8.66  5.91     14.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> HANNAH.HIDALGO    Notre Dame         <span style="text-decoration: underline;">2</span>303  6.76  7.59     14.4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> MADINA.OKOT       South Carolina     <span style="text-decoration: underline;">1</span>677  8.76  5.17     13.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> JORDAN.LEE        Texas              <span style="text-decoration: underline;">2</span>239  9.06  4.58     13.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> MILAYSIA.FULWILEY LSU                <span style="text-decoration: underline;">1</span>565  6.31  7.03     13.3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> ASHLYNN.SHADE     UConn              <span style="text-decoration: underline;">1</span>933  4.57  8.57     13.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> TESSA.JOHNSON     South Carolina     <span style="text-decoration: underline;">1</span>952  8.58  4.5      13.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> SARAH.STRONG      UConn              <span style="text-decoration: underline;">1</span>963 11.3   8.67     20.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> MADISON.BOOKER    Texas              <span style="text-decoration: underline;">2</span>320  8.34  9.31     17.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> AZZI.FUDD         UConn              <span style="text-decoration: underline;">2</span>098  8.15  8.96     17.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> JOYCE.EDWARDS     South Carolina     <span style="text-decoration: underline;">2</span>268  8.38  7.23     15.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> HANNAH.HIDALGO    Notre Dame         <span style="text-decoration: underline;">2</span>356  6.93  7.75     14.7</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> GABRIELA.JAQUEZ   UCLA               <span style="text-decoration: underline;">1</span>998  8.67  5.92     14.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> MADINA.OKOT       South Carolina     <span style="text-decoration: underline;">1</span>677  8.77  5.18     14.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> JORDAN.LEE        Texas              <span style="text-decoration: underline;">2</span>239  9.06  4.59     13.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> MILAYSIA.FULWILEY LSU                <span style="text-decoration: underline;">1</span>565  6.33  7.02     13.4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> ASHLYNN.SHADE     UConn              <span style="text-decoration: underline;">1</span>942  4.64  8.55     13.2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> TESSA.JOHNSON     South Carolina     <span style="text-decoration: underline;">1</span>952  8.59  4.52     13.1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> AVA.HEIDEN        Iowa               <span style="text-decoration: underline;">1</span>582  7.15  5.75     12.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> AUBREY.GALVAN     Vanderbilt         <span style="text-decoration: underline;">2</span>167  9.72  3.1      12.8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> SYDNEY.SHAW       West Virginia      <span style="text-decoration: underline;">1</span>973  5.69  7.11     12.8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> RAEGAN.BEERS      Oklahoma           <span style="text-decoration: underline;">1</span>678  7.2   5.46     12.7</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> RAEGAN.BEERS      Oklahoma           <span style="text-decoration: underline;">1</span>697  7.22  5.67     12.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> AUBREY.GALVAN     Vanderbilt         <span style="text-decoration: underline;">2</span>167  9.73  3.12     12.8</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> SYDNEY.SHAW       West Virginia      <span style="text-decoration: underline;">1</span>973  5.71  7.12     12.8</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="data-possessions-lineups-and-stints">Data: possessions, lineups and stints<a class="anchor" aria-label="anchor" href="#data-possessions-lineups-and-stints"></a>
@@ -448,7 +448,7 @@ combining them:</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 2</span></span></span>
 <span><span class="co">#&gt;   players correlation</span></span>
 <span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    <span style="text-decoration: underline;">3</span>155       0.846</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    <span style="text-decoration: underline;">3</span>160       0.846</span></span></code></pre></div>
 <p>They agree broadly but not exactly. A player on a deep team shares
 credit with good teammates in the within-team fit, while the league-wide
 fit also credits her for how her team performs against the rest of
@@ -516,7 +516,7 @@ without calling the WNBA Stats API:</p>
 <span><span class="va">my_rapm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wnba_rapm.html">wnba_rapm</a></span><span class="op">(</span><span class="va">poss</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">my_rapm</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 181</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 182</span></span></code></pre></div>
 <p>How close is this to the published suite, which uses its own penalty
 and design? Compare with the regular-season RAPM in
 <code><a href="../reference/load_wbb_player_value.html">load_wnba_player_impact()</a></code>:</p>
@@ -542,7 +542,7 @@ and design? Compare with the regular-season RAPM in
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">#&gt;   players r_offense r_defense r_total sd_wnba_rapm sd_published</span></span>
 <span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     102     0.998     0.998   0.998         2.08         2.30</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     101     0.983     0.984   0.987         2.04         2.27</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">compare</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">pub_rapm</span>, <span class="va">rapm</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_abline</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="st">"dashed"</span>, color <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>

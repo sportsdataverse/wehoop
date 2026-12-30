@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_tournaments()
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Tournaments Index ──────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 04:33:52 UTC
+#> ℹ Data updated: 2026-12-30 06:51:45 UTC
 #> # A tibble: 38 × 3
 #>    tournament_id ref                                                      league
 #>    <chr>         <chr>                                                    <chr> 

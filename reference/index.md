@@ -253,6 +253,16 @@ Women’s College Basketball Data
 
   **Load women's college basketball player splits by game**
 
+- [`load_wbb_head_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wbb_head_coaches.md)
+  :
+
+  **Load women's college basketball head coaches**
+
+- [`load_wbb_assistant_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wbb_assistant_coaches.md)
+  :
+
+  **Load women's college basketball assistant coaches**
+
 - [`update_wbb_db()`](https://wehoop.sportsdataverse.org/reference/update_wbb_db.md)
   :
 
@@ -429,6 +439,12 @@ model-output datasets
   :
 
   **Load women's college basketball game-by-game opponent adjustments**
+
+- [`load_wbb_adjusted_breakdowns()`](https://wehoop.sportsdataverse.org/reference/load_wbb_adjusted_breakdowns.md)
+  :
+
+  **Load opponent-adjusted women's college basketball shooting and
+  rebounding rates**
 
 ### Conference and Division Group Loaders
 

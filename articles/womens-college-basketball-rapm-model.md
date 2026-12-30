@@ -55,12 +55,12 @@ library(ggplot2)
 rapm <- load_ncaa_wbb_rapm(seasons = 2026)
 
 nrow(rapm)
-#> [1] 4594
+#> [1] 4597
 count(rapm, estimand)
 #> # A tibble: 1 × 2
 #>   estimand     n
 #>   <chr>    <int>
-#> 1 league    4594
+#> 1 league    4597
 ```
 
 The top of the 2025-26 season among players with at least 800
@@ -78,21 +78,21 @@ rapm |>
 #> # A tibble: 15 × 6
 #>    player            team           off_poss orapm drapm rapm_net
 #>    <chr>             <chr>             <int> <dbl> <dbl>    <dbl>
-#>  1 SARAH.STRONG      UConn              1952 11.3   8.55     19.9
-#>  2 MADISON.BOOKER    Texas              2320  8.34  9.3      17.6
-#>  3 AZZI.FUDD         UConn              2087  8.19  8.86     17.1
-#>  4 JOYCE.EDWARDS     South Carolina     2268  8.37  7.22     15.6
-#>  5 GABRIELA.JAQUEZ   UCLA               1998  8.66  5.91     14.6
-#>  6 HANNAH.HIDALGO    Notre Dame         2303  6.76  7.59     14.4
-#>  7 MADINA.OKOT       South Carolina     1677  8.76  5.17     13.9
-#>  8 JORDAN.LEE        Texas              2239  9.06  4.58     13.6
-#>  9 MILAYSIA.FULWILEY LSU                1565  6.31  7.03     13.3
-#> 10 ASHLYNN.SHADE     UConn              1933  4.57  8.57     13.1
-#> 11 TESSA.JOHNSON     South Carolina     1952  8.58  4.5      13.1
+#>  1 SARAH.STRONG      UConn              1963 11.3   8.67     20.0
+#>  2 MADISON.BOOKER    Texas              2320  8.34  9.31     17.6
+#>  3 AZZI.FUDD         UConn              2098  8.15  8.96     17.1
+#>  4 JOYCE.EDWARDS     South Carolina     2268  8.38  7.23     15.6
+#>  5 HANNAH.HIDALGO    Notre Dame         2356  6.93  7.75     14.7
+#>  6 GABRIELA.JAQUEZ   UCLA               1998  8.67  5.92     14.6
+#>  7 MADINA.OKOT       South Carolina     1677  8.77  5.18     14.0
+#>  8 JORDAN.LEE        Texas              2239  9.06  4.59     13.6
+#>  9 MILAYSIA.FULWILEY LSU                1565  6.33  7.02     13.4
+#> 10 ASHLYNN.SHADE     UConn              1942  4.64  8.55     13.2
+#> 11 TESSA.JOHNSON     South Carolina     1952  8.59  4.52     13.1
 #> 12 AVA.HEIDEN        Iowa               1582  7.15  5.75     12.9
-#> 13 AUBREY.GALVAN     Vanderbilt         2167  9.72  3.1      12.8
-#> 14 SYDNEY.SHAW       West Virginia      1973  5.69  7.11     12.8
-#> 15 RAEGAN.BEERS      Oklahoma           1678  7.2   5.46     12.7
+#> 13 RAEGAN.BEERS      Oklahoma           1697  7.22  5.67     12.9
+#> 14 AUBREY.GALVAN     Vanderbilt         2167  9.73  3.12     12.8
+#> 15 SYDNEY.SHAW       West Virginia      1973  5.71  7.12     12.8
 ```
 
 ## Data: possessions, lineups and stints
@@ -273,7 +273,7 @@ both |>
 #> # A tibble: 1 × 2
 #>   players correlation
 #>     <int>       <dbl>
-#> 1    3155       0.846
+#> 1    3160       0.846
 ```
 
 They agree broadly but not exactly. A player on a deep team shares
@@ -340,7 +340,7 @@ nrow(poss)
 my_rapm <- wnba_rapm(poss)
 
 nrow(my_rapm)
-#> [1] 181
+#> [1] 182
 ```
 
 How close is this to the published suite, which uses its own penalty and
@@ -370,7 +370,7 @@ compare |>
 #> # A tibble: 1 × 6
 #>   players r_offense r_defense r_total sd_wnba_rapm sd_published
 #>     <int>     <dbl>     <dbl>   <dbl>        <dbl>        <dbl>
-#> 1     102     0.998     0.998   0.998         2.08         2.30
+#> 1     101     0.983     0.984   0.987         2.04         2.27
 ```
 
 ``` r

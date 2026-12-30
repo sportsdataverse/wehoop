@@ -84,20 +84,20 @@ Other WBB loader functions:
 # \donttest{
   try(load_wbb_official_seasons(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 793 × 14
+#> # A tibble: 797 × 14
 #>    season official_id official_name        games fouls_per_game fouls_per_game_n
 #>     <int>       <int> <chr>                <int>          <dbl>            <int>
-#>  1   2027     4419542 Ashlee Goode            44           32.1               44
-#>  2   2027     3985227 Josh Howell             44           36                 44
-#>  3   2027       18960 Karen Preato            42           31.9               42
-#>  4   2027       18942 Maj Forsberg            42           32.0               42
-#>  5   2027       18794 Cameron Inouye          41           31.5               41
-#>  6   2027       19193 Fatou Cissoko-Steph…    41           32.6               41
-#>  7   2027       18906 Joseph Vaszily          41           34.4               41
-#>  8   2027       18857 Michael McConnell       41           32.9               41
-#>  9   2027       18863 Brian Hall              40           35.0               40
-#> 10   2027       19116 Julie Krommenhoek       40           35.0               40
-#> # ℹ 783 more rows
+#>  1   2027     4419542 Ashlee Goode            45           32.0               45
+#>  2   2027     3985227 Josh Howell             45           35.7               45
+#>  3   2027       18960 Karen Preato            43           31.9               43
+#>  4   2027       18794 Cameron Inouye          42           31.4               42
+#>  5   2027       18906 Joseph Vaszily          42           34.5               42
+#>  6   2027       18942 Maj Forsberg            42           32.0               42
+#>  7   2027       18857 Michael McConnell       42           32.8               42
+#>  8   2027       19769 Angelica Suffren        41           33.4               41
+#>  9   2027       19193 Fatou Cissoko-Steph…    41           32.6               41
+#> 10   2027       18863 Brian Hall              40           35.0               40
+#> # ℹ 787 more rows
 #> # ℹ 8 more variables: fta_per_game <dbl>, fta_per_game_n <int>, pace <dbl>,
 #> #   pace_n <int>, home_win_pct <dbl>, home_win_pct_n <int>,
 #> #   home_minus_away_fouls <dbl>, home_minus_away_fouls_n <int>

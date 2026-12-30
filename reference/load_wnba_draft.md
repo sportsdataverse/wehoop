@@ -536,7 +536,7 @@ Other WNBA loader functions:
   # Interactive only: this help page documents a dozen loaders, and each downloads a file.
   try(load_wnba_rosters(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 221 × 37
+#> # A tibble: 221 × 36
 #>    season team_id team_slug team_abbreviation team_display_name
 #>     <int>   <int> <chr>     <chr>             <chr>            
 #>  1   2026      11 NA        PHX               Phoenix Mercury  
@@ -550,7 +550,7 @@ Other WNBA loader functions:
 #>  9   2026      11 NA        PHX               Phoenix Mercury  
 #> 10   2026      11 NA        PHX               Phoenix Mercury  
 #> # ℹ 211 more rows
-#> # ℹ 32 more variables: team_short_display_name <chr>, team_color <chr>,
+#> # ℹ 31 more variables: team_short_display_name <chr>, team_color <chr>,
 #> #   team_alternate_color <chr>, team_logo <chr>, athlete_id <int>, uid <chr>,
 #> #   guid <chr>, full_name <chr>, display_name <chr>, short_name <chr>,
 #> #   first_name <chr>, last_name <chr>, jersey <chr>,

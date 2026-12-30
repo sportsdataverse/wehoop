@@ -101,14 +101,14 @@ Other NCAA WBB loader functions:
 #>     <int> <chr>             <int> <chr>       <int> <chr> <chr> <chr>      <dbl>
 #>  1   2027 pedde933d1164  11516634 Sarah St…  628774 UConn Jr.   F           472.
 #>  2   2027 p664f8ed3b328  11521414 Joyce Ed…  628794 Sout… Jr.   F           352.
-#>  3   2027 p0e80e1c24e79  11516680 MiLaysia…  629013 LSU   Sr.   G           315.
+#>  3   2027 p0e80e1c24e79  11516680 MiLaysia…  629013 LSU   Sr.   G           331.
 #>  4   2027 pcdfbc722c1b8  11515471 JuJu Wat…  628796 Sout… Sr.   G           435.
 #>  5   2027 p3950ead3c152  11513716 Hannah H…  628788 Notr… Sr.   G           448.
 #>  6   2027 p04aec3b0b845  11521166 Madison …  628798 Texas Sr.   F           452.
 #>  7   2027 paa30fb84e086  11950803 Chloe Ki…  628794 Sout… Sr.   F           297.
 #>  8   2027 p2d410b872bd3  11517194 Clara St…  629005 Kent… Sr.   C           331.
-#>  9   2027 pd22e1f341f30  11510054 Breya Cu…  628798 Texas Sr.   F           362.
-#> 10   2027 pb357ae48ebdf  11519091 Mikaylah…  629013 LSU   Sr.   G           436.
+#>  9   2027 pb357ae48ebdf  11519091 Mikaylah…  629013 LSU   Sr.   G           458.
+#> 10   2027 pd22e1f341f30  11510054 Breya Cu…  628798 Texas Sr.   F           362.
 #> # ℹ 4,637 more rows
 #> # ℹ 9 more variables: off_poss <int>, def_poss <int>, has_rating <lgl>,
 #> #   offense <dbl>, defense <dbl>, rating <dbl>, low_80 <dbl>, high_80 <dbl>,

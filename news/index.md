@@ -828,6 +828,10 @@
   message naming it). To keep using a database in the working directory,
   pass `dbdir = "."`.
 
+- Every `load_*()` loader given a `dbConnection` now writes nothing when
+  no file was read. Most stopped with a database error (“`x` must be
+  character or SQL”) that hid the failed download.
+
 #### **Loader seasons and join ids**
 
 - Every `load_wbb_*()`, `load_wnba_*()`, `load_ncaa_wbb_*()` and model
@@ -1076,6 +1080,19 @@
   games: points by period, both teams’ statistics by period, and the
   officials who worked each game. The first season is 2027 (2026-27).
   The Python twins have the same names.
+- [`load_wbb_adjusted_breakdowns()`](https://wehoop.sportsdataverse.org/reference/load_wbb_adjusted_breakdowns.md)
+  reads the new `wbb_adjusted_breakdowns` release: shooting, shooting
+  allowed, offensive rebounds, offensive rebounds allowed and opponents’
+  share of threes for every women’s Division I team, adjusted for the
+  opponents it played, 2017 to 2026.
+- [`load_wbb_head_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wbb_head_coaches.md)
+  (2011 to 2026) and
+  [`load_wbb_assistant_coaches()`](https://wehoop.sportsdataverse.org/reference/load_wbb_assistant_coaches.md)
+  (2024 to 2026) read two new releases of women’s college basketball
+  coaches: each head coach with the games of each spell, and each team’s
+  assistants. Part of the first table and all of the second come from
+  Wikipedia, so both are under CC BY-SA 4.0: credit Wikipedia and
+  SportsDataverse. The Python twins have the same names.
 - [`load_ncaa_wbb_blended_rating()`](https://wehoop.sportsdataverse.org/reference/load_ncaa_wbb_blended_rating.md)
   reads the new `ncaa_wbb_blended_rating` release: one rating per
   women’s college basketball player per season, 2013 onward, in points

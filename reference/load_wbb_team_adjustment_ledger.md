@@ -109,6 +109,7 @@ that table and `NULL` is returned instead.
 ## See also
 
 Other Model Dataset loader functions:
+[`load_wbb_adjusted_breakdowns()`](https://wehoop.sportsdataverse.org/reference/load_wbb_adjusted_breakdowns.md),
 [`load_wnba_current_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.md),
 [`load_wnba_player_impact()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md),
 [`load_wnba_playtype_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.md),
@@ -122,7 +123,7 @@ Other Model Dataset loader functions:
 # \donttest{
   try(load_wbb_team_adjustment_ledger(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 5,244 × 29
+#> # A tibble: 5,312 × 29
 #>    season   game_id date       team_id opp_team_id is_home neutral_site  poss
 #>     <int>     <int> <date>       <int>       <int> <lgl>   <lgl>        <dbl>
 #>  1   2027 401906081 2026-11-21       1          97 TRUE    FALSE         71.0
@@ -135,7 +136,7 @@ Other Model Dataset loader functions:
 #>  8   2027 401906034 2026-11-14     103        2507 TRUE    FALSE         69.4
 #>  9   2027 401906035 2026-11-17     103        2771 TRUE    FALSE         68.8
 #> 10   2027 401906036 2026-11-20     103         113 TRUE    FALSE         81.5
-#> # ℹ 5,234 more rows
+#> # ℹ 5,302 more rows
 #> # ℹ 21 more variables: off_eff <dbl>, def_eff <dbl>, league_avg <dbl>,
 #> #   home_term <dbl>, opp_adj_o <dbl>, opp_adj_d <dbl>, opp_adj_em <dbl>,
 #> #   game_adj_o <dbl>, game_adj_d <dbl>, game_adj_em <dbl>, games <int>,

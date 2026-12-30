@@ -79,6 +79,7 @@ instead.
 ## See also
 
 Other Model Dataset loader functions:
+[`load_wbb_adjusted_breakdowns()`](https://wehoop.sportsdataverse.org/reference/load_wbb_adjusted_breakdowns.md),
 [`load_wbb_team_adjustment_ledger()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.md),
 [`load_wnba_player_impact()`](https://wehoop.sportsdataverse.org/reference/load_wbb_player_value.md),
 [`load_wnba_playtype_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.md),
@@ -96,20 +97,20 @@ Saiem Gilani
 # \donttest{
   try(load_wnba_current_impact(seasons = most_recent_wnba_stats_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 5,069 × 17
+#> # A tibble: 5,321 × 17
 #>    player_id as_of      season o_current_impact d_current_impact current_impact
 #>        <int> <date>      <int>            <dbl>            <dbl>          <dbl>
-#>  1    201886 2026-05-08   2026           -0.710            1.49           0.780
-#>  2    202250 2026-05-08   2026           -1.34            -0.931         -2.27 
-#>  3    202252 2026-05-08   2026           -3.70             1.09          -2.62 
-#>  4    202641 2026-05-08   2026           -5.44            -0.555         -6.00 
-#>  5    202664 2026-05-08   2026            0.950            2.12           3.07 
-#>  6    203014 2026-05-08   2026            2.42             1.22           3.64 
-#>  7    203024 2026-05-08   2026           -2.02            -2.27          -4.29 
-#>  8    203026 2026-05-08   2026            1.53             0.577          2.10 
-#>  9    203035 2026-05-08   2026           -1.46             0.266         -1.19 
-#> 10    203398 2026-05-08   2026           -0.620            0.386         -0.234
-#> # ℹ 5,059 more rows
+#>  1    201886 2026-05-08   2026           -0.945           1.21            0.265
+#>  2    202250 2026-05-08   2026           -1.20           -1.04           -2.24 
+#>  3    202252 2026-05-08   2026           -3.81            0.960          -2.85 
+#>  4    202641 2026-05-08   2026           -5.44           -0.747          -6.19 
+#>  5    202664 2026-05-08   2026            1.10            2.10            3.20 
+#>  6    203014 2026-05-08   2026            2.53            1.32            3.85 
+#>  7    203024 2026-05-08   2026           -2.06           -1.99           -4.05 
+#>  8    203026 2026-05-08   2026            1.46            0.623           2.08 
+#>  9    203035 2026-05-08   2026           -1.47            0.0631         -1.41 
+#> 10    203398 2026-05-08   2026           -0.734           0.439          -0.295
+#> # ℹ 5,311 more rows
 #> # ℹ 11 more variables: o_prior <dbl>, d_prior <dbl>, off_poss <int>,
 #> #   def_poss <int>, last_game_date <date>, o_prior_weight <dbl>,
 #> #   d_prior_weight <dbl>, prior_weight <dbl>, o_current_impact_sd <dbl>,

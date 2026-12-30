@@ -52,7 +52,7 @@ Saiem Gilani
 ``` r
 espn_wbb_leaders(season = 2025, season_type = 2)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Leaders from ESPN.com ──────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-27 04:33:32 UTC
+#> ℹ Data updated: 2026-12-30 06:51:25 UTC
 #> # A tibble: 350 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  

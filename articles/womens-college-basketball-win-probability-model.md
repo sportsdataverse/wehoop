@@ -97,7 +97,7 @@ c(plays = nrow(plays), games = nrow(outcomes),
   home_win_rate = round(mean(outcomes$home_win), 3),
   mean_home_win_prob = round(mean(plays$home_win_prob), 3))
 #>              plays              games      home_win_rate mean_home_win_prob 
-#>        2824090.000           6011.000              0.625              0.630
+#>        2824090.000           6011.000              0.625              0.636
 ```
 
 The mean predicted probability sitting close to the realized home win
@@ -127,7 +127,7 @@ plays |>
 #> # A tibble: 1 × 4
 #>   brier_in_game brier_baseline brier_pregame_prior skill_vs_baseline
 #>           <dbl>          <dbl>               <dbl>             <dbl>
-#> 1         0.101          0.234               0.164             0.568
+#> 1        0.0982          0.234               0.151             0.580
 ```
 
 As reported in the model card for the same season, the in-game Brier
@@ -151,7 +151,7 @@ calib <- plays |>
 
 # Mean absolute gap between predicted and observed across the 20 bins
 mean(abs(calib$predicted - calib$observed))
-#> [1] 0.01017797
+#> [1] 0.01608705
 ```
 
 ``` r
@@ -190,10 +190,10 @@ plays |>
 #> # A tibble: 4 × 3
 #>   period_number  plays  brier
 #>           <int>  <int>  <dbl>
-#> 1             1 657110 0.145 
-#> 2             2 695290 0.118 
-#> 3             3 711492 0.0913
-#> 4             4 740981 0.0537
+#> 1             1 657110 0.138 
+#> 2             2 695290 0.115 
+#> 3             3 711492 0.0900
+#> 4             4 740981 0.0533
 ```
 
 ### Does it work on an era it never saw?

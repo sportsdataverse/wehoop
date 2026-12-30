@@ -221,6 +221,7 @@ team-season.
 ## See also
 
 Other Model Dataset loader functions:
+[`load_wbb_adjusted_breakdowns()`](https://wehoop.sportsdataverse.org/reference/load_wbb_adjusted_breakdowns.md),
 [`load_wbb_team_adjustment_ledger()`](https://wehoop.sportsdataverse.org/reference/load_wbb_team_adjustment_ledger.md),
 [`load_wnba_current_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_current_impact.md),
 [`load_wnba_playtype_impact()`](https://wehoop.sportsdataverse.org/reference/load_wnba_playtype_impact.md),
@@ -262,38 +263,38 @@ Saiem Gilani
 # \donttest{
   try(load_wbb_player_value(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 8,216 × 9
+#> # A tibble: 8,280 × 9
 #>    player_id player     season team_id   min box_obpm box_dbpm box_bpm qualified
 #>    <chr>     <chr>       <int> <chr>   <dbl>    <dbl>    <dbl>   <dbl> <lgl>    
-#>  1 5315317   Megan Roc…   2027 107         4    38.9    -14.5     24.4 FALSE    
-#>  2 5178552   Julianna …   2027 2739        6    13.8      7.45    21.2 FALSE    
-#>  3 5106233   Emma Koab…   2027 150        62     6.01    14.7     20.8 FALSE    
-#>  4 5175870   Breya Cun…   2027 251       357    15.7      3.68    19.4 TRUE     
-#>  5 5469159   Addison S…   2027 2124        3    25.4     -6.10    19.3 FALSE    
-#>  6 5121055   Chloe Kit…   2027 2579      297    10.1      9.14    19.3 FALSE    
-#>  7 5317778   Kay Botkin   2027 116420      3    26.8     -8.14    18.7 FALSE    
-#>  8 5311555   Jessica F…   2027 130        80     6.85    11.0     17.9 FALSE    
-#>  9 5468530   Grace Guz…   2027 2905       10    13.5      3.76    17.3 FALSE    
-#> 10 5240205   Shaelyn S…   2027 2633       31     7.45     9.22    16.7 FALSE    
-#> # ℹ 8,206 more rows
+#>  1 5315317   Megan Roc…   2027 107         4    38.8    -14.5     24.3 FALSE    
+#>  2 5178552   Julianna …   2027 2739        6    13.8      7.43    21.2 FALSE    
+#>  3 5106233   Emma Koab…   2027 150        63     5.89    14.8     20.7 FALSE    
+#>  4 5470099   Kate Wolf    2027 126911      5    14.9      5.09    19.9 FALSE    
+#>  5 5121055   Chloe Kit…   2027 2579      317    10.9      8.40    19.3 TRUE     
+#>  6 5469159   Addison S…   2027 2124        3    25.4     -6.10    19.3 FALSE    
+#>  7 5175870   Breya Cun…   2027 251       380    15.3      3.39    18.7 TRUE     
+#>  8 5317778   Kay Botkin   2027 116420      3    26.8     -8.14    18.7 FALSE    
+#>  9 5311555   Jessica F…   2027 130        80     6.87    11.0     17.9 FALSE    
+#> 10 5468530   Grace Guz…   2027 2905       10    13.5      3.76    17.3 FALSE    
+#> # ℹ 8,270 more rows
 # }
 # \donttest{
   try(load_wbb_ratings(seasons = most_recent_wbb_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 652 × 16
+#> # A tibble: 656 × 16
 #>    season team_id adj_o adj_d adj_em adj_tempo raw_o raw_d games  rank adj_em_z
 #>     <int> <chr>   <dbl> <dbl>  <dbl>     <dbl> <dbl> <dbl> <int> <int>    <dbl>
-#>  1   2027 130      133.  57.6   75.5      75.1  127.  65.9    12     1     2.45
-#>  2   2027 2579     136.  61.8   73.9      75.7  123.  76.8    15     2     2.41
-#>  3   2027 99       127.  57.3   69.5      78.7  126.  60.7    14     3     2.30
-#>  4   2027 251      133.  65.5   67.7      72.4  126.  75.4    15     4     2.26
-#>  5   2027 30       128.  62.1   66.3      75.5  118.  78.2    14     5     2.22
-#>  6   2027 41       126.  62.6   63.5      71.3  107.  87.4    15     6     2.15
-#>  7   2027 96       122.  65.1   57.4      69.5  122.  68.3    13     7     2.00
-#>  8   2027 150      119.  62.5   56.9      72.3  104.  81.5    12     8     1.99
-#>  9   2027 97       124.  68.7   55.3      72.0  119.  72.9    17     9     1.95
-#> 10   2027 356      126.  70.5   55.0      70.9  127.  70.4    13    10     1.94
-#> # ℹ 642 more rows
+#>  1   2027 130      133.  57.6   75.7      75.1  127.  65.9    12     1     2.46
+#>  2   2027 2579     136.  62.9   73.0      75.6  125.  75.4    16     2     2.39
+#>  3   2027 99       127.  57.6   69.4      79.3  128.  59.6    15     3     2.31
+#>  4   2027 251      133.  66.4   66.5      72.2  125.  76.5    16     4     2.23
+#>  5   2027 30       128.  62.0   66.1      75.5  118.  78.2    14     5     2.22
+#>  6   2027 41       126.  62.7   63.3      71.2  107.  87.4    15     6     2.16
+#>  7   2027 150      118.  62.3   56.1      72.4  104.  80.7    13     7     1.98
+#>  8   2027 96       121.  65.3   56.0      69.3  121.  67.8    14     8     1.98
+#>  9   2027 97       124.  68.7   55.2      72.0  119.  72.9    17     9     1.96
+#> 10   2027 356      126.  70.7   55.0      70.9  127.  70.4    13    10     1.95
+#> # ℹ 646 more rows
 #> # ℹ 5 more variables: adj_o_blend <dbl>, adj_d_blend <dbl>, adj_em_blend <dbl>,
 #> #   rank_blend <int>, prior_games <dbl>
 # }
