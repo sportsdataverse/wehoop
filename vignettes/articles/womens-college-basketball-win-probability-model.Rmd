@@ -254,7 +254,7 @@ Every published season. The publish step refuses to upload a play-by-play file
 without them. For example, a season from the halves era:
 
 ```{r check-older}
-old <- load_wbb_pbp(seasons = 2016)
+old <- load_wbb_pbp(seasons = 2015)
 round(mean(is.finite(old$home_win_prob)), 3)
 ```
 
