@@ -1,16 +1,17 @@
-# The derived season tables of wehoop-wbb-data and wehoop-wnba-data. Every fixture is a slice of
+# The derived season tables of wehoop-wbb-data, wehoop-wnba-data and sportsdataverse-data. Every fixture is a slice of
 # the released season-2026 .rds (fixtures/derived/README.md).
 
 .derived <- list(
   load_wbb_rolling_windows = "espn_womens_college_basketball_rolling_windows/rolling_windows_%d.rds",
   load_ncaa_wbb_metric_curves = "ncaa_wbb_metric_curves/metric_curves_%d.rds",
   load_ncaa_wbb_blended_rating = "ncaa_wbb_blended_rating/ncaa_wbb_blended_rating_%d.rds",
+  load_wbb_adjusted_breakdowns = "wbb_adjusted_breakdowns/wbb_adjusted_breakdowns_%d.rds",
   load_wbb_percentiles = "espn_womens_college_basketball_percentiles/percentiles_%d.rds",
   load_wnba_percentiles = "espn_wnba_percentiles/percentiles_%d.rds"
 )
 .derived_floor <- c(
   load_wbb_rolling_windows = 2004, load_ncaa_wbb_metric_curves = 2019,
-  load_ncaa_wbb_blended_rating = 2013,
+  load_ncaa_wbb_blended_rating = 2013, load_wbb_adjusted_breakdowns = 2017,
   load_wbb_percentiles = 2004, load_wnba_percentiles = 2004
 )
 .released <- function(fn) {
@@ -162,4 +163,62 @@ test_that("load_wbb_team_adjustment_ledger() writes the ledger to a database", {
   withr::defer(DBI::dbDisconnect(con))
   load_wbb_team_adjustment_ledger(2026, dbConnection = con, tablename = "ledger")
   expect_identical(DBI::dbReadTable(con, "ledger")$game_id, as.integer(released$game_id))
+})
+
+# The coach tables are one file per tag, with every season in it.
+.coach_tables <- c(load_wbb_head_coaches = "wbb_head_coaches",
+                   load_wbb_assistant_coaches = "wbb_assistant_coaches")
+
+test_that("each coach table loader reads its asset and keeps its columns and types", {
+  for (fn in names(.coach_tables)) {
+    tag <- .coach_tables[[fn]]
+    released <- readRDS(test_path("fixtures", "derived", paste0(tag, ".rds")))
+    urls <- character()
+    local_mocked_bindings(rds_from_url = function(url) {
+      urls <<- c(urls, url)
+      data.table::as.data.table(released)
+    })
+    out <- getFromNamespace(fn, "wehoop")()
+    expect_s3_class(out, "wehoop_data")
+    expect_identical(sub(".*/download/", "", urls), paste0(tag, "/", tag, ".rds"), info = fn)
+    expect_identical(lapply(out, identity), lapply(released, identity), info = fn)
+  }
+})
+
+test_that("the coach tables hold what their help pages say", {
+  head <- readRDS(test_path("fixtures", "derived", "wbb_head_coaches.rds"))
+  expect_identical(head$wins + head$losses, head$games)
+  undated <- head$basis %in% c("co_head", "unresolved")
+  expect_true(any(undated) && !all(undated))
+  for (col in c("start_date", "end_date", "first_game_id", "last_game_id")) {
+    expect_identical(is.na(head[[col]]), undated, info = col)
+  }
+  assistants <- readRDS(test_path("fixtures", "derived", "wbb_assistant_coaches.rds"))
+  expect_identical(unique(assistants$license), "CC BY-SA 4.0")
+  expect_match(assistants$source_url, "^https://en\\.wikipedia\\.org/.*oldid=[0-9]+$")
+})
+
+test_that("a coach table goes to a database, and one that cannot be read does not", {
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  for (fn in names(.coach_tables)) {
+    released <- readRDS(test_path("fixtures", "derived", paste0(.coach_tables[[fn]], ".rds")))
+    local_mocked_bindings(rds_from_url = function(url) data.table::data.table())
+    expect_null(getFromNamespace(fn, "wehoop")(dbConnection = con, tablename = fn))
+    expect_false(DBI::dbExistsTable(con, fn), info = fn)
+    local_mocked_bindings(rds_from_url = function(url) data.table::as.data.table(released))
+    expect_null(getFromNamespace(fn, "wehoop")(dbConnection = con, tablename = fn))
+    expect_identical(DBI::dbReadTable(con, fn)$coach_name, released$coach_name, info = fn)
+  }
+})
+
+test_that("the college table loaders read the release files (live)", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_load_test()
+  expect_gt(nrow(load_wbb_adjusted_breakdowns(2026)), 300)
+  head <- load_wbb_head_coaches()
+  expect_true(all(2011:2026 %in% head$season))
+  expect_true(all(2024:2026 %in% load_wbb_assistant_coaches()$season))
 })
