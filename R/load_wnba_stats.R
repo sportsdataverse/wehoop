@@ -889,11 +889,11 @@ load_wnba_stats_player_game_logs <- function(seasons = most_recent_wnba_stats_se
 #' @title
 #' **Load cleaned WNBA Stats API season schedules from the data repo**
 #' @rdname load_wnba_stats_coaches
-#' @description Loads season-level WNBA schedules scraped from
-#'   `stats.wnba.com/leaguegamefinder` (regular season + playoffs combined,
-#'   pre-rejoined home/away). Backed by the `wehoop-wnba-stats-data`
-#'   pipeline that publishes parquet/rds artifacts to the
-#'   `wnba_stats_schedules` release tag.
+#' @description Loads season-level WNBA schedules, one row per finished game
+#'   with both teams' scores. They come from `stats.wnba.com/leaguegamelog`,
+#'   regular season and playoffs together. Backed by the
+#'   `wehoop-wnba-stats-data` pipeline that publishes parquet/rds artifacts to
+#'   the `wnba_stats_schedules` release tag.
 #' @param seasons A vector of 4-digit years associated with given WNBA seasons.
 #'   Published coverage runs 1997 through the most recent season, with no
 #'   gaps. Pass `seasons = TRUE` for every published season. (Min: 1997)
