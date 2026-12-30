@@ -517,6 +517,9 @@
   the per-user data directory `tools::R_user_dir("wehoop", "data")` (created
   on first use, with a message naming it). To keep using a database in the
   working directory, pass `dbdir = "."`.
+* Every `load_*()` loader given a `dbConnection` now writes nothing when no file
+  was read. Most stopped with a database error ("`x` must be character or SQL")
+  that hid the failed download.
 
 ### **Loader seasons and join ids**
 
