@@ -700,6 +700,14 @@
   (transition, second-chance, points-off-turnover and shot-zone splits by
   game), and `load_wnba_shot_lineups()` (every WNBA shot since 1997 with the
   ten players on the court).
+* Six loaders for WNBA releases only the Python package could read:
+  `load_wnba_game_on_off()` (the team's results with each player on and off the
+  floor), `load_wnba_game_stints()` (each stretch a player was on the floor) and
+  `load_wnba_game_units()` (every unit of one to five teammates), all since
+  1997; `load_wnba_stats_gravity()` (wnba.com's gravity scores, 2025 onward);
+  and `load_wnba_injuries()` and `load_wnba_coaches()` (ESPN's injury list and
+  head coaches, saved daily since September 8 and December 16, 2026). The
+  Python twins have the same names.
 * Four loaders for the season tables wehoop-wbb-data and wehoop-wnba-data build
   from the box scores and the shots, named as in sportsdataverse-py:
   `load_wbb_rolling_windows()` (every Division I shooter's field-goal and

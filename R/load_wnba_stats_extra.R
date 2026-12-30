@@ -511,3 +511,75 @@ load_wnba_stats_shot_quality <- function(seasons = most_recent_wnba_stats_season
                            id_cols = c("player_id", "team_id"),
                            dbConnection = dbConnection, tablename = tablename, ...)
 }
+
+#' **Load wnba.com's gravity scores by player**
+#' @name load_wnba_stats_gravity
+NULL
+#' @title
+#' **Load wnba.com's gravity scores by player from the data repo**
+#' @rdname load_wnba_stats_gravity
+#' @description Loads the `wnba_stats_gravity` release: one row per player per season
+#'   type, with wnba.com's gravity score (how much defensive attention the player draws)
+#'   overall and for four situations: with the ball or off it, on the perimeter or in the
+#'   interior. The site lists only players above its own playing bar, so a missing player
+#'   was below the bar, not at zero. Regular season and playoffs are separate rows: filter
+#'   on `season_type`.
+#' @param seasons A vector of 4-digit years, the season's calendar year. Published
+#'   coverage starts at 2025. Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @return Returns a `wehoop_data` tibble with one row per player and season type. With
+#'   both `dbConnection` and `tablename`, it writes the table to the database and returns
+#'   `NULL`.
+#'
+#'    |col_name                            |types    |description|
+#'    |:-----------------------------------|:--------|:----------|
+#'    |season                              |integer  |Season as its calendar year (2026 = the 2026 WNBA season).|
+#'    |season_type                         |character|`regular-season` or `playoffs`.|
+#'    |player_id                           |integer  |stats.wnba.com person id of the player; joins `player_id` / `person_id` in the other `load_wnba_stats_*()` loaders.|
+#'    |first_name                          |character|Player's first name, as the wnba.com feed spells it.|
+#'    |last_name                           |character|Player's last name, as the wnba.com feed spells it.|
+#'    |jersey_num                          |character|Player's jersey number.|
+#'    |team_id                             |integer  |stats.wnba.com team id of the player's team (e.g. 1611661313 = New York Liberty).|
+#'    |team_abbreviation                   |character|Three-letter abbreviation of the player's team ("NYL").|
+#'    |team_name                           |character|Nickname of the player's team.|
+#'    |team_city                           |character|City or region of the player's team.|
+#'    |frames                              |integer  |Tracking frames counted for the player; the four `*frames` columns below sum to it.|
+#'    |gravity_score                       |numeric  |Gravity score: wnba.com's model of how much defensive attention the player draws (higher = pulls defenders toward them; can be negative). Unpublished formula.|
+#'    |avg_gravity_score                   |numeric  |wnba.com's averaged gravity score, a second aggregation of the same measure; its weighting is not published.|
+#'    |on_ball_perimeter_frames            |integer  |Tracking frames while the player had the ball on the perimeter.|
+#'    |on_ball_perimeter_gravity_score     |numeric  |Gravity score on the frames while the player had the ball on the perimeter.|
+#'    |avg_on_ball_perimeter_gravity_score |numeric  |Averaged gravity score on the frames while the player had the ball on the perimeter (as `avg_gravity_score`).|
+#'    |off_ball_perimeter_frames           |integer  |Tracking frames while the player was off the ball on the perimeter.|
+#'    |off_ball_perimeter_gravity_score    |numeric  |Gravity score on the frames while the player was off the ball on the perimeter.|
+#'    |avg_off_ball_perimeter_gravity_score|numeric  |Averaged gravity score on the frames while the player was off the ball on the perimeter (as `avg_gravity_score`).|
+#'    |on_ball_interior_frames             |integer  |Tracking frames while the player had the ball in the interior.|
+#'    |on_ball_interior_gravity_score      |numeric  |Gravity score on the frames while the player had the ball in the interior.|
+#'    |avg_on_ball_interior_gravity_score  |numeric  |Averaged gravity score on the frames while the player had the ball in the interior (as `avg_gravity_score`).|
+#'    |off_ball_interior_frames            |integer  |Tracking frames while the player was off the ball in the interior.|
+#'    |off_ball_interior_gravity_score     |numeric  |Gravity score on the frames while the player was off the ball in the interior.|
+#'    |avg_off_ball_interior_gravity_score |numeric  |Averaged gravity score on the frames while the player was off the ball in the interior (as `avg_gravity_score`).|
+#'    |games_played                        |integer  |Games played in the season type.|
+#'    |minutes                             |numeric  |Minutes per game, as decimal minutes (e.g. `33.3`), not MM:SS.|
+#'    |pts                                 |numeric  |Points per game.|
+#'    |reb                                 |numeric  |Rebounds per game.|
+#'    |ast                                 |numeric  |Assists per game.|
+#'
+#' @source The `wnba_stats_gravity` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_gravity>.
+#' @export
+#' @family WNBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_wnba_stats_gravity(seasons = 2026))
+#' }
+load_wnba_stats_gravity <- function(seasons = most_recent_wnba_stats_season(), ...,
+                                    dbConnection = NULL, tablename = NULL) {
+  .load_wnba_stats_release(
+    seasons, "wnba_stats_gravity", "gravity", 2025,
+    fn = "load_wnba_stats_gravity", default = missing(seasons),
+    id_cols = c("player_id", "team_id"),
+    dbConnection = dbConnection, tablename = tablename, ...
+  )
+}

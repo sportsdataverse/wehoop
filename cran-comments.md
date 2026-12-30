@@ -25,6 +25,8 @@ full list of changes is in NEWS.md. The main additions:
   CC BY-SA 4.0; it does not contain them.
 * Seven loaders for tables built from the ESPN and WNBA Stats releases: officials by season,
   team and player splits by game, and WNBA shots with the ten players on the court.
+* Six loaders for more WNBA releases: on-off results, stints and units of one to five
+  teammates by game, wnba.com's gravity scores, and ESPN's injury list and head coaches, saved daily.
 * Nine loaders for other published tables: percentiles (`load_wbb_percentiles()`,
   `load_wnba_percentiles()`), college rolling windows and shot curves, WNBA current
   impact, shot value (players and teams), play type impact and adjusted team strength.
@@ -170,9 +172,9 @@ NOTE that still applies there:
   link to the return table of the function they wrap instead of repeating
   it, and the nine Turkish federation leaders wrappers share one help page.
   What remains is mostly the documented return-column tables: wehoop
-  exports 804 functions (up from 452 in 3.0.0; 289 of them belong to the new
-  international league families), documented on 591 help pages
-  (`man/*.Rd` files), 434 of which carry a table of the columns the
+  exports 810 functions (up from 452 in 3.0.0; 289 of them belong to the new
+  international league families), documented on 597 help pages
+  (`man/*.Rd` files), 440 of which carry a table of the columns the
   function returns. The package has no compiled
   code and ships no large data (`data/` holds one 2.6 KB file).
 
@@ -221,6 +223,7 @@ be removed in a future release, no earlier than 3.2.0:
   are interactive-only:
   * The other loaders on the `load_wnba_stats_coaches`, `load_wnba_draft`
     and `load_wbb_game_rosters` pages, one release-file download each.
+  * `load_wnba_game_units()`, a release file of about 8 MB.
   * `wjbl_pbp()` (the route takes 5 to 10 s to answer),
     `atrium_player_stats()` (the server can take 5 s to build a season's
     tables), `espn_wbb_teams()` (one request per conference, about 30),
