@@ -783,7 +783,7 @@ the `httr2` and `testthat` floors (see Dependencies). (#84)
 
 ### **Documentation**
 
-* `load_wnba_stats_schedules()` names the right source on its help page: `leaguegamelog`, not
+* `load_wnba_stats_schedule()` names the right source on its help page: `leaguegamelog`, not
   `leaguegamefinder`.
 * New article on the women's college player rating (`load_ncaa_wbb_blended_rating()`): how it
   works, how it did on later games and what it can't do. The WNBA player impact article covers
