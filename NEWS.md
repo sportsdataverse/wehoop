@@ -783,6 +783,14 @@ the `httr2` and `testthat` floors (see Dependencies). (#84)
 
 ### **Documentation**
 
+* New article on the women's college player rating (`load_ncaa_wbb_blended_rating()`): how it
+  works, how it did on later games and what it can't do. The WNBA player impact article covers
+  the dated ratings of `load_wnba_current_impact()`.
+* The win probability article describes the model in the current files: fitted on 2022, 2023 and
+  2025, with a pregame number that blends in last season, on every published season.
+* The spread columns of `load_wbb_pbp()` and `load_wnba_pbp()` hold ESPN's betting line where it
+  published one and `NA` elsewhere. The help pages and two articles still called them
+  placeholders.
 * `citation("wehoop")` now gives the release year and the CRAN DOI
   (`10.32614/CRAN.package.wehoop`).
 * The help page of every release loader now has a Source section that links the sportsdataverse-data

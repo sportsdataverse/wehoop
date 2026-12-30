@@ -250,9 +250,9 @@ pbp |>
 ```
 
 The `pbp` table also carries `game_spread`, `home_favorite`,
-`game_spread_available` and `home_team_spread`. In the current releases these
-columns hold a placeholder value, not a real market line, so leave them out of
-any analysis.
+`game_spread_available` and `home_team_spread`. They hold the betting line where
+ESPN published one, and `NA` elsewhere: every 2026 game has one, and many earlier
+seasons have none. `game_spread` is negative when the home team is favored.
 
 ### Load player box scores
 
@@ -397,6 +397,8 @@ time, possession). See the
   with `wnba_rapm()`.
 - [Women's college team ratings](womens-college-basketball-team-ratings-model.html):
   opponent-adjusted offensive and defensive efficiency.
+- [Women's college player rating](womens-college-basketball-player-rating-model.html):
+  the box score and on-court results in one rating.
 - [Women's college player value](womens-college-basketball-player-value-model.html):
   box plus/minus.
 - [Women's college win probability](womens-college-basketball-win-probability-model.html):

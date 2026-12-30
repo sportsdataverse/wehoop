@@ -118,6 +118,8 @@ navbar:
         href: articles/womens-college-basketball-team-ratings-model.html
       - text: "Women's College Basketball Player Value (BPM)"
         href: articles/womens-college-basketball-player-value-model.html
+      - text: "Women's College Basketball Player Rating"
+        href: articles/womens-college-basketball-player-rating-model.html
       - text: "Women's College Basketball Win Probability"
         href: articles/womens-college-basketball-win-probability-model.html
     news:

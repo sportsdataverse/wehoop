@@ -229,8 +229,8 @@ A dataframe with the columns documented below:
    home_team_mascot \tab home team mascot \cr
    home_team_abbrev \tab Text abbreviation for the home team \cr
    home_team_name_alt \tab Alternate versions of the home team abbreviation \cr
-   home_team_spread \tab The game spread with respect to the home team \cr
-   game_spread \tab Game spread in (-X Team) format. There are almost none, I would recommend not trusting any of these three columns \cr
+   home_team_spread \tab Home team's expected margin from the line, the negative of game_spread \cr
+   game_spread \tab Home team's point spread, negative when the home team is favored. NA where ESPN published no line: every 2026 game has one, and many earlier seasons have none \cr
    home_favorite \tab Logical (TRUE/FALSE) indicating whether the home team is favored \cr
    clock_minutes \tab Clock minutes split from seconds for developer convenience \cr
    clock_seconds \tab Clock seconds split from minutes for developer convenience \cr

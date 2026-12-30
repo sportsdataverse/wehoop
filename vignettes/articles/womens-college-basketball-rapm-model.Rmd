@@ -351,6 +351,8 @@ wnba_rapm(one_game)   # illustration only: one game is far too small
 
 - [WNBA player impact](wnba-player-impact-model.html): RAPM plus SPM, BPM, WAR
   and projections for the WNBA.
+- [Women's college player rating](womens-college-basketball-player-rating-model.html):
+  the box score and on-court results in one rating.
 - [Women's college player value](womens-college-basketball-player-value-model.html):
   box plus-minus, the stable counterpart to RAPM.
 - [Women's college team ratings](womens-college-basketball-team-ratings-model.html):
