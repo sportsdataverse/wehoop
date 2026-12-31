@@ -326,8 +326,11 @@ test_that("an alias checks comp is an edition of its family (the wrong-edition r
   expect_equal(sum(calls == "getGdapCompetitionById"), 1L) # cached per session
   nofam <- fiba_comp_wc()
   nofam$competitionMarketingName <- NULL
-  fiba_net(list(getGdapCompetitionById = nofam))
-  expect_error(fiba_wwc_teams(comp = 208182), "no competition family", class = "wehoop_asset_fetch")
+  log <- fiba_net(list(getGdapCompetitionById = nofam))
+  for (i in 1:2) { # the miss is cached: the second call gives the same clear refusal, without asking GDAP again
+    expect_error(fiba_wwc_teams(comp = 208182), "no competition family", class = "wehoop_asset_fetch")
+  }
+  expect_length(gdap_calls(log), 1L)
 })
 
 test_that("a women's alias (fiba_elw_schedule) matches sdv-py's frame on the ELW 2025 fixture", {
