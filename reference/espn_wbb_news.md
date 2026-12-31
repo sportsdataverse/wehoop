@@ -46,14 +46,14 @@ Saiem Gilani
 # \donttest{
   espn_wbb_news(limit = 5)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL News from ESPN.com ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 22:49:51 UTC
-#> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50922812 Media Presbyterian … Presbyteri… 2026-12-… FALSE   https:/… 54       
-#> 2 50922644 Media Bucknell Biso… Bucknell B… 2026-12-… FALSE   https:/… 54       
-#> 3 50922470 Media American Univ… American U… 2026-12-… FALSE   https:/… 54       
-#> 4 50922414 Media St. Francis (… St. Franci… 2026-12-… FALSE   https:/… 54       
-#> 5 50922285 Media Charlotte 49e… Charlotte … 2026-12-… FALSE   https:/… 54       
+#> ℹ Data updated: 2026-12-31 13:28:00 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.09e7 Recap Sienna … — Sienna B… 2026-12-… FALSE   NA     http://… 54       
+#> 2  5.09e7 Media Kansas … Kansas Sta… 2026-12-… FALSE   NA     https:/… 54       
+#> 3  4.88e7 Story How top… No. 1 Kale… 2026-12-… FALSE   Shane… https:/… 54       
+#> 4  5.02e7 Story USC joi… USC enters… 2026-12-… FALSE   Shane… https:/… 54       
+#> 5  5.09e7 Head… Top pro… USC landed… 2026-12-… FALSE   Shane… https:/… 54       
 # }
 ```

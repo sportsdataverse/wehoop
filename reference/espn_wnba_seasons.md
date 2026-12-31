@@ -53,7 +53,7 @@ Saiem Gilani
 # \donttest{
   espn_wnba_seasons()
 #> ── ESPN WNBA Seasons from ESPN.com ───────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 22:50:45 UTC
+#> ℹ Data updated: 2026-12-31 13:28:49 UTC
 #> # A tibble: 31 × 5
 #>    season start_date        end_date          display_name season_type_count
 #>     <int> <chr>             <chr>             <chr>                    <int>

@@ -83,7 +83,7 @@ Other WNBA loader functions:
 # \donttest{
   try(load_wnba_coaches(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 195 × 8
+#> # A tibble: 208 × 8
 #>    as_of_date league season coach_id first_name last_name team_id experience
 #>    <date>     <chr>   <int>    <int> <chr>      <chr>       <int>      <int>
 #>  1 2026-12-16 wnba     2026       14 Becky      Hammon         NA         NA
@@ -96,6 +96,6 @@ Other WNBA loader functions:
 #>  8 2026-12-16 wnba     2026  2497107 Karl       Smesko         NA         NA
 #>  9 2026-12-16 wnba     2026  2613450 Nate       Tibbetts       NA         NA
 #> 10 2026-12-16 wnba     2026  3026461 James      Wade           NA         NA
-#> # ℹ 185 more rows
+#> # ℹ 198 more rows
 # }
 ```

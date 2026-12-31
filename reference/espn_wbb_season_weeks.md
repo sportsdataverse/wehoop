@@ -56,7 +56,7 @@ Saiem Gilani
 # \donttest{
   espn_wbb_season_weeks(season = 2025)
 #> ── ESPN WOMENS-COLLEGE-BASKETBALL Season Weeks Index ─────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 22:50:02 UTC
+#> ℹ Data updated: 2026-12-31 13:28:09 UTC
 #> # A tibble: 24 × 5
 #>    league                    season season_type  week ref                       
 #>    <chr>                      <int>       <int> <int> <chr>                     

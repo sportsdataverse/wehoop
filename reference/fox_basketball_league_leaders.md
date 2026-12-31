@@ -43,7 +43,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wnba_league_leaders("scoring"))
 #> ── Fox Sports WNBA league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 22:51:26 UTC
+#> ℹ Data updated: 2026-12-31 13:29:26 UTC
 #> # A tibble: 75 × 6
 #>    players v2          gp    entity_id min   mpg  
 #>    <chr>   <chr>       <chr> <chr>     <chr> <chr>
@@ -62,7 +62,7 @@ Other Fox Sports Functions:
 # \donttest{
   try(fox_wbb_league_leaders("scoring"))
 #> ── Fox Sports WCBK league_leaders ────────────────────────────── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 22:51:26 UTC
+#> ℹ Data updated: 2026-12-31 13:29:26 UTC
 #> # A tibble: 100 × 8
 #>    players v2          gp    entity_id gs    mpg   ppg   pts  
 #>    <chr>   <chr>       <chr> <chr>     <chr> <chr> <chr> <chr>
@@ -70,12 +70,12 @@ Other Fox Sports Functions:
 #>  2 2       E. Clay     18    29296     NA    NA    NA    NA   
 #>  3 3       C. Crawford 18    30744     NA    NA    NA    NA   
 #>  4 4       C. Baker    17    16263     NA    NA    NA    NA   
-#>  5 5       C. Worley   17    16356     NA    NA    NA    NA   
-#>  6 6       A. Davis    17    16550     NA    NA    NA    NA   
-#>  7 7       I. Berry    17    21605     NA    NA    NA    NA   
-#>  8 8       M. Hayes    17    25611     NA    NA    NA    NA   
-#>  9 9       J. Meyers   17    26564     NA    NA    NA    NA   
-#> 10 10      A. Grant    17    26746     NA    NA    NA    NA   
+#>  5 5       B. Byars    17    16285     NA    NA    NA    NA   
+#>  6 6       K. Miller   17    16313     NA    NA    NA    NA   
+#>  7 7       C. Worley   17    16356     NA    NA    NA    NA   
+#>  8 8       A. Davis    17    16550     NA    NA    NA    NA   
+#>  9 9       V. McNece   17    17297     NA    NA    NA    NA   
+#> 10 10      I. Berry    17    21605     NA    NA    NA    NA   
 #> # ℹ 90 more rows
 # }
 ```

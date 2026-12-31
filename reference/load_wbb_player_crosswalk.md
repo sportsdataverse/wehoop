@@ -191,7 +191,7 @@ Other WBB Crosswalk Functions:
 #> # A tibble: 356 × 16
 #>    season season_type game_date  home_espn_team_id away_espn_team_id
 #>     <int> <chr>       <date>                 <int>             <int>
-#>  1   2026 NA          2026-10-31            129689                20
+#>  1   2026 Playoffs    2026-10-31            129689                20
 #>  2   2026 Playoffs    2026-10-29                20            129689
 #>  3   2026 Playoffs    2026-10-26            129689                20
 #>  4   2026 Playoffs    2026-10-24                20            129689

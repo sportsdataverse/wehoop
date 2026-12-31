@@ -103,7 +103,7 @@ Other WNBA loader functions:
 # \donttest{
   try(load_wnba_injuries(seasons = most_recent_wnba_season()))
 #> ──────────────────────────────────────────────────────────────── wehoop 3.1.0 ──
-#> # A tibble: 5,001 × 27
+#> # A tibble: 5,046 × 27
 #>    as_of_date league season team_id team_display_name  injury_id athlete_id
 #>    <date>     <chr>   <int>   <int> <chr>                  <int>      <int>
 #>  1 2026-09-08 wnba     2026       3 Dallas Wings           35576    4433790
@@ -116,7 +116,7 @@ Other WNBA loader functions:
 #>  8 2026-09-08 wnba     2026      11 Phoenix Mercury        36195    2998938
 #>  9 2026-09-08 wnba     2026      11 Phoenix Mercury        36225    3065570
 #> 10 2026-09-08 wnba     2026      11 Phoenix Mercury        33060    3906769
-#> # ℹ 4,991 more rows
+#> # ℹ 5,036 more rows
 #> # ℹ 20 more variables: athlete_display_name <chr>, athlete_short_name <chr>,
 #> #   athlete_position <chr>, athlete_position_name <chr>, status <chr>,
 #> #   injury_date <chr>, type_id <int>, type_name <chr>, type_abbreviation <chr>,

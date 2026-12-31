@@ -204,7 +204,7 @@ Other Atrium Functions:
 # \donttest{
   try(atrium_fixtures(website_id = 14))
 #> ── Atrium fixtures from embed-api.eui.connect.sportradar.com ─── wehoop 3.1.0 ──
-#> ℹ Data updated: 2026-12-30 22:49:03 UTC
+#> ℹ Data updated: 2026-12-31 13:27:19 UTC
 #> # A tibble: 20 × 40
 #>    website_id season_id          competition_id competition_name season_end_year
 #>         <int> <chr>              <chr>          <chr>                      <int>

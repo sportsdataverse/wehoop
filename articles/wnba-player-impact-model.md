@@ -62,7 +62,7 @@ impact |> count(season, season_type)
 #> 1   2024 Playoffs          89
 #> 2   2024 Regular Season   157
 #> 3   2025 Playoffs          91
-#> 4   2025 Regular Season   181
+#> 4   2025 Regular Season   182
 ```
 
 The top of the 2025 regular season by WAR, among players with at least
@@ -79,21 +79,21 @@ impact |>
 #> # A tibble: 15 × 9
 #>    player_name    team_abbreviation    gp   min  rapm adj_rapm   spm   bpm   war
 #>    <chr>          <chr>             <int> <dbl> <dbl>    <dbl> <dbl> <dbl> <dbl>
-#>  1 A'ja Wilson    LVA                  40  1247  5.49     7.18  2.18  8.53  5.19
-#>  2 Skylar Diggins SEA                  43  1346  3.79     4.57  1.2   3.85  4.31
-#>  3 Alyssa Thomas  PHX                  39  1220  4.21     5.44  3.19 10.4   4.24
-#>  4 Napheesa Coll… MIN                  33  1065  4.73     5.96  1.73  8.14  3.9 
-#>  5 Naz Hillmon    ATL                  44  1122  4.44     3.74  0.33  2.04  3.88
-#>  6 Dearica Hamby  LAS                  44  1372  3.02     3.78  1.21  2.94  3.88
-#>  7 Courtney Will… MIN                  44  1262  3.59     3.97  1.48  3.07  3.87
-#>  8 Jackie Young   LVA                  44  1336  3.16     3.8   1.44  5.96  3.8 
-#>  9 Breanna Stewa… NYL                  31   947  4.98     6.29  1.48  3.35  3.73
-#> 10 Gabby Williams SEA                  44  1390  2.53     2.79  0.73  2.1   3.48
-#> 11 Allisha Gray   ATL                  42  1452  2.38     3.15  0.93  3.77  3.45
-#> 12 Veronica Burt… GSV                  44  1291  2.84     3.55  1.81  7.43  3.3 
-#> 13 Kayla McBride  MIN                  39  1221  2.87     4.03  0.46  2.07  3.25
-#> 14 Lexie Hull     IND                  44  1187  2.95     1.8  -0.43 -1.09  3.23
-#> 15 Chelsea Gray   LVA                  44  1372  2.25     2.32  1.1   2.89  3.21
+#>  1 A'ja Wilson    LVA                  40  1247  5.83     7.49  2.18  8.53  5.42
+#>  2 Skylar Diggins SEA                  43  1346  3.86     4.61  1.18  3.85  4.36
+#>  3 Jackie Young   LVA                  44  1336  3.71     4.17  1.44  5.96  4.2 
+#>  4 Dearica Hamby  LAS                  44  1372  3.27     3.99  1.24  2.94  4.06
+#>  5 Napheesa Coll… MIN                  33  1065  4.83     6.02  1.75  8.14  3.94
+#>  6 Naz Hillmon    ATL                  44  1122  4.5      3.84  0.35  2.04  3.92
+#>  7 Alyssa Thomas  PHX                  39  1220  3.7      5.14  3.08 10.4   3.89
+#>  8 Gabby Williams SEA                  44  1390  2.93     3.11  0.73  2.1   3.78
+#>  9 Breanna Stewa… NYL                  31   947  5.03     6.34  1.48  3.35  3.74
+#> 10 Aliyah Boston  IND                  44  1332  2.97     3.16  1.09  4.74  3.65
+#> 11 Courtney Will… MIN                  44  1262  3.06     3.53  1.45  3.07  3.5 
+#> 12 Kayla McBride  MIN                  39  1221  3.21     4.25  0.5   2.07  3.46
+#> 13 Veronica Burt… GSV                  44  1291  2.97     3.73  1.73  7.43  3.37
+#> 14 Allisha Gray   ATL                  42  1452  2.17     2.94  0.95  3.77  3.26
+#> 15 Kelsey Mitche… IND                  44  1385  2.09     2.9   0.46  2.77  3.16
 ```
 
 ## Data
@@ -172,12 +172,12 @@ rs_2025 |>
   cor(use = "pairwise.complete.obs") |>
   round(2)
 #>                      rapm adj_rapm  spm  bpm boban_filtered_skill  war
-#> rapm                 1.00     0.95 0.63 0.69                 1.00 0.92
-#> adj_rapm             0.95     1.00 0.71 0.72                 0.94 0.90
-#> spm                  0.63     0.71 1.00 0.83                 0.62 0.65
-#> bpm                  0.69     0.72 0.83 1.00                 0.68 0.72
-#> boban_filtered_skill 1.00     0.94 0.62 0.68                 1.00 0.91
-#> war                  0.92     0.90 0.65 0.72                 0.91 1.00
+#> rapm                 1.00     0.95 0.64 0.70                 1.00 0.93
+#> adj_rapm             0.95     1.00 0.72 0.73                 0.94 0.91
+#> spm                  0.64     0.72 1.00 0.83                 0.63 0.66
+#> bpm                  0.70     0.73 0.83 1.00                 0.68 0.72
+#> boban_filtered_skill 1.00     0.94 0.63 0.68                 1.00 0.92
+#> war                  0.93     0.91 0.66 0.72                 0.92 1.00
 ```
 
 These correlations are for the 131 players with at least 300
@@ -240,7 +240,7 @@ forward |>
 #> # A tibble: 1 × 5
 #>   players r_projection r_carry_forward mae_projection mae_carry_forward
 #>     <int>        <dbl>           <dbl>          <dbl>             <dbl>
-#> 1     120        0.336           0.343           1.87              1.92
+#> 1     120        0.317           0.325           1.95              1.98
 ```
 
 The model card computes the same comparison on its own player

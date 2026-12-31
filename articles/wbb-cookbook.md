@@ -77,7 +77,7 @@ espn_wbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
-#> 1 8th in Big Ten  
+#> 1 6th in Big Ten  
 #> 
 #> $Coaches
 #> data frame with 0 columns and 0 rows
@@ -488,7 +488,7 @@ espn_wbb_standings(year = season)
 #>  7    2378 UMBC Retrievers  America E…             59.4         71.4         2.5
 #>  8    2349 UMass Lowell Ri… America E…             62.8         61.3         3.5
 #>  9     311 Maine Black Bea… America E…             68.6         58.4         5  
-#> 10     242 Rice Owls        American …             53.3         69.6         0  
+#> 10     242 Rice Owls        American …             52.3         68.6         0  
 #> # ℹ 353 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,
 #> #   pointdifferential <chr>, pointsagainst <dbl>, pointsfor <dbl>,
